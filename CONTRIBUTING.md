@@ -1,6 +1,6 @@
 # Contributing
 
-<!-- Agents MUST read ./AGENTS.md. This document is for sapien. -->
+<!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
 
 > [!NOTE]
 > This repository is closed for external contributions. The skills are closely

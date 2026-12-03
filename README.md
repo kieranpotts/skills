@@ -1,5 +1,7 @@
 # ✨ Skills [![skills.sh downloads](https://skills.sh/b/kieranpotts/skills)](https://skills.sh/kieranpotts/skills)
 
+<!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
+
 **A collection of agentic workflow skills** — also known as rules or
 instructions — covering universal phases of the software development lifecycle
 — specifying, designing, planning, coding, committing, etc. — plus
