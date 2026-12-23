@@ -27,7 +27,7 @@ working directory, and the local environment. You MUST NOT prompt the user for
 clarification on this task's requirements. If you cannot determine the
 requirements, stop and alert the user with an error message.
 
-- **Target codebase — REQUIRED.** The codebase of the system under validation.
+- **Target codebase (REQUIRED)** — The codebase of the system under validation.
   If the current working directory sits inside a Git worktree, that worktree is
   the target. Otherwise identify the target repository from the session context,
   eg. a path the user named. In a bare repository with worktrees, the target is
@@ -35,27 +35,27 @@ requirements, stop and alert the user with an error message.
   repository, the target is its checked-out branch. The target MUST already
   exist on disk — do not clone an upstream repository.
 
-- **Requirements specification — REQUIRED.** The specification under validation.
-  Resolve where it lives from the last prompt, then from the session context,
-  then from the local environment — a convention file, a workspace manifest, an
-  existing directory of specifications. The store may be a directory inside the
-  target codebase, or a separate repository on the local disk, in which case
-  work in the worktree the context names, else its `default` worktree, else a
-  plain repository's checked-out branch. If the store does not exist on disk,
-  stop and alert the user — do not clone it. Do not assume a filesystem path, a
-  file name, or a document structure.
+- **Requirements specification (REQUIRED)** — The specification under
+  validation. Resolve where it lives from the last prompt, then from the session
+  context, then from the local environment — a convention file, a workspace
+  manifest, an existing directory of specifications. The store may be a
+  directory inside the target codebase, or a separate repository on the local
+  disk, in which case work in the worktree the context names, else its `default`
+  worktree, else a plain repository's checked-out branch. If the store does not
+  exist on disk, stop and alert the user — do not clone it. Do not assume a
+  filesystem path, a file name, or a document structure.
 
-- **Statement of need — OPTIONAL.** A preserved product requirements document,
+- **Statement of need (OPTIONAL)** — A preserved product requirements document,
   discovery report, or equivalent capturing the business requirements and user
   needs the system was commissioned to serve. Resolve it the same way. Where
   none survives, fall back to the specification's own outcome, goal, or
   success-measure sections.
 
-- **Working software — OPTIONAL.** A running instance, or instructions for
+- **Working software (OPTIONAL)** — A running instance, or instructions for
   standing one up, so the user's journey can be walked in practice. Default to
   the completed, tested increments in the target codebase.
 
-- **Report store — OPTIONAL.** Where the validation report is persisted, if it
+- **Report store (OPTIONAL)** — Where the validation report is persisted, if it
   is to outlive this session. Resolve it the same way as the specification's
   store. Where nothing settles it, return the report to the caller instead of
   writing it anywhere.

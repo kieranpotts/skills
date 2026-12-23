@@ -29,7 +29,7 @@ working directory, and the local environment. You MUST NOT prompt the user for
 clarification on this task's requirements. If you cannot determine the
 requirements, stop and report.
 
-- **The current worktree — REQUIRED.** The worktree to work in. If the current
+- **The current worktree (REQUIRED)** — The worktree to work in. If the current
   working directory sits inside a Git worktree, that is the current worktree.
   Otherwise identify the repository from the session context, eg. a path the
   user named, and use the worktree the context names, else the `default`
@@ -39,7 +39,7 @@ requirements, stop and report.
   not clone an upstream repository. If no such worktree can be found, stop and
   report.
 
-- **The delivery pipeline — OPTIONAL.** This is usually a major version number
+- **The delivery pipeline (OPTIONAL)** — This is usually a major version number
   like "v1" or "v2", or the word "latest". It may be unnamed for
   continuously-released software that has a single perpetual delivery pipeline.
   Take it from the session context where it names one, eg. "update the v1
@@ -56,12 +56,12 @@ requirements, stop and report.
   The name of the delivery pipeline, if any, forms the optional
   `[<pipeline>/]` component in branch names.
 
-- **The development trunk — REQUIRED.** The branch `[<pipeline>/]dev`. The
+- **The development trunk (REQUIRED)** — The branch `[<pipeline>/]dev`. The
   changelog edits land on it, in its own worktree, whichever branch the
   current worktree has checked out.
 
-- **The changelog — REQUIRED.** The `CHANGELOG.md` file is expected to be at the
-  root of the trunk's worktree. Look for it there. If there is no such file,
+- **The changelog (REQUIRED)** — The `CHANGELOG.md` file is expected to be at
+  the root of the trunk's worktree. Look for it there. If there is no such file,
   stop and report.
 
 ## Success criteria

@@ -25,7 +25,7 @@ working directory, and the local environment. You MUST NOT prompt the user for
 clarification on this task's requirements. If you cannot determine the
 requirements, stop and alert the user with an error message.
 
-- **Target codebase — REQUIRED.** The codebase to reverse engineer. If the
+- **Target codebase (REQUIRED)** — The codebase to reverse engineer. If the
   current working directory sits inside a Git worktree, that worktree is the
   target. Otherwise identify the target repository from the session context,
   eg. a path the user named. In a bare repository with worktrees, the target is
@@ -33,7 +33,7 @@ requirements, stop and alert the user with an error message.
   repository, the target is its checked-out branch. The target MUST already
   exist on disk — do not clone an upstream repository.
 
-- **Design documentation store — REQUIRED.** Where to write the architectural
+- **Design documentation store (REQUIRED)** — Where to write the architectural
   artifacts. Resolve it from the user's prompt, then the session context, then
   the local environment, eg. a workspace manifest or existing design docs.
   The store may be a directory inside the target codebase or a separate
@@ -43,7 +43,7 @@ requirements, stop and alert the user with an error message.
   explain which location needs clarifying. Do not clone it or assume a path,
   file name, or document structure.
 
-- **Scope — OPTIONAL.** A subsystem, workflow, or architectural question.
+- **Scope (OPTIONAL)** — A subsystem, workflow, or architectural question.
   Default to an overview of the whole system for a new maintainer.
 
 ## Success criteria

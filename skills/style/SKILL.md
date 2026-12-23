@@ -27,7 +27,7 @@ working directory, and the local environment. You MUST NOT prompt the user for
 clarification on this task's requirements. If you cannot determine the
 requirements, stop and alert the user with an error message.
 
-- **Target codebase — REQUIRED.** The codebase holding the files to normalize.
+- **Target codebase (REQUIRED)** — The codebase holding the files to normalize.
   If the current working directory sits inside a Git worktree, that worktree is
   the target. Otherwise identify the target repository from the session context,
   eg. a path the user named. In a bare repository with worktrees, the target is
@@ -35,18 +35,18 @@ requirements, stop and alert the user with an error message.
   repository, the target is its checked-out branch. The target MUST already
   exist on disk — do not clone an upstream repository.
 
-- **Target content — REQUIRED.** The files to normalize, within the target
+- **Target content (REQUIRED)** — The files to normalize, within the target
   codebase. Take them from the user's prompt, a named directory, or the current
   diff. Where the request names no set, default to the files changed in the
   target codebase's working tree.
 
-- **Formatter and style conventions — OPTIONAL.** The tool and settings that
+- **Formatter and style conventions (OPTIONAL)** — The tool and settings that
   define what "formatted" means here. Discover them from the project rather than
   assuming: a formatter config file, a format script in the project's task
   runner, or a commit hook that invokes one. Where the project configures none,
   fall back to the conventions the surrounding files already follow.
 
-- **Scope — OPTIONAL.** How wide to run: the files just touched, one directory,
+- **Scope (OPTIONAL)** — How wide to run: the files just touched, one directory,
   or the whole repository. Default to the narrowest scope that covers the target
   content, because a wider scope buys a noisier diff.
 

@@ -29,23 +29,23 @@ and alert the user with an error message. You MAY prompt solely to establish
 where an artifact lives or how to access it, when session context and local
 environment do not settle it.
 
-- **A knowledge gap to close — REQUIRED.** A topic or question blocked on
+- **A knowledge gap to close (REQUIRED)** — A topic or question blocked on
   knowledge you do not hold and cannot derive from the codebase — how a library
   behaves, what a protocol mandates, how others solved a comparable problem,
   what a regulation requires, whether an approach is still current.
 
-- **The decision the answer unblocks — RECOMMENDED.** What becomes possible once
-  the question is answered. This sets the depth of the research and the point at
-  which it stops. Where the user does not say, infer it from the session
-  context and state the inference in the report.
+- **The decision the answer unblocks (RECOMMENDED)** — What becomes possible
+  once the question is answered. This sets the depth of the research and the
+  point at which it stops. Where the user does not say, infer it from the
+  session context and state the inference in the report.
 
-- **The project's own knowledge sources — REQUIRED.** Where the project keeps
+- **The project's own knowledge sources (REQUIRED)** — Where the project keeps
   its convention files, documentation, decision records, and agent memory, so
   they can be checked before reaching outward. Discover these from the session
   context first, then from the local environment. Do not assume a filesystem
   path or a document structure.
 
-- **The report store — OPTIONAL.** Where the report is persisted. Resolve it
+- **The report store (OPTIONAL)** — Where the report is persisted. Resolve it
   from the last prompt, then from more recent session context, then from the
   local environment — a convention file, a workspace manifest, an existing
   directory of research notes. The store may be a directory inside the
@@ -56,7 +56,7 @@ environment do not settle it.
   clone it. Do not assume a path or a file format. Where nothing settles it,
   ask.
 
-- **As-of date — OPTIONAL.** The date the findings are photographed at. Default
+- **As-of date (OPTIONAL)** — The date the findings are photographed at. Default
   to today.
 
 ## Success criteria

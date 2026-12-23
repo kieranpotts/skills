@@ -21,13 +21,13 @@ keywords as defined in RFC 2119.
 Infer the inputs from the conversation, working directory, and environment.
 Ask the user if a required input is missing or ambiguous.
 
-- **Task — REQUIRED.** Identify the workflow to capture or the existing skill
+- **Task (REQUIRED)** — Identify the workflow to capture or the existing skill
   to revise. Establish what the skill produces and where its job ends.
 
-- **Triggers — REQUIRED.** Identify situations and user requests that should
+- **Triggers (REQUIRED)** — Identify situations and user requests that should
   activate the skill. For a revision, start with the existing description.
 
-- **Target project — OPTIONAL.** Use the project the user names. Otherwise,
+- **Target project (OPTIONAL)** — Use the project the user names. Otherwise,
   use the Git worktree containing the working directory, then look for a
   project in the conversation. For a bare repository, use the specified
   worktree or its `default` worktree. For a plain repository, use its current
@@ -152,7 +152,7 @@ Ask the user if a required input is missing or ambiguous.
 
 - `## Parameters` MUST start with the template preamble for the chosen mode.
   Give each input its own bullet, even for a single input. Use the form
-  `- **Scope — REQUIRED.** Description.` Explain how to resolve each input
+  `- **Scope (REQUIRED)** — Description.` Explain how to resolve each input
   and give a default for each optional input.
 
 - `## Success criteria` MUST follow the parameters. List distinct, observable

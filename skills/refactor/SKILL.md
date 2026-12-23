@@ -26,7 +26,7 @@ working directory, and the local environment. You MUST NOT prompt the user for
 clarification on this task's requirements. If you cannot determine the
 requirements, stop and alert the user with an error message.
 
-- **Target codebase — REQUIRED.** The codebase holding the code to restructure.
+- **Target codebase (REQUIRED)** — The codebase holding the code to restructure.
   If the current working directory sits inside a Git worktree, that worktree is
   the target. Otherwise identify the target repository from the session context,
   eg. a path the user named. In a bare repository with worktrees, the target is
@@ -34,16 +34,16 @@ requirements, stop and alert the user with an error message.
   repository, the target is its checked-out branch. The target MUST already
   exist on disk — do not clone an upstream repository.
 
-- **Target code — REQUIRED.** The existing code to restructure, within the
+- **Target code (REQUIRED)** — The existing code to restructure, within the
   target codebase. Take it from the user's prompt, the current diff, or the
   files under discussion. This skill does not choose for itself what to work on.
 
-- **Target quality — REQUIRED.** The single design quality being improved —
+- **Target quality (REQUIRED)** — The single design quality being improved —
   readability, cohesion, coupling, naming, decomposition. If the user names none
   and the session context implies none, stop rather than guess: a refactor
   with no named target is aimless churn.
 
-- **Safety net — REQUIRED.** The tests that cover the target code and currently
+- **Safety net (REQUIRED)** — The tests that cover the target code and currently
   pass. Discover them from the project's own test layout and runner
   configuration rather than assuming a path or a command.
 

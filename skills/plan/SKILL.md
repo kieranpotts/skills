@@ -30,18 +30,18 @@ alert the user with an error message. You MAY prompt solely to establish where
 an artifact lives or how to access it, when session context and local
 environment do not settle that.
 
-- **An agreed design and its acceptance criteria — REQUIRED.** The chosen option
-  and the acceptance criteria it must deliver, for a change larger than one
-  atomic commit or touching multiple seams.
+- **An agreed design and its acceptance criteria (REQUIRED)** — The chosen
+  option and the acceptance criteria it must deliver, for a change larger than
+  one atomic commit or touching multiple seams.
 
-- **The project's commit-type vocabulary — REQUIRED.** The set of change types
+- **The project's commit-type vocabulary (REQUIRED)** — The set of change types
   the project labels its commits with, which determines how each step is
   labeled. Discover it from the local environment rather than inventing one.
 
-- **The project's branch model — REQUIRED.** How work is integrated, which
+- **The project's branch model (REQUIRED)** — How work is integrated, which
   determines what each step merges into. Discover it the same way.
 
-- **The design, specification, and plan stores — REQUIRED.** Where each lives
+- **The design, specification, and plan stores (REQUIRED)** — Where each lives
   and how to read or write it. Discover them: check the session context first,
   then the local environment — a convention file, a workspace manifest, an
   existing directory. Each may be a directory inside the repository the current

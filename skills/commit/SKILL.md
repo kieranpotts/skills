@@ -26,7 +26,7 @@ working directory, and the local environment. You MUST NOT prompt the user for
 clarification on this task's requirements. If you cannot determine the
 requirements, stop and report.
 
-- **Target codebase — REQUIRED.** The repository to commit in. If the current
+- **Target codebase (REQUIRED)** — The repository to commit in. If the current
   working directory sits inside a Git worktree, that worktree is the target.
   Otherwise identify the target repository from the session context, eg. a path
   the user named. In a bare repository with worktrees, the target is the
@@ -34,7 +34,7 @@ requirements, stop and report.
   repository, the target is its checked-out branch. The target MUST already
   exist on disk — do not clone an upstream repository.
 
-- **Context — OPTIONAL.** Anything in the user's prompt or the session's
+- **Context (OPTIONAL)** — Anything in the user's prompt or the session's
   conversation that bears on the changeset, eg. the problem it solves, why it
   was made, or that it is temporary, experimental, or breaks the build.
 

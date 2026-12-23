@@ -31,7 +31,7 @@ requirements, stop and alert the user with an error message. You MAY prompt
 solely to establish where an artifact lives or how to access it, when the
 session context and local environment do not settle it.
 
-- **Target codebase — REQUIRED.** The codebase that holds the breakage. If the
+- **Target codebase (REQUIRED)** — The codebase that holds the breakage. If the
   current working directory sits inside a Git worktree, that worktree is the
   target. Otherwise identify the target repository from the session context, eg.
   a path the user named. In a bare repository with worktrees, the target is the
@@ -39,17 +39,17 @@ session context and local environment do not settle it.
   repository, the target is its checked-out branch. The target MUST already
   exist on disk — do not clone an upstream repository.
 
-- **The breakage — REQUIRED.** Either a specific failing command with its
+- **The breakage (REQUIRED)** — Either a specific failing command with its
   output, a bug that a diagnosis has already reproduced, or an instruction to
   audit an area of the codebase for whatever is broken there.
 
-- **The established cause — REQUIRED.** Where a check is failing, the tool's own
-  error, rule name, and location are the cause and the spec for the fix. Where a
-  diagnosis was handed over, its confirmed causal chain is. Discover the
+- **The established cause (REQUIRED)** — Where a check is failing, the tool's
+  own error, rule name, and location are the cause and the spec for the fix.
+  Where a diagnosis was handed over, its confirmed causal chain is. Discover the
   diagnosis from the session context first, then from wherever this project
   files investigation write-ups — do not assume a location or format.
 
-- **A failing regression test — OPTIONAL.** Where a diagnosis handed one over,
+- **A failing regression test (OPTIONAL)** — Where a diagnosis handed one over,
   it is the acceptance criterion for the repair. Where a diagnosis documented
   that no correct seam existed for one, the repro command it handed over stands
   in.

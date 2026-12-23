@@ -35,7 +35,7 @@ working directory, and the local environment. You MUST NOT prompt the user for
 clarification on this task's requirements. If you cannot determine the
 requirements, stop and alert the user with an error message.
 
-- **Target codebase — OPTIONAL.** The codebase whose changed prose files to
+- **Target codebase (OPTIONAL)** — The codebase whose changed prose files to
   proofread. Needed only when the request names no set of files. If the current
   working directory sits inside a Git worktree, that worktree is the target.
   Otherwise identify the target repository from the session context, eg. a path
@@ -44,7 +44,7 @@ requirements, stop and alert the user with an error message.
   repository, the target is its checked-out branch. The target MUST already
   exist on disk — do not clone an upstream repository.
 
-- **A set of prose files — REQUIRED.** Markdown, AsciiDoc, reStructuredText, or
+- **A set of prose files (REQUIRED)** — Markdown, AsciiDoc, reStructuredText, or
   plain text, given as a file, a glob, or a directory to recurse. When the
   request names no set, default to the prose files changed in the target
   codebase's working tree.

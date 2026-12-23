@@ -30,35 +30,35 @@ interactive: where session context and local environment leave a parameter
 unsettled, prompt the user for it, one question at a time, and wait for the
 answer before asking the next.
 
-- **A draft design with soft edges — REQUIRED.** A design document, decision
+- **A draft design with soft edges (REQUIRED)** — A design document, decision
   record, or pull request description carrying unresolved trade-offs, ambiguous
   terms, unstated assumptions, or dependencies not yet thought through. This
   skill does not originate the design; it consumes a draft to sharpen.
 
-- **Target codebase — REQUIRED.** The codebase the draft design would change. If
-  the current working directory sits inside a Git worktree, that worktree is the
-  target. Otherwise identify the target repository from the session context, eg.
-  a path the user named. In a bare repository with worktrees, the target is the
-  worktree the context names, else the `default` worktree. In a plain
+- **Target codebase (REQUIRED)** — The codebase the draft design would change.
+  If the current working directory sits inside a Git worktree, that worktree is
+  the target. Otherwise identify the target repository from the session context,
+  eg. a path the user named. In a bare repository with worktrees, the target is
+  the worktree the context names, else the `default` worktree. In a plain
   repository, the target is its checked-out branch. The target MUST already
   exist on disk — do not clone an upstream repository.
 
-- **The code the design touches — REQUIRED.** The modules, public interfaces,
+- **The code the design touches (REQUIRED)** — The modules, public interfaces,
   and tests the draft would change, so its claims can be checked against what is
   already implemented. Locate these within the target codebase, from the draft's
   own references and by searching it, rather than asking the user to list them.
 
-- **The acceptance criteria the design answers to — OPTIONAL.** The requirements
-  the design is meant to satisfy, wherever the project keeps them. Where none
-  can be found, proceed without them and treat any requirement gap a question
-  exposes as a finding to report.
+- **The acceptance criteria the design answers to (OPTIONAL)** — The
+  requirements the design is meant to satisfy, wherever the project keeps them.
+  Where none can be found, proceed without them and treat any requirement gap a
+  question exposes as a finding to report.
 
-- **The glossary — REQUIRED.** The project's record of its ubiquitous language.
+- **The glossary (REQUIRED)** — The project's record of its ubiquitous language.
   Discover it rather than assuming it: check the session context first, then the
   local environment (a convention file, a workspace manifest, an existing
   glossary), then ask the user.
 
-- **The decision store — REQUIRED.** The project's record of settled decisions,
+- **The decision store (REQUIRED)** — The project's record of settled decisions,
   discovered the same way. Projects variously call this an RFC archive, a
   decision log, or an ADR directory; they are the same role.
 

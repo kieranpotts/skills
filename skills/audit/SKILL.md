@@ -25,7 +25,7 @@ working directory, and the local environment. You MUST NOT prompt the user for
 clarification on this task's requirements. If you cannot determine the
 requirements, stop and alert the user with an error message.
 
-- **Target codebase — REQUIRED.** The codebase you will audit. If the current
+- **Target codebase (REQUIRED)** — The codebase you will audit. If the current
   working directory sits inside a Git worktree, that worktree is the target.
   Otherwise identify the target repository from the session context, eg. a path
   the user named. In a bare repository with worktrees, the target is the
@@ -33,14 +33,14 @@ requirements, stop and alert the user with an error message.
   repository, the target is its checked-out branch. The target MUST already
   exist on disk — do not clone an upstream repository.
 
-- **Audit reports store — REQUIRED.** Where you will file your audit report.
+- **Audit reports store (REQUIRED)** — Where you will file your audit report.
   Resolve it from the session context, then from the local environment. The
   store may be a directory inside the target codebase, or a separate repository
   on the local disk, in which case work in the worktree the context names, else
   its `default` worktree, else a plain repository's checked-out branch. If the
   store does not exist on disk, stop and alert the user — do not clone it.
 
-- **Revision — OPTIONAL.** A specific revision, usually a Git commit hash,
+- **Revision (OPTIONAL)** — A specific revision, usually a Git commit hash,
   that is the subject of the audit, eg. `owner/repo@<commit-sha>`. Default to
   the `HEAD` commit of the target codebase.
 

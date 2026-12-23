@@ -26,15 +26,15 @@ working directory, and the local environment. You MUST NOT prompt the user for
 clarification on this task's requirements. If you cannot determine the
 requirements, stop and alert the user with an error message.
 
-- **An approved specification — REQUIRED.** The functional acceptance criteria
+- **An approved specification (REQUIRED)** — The functional acceptance criteria
   and non-functional requirements the design must satisfy, already reviewed and
   approved. This skill consumes that specification; it does not write it.
 
-- **The specification store — REQUIRED.** Where the specification lives and how
+- **The specification store (REQUIRED)** — Where the specification lives and how
   to read it. Discover it: check the session context first, then the local
   environment — a convention file, a workspace manifest, an existing directory.
 
-- **The decision store — REQUIRED.** Where the project records architecturally
+- **The decision store (REQUIRED)** — Where the project records architecturally
   significant decisions and their rationale. Discover it the same way. Projects
   call it an RFC archive, a decision log, or an ADR directory; they are the same
   role.

@@ -30,12 +30,12 @@ reject it rather than asking. You MAY prompt solely to establish where the
 specification lives and how to file into it, when session context and local
 environment do not settle it.
 
-- **A PRD to transform — REQUIRED.** Supplied as a file path, pasted text, or
+- **A PRD to transform (REQUIRED)** — Supplied as a file path, pasted text, or
   the output of an earlier step in this session. It is expected to be complete
   enough to specify from; this skill neither gathers requirements nor interviews
   the user.
 
-- **The specification store — REQUIRED.** Where the project keeps its
+- **The specification store (REQUIRED)** — Where the project keeps its
   requirements, and how to file into it. Discover this rather than assuming it:
   check the session context first, then the local environment (a convention file
   such as `AGENTS.md`, a workspace manifest). If neither settles it, ask the

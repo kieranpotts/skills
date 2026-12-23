@@ -29,23 +29,23 @@ interactive throughout: triage is a maintainer's decision, so present a
 recommendation and wait for direction before applying labels, posting comments,
 or closing anything.
 
-- **The target issue — REQUIRED.** Look in the user's last input prompt for an
+- **The target issue (REQUIRED)** — Look in the user's last input prompt for an
   explicit reference to a target issue. This may be a full URL or an ID like
   "#42". Where the user names a queue rather than one issue, select a single
   issue from it and triage that.
 
-- **The issue tracker — REQUIRED.** How to read and write issues for this
+- **The issue tracker (REQUIRED)** — How to read and write issues for this
   project. Check this session context first, then the local environment (a
   convention file, a configured connector, an authenticated CLI). The tracker
   MAY be GitHub, GitLab, Jira, Linear, or anything else, so do not assume a
   particular host or API.
 
-- **The label vocabulary — REQUIRED.** The category and state labels this
+- **The label vocabulary (REQUIRED)** — The category and state labels this
   project uses. Read the labels the tracker actually defines, plus anything the
   project's convention file says about them, before mapping them onto the
   default model below.
 
-- **Where rejected ideas are recorded — REQUIRED for a `wontfix` outcome.** The
+- **Where rejected ideas are recorded (REQUIRED for a `wontfix` outcome)** — The
   project's durable record of what is deliberately out-of-scope. Discover it as
   above. It may be a directory inside the repository the current working
   directory sits in, or a separate repository on the local disk, in which case

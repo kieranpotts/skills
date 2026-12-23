@@ -26,14 +26,14 @@ working directory, and the local environment. You MUST NOT prompt the user for
 clarification on this task's requirements. If you cannot determine the
 requirements, stop and alert the user with an error message.
 
-- **The current session's context — REQUIRED.** The work done, the decisions
+- **The current session's context (REQUIRED)** — The work done, the decisions
   made, the durable artifacts already produced, and the state of the codebase.
 
-- **Scope — OPTIONAL.** A description of what the next session will focus on,
+- **Scope (OPTIONAL)** — A description of what the next session will focus on,
   eg. "next session continues with the API integration". Where the user gives
   none, cover the full state of the current work.
 
-- **Output location — OPTIONAL.** Where to write the handoff. Take it from the
+- **Output location (OPTIONAL)** — Where to write the handoff. Take it from the
   user's instruction if given, else from the local environment — `TMPDIR` or
   `TEMP`, falling back to `/tmp`. It MUST resolve outside the project tree,
   because the handoff is disposable and MUST NOT be committed.

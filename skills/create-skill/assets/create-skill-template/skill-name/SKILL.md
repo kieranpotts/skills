@@ -26,16 +26,16 @@ Do not prompt the user. If a required input is missing or ambiguous, stop and
 report what you need.
 -->
 
-- **Target project — REQUIRED.** Use the project the user names. Otherwise,
+- **Target project (REQUIRED)** — Use the project the user names. Otherwise,
   use the Git worktree containing the working directory, then look for a
   project in the conversation. For a bare repository, use the specified
   worktree or its `default` worktree. For a plain repository, use its current
   checkout. If the repository is missing, stop and report the missing path.
   Do not clone it.
 
-- **Scope — REQUIRED.** Identify the files the user wants to review.
+- **Scope (REQUIRED)** — Identify the files the user wants to review.
 
-- **Output store — OPTIONAL.** Use the location given in the conversation
+- **Output store (OPTIONAL)** — Use the location given in the conversation
   or the project's existing reports directory. For a separate repository,
   use the specified worktree or its `default` worktree, or the current
   checkout of a plain repository. If the repository is missing, stop and

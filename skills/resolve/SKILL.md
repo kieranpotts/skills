@@ -25,7 +25,7 @@ working directory, and the local environment. You MUST NOT prompt the user for
 clarification on this task's requirements. If you cannot determine the
 requirements, stop and alert the user with an error message.
 
-- **Target codebase — REQUIRED.** The codebase whose pull request is under
+- **Target codebase (REQUIRED)** — The codebase whose pull request is under
   review. If the current working directory sits inside a Git worktree, that
   worktree is the target. Otherwise identify the target repository from the
   session context, eg. a path the user named. In a bare repository with
@@ -33,17 +33,18 @@ requirements, stop and alert the user with an error message.
   worktree. In a plain repository, the target is its checked-out branch. The
   target MUST already exist on disk — do not clone an upstream repository.
 
-- **The pull request under review — REQUIRED.** The change whose open comments
+- **The pull request under review (REQUIRED)** — The change whose open comments
   are to be actioned. Discover it from the last prompt, then from recent session
   context (the review that produced the comments), then from the target codebase
   — the branch it has checked out and the pull request open against it.
 
-- **The review host — REQUIRED.** Where the comment threads live and how to read
-  and write them. Discover this from the local environment: the remote the branch
-  pushes to, and the host CLI or API available in the workspace. You MUST NOT
-  assume a particular host, because not every host exposes resolvable threads.
+- **The review host (REQUIRED)** — Where the comment threads live and how to
+  read and write them. Discover this from the local environment: the remote the
+  branch pushes to, and the host CLI or API available in the workspace. You MUST
+  NOT assume a particular host, because not every host exposes resolvable
+  threads.
 
-- **The code under review — REQUIRED.** The branch, and the base commit the
+- **The code under review (REQUIRED)** — The branch, and the base commit the
   comments are anchored to. Take the base from the review itself rather than
   assuming the branch tip, since the branch MAY have advanced since.
 

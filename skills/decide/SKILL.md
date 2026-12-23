@@ -28,13 +28,13 @@ Determine the following information from the session context, the current
 working directory, and the local environment, if possible. If you're uncertain
 about the required parameters, prompt the user for clarification.
 
-- **A decision that needs making — REQUIRED.** Supplied as the user's
+- **A decision that needs making (REQUIRED)** — Supplied as the user's
   description, an issue, a discussion thread, or an upstream design document.
   The initial input MAY be partial or absent, because you gather the rest —
   motivation, constraints, candidate options, stakeholders — by prompting the
   user during the session.
 
-- **The decision store — REQUIRED.** Where decision records live and how to
+- **The decision store (REQUIRED)** — Where decision records live and how to
   write to them. Discover this rather than assuming it: check the session
   context first, then the local environment (a convention file, a workspace
   manifest), then ask the user. The store may be a directory inside the
@@ -46,9 +46,9 @@ about the required parameters, prompt the user for clarification.
   variously call this an RFC archive, a decision log, an ADR directory, or a set
   of key design decisions; they are the same role.
 
-- **The record's state on entry — OPTIONAL.** Whichever state the store uses for
-  a proposal still open to comment. Where the decision has already been taken
-  and only needs recording, use the store's state for a settled decision
+- **The record's state on entry (OPTIONAL)** — Whichever state the store uses
+  for a proposal still open to comment. Where the decision has already been
+  taken and only needs recording, use the store's state for a settled decision
   instead.
 
 ## Success criteria

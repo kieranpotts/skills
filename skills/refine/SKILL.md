@@ -29,16 +29,16 @@ working directory, and the local environment, if possible. If you're uncertain
 about the required parameters, prompt the user for clarification. Ask one
 question at a time, and wait for the answer before continuing.
 
-- **A feedback trigger — REQUIRED.** The event that prompted the refinement: a
+- **A feedback trigger (REQUIRED)** — The event that prompted the refinement: a
   failing acceptance criterion, an exploratory-testing finding, a stakeholder
   report against shipped behavior, an NFR threshold proven wrong in practice, or
   a contradiction between two criteria.
 
-- **Evidence for the trigger — REQUIRED.** The observation that makes the change
-  defensible: a test name, a measurement, a stakeholder quote, a UX session. Ask
-  for it if the trigger arrives without one.
+- **Evidence for the trigger (REQUIRED)** — The observation that makes the
+  change defensible: a test name, a measurement, a stakeholder quote, a UX
+  session. Ask for it if the trigger arrives without one.
 
-- **The specification store — REQUIRED.** Where the requirements live, and how
+- **The specification store (REQUIRED)** — Where the requirements live, and how
   to edit them. Discover it rather than assuming it: check the session context
   first, then the local environment (a convention file, a workspace manifest).
   If neither settles it, ask. The store may be a directory inside the repository
@@ -48,7 +48,7 @@ question at a time, and wait for the answer before continuing.
   exist on disk, stop and alert the user — do not clone it. Do not assume a
   filesystem path, a file name, or a document structure.
 
-- **Where the rationale is filed — OPTIONAL.** A commit body, a pull request
+- **Where the rationale is filed (OPTIONAL)** — A commit body, a pull request
   description, or a refinement log the store keeps for itself. Follow the
   store's own convention where it has one; otherwise present the rationale
   alongside the edit.

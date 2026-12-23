@@ -28,7 +28,7 @@ working directory, and the local environment. You MUST NOT prompt the user for
 clarification on this task's requirements. If you cannot determine the
 requirements, stop and alert the user with an error message.
 
-- **Target codebase — REQUIRED.** The codebase the question concerns. If the
+- **Target codebase (REQUIRED)** — The codebase the question concerns. If the
   current working directory sits inside a Git worktree, that worktree is the
   target. Otherwise identify the target repository from the session context, eg.
   a path the user named. In a bare repository with worktrees, the target is the
@@ -36,21 +36,21 @@ requirements, stop and alert the user with an error message.
   repository, the target is its checked-out branch. The target MUST already
   exist on disk — do not clone an upstream repository.
 
-- **One falsifiable question — REQUIRED.** A single feasibility, performance,
+- **One falsifiable question (REQUIRED)** — A single feasibility, performance,
   ergonomics, or integration-risk question that reasoning alone cannot close. If
   the session context offers a topic or an area to explore rather than a
   question, the design work is not finished; stop and say so.
 
-- **The time-box — OPTIONAL.** The budget, in hours or days. Where none is
+- **The time-box (OPTIONAL)** — The budget, in hours or days. Where none is
   given, set one proportionate to the question and state it before starting.
 
-- **The store that owns the answer — REQUIRED.** Where this class of question is
-  recorded: the decision store for an architectural question, the specification
-  for a requirements question, the design documentation for a structural one.
-  Discover it — check the session context first, then the local environment: a
-  convention file, a workspace manifest, an existing directory.
+- **The store that owns the answer (REQUIRED)** — Where this class of question
+  is recorded: the decision store for an architectural question, the
+  specification for a requirements question, the design documentation for a
+  structural one. Discover it — check the session context first, then the local
+  environment: a convention file, a workspace manifest, an existing directory.
 
-- **Where spike code may live — OPTIONAL.** An isolated location outside the
+- **Where spike code may live (OPTIONAL)** — An isolated location outside the
   production paths. Where the project has no convention of its own, default to
   an unmergeable branch checked out in a new worktree beside the target
   codebase's others, eg. `<project>/spike-<topic>`. In a plain repository, use a

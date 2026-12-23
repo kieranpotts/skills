@@ -30,12 +30,12 @@ interactive: the workshop is itself a conversation, so you SHOULD prompt the
 user whenever a parameter, a fact about the system, or a rating is uncertain —
 one question at a time.
 
-- **What to assess — REQUIRED.** A subsystem, service, data flow, feature, or
+- **What to assess (REQUIRED)** — A subsystem, service, data flow, feature, or
   design. The user MAY point at a codebase, a design document, or a diagram, or
   simply describe it in the session. This MAY be vague at the start; the
   decomposition sharpens it.
 
-- **Where the risk store lives, and how to write to it — REQUIRED.** Discover
+- **Where the risk store lives, and how to write to it (REQUIRED)** — Discover
   this rather than assuming it: check the session context first, then the local
   environment (a convention file, a workspace manifest, a directory that plainly
   holds risk records). If neither settles it, ask the user. The store may be a
@@ -46,7 +46,7 @@ one question at a time.
   user — do not clone it. Do not assume a filesystem path, a file name, or a
   document structure.
 
-- **Threat modeling framework — OPTIONAL.** The lens to assess through. Ask the
+- **Threat modeling framework (OPTIONAL)** — The lens to assess through. Ask the
   user; where they express no preference, default to STRIDE, adding LINDDUN when
   personal data is in scope.
 

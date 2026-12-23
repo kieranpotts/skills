@@ -28,11 +28,11 @@ about the required parameters, prompt the user for clarification. Beyond these
 parameters, this skill is interactive throughout: you elicit the substance of
 the PRD from the user in conversation, one question at a time.
 
-- **A seed — OPTIONAL.** A draft PRD or similar artifacts, supplied as file
+- **A seed (OPTIONAL)** — A draft PRD or similar artifacts, supplied as file
   paths, URLs, or pasted text. The seed MAY be vague, incomplete, or absent.
   Where it is absent, the outcome question in step 2 opens the session.
 
-- **Product requirements store — REQUIRED.** Where the PRD is persisted.
+- **Product requirements store (REQUIRED)** — Where the PRD is persisted.
   Discover this rather than assuming it: check the session context first, then
   the local environment (a convention file, an existing directory of product
   documentation), then ask the user. The store may be a file inside the

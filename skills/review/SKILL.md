@@ -28,7 +28,7 @@ and alert the user with an error message. You MAY prompt solely to establish
 where an artifact lives or how to access it, when session context and local
 environment do not settle it.
 
-- **Target codebase — REQUIRED.** The codebase the change applies to. If the
+- **Target codebase (REQUIRED)** — The codebase the change applies to. If the
   current working directory sits inside a Git worktree, that worktree is the
   target. Otherwise identify the target repository from the session context, eg.
   a path the user named. In a bare repository with worktrees, the target is the
@@ -36,13 +36,13 @@ environment do not settle it.
   repository, the target is its checked-out branch. The target MUST already
   exist on disk — do not clone an upstream repository.
 
-- **A code change to audit — REQUIRED.** A pull request, a peer's branch, or
+- **A code change to audit (REQUIRED)** — A pull request, a peer's branch, or
   one's own diff before opening a PR. The comparison base is pinned explicitly.
 
-- **The specification to check against — REQUIRED.** The acceptance criteria the
-  change claims to satisfy, plus any captured design decision behind it.
+- **The specification to check against (REQUIRED)** — The acceptance criteria
+  the change claims to satisfy, plus any captured design decision behind it.
 
-- **The artifact stores — REQUIRED.** Where the specification, the decision
+- **The artifact stores (REQUIRED)** — Where the specification, the decision
   records, and the project's standards live. Discover each rather than assuming
   it: check the session context first, then the local environment (a convention
   file, a workspace manifest). If none settles it, ask the user. A store may be

@@ -29,7 +29,7 @@ requirements, stop and alert the user with an error message. You MAY prompt
 solely to establish where an artifact lives or how to reach it, when the session
 context and local environment do not settle it.
 
-- **Target codebase — REQUIRED.** The codebase the step changes. If the current
+- **Target codebase (REQUIRED)** — The codebase the step changes. If the current
   working directory sits inside a Git worktree, that worktree is the target.
   Otherwise identify the target repository from the session context, eg. a path
   the user named. In a bare repository with worktrees, the target is the
@@ -37,12 +37,12 @@ context and local environment do not settle it.
   repository, the target is its checked-out branch. The target MUST already
   exist on disk — do not clone an upstream repository.
 
-- **The step to implement — REQUIRED.** One scoped unit of work whose design is
+- **The step to implement (REQUIRED)** — One scoped unit of work whose design is
   already settled: a numbered step of a delivery plan, or a small standalone
   change. If what you are given still needs designing or decomposing, it is not
   a valid input to this task.
 
-- **The store holding the step — OPTIONAL.** Where the plan, issue, or ticket
+- **The store holding the step (OPTIONAL)** — Where the plan, issue, or ticket
   the step comes from is kept. Resolve it from the session context first, then
   from the local environment — a convention file, a workspace manifest. The
   store may be a directory inside the target codebase, or a separate repository
@@ -52,10 +52,10 @@ context and local environment do not settle it.
   not clone it. Do not assume a filesystem path or a document structure. Absent
   any such store, the step as stated in the prompt is the whole specification.
 
-- **The project's coding, testing, and commit conventions — OPTIONAL.** Discover
-  these the same way, then read and follow whatever the project documents for
-  itself. Where nothing is documented, infer the conventions from the
-  surrounding code and from recent commit history.
+- **The project's coding, testing, and commit conventions (OPTIONAL)** —
+  Discover these the same way, then read and follow whatever the project
+  documents for itself. Where nothing is documented, infer the conventions from
+  the surrounding code and from recent commit history.
 
 ## Success criteria
 

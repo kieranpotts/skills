@@ -30,7 +30,7 @@ with an error message. You MAY prompt solely to establish where an artifact
 lives or how to reach it, when session context and local environment do not
 settle it.
 
-- **Target codebase — REQUIRED.** The codebase holding the change. If the
+- **Target codebase (REQUIRED)** — The codebase holding the change. If the
   current working directory sits inside a Git worktree, that worktree is the
   target. Otherwise identify the target repository from the session context, eg.
   a path the user named. In a bare repository with worktrees, the target is the
@@ -38,12 +38,12 @@ settle it.
   repository, the target is its checked-out branch. The target MUST already
   exist on disk — do not clone an upstream repository.
 
-- **A completed change — REQUIRED.** The change under test. It has already
+- **A completed change (REQUIRED)** — The change under test. It has already
   cleared review, so its static qualities are settled; this task covers the
   dynamic ones. Take it from the session context, else from the target
   codebase's diff against its integration branch.
 
-- **The specification — REQUIRED.** The full set of acceptance criteria the
+- **The specification (REQUIRED)** — The full set of acceptance criteria the
   change is meant to satisfy. Discover where it lives rather than assuming:
   check the session context first, then the local environment (a convention
   file, a workspace manifest, an existing directory), then ask. Its store may be
@@ -53,12 +53,12 @@ settle it.
   exist on disk, stop and alert the user — do not clone it. Do not assume a
   filesystem path, a file name, or a document structure.
 
-- **Exploratory time-box — OPTIONAL.** How long to spend probing off-script.
+- **Exploratory time-box (OPTIONAL)** — How long to spend probing off-script.
   Default to 15-30 minutes of work for a typical change, and longer where the
   change touches a high-risk area.
 
-- **Report store — OPTIONAL.** Where the verification report is persisted, if it
-  is to outlive this session. Resolve it the same way as the specification's
+- **Report store (OPTIONAL)** — Where the verification report is persisted, if
+  it is to outlive this session. Resolve it the same way as the specification's
   store. Where nothing settles it, return the report to the caller instead of
   writing it anywhere.
 

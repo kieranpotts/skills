@@ -27,15 +27,15 @@ about the required parameters, prompt the user for clarification. This skill is
 interactive throughout: it proposes each candidate lesson to the user and blocks
 on their answer before persisting anything.
 
-- **The current session's conversation — REQUIRED.** The source of durable
+- **The current session's conversation (REQUIRED)** — The source of durable
   lessons: corrections, validated approaches, revealed preferences, and project
   decisions surfaced during the work.
 
-- **The agent's memory system, and how it is indexed — REQUIRED.** Discover the
+- **The agent's memory system, and how it is indexed (REQUIRED)** — Discover the
   store and its layout from the harness rather than assuming one. Memory MAY be
   per-user, per-project, or both, and MAY keep an index file.
 
-- **The project's committed convention file — REQUIRED.** The destination for
+- **The project's committed convention file (REQUIRED)** — The destination for
   codebase conventions, and a store to check against before proposing. Discover
   it rather than assuming it: it may be `AGENTS.md`, `CLAUDE.md`, a contributor
   guide, or something else. Check the session context first, then the local

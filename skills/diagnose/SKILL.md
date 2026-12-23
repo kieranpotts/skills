@@ -30,19 +30,19 @@ requirements, stop and alert the user with an error message. You MAY prompt
 solely to establish where an artifact lives or how to access it, when the
 session context and local environment do not settle it.
 
-- **Target codebase — REQUIRED.** The codebase in which the failure shows up. If
-  the current working directory sits inside a Git worktree, that worktree is the
-  target. Otherwise identify the target repository from the session context, eg.
-  a path the user named. In a bare repository with worktrees, the target is the
-  worktree the context names, else the `default` worktree. In a plain
+- **Target codebase (REQUIRED)** — The codebase in which the failure shows up.
+  If the current working directory sits inside a Git worktree, that worktree is
+  the target. Otherwise identify the target repository from the session context,
+  eg. a path the user named. In a bare repository with worktrees, the target is
+  the worktree the context names, else the `default` worktree. In a plain
   repository, the target is its checked-out branch. The target MUST already
   exist on disk — do not clone an upstream repository.
 
-- **The reported failure — REQUIRED.** The symptom, where it shows up, and any
+- **The reported failure (REQUIRED)** — The symptom, where it shows up, and any
   reproduction the user already has. For performance work, a numerical baseline
   and a threshold stand in for the symptom.
 
-- **Handover store — OPTIONAL.** Where the diagnosis is recorded for whoever
+- **Handover store (OPTIONAL)** — Where the diagnosis is recorded for whoever
   performs the repair. Discover it from the last prompt, then from more recent
   session context, then from the local environment — a convention file, a
   workspace manifest. The store may be a directory inside the target codebase,
