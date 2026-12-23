@@ -130,6 +130,7 @@ Each skill operates in one of two possible modes.
 | ⭕ [**`refactor`**](./skills/refactor/)   | Iterate the design while maintaining stability through system testing.                                 | 🤖   |
 | ⭕ [**`refine`**](./skills/refine/)       | Produce new business requirements in response to acceptance testing feedback.                          | 🧑   |
 | ⭕ [**`resolve`**](./skills/resolve/)     | Address open review comments. Mark them as resolved.                                                   | 🤖   |
+| ⭕ [**`reverse`**](./skills/reverse/)     | Reverse engineer a legacy system and document its as-built architecture.                               | 🤖   |
 | ⭕ [**`review`**](./skills/review/)       | Evaluate code for style conventions and pattern consistency.                                           | 🤖   |
 | ⭕ [**`specify`**](./skills/specify/)     | Specify functional and non-functional requirements as testable acceptance criteria.                    | 🤖   |
 | ⭕ [**`spike`**](./skills/spike/)         | Develop throwaway code to answer design questions.                                                     | 🤖   |
