@@ -1,38 +1,26 @@
 # Skill workflow diagrams
 
-Read this when a collection's skills index — a manifest, a table in a
-`README.md`, a navigation file — includes a Mermaid workflow diagram
-showing skills as nodes. Not every collection keeps one; this only
-applies where one exists.
+Use these conventions when adding or editing a Mermaid workflow in a README
+or skill index. Keep the collection's existing notation if it defines its own.
 
-The diagram marks each node with the skill's interactivity mode, which
-MUST match, verbatim, what that skill's own `README.md` states in its
-`## Interactivity` section.
+Read each skill's README to determine whether the agent may pause for input.
+Check both the marker and the class whenever a skill changes mode.
 
-- 🤖 for a non-interactive agentic step. The skill runs start-to-finish
-  from its inputs and the workspace alone.
+| Step | Marker | Mermaid class |
+| --- | --- | --- |
+| Agent runs unattended | 🤖 | `agentic` |
+| Agent may pause for user input | 🤖🧑 | `anthropic` |
+| Human works alone | 🧑 | `anthropic` |
+| Script runs without an agent | ⚙️ | `scripted` |
 
-- 🤖🧑 for an interactive skill. The agent blocks on user input mid-flow.
+For example, an interactive review node looks like
+`review["🤖🧑<br/>Review findings"]:::anthropic`.
 
-- ⚙️ for a scripted, non-agentic automation step (a build, a test run,
-  or a deploy) that the diagram includes for context but that no skill
-  in the collection implements.
+Include these class definitions inside the flowchart. The dashed border
+identifies steps that involve a person.
 
-A skill that changes its interactivity mode, or a new skill added to the
-diagram, MUST carry the marker that matches its own README — never copied
-from a neighboring node. This is what keeps the diagram from drifting
-out of sync with the skills it depicts.
-
-Reuse this `classDef` block verbatim, so every collection's diagram
-renders consistently.
-
-```text
+```plaintext
 classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
 classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
 classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
 ```
-
-`anthropic` (the 🤖🧑 class) is the only one with a 1px stroke and a
-dashed border — that's what visually sets a human checkpoint apart from
-a purely automated or agentic one. Don't widen it to match the other
-two classes.

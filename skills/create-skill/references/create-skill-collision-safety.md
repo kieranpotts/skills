@@ -1,28 +1,27 @@
-# Collision safety for bundled resources
+# Naming bundled resources
 
-Read this before adding anything to a skill's `assets/`, `references/`, or
-`scripts/` directories, to avoid name collisions across a collection of skills.
+This collection's installer merges each skill's `assets/`, `references/`,
+and `scripts/` into shared directories for Copilot and Cursor. If two skills
+supply the same relative path, one file can overwrite the other.
 
-For Claude Code and Pi, each skill installs as its own self-contained directory,
-so subdirectory contents never interact across skills. But for Copilot and
-Cursor, skills compile to flat instruction/rules files, and the installer
-merges every skill's `assets/`, `references/`, and `scripts/` directories
-into a single shared directory at the target. Thus, two skills that both
-ship `assets/foo.md` will collide, the second silently overwriting the first.
+Give every immediate child of these directories a name unique to the skill.
+For a group of files, use the skill name as a directory name or prefix.
+For a standalone file, prefix its name with the skill name and a hyphen.
 
-To avoid this, namespace every bundled file so it is unique across the whole
-collection. Either nest it under a directory named after the skill, or prefix
-the filename with the skill name.
-
-```text
-skills/
-└── my-skill/
-    ├── assets/
-    │   └── my-skill/          ← Asset namespaced by a subdirectory
-    │       └── template.md      named after the skill.
-    └── references/
-        └── my-skill-api-errors.md    ← Namespaced by filename prefix.
+```plaintext
+review-docs/
+├── assets/
+│   └── review-docs/
+│       └── report.md
+├── references/
+│   └── review-docs-headings.md
+└── scripts/
+    └── review-docs-check.sh
 ```
 
-Apply this even if the skill is the only one in a project. Skills are portable —
-they may be installed in other projects alongside other existing skills.
+In `SKILL.md`, give the relative path and explain when to use each resource.
+For a group, link its entry point, such as `./assets/review-docs/report.md`.
+
+Check for duplicate paths even if the validator passes. It checks the prefix
+and looks for the path in the instructions. It cannot compare the bundle
+with every other skill a user might install.

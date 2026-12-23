@@ -1,112 +1,87 @@
 ---
 name: skill-name
 description: >-
-  One sentence describing what the skill does. MUST be used when [specific
-  triggers, eg. user phrasings, situations, file types, contexts]. Optional
-  third sentence naming any situation in which the skill MUST NOT be used.
-compatibility: requires [tool] or [tool], and [tool]
-license: [license]
+  Review Markdown files against project conventions. Use when the user
+  requests a documentation review or a check for Markdown style violations.
+compatibility: requires Read, Glob, Write
+license: CC0-1.0
 ---
 
-# [Skill name]
+# Skill name
 
-One or two sentences, adapted from the description, saying what the skill does.
+Check the requested Markdown files and report any violations. Leave edits
+to the author.
+
+<!-- Replace sample content and tools. Remove author notes. -->
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment, if possible. If you're uncertain
-about the required parameters, prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
-<!--
-For a non-interactive skill, use this preamble instead:
+<!-- For a non-interactive skill, replace the preamble with the following.
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user
-for clarification on this task's requirements. If you cannot determine
-the requirements, stop and alert the user with an error message.
+Infer the inputs from the conversation, working directory, and environment.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 -->
 
-- **Target project (REQUIRED)** — The codebase you will work on. This is
-  expected to be a version control system that exists on disk. If the current
-  working directory sits inside a Git repository, the target is the checked-out
-  branch of that repository. If the current working directory sits inside a Git
-  worktree, the target is the worktree's checked-out branch. Otherwise try to
-  identify the target from the session context, eg. a filesystem path the user
-  named. The target MUST already exist on disk — you MUST NOT attempt to clone
-  an upstream repository, for example.
+- **Target project — REQUIRED.** Use the project the user names. Otherwise,
+  use the Git worktree containing the working directory, then look for a
+  project in the conversation. For a bare repository, use the specified
+  worktree or its `default` worktree. For a plain repository, use its current
+  checkout. If the repository is missing, stop and report the missing path.
+  Do not clone it.
 
-- **The first parameter (REQUIRED)** — Describe it, and how to discover it from
-  the session context and local environment if the user does not supply it
-  explicitly.
+- **Scope — REQUIRED.** Identify the files the user wants to review.
 
-- **The second parameter (OPTIONAL)** — Describe it, and its default when absent.
-
-- **Output store (OPTIONAL)** — Where the skill persists what it produces, for
-  skills that write artifacts. Resolve it from the last prompt, then from more
-  recent session context, then from the local environment. The store may be a
-  directory inside the target project, or another location on disk. If the
-  store cannot be identified or it cannot be found on disk, stop and alert the
-  user.
+- **Output store — OPTIONAL.** Use the location given in the conversation
+  or the project's existing reports directory. For a separate repository,
+  use the specified worktree or its `default` worktree, or the current
+  checkout of a plain repository. If the repository is missing, stop and
+  report it. If no store is specified or discoverable, return the report
+  in the conversation.
 
 ## Success criteria
 
-- [An artifact MUST exist, named and located.]
+- The report MUST include a result for every file in scope.
 
-- [A state MUST hold, stated so it can be checked.]
-
-- [A deterministic check MUST pass — a linter, a validator, a command.]
-
-- [A boundary MUST have been respected: what the skill did NOT touch.]
-
-- Every success criterion MUST have an RFC 2119 keyword.
+- Each finding MUST identify the affected file and explain how to fix it.
 
 ## Step-by-step instructions
 
-1.  First step. Write plain prose in the imperative.
+<!-- Keep at least one of Step-by-step instructions and Rules. -->
 
-    Add extra paragraphs to cover any detail the agent may need.
+1. List the files in scope.
 
-2.  Second step.
+2. Check each file against the project's documented conventions.
 
-    ```sh
-    some --command
-    ```
+3. Write the report and compare its entries with the file list.
 
 ## Rules
 
-- You MUST state each rule as a full sentence or paragraph.
+- The review MUST leave the source files unchanged.
 
-  Follow with additional paragraphs if you want to give the rationale for the
-  rule. Explaining _why_ lets an agent apply judgment at the edges.
+- Findings SHOULD cite the relevant project convention so the reader can
+  verify each recommendation.
 
-- You SHOULD keep rules non-sequential. Anything with an order belongs in the
-  instructions sections. Anything that holds throughout belongs here.
-
-- Every rule MUST have an RFC 2119 keyword.
-
-- Rules MUST NOT duplicate success criteria.
+<!-- All sections from Edge cases onward are optional. -->
 
 ## Edge cases
 
-- If an edge case arises, stated as the situation the agent finds itself in,
-  then describe how the agent should handle it. Add further paragraphs to the
-  list item if detailed guidance may be required.
-
-- If the next edge case arises, then describe how the agent should handle it.
+- If a file is unreadable, then mark it as unchecked and explain why.
 
 ## Examples
 
-- Describe a representative input and the expected output or behavior.
-
-- Another example.
+- Given an empty file named `notes.md` in a project that requires a title,
+  report "notes.md has no title. Add a level 1 heading."
 
 ## Assets
 
-- [Some template](./assets/skill-name/template.md) —
-  The bundled template to fill out in step N.
+- [Report template](./assets/skill-name/template.md) —
+  Use this layout when writing the report.
 
 ## References
 
-- [API errors](./references/skill-name-api-errors.md) —
-  Read if the API returns a non-200 status code.
+- [Heading checks](./references/skill-name-headings.md) —
+  Read when reviewing Markdown headings.

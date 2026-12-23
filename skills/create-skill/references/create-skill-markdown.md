@@ -12,7 +12,7 @@ as its line-wrapping rule, win over these.
 
 - Use the `.md` extension.
 
-- Use front-matter only in files consumed by a tool that requires it. The opening
+- Use front matter only when a tool requires it. The opening
   `---` MUST be the first line.
 
 ## Headings
@@ -43,8 +43,8 @@ as its line-wrapping rule, win over these.
 - Use fenced code blocks with a language identifier, or `plaintext` where none
   applies.
 
-- Where a block contains a fenced block, make the outer fence longer, eg. four
-  backticks.
+- When showing a fenced block inside another, use a longer outer fence.
+  For example, wrap a triple-backtick example in four backticks.
 
 ## Tables
 
@@ -61,5 +61,5 @@ as its line-wrapping rule, win over these.
   an address. Write it as a trailing backslash, not as two trailing spaces,
   which formatters strip.
 
-- Wrap prose as the collection does. Where it documents no rule, keep one
-  paragraph per source line.
+- Wrap prose as the collection does. If it gives no guidance, wrap at 80
+  characters. Keep links, code spans, and emphasis on one line.

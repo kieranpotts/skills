@@ -1,47 +1,51 @@
 # Create skill
 
-The **`create-skill`** skill is all about authoring a new skill, or improving an
-existing one, either in this global skills collection or any downstream project.
-
-It produces a complete skill directory, including the following.
-
-- A `SKILL.md` file, based on the bundled template.
-- A human-facing `README.md` with skill invocation instructions.
-- Bundled scripts, references, and assets as required by the skill.
-
-The agent is instructed to ensure all artifacts pass a deterministic validator.
+Use **`create-skill`** to turn a repeatable task into an agent skill or revise
+one you already use. Describe when the skill should run, what it should
+produce, and where it should stop. An example request and the result you
+expect are a useful starting point.
 
 ## Interactivity
 
-This skill instructs the agent to prompt the user if it needs help forming
-the skill.
+This skill is interactive. The agent asks about missing requirements or an
+unclear destination. If it can't identify a project, it asks before writing
+to `$HOME/.agents/skills/`.
 
 ## How to invoke
 
-> Create a skill for X.
+> Create a skill that converts PDF tables to CSV. Ask me which pages to
+> extract if I don't specify a range.
 
-> Turn this workflow into a skill.
+> Turn the release checklist we just used into a skill for this project.
+> Stop before publishing.
 
-> Improve the `<name>` skill.
+> Review the deploy skill for clarity. Update its instructions and README
+> in place.
 
 ## Outcomes
 
-The target project is changed in the following ways.
+The agent creates or updates a skill directory with
+[instructions](./assets/create-skill-template/skill-name/SKILL.md),
+a [README](./assets/create-skill-template/skill-name/README.md), and any
+scripts, references, or assets the skill needs. It updates existing skill
+indexes where applicable.
 
-- It has a new or updated skill directory, holding a `SKILL.md`, a sibling
-  `README.md`, and any bundled scripts, references, and assets. The skill
-  passes the validator.
+For a new skill, the agent follows the project's directory conventions.
+If there are none, it uses `.agents/skills/<skill-name>/` in the project root.
+An existing skill keeps its name and location.
 
-- Where the collection keeps an index of its skills, the skill is registered
-  there.
+The agent checks the result with the
+[bundled validator](./scripts/create-skill-validate.sh). The validator always
+runs local checks and also runs the canonical Agent Skills checks when
+`skills-ref` is installed.
 
 ## Recommended models
 
-A mid-tier model is sufficient for basic skill authoring. Reach for a frontier
-reasoning model when drafting a genuinely new skill from scratch.
+A mid-tier model can adapt a well-defined checklist or revise an existing
+skill. Choose a stronger reasoning model when the agent needs to infer the
+workflow from examples or reconcile competing requirements.
 
 ## Related skills
 
-- [**`reflect`**](../reflect/) — Draws lessons from an AI session, which can
-  then be used as the basis for new skills, so persisting those learnings to
-  disk rather than relying on agent memory.
+- [**`reflect`**](../reflect/) helps identify lessons from a session. If a
+  lesson describes a repeatable task, it may be worth turning into a skill.

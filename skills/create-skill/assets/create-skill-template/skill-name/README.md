@@ -1,68 +1,49 @@
 # Skill name
 
-Short introduction, restating the purpose of the skill.
-
-Explain, for humans, what instructions are given to agents by this skill.
-
-...
+Explain what the skill does, when someone would use it, and where it stops.
+If the skill launches subagents, explain why and what extra work they do.
 
 ## Interactivity
 
-State whether the skill instructs the agent to run interactively or
-non-interactively. If interactive, state what information the agent may
-prompt for. If non-interactive, be explicit that the skill can be used
-in away-from-keyboard workflows.
+State whether the skill is interactive. List any questions the agent may
+ask. For a non-interactive skill, explain what happens when a required
+input is missing or an action needs approval.
 
 ## How to invoke
 
-Examples of phrases that are expected to invoke the skill. Describe
-any arguments to adjust behavior.
+Give realistic requests that demonstrate the task and its optional inputs.
 
-> Audit the architecture.
+> Review the Markdown files I changed against our documentation conventions.
 
-> Do a security review.
-
-> Reconcile the design docs.
+> Review the files in docs/ and save the report in the project's reports
+> directory.
 
 ## Outcomes
 
-Describe what a successful run changes — files, repository state, external
-systems — and what the agent's report opens with, where a script reads it.
-Cover the happy path only.
+Describe what a successful run creates or changes and where to find the
+result. If another tool reads the report, include any required opening line.
 
 ## Examples
 
-Provide examples of input and typical output. OPTIONAL.
+Optional. Show a typical input alongside the output a user can expect.
 
 ## Recommended models
 
-State the class of model the task warrants, and why. For example, a premium
-frontier reasoning model for open-ended analysis, or a small, fast model
-for a mechanical transformation.
+Recommend a class of model and explain what makes it a good fit.
 
 ## Suggested workflows
 
-Describe when the skill is best run, and what it typically runs before or
-after. Note any anti-patterns, such as running it on every commit. OPTIONAL.
-
-Optionally, include a Mermaid diagram of the surrounding sequence, using the
-shared node classes. Scripted steps use the `scripted` class and the ⚙️ emoji.
-Steps an agent can run on its own (non-interactively) are `agentic` with 🤖.
-And steps where the agent interacts with a human (🤖🧑) or a human works
-alone (🧑) are `anthropic`.
+Optional. Explain where the skill fits in a wider process. If a diagram helps,
+adapt the steps, markers, and classes to the actual workflow.
 
 ```mermaid
 flowchart LR
-  %% Node labels and classes.
-  before["⚙️<br/>preceding step"]:::scripted
-  this["🤖<br/>this skill"]:::agentic
-  after["🤖🧑<br/>following step"]:::anthropic
+  build["⚙️<br/>Build docs"]:::scripted
+  check["🤖<br/>Check links"]:::agentic
+  review["🤖🧑<br/>Review findings"]:::anthropic
 
-  %% Main workflow sequence.
-  before ==> this
-  this ==> after
+  build ==> check ==> review
 
-  %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
   classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
   classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
@@ -70,13 +51,9 @@ flowchart LR
 
 ## Related skills
 
-List sibling skills that this skill naturally pairs with, or hands-off to.
-OPTIONAL.
-
-- [**skill-name**](../skill-name/) —
-  One or two sentences explaining how the two skills relate.
+Optional. Link to related skills and explain when a reader might use each.
 
 ## References
 
-Link to external material the skill encodes or depends on, eg. standards,
-GitHub actions, pre-commit hooks, upstream documentation. OPTIONAL.
+Optional. Link to relevant standards, tool documentation, or other sources
+for readers who want more detail.

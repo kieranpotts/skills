@@ -39,7 +39,7 @@ main() {
     exit 1
   fi
 
-  skill_dir="${skill_dir%/}"
+  skill_dir="$(CDPATH='' cd -- "${skill_dir}" && pwd)"
   local skill_md="${skill_dir}/SKILL.md"
 
   if [[ ! -f "${skill_md}" ]]; then
@@ -77,20 +77,44 @@ run_skills_ref() {
   return 1
 }
 
-#
-# Emit a Markdown file with its fenced code blocks removed, so that headings
-# and list markers inside worked examples are not mistaken for the document's
-# own structure.
-#
-strip_fences() {
-  awk '/^[[:space:]]*```/ { f = !f; next } !f' "$1"
+# A shorter fence inside an example cannot close the outer block.
+# Use the same parser for structure checks and language checks.
+scan_markdown() {
+  awk -v mode="$2" '
+    match($0, /^[[:space:]]*(```+|~~~+)/) {
+      marker = substr($0, 1, RLENGTH)
+      sub(/^[[:space:]]*/, "", marker)
+      rest = substr($0, RLENGTH + 1)
+      if (!width) {
+        width = length(marker)
+        char = substr(marker, 1, 1)
+        sub(/^[[:space:]]*/, "", rest)
+        sub(/[[:space:]].*$/, "", rest)
+        if (mode == "languages" && rest != "") print rest
+      } else if (substr(marker, 1, 1) == char && length(marker) >= width &&
+                 rest ~ /^[[:space:]]*$/) {
+        width = 0
+      }
+      next
+    }
+    !width && mode == "prose" { print }
+    END { if (width && mode == "languages") print "[unclosed fence]" }
+  ' "$1"
 }
 
-#
-# Emit the YAML front-matter block of a Markdown file.
-#
+strip_fences() {
+  scan_markdown "$1" prose
+}
+
+section_names() {
+  strip_fences "$1" | sed -nE '/^## +/ { s/^## +//; s/[[:space:]]+$//; p; }'
+}
+
+# Ignore horizontal rules outside the opening YAML block.
 front_matter() {
-  awk '/^---$/ { c++; next } c == 1' "$1"
+  awk 'NR == 1 { if ($0 != "---") exit; next }
+       /^---$/ { printf "%s", block; exit }
+       { block = block $0 ORS }' "$1"
 }
 
 run_repo_checks() {
@@ -110,11 +134,9 @@ run_repo_checks() {
     failed=1
   fi
 
-  # SKILL.md is under 500 lines, matching the canonical Agent Skills
-  # guidance. Physical lines, blank lines included — the budget is on the
-  # file as loaded into the context window, not on its prose.
+  # Count the final line even if it has no trailing newline.
   local line_count
-  line_count=$(wc -l <"${skill_md}")
+  line_count=$(awk 'END {print NR}' "${skill_md}")
   if (( line_count <= 500 )); then
     printf "  [PASS] SKILL.md is %d lines (<= 500)\n" "${line_count}" >&2
   else
@@ -122,35 +144,32 @@ run_repo_checks() {
     failed=1
   fi
 
-  # At least one of '## Step-by-step instructions' or '## Rules' is required.
-  # Tolerate extra spaces after the '##' marker (eg. '##  Rules').
-  if grep -qE '^## +(Step-by-step instructions|Rules)\b' "${skill_md}"; then
+  local found
+  found="$(section_names "${skill_md}")"
+  if grep -qxE 'Step-by-step instructions|Rules' <<<"${found}"; then
     printf "  [PASS] Has '## Step-by-step instructions' and/or '## Rules'\n" >&2
   else
     printf "  [FAIL] Missing both '## Step-by-step instructions' and '## Rules'\n" >&2
     failed=1
   fi
 
-  # '## Success criteria' is required.
-  if grep -qE '^## +Success criteria\b' "${skill_md}"; then
+  if grep -qxF 'Success criteria' <<<"${found}"; then
     printf "  [PASS] Has '## Success criteria' section\n" >&2
   else
     printf "  [FAIL] Missing '## Success criteria' section\n" >&2
     failed=1
   fi
 
-  # '## Parameters' is required.
-  if grep -qE '^## +Parameters\b' "${skill_md}"; then
+  if grep -qxF 'Parameters' <<<"${found}"; then
     printf "  [PASS] Has '## Parameters' section\n" >&2
   else
     printf "  [FAIL] Missing '## Parameters' section\n" >&2
     failed=1
   fi
 
-  # The Agent Skills standard treats 'license' and 'compatibility' as
-  # optional, so skills-ref checks neither. This collection requires both.
+  # Check all four fields even when skills-ref is unavailable.
   local fm_field
-  for fm_field in license compatibility; do
+  for fm_field in name description license compatibility; do
     if front_matter "${skill_md}" | grep -qE "^${fm_field}:[[:space:]]*[^[:space:]]"; then
       printf "  [PASS] Front-matter declares '%s'\n" "${fm_field}" >&2
     else
@@ -179,7 +198,7 @@ run_repo_checks() {
   # Sections must appear in the canonical template order, with no headings
   # outside that set. This subsumes the rule that '## Parameters' and
   # '## Success criteria' lead the body.
-  local canonical found unknown
+  local canonical unknown
   canonical="$(printf '%s\n' \
     'Parameters' \
     'Success criteria' \
@@ -189,7 +208,6 @@ run_repo_checks() {
     'Examples' \
     'Assets' \
     'References')"
-  found="$(strip_fences "${skill_md}" | grep -E '^## +' | sed -E 's/^## +//; s/[[:space:]]+$//')"
 
   unknown="$(grep -vxF -f <(printf '%s\n' "${canonical}") <<<"${found}" || true)"
   if [[ -n "${unknown}" ]]; then
@@ -219,7 +237,7 @@ run_repo_checks() {
   bold_after="$(strip_fences "${skill_md}" \
     | awk '/^## +Success criteria/{f=1} f && /^- +\*\*/{c++} END{print c+0}')"
   if [ "${bold_after}" -eq 0 ]; then
-    printf "  [PASS] Inline bold confined to '## Parameters'\n" >&2
+    printf "  [PASS] No bold bullet labels after '## Parameters'\n" >&2
   else
     printf "  [FAIL] %d bold-lead bullet(s) after '## Success criteria'\n" "${bold_after}" >&2
     printf "         Rules, criteria, edge cases, and examples are plain prose\n" >&2
@@ -231,8 +249,12 @@ run_repo_checks() {
   # so a keyword anywhere in the item counts.
   local no_keyword
   no_keyword="$(strip_fences "${skill_md}" | awk '
-      /^## +(Rules|Success criteria)[[:space:]]*$/ { in_section = 1; item = ""; next }
-      /^## +/ { if (item != "") print item; item = ""; in_section = 0; next }
+      /^## +/ {
+        if (item != "") print item
+        item = ""
+        in_section = /^## +(Rules|Success criteria)[[:space:]]*$/
+        next
+      }
       !in_section { next }
       /^- / { if (item != "") print item; item = $0; next }
       item != "" { item = item " " $0 }
@@ -287,26 +309,16 @@ check_fence_languages() {
     diff patch dockerfile makefile ini adoc asciidoc "
   local unknown
 
-  unknown="$(awk -v known="${known}" '
-      /^[[:space:]]*```/ {
-        if (!fence) {
-          lang = $0
-          sub(/^[[:space:]]*```/, "", lang)
-          sub(/[[:space:]].*$/, "", lang)
-          if (lang != "" && index(known, " " lang " ") == 0) print lang
-        }
-        fence = !fence
-        next
-      }
-    ' "${file}" | sort -u)"
+  unknown="$(scan_markdown "${file}" languages |
+    awk -v known="${known}" 'index(known, " " $0 " ") == 0' | sort -u)"
 
   if [[ -z "${unknown}" ]]; then
     printf "  [PASS] Fenced code blocks use known languages\n" >&2
     return 0
   else
-    printf "  [FAIL] Unknown fence language(s) in %s: %s\n" \
+    printf "  [FAIL] Invalid code fence(s) in %s: %s\n" \
       "$(basename "${file}")" "$(tr '\n' ' ' <<<"${unknown}")" >&2
-    printf "         Not a recognized language identifier — check for a copy-paste error\n" >&2
+    printf "         Check the language identifier and closing fence\n" >&2
     return 1
   fi
 }
@@ -433,8 +445,7 @@ check_readme_sections() {
     'Related skills' \
     'References')"
 
-  # Tolerate extra spaces after the '##' marker, as elsewhere in this script.
-  found="$(strip_fences "${readme}" | grep -E '^## +' | sed -E 's/^## +//; s/[[:space:]]+$//')"
+  found="$(section_names "${readme}")"
 
   for section in 'Interactivity' 'How to invoke' 'Outcomes' 'Recommended models'; do
     if grep -qxF "${section}" <<<"${found}"; then

@@ -1,32 +1,25 @@
-# Requirements levels (RFC 2119)
+# Requirement levels
 
-Read this when deciding how forcefully to word a rule or success criterion
-in a `SKILL.md` file.
+Use the following keywords with the meanings defined in
+[IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt). Only the uppercase
+forms carry these meanings.
 
-The following capitalized keywords — a subset of those defined in
-[IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt) — MAY appear in
-`SKILL.md` front-matter and body content to indicate the requirement
-level of a skill's parameters, rules, or success criteria. Interpret
-them as RFC 2119 describes.
+| Keywords | Meaning |
+| --- | --- |
+| REQUIRED, MUST | An obligation. |
+| MUST NOT | A prohibition. |
+| RECOMMENDED, SHOULD, SHOULD NOT | A strong default. Depart from it only for a reason you can explain. |
+| OPTIONAL, MAY | A choice. Either option is valid. |
 
-- **REQUIRED**, **MUST**, **MUST NOT** —
-  Absolute obligations and prohibitions. The agent's output is wrong
-  if it violates these requirements.
+Use REQUIRED or OPTIONAL in parameter labels. Give each rule and success
+criterion at least one keyword. Choose the strength by asking whether a
+different approach could still produce a valid result.
 
-- **RECOMMENDED**, **SHOULD**, **SHOULD NOT** —
-  Strong defaults. Deviate only with a clear, stated reason.
+- A rule constrains the work. For example, "The review MUST leave the source
+  files unchanged."
 
-- **OPTIONAL**, **MAY** —
-  Genuinely discretionary. Either choice is valid.
+- A criterion describes a result. For example, "The report MUST include a
+  result for every file in scope."
 
-Reserve "MUST" / "MUST NOT" for things that are genuinely load-bearing, eg.
-a fragile command sequence, a destructive-operation guard, a format contract
-a downstream skill depends on. Over-using "MUST" flattens the signal. If
-everything is mandatory, the agent cannot tell the real constraints from
-preferences, and applies less judgment where judgment is wanted.
-
-Every rule and success criterion carries at least one keyword. Step-by-step
-instructions generally carry none: every step is expected to be followed, so "
-run the validator" says all that "you MUST run the validator" does. Where a
-step seems to need a keyword, the constraint usually belongs in `## Rules`
-instead.
+Write steps as direct commands. "Run the validator" is enough. Put a
+constraint that applies across steps in `## Rules`.
