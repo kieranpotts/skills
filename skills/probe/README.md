@@ -84,20 +84,19 @@ flowchart LR
 
 ## Related skills
 
-- [**`design`**](../design/) \
-  Records changes to a system's architecture. A significant design change is a
-  natural trigger for a fresh threat modeling session.
+- [**`design`**](../design/) — Records changes to a system's architecture. A
+  significant design change is a natural trigger for a fresh threat modeling
+  session.
 
-- [**`audit`**](../audit/) \
-  Companion skill that inspects a system's structural integrity, where this
-  one inspects its exposure to attack.
+- [**`audit`**](../audit/) — Companion skill that inspects a system's
+  structural integrity, where this one inspects its exposure to attack.
 
 ## References
 
-- [TS-54: Threat Modeling][TS-54] is the
-  technical standard that underpins this skill.
+- [TS-54: Threat Modeling][TS-54] is the technical standard that underpins
+  this skill.
 
 - [kieranpotts/risks](https://github.com/kieranpotts/risks) is a reference for
   a risk register maintained in Markdown files under version control.
 
-[TS-54]: https://kieranpotts.com/standards/054
+[TS-54]: https://kieranpotts.com/standards/054/AGENTS.md

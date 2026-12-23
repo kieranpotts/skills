@@ -80,11 +80,10 @@ flowchart LR
 
 ## Related skills
 
-- [**`code`**](../code/) \
-  Picks up the agent brief this skill produces, and drives the build loop from
-  it.
+- [**`code`**](../code/) — Picks up the agent brief this skill produces, and
+  drives the build loop from it.
 
 ## References
 
-- This skill is adapted from Matt Pocock's
-  [`triage` skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/triage/SKILL.md).
+- This skill is adapted from Matt Pocock's `triage` skill. See
+  <https://github.com/mattpocock/skills/blob/main/skills/engineering/triage/SKILL.md>.

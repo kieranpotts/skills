@@ -229,7 +229,6 @@ shape the question that follows.
 
 ## Assets
 
-- [Product requirements template](./assets/discover/product-requirements.template.md)
-  \
+- [Product requirements template](./assets/discover/product-requirements.template.md) —
   The PRD template to fill out in the final step, giving the section order and
   the shape of each entry.

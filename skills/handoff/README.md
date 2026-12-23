@@ -46,11 +46,10 @@ agent already holds, not open-ended analysis.
 
 ## Related skills
 
-- [**`reflect`**](../reflect/) \
-  Companion skill that distills durable lessons
+- [**`reflect`**](../reflect/) — Companion skill that distills durable lessons
 from an agent session, while this skill persists task state for the next one.
 
 ## References
 
-- This skill is adapted from Matt Pocock's
-  [`handoff` skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md).
+- This skill is adapted from Matt Pocock's `handoff` skill. See
+  <https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md>.

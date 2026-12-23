@@ -209,6 +209,5 @@ requirements, stop and alert the user with an error message.
 
 ## References
 
-- [Markdown conventions](./references/style-markdown.md) \
-  Read when normalizing Markdown content and the project configures no formatter
-  for it.
+- [Markdown conventions](./references/style-markdown.md) — Read this when
+  normalizing Markdown content and the project configures no formatter for it.

@@ -74,16 +74,14 @@ flowchart LR
 
 ## Related skills
 
-- [**`commit`**](../commit/) \
-  Use this skill to commits the changes made to the changelog.
+- [**`commit`**](../commit/) — Use this skill to commits the changes made to
+  the changelog.
 
 ## References
 
-- [TS-10: Releasing][TS-10] \
-  The technical standard this skill encodes.
+- [TS-10: Releasing][TS-10] — The technical standard this skill encodes.
 
-- [TS-9: Version Control][TS-9] \
-  The commit conventions and delivery pipelines the skill reads.
+- [TS-9: Version Control][TS-9] — The commit conventions and delivery pipelines the skill reads.
 
-[TS-9]: https://kieranpotts.com/standards/009
-[TS-10]: https://kieranpotts.com/standards/010
+[TS-9]: https://kieranpotts.com/standards/009/AGENTS.md
+[TS-10]: https://kieranpotts.com/standards/010/AGENTS.md

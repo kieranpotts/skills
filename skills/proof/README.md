@@ -51,6 +51,6 @@ warrant a frontier reasoning model.
 
 ## Related skills
 
-- [**`style`**](../style/) \
-  Normalizes the presentation of a document, while this skill corrects its
-  language. Run both on documentation, in either order, as separate changes.
+- [**`style`**](../style/) — Normalizes the presentation of a document, while
+  this skill corrects its language. Run both on documentation, in either order,
+  as separate changes.

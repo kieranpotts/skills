@@ -95,13 +95,11 @@ check the uncertain parts against the deployed system.
 
 ## Related skills
 
-- [**`audit`**](../audit/) \
-  Evaluates the structural quality of the implementation independently of
-  the design docs.
+- [**`audit`**](../audit/) — Evaluates the structural quality of the
+  implementation independently of the design docs.
 
-- [**`design`**](../design/) \
-  Explores options for changing the architecture once you understand what
-  exists today.
+- [**`design`**](../design/) — Explores options for changing the architecture
+  once you understand what exists today.
 
 ## References
 
@@ -131,7 +129,7 @@ check the uncertain parts against the deployed system.
   Murphy, Notkin, and Sullivan describe how to compare expected dependencies
   with those found in code.
 
-- [TS-3](https://kieranpotts.com/standards/003) describes the views used in
+- [TS-3](https://kieranpotts.com/standards/003/AGENTS.md) describes the views used in
   the [design docs template](https://github.com/kieranpotts/design).
 
 - The [Symphony](https://ir.cwi.nl/pub/4070) method starts with the reader's

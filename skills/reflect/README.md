@@ -66,7 +66,6 @@ and an empty result is the correct outcome.
 
 ## Related skills
 
-- [**`handoff`**](../handoff/) \
-  Companion skill for persisting task state between discrete agent sessions.
-  Where **`reflect`** records what was learned, **`handoff`** records where the
-  work got to.
+- [**`handoff`**](../handoff/) — Companion skill for persisting task state
+  between discrete agent sessions. Where **`reflect`** records what was learned,
+  **`handoff`** records where the work got to.

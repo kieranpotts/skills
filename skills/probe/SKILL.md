@@ -355,14 +355,14 @@ as you go.
 
 ## Assets
 
-- [Threat report template](./assets/probe/threat-report.template.md) \
-  A fallback report template, used at step 11 only when the target store
-  provides no template of its own.
+- [Threat report template](./assets/probe/threat-report.template.md) — A
+  fallback report template, used at step 11 only when the target store provides
+  no template of its own.
 
 ## References
 
-- [Threat modeling method](./references/probe-threat-modeling.md) \
-  The STRIDE and LINDDUN category definitions and prompt questions, systems-level
-  threat rules, a rating scheme, and common mitigations. Read it when the target
-  store documents no method of its own. Where the store does document one, the
-  store wins.
+- [Threat modeling method](./references/probe-threat-modeling.md) — The STRIDE
+  and LINDDUN category definitions and prompt questions, systems-level threat
+  rules, a rating scheme, and common mitigations. Read it when the target store
+  documents no method of its own. Where the store does document one, the store
+  wins.

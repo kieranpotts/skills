@@ -76,23 +76,20 @@ flowchart LR
 
 ## Related skills
 
-- [**`proof`**](../proof/) \
-  Corrects the language of prose — spelling, grammar, wording — while this
-  skill normalizes only its presentation. Run both on documentation, in either
-  order, as separate changes.
+- [**`proof`**](../proof/) — Corrects the language of prose — spelling, grammar,
+  wording — while this skill normalizes only its presentation. Run both on
+  documentation, in either order, as separate changes.
 
-- [**`refactor`**](../refactor/) \
-  Takes over when a change would alter structure rather than presentation:
-  renames, extractions, reordered parameters — all of which this skill
-  refuses.
+- [**`refactor`**](../refactor/) — Takes over when a change would alter structure
+  rather than presentation: renames, extractions, reordered parameters — all of
+  which this skill refuses.
 
 ## References
 
-- [TS-9: Version Control][TS-9]. Defines the
-  `style:` and `maintenance:` commit types used here.
+- [TS-9: Version Control][TS-9] — Defines the `style:` and `maintenance:`
+  commit types used here.
 
-- [TS-27: Markdown][TS-27]. Formatting
-  conventions for Markdown content.
+- [TS-27: Markdown][TS-27] — Formatting conventions for Markdown content.
 
-[TS-9]: https://kieranpotts.com/standards/009
-[TS-27]: https://kieranpotts.com/standards/027
+[TS-9]: https://kieranpotts.com/standards/009/AGENTS.md
+[TS-27]: https://kieranpotts.com/standards/027/AGENTS.md
