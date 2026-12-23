@@ -22,31 +22,31 @@ Determine the following information from the session context, the current
 working directory, and the local environment, if possible. If you're uncertain
 about the required parameters, prompt the user for clarification.
 
-- **A description of the skill — REQUIRED.** Either a description of a new skill
-  to create, or a path to an existing skill to improve.
+- **A description of the skill (REQUIRED)** — Either a description of a new
+  skill to create, or a path to an existing skill to improve.
 
-- **Trigger conditions — REQUIRED.** The situations and user phrasings that
+- **Trigger conditions (REQUIRED)** — The situations and user phrasings that
   should invoke it.
 
-- **Target project — OPTIONAL.** Where to install the skill. If the current
-  working directory sits inside a Git worktree, that worktree is the target.
-  Otherwise identify the target repository from the session context, eg. a path
-  the user named. In a bare repository with worktrees, the target is the
-  worktree the context names, else the `default` worktree. In a plain
-  repository, the target is its checked-out branch. The target MUST already
-  exist on disk — do not clone an upstream repository. Where no repository is
-  identified at all, install into the user's home directory, at
-  `$HOME/.agents/skills/<skill-name>/`.
+- **Target project (OPTIONAL)** — Where to install the skill. This is expected
+  to be a version control system that exists on disk. If the current working
+  directory sits inside a Git repository, the target is the checked-out branch
+  of that repository. If the current working directory sits inside a Git
+  worktree, the target is the worktree's checked-out branch. Otherwise try to
+  identify the target from the session context, eg. a filesystem path the user
+  named. The target MUST already exist on disk — you MUST NOT attempt to clone
+  an upstream repository, for example. Where no target can be identified,
+  prompt the user if they want to install the skill into their home directory,
+  at `$HOME/.agents/skills/<skill-name>/`.
 
 ## Success criteria
 
 - A complete skill directory MUST exist at the target location, holding a
-  `SKILL.md`, a sibling `README.md` for humans, and any `assets/`,
-  `references/`, and `scripts/` the skill needs.
+  `SKILL.md`, a sibling `README.md` for humans, and any `assets/*`,
+  `references/*`, and `scripts/*` the skill needs.
 
-- Every bundled file MUST be reachable from `SKILL.md`, each one carrying the
-  condition under which the agent should load or run it. A bundled file that
-  nothing points at is dead weight in every install of the skill.
+- Every bundled file MUST be referenced from `SKILL.md`. Every reference MUST
+  describe the conditions under which the agent should load or run the resource.
 
 - Every bundled file MUST be namespaced to the skill, so that flattening the
   bundle alongside other skills' bundles cannot silently overwrite it.
@@ -456,32 +456,34 @@ about the required parameters, prompt the user for clarification.
 
 ## Assets
 
-- [Skill template](./assets/create-skill-template/skill-name/SKILL.md) \
+- [Skill template](./assets/create-skill-template/skill-name/SKILL.md) —
   The bundled `SKILL.md` template to base new skills on. New skills MUST follow
   the structure and formatting herein.
 
+- [README template](./assets/create-skill-template/skill-name/README.md) —
+  The bundled `READE.md` template, to use as a basis for the human-friendly
+  docs for using the skill.
+
 ## References
 
-- [Markdown conventions](./references/create-skill-markdown.md) \
+- [Markdown conventions](./references/create-skill-markdown.md) —
   Formatting conventions for Markdown documents. Skill files MUST follow them,
   unless the collection's own rules say otherwise.
 
-- [Collision safety for bundled resources](./references/create-skill-collision-safety.md)
-  \
+- [Collision safety for bundled resources](./references/create-skill-collision-safety.md) —
   How to namespace bundled resources so they don't collide across skills. Read
   before adding files to `assets/`, `references/`, or `scripts/`.
 
-- [Requirements levels](./references/create-skill-requirements-levels.md) \
+- [Requirements levels](./references/create-skill-requirements-levels.md) —
   Read when wording requirement levels. This document defines a subset of RFC
   2119 to use.
 
-- [Interactive vs. non-interactive skills](./references/create-skill-interactive.md)
-  \
+- [Interactive vs. non-interactive skills](./references/create-skill-interactive.md) —
   Read when deciding whether a skill prompts the user mid-flow, how to state
   that in the `## Parameters` preamble and the README's "Interactivity" section,
   and how a non-interactive skill should handle a target repository's own
   confirmation requirements.
 
-- [Skill workflow diagrams](./references/create-skill-workflow-diagrams.md) \
+- [Skill workflow diagrams](./references/create-skill-workflow-diagrams.md) —
   Read when registering a skill in, or otherwise editing, a collection's index
   if it includes a Mermaid workflow diagram.

@@ -1,7 +1,5 @@
 # Markdown conventions
 
-...
-
 Read this before writing or editing any Markdown in a skill, including the
 `SKILL.md`, its README, and bundled references. A collection's own rules, such
 as its line-wrapping rule, win over these.
@@ -14,7 +12,7 @@ as its line-wrapping rule, win over these.
 
 - Use the `.md` extension.
 
-- Use frontmatter only in files consumed by a tool that requires it. The opening
+- Use front-matter only in files consumed by a tool that requires it. The opening
   `---` MUST be the first line.
 
 ## Headings

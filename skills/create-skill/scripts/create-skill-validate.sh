@@ -8,8 +8,6 @@
 # checks (front-matter, naming, required fields). Repo-specific checks always
 # run regardless.
 #
-# ...
-#
 
 set -euo pipefail
 

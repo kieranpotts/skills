@@ -3,9 +3,9 @@
 The **`create-skill`** skill is all about authoring a new skill, or improving an
 existing one, either in this global skills collection or any downstream project.
 
-It produces a complete skill directory, including:
+It produces a complete skill directory, including the following.
 
-- A `SKILL.md` based on the bundled template.
+- A `SKILL.md` file, based on the bundled template.
 - A human-facing `README.md` with skill invocation instructions.
 - Bundled scripts, references, and assets as required by the skill.
 
@@ -42,7 +42,6 @@ reasoning model when drafting a genuinely new skill from scratch.
 
 ## Related skills
 
-- [**`reflect`**](../reflect/) \
-  Draws lessons from an AI session, which can then be used as the basis for
-  new skills, so persisting those learnings to disk rather than relying on
-  memory.
+- [**`reflect`**](../reflect/) — Draws lessons from an AI session, which can
+  then be used as the basis for new skills, so persisting those learnings to
+  disk rather than relying on agent memory.
