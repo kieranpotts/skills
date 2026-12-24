@@ -48,9 +48,3 @@ which were skipped, and lists every item flagged for the author to resolve.
 A small, fast model is sufficient. The work is bounded, mechanical, and
 governed by an explicit list of allowed and forbidden edits, so it does not
 warrant a frontier reasoning model.
-
-## Related skills
-
-- [**`style`**](../style/) — Normalizes the presentation of a document, while
-  this skill corrects its language. Run both on documentation, in either order,
-  as separate changes.

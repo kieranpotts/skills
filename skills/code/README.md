@@ -53,12 +53,10 @@ flowchart LR
   plan["🤖<br/>plan"]:::agentic
   triage["🤖<br/>triage"]:::agentic
   code["🤖<br/>code"]:::agentic
-  styleSkill["🤖<br/>style"]:::agentic
 
   %% Main workflow sequence.
   plan ==> code
   triage ==> code
-  code ==> styleSkill
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
@@ -74,6 +72,3 @@ flowchart LR
 
 - [**`triage`**](../triage/) — An alternative upstream trigger, producing small
   scoped fixes rather than planned steps.
-
-- [**`style`**](../style/) — Normalizes code presentation after the edits
-  are made.

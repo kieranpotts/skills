@@ -134,7 +134,6 @@ Each skill operates in one of two possible modes.
 | ⭕ [**`review`**](./skills/review/)       | Evaluate code for style conventions and pattern consistency.                                           | 🤖   |
 | ⭕ [**`specify`**](./skills/specify/)     | Specify functional and non-functional requirements as testable acceptance criteria.                    | 🤖   |
 | ⭕ [**`spike`**](./skills/spike/)         | Develop throwaway code to answer design questions.                                                     | 🤖   |
-| ⭕ [**`style`**](./skills/style/)         | Improve code presentation — whitespace, style, ordering — without changing structure.                  | 🤖   |
 | ⭕ [**`test`**](./skills/test/)           | Check the evolving software for both functional correctness and runtime qualities.                     | 🤖   |
 | ⭕ [**`triage`**](./skills/triage/)       | Verify that a reported bug or incident is real and reproducible.                                       | 🤖   |
 | ⭕ [**`validate`**](./skills/validate/)   | Ask, "did we build the right thing?"                                                                   | 🤖   |
