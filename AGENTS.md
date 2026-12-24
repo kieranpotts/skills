@@ -61,6 +61,9 @@ including blank lines) and MUST pass the validator checks described below.
 - **`./skills/create-skill/scripts/create-skill-validate.sh <skill_dir>`** to
   validate a skill directory before committing changes to it.
 
+- **`./run/check`** to check that the skill indexes, cross-references, validator
+  results, and bundled scripts are consistent across the whole collection.
+
 - **`pre-commit run --all-files`** for linting commit messages. Requires
   `pipx install pre-commit && pre-commit install` to be run, first.
 

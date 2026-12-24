@@ -20,3 +20,13 @@ repos:
     rev: v0.5.0
     hooks:
       - id: validate-commit-message
+
+  # Check the collection's indexes, cross-references, and scripts.
+  - repo: local
+    hooks:
+      - id: check-collection
+        name: Check skills collection
+        entry: bash run/check
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]

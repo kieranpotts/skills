@@ -1,0 +1,22 @@
+#
+# Check that the skills collection is internally consistent.
+#
+
+name: Check
+
+on:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  check:
+    name: Check indexes, cross-references, and scripts
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run checks
+        run: bash run/check

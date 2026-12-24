@@ -1,0 +1,123 @@
+#!/usr/bin/env bash
+
+#
+# Check that this collection is internally consistent.
+#
+#   1. Every `skills/<name>/` directory is listed in `skills.sh.json` and in the
+#      `README` tables, and nothing listed there is missing on disk.
+#
+#   2. No `SKILL.md` names another skill in bold or as a link. Skills are
+#      portable and independent, so none may depend on another.
+#
+#   3. The `create-skill` validator passes for every skill in the collection.
+#
+#   4. ShellCheck, if installed, passes for every bundled and dev script.
+#
+# Exits non-zero if any check fails.
+#
+
+set -uo pipefail
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+readonly script_dir
+
+repo_root="$(cd "${script_dir}/.." && pwd)"
+readonly repo_root
+
+readonly skills_dir="${repo_root}/skills"
+readonly manifest="${repo_root}/skills.sh.json"
+readonly readme="${repo_root}/README.md"
+readonly validator="${skills_dir}/create-skill/scripts/create-skill-validate.sh"
+
+failures=0
+
+fail() {
+  printf '  FAIL: %s\n' "$*" >&2
+  failures=$((failures + 1))
+}
+
+# Skills on disk, one per line.
+disk_skills() {
+  local d
+  for d in "${skills_dir}"/*/; do
+    [[ -f "${d}SKILL.md" ]] && basename "${d}"
+  done
+}
+
+# Report names in `$1` (a newline-separated list) that are not in `$2`, as
+# "<label> lists/lacks <name>" lines using the message prefix in `$3`.
+missing_from() {
+  local want="$1" have="$2" msg="$3" name
+  while IFS= read -r name; do
+    [[ -z "${name}" ]] && continue
+    grep -qxF -- "${name}" <<<"${have}" || fail "${msg}: ${name}"
+  done <<<"${want}"
+}
+
+check_indexes() {
+  echo "== Indexes =="
+  local disk manifest_names readme_names
+  disk="$(disk_skills | sort -u)"
+
+  manifest_names="$(grep -E '^[[:space:]]+"[a-z0-9-]+",?[[:space:]]*$' "${manifest}" |
+    sed -E 's/^[[:space:]]+"([a-z0-9-]+)".*/\1/' | sort -u)"
+  # README table rows look like: | ⭕ [**`name`**](./skills/name/) | ...
+  # shellcheck disable=SC2016  # The backticks are literal Markdown.
+  readme_names="$(grep -oE '\[\*\*`[a-z0-9-]+`\*\*\]\(\./skills/[a-z0-9-]+/\)' "${readme}" |
+    sed -E 's/.*\(\.\/skills\/([a-z0-9-]+)\/\)/\1/' | sort -u)"
+
+  missing_from "${disk}" "${manifest_names}" "skill not in skills.sh.json"
+  missing_from "${manifest_names}" "${disk}" "skills.sh.json lists a skill with no directory"
+  missing_from "${disk}" "${readme_names}" "skill not in README tables"
+  missing_from "${readme_names}" "${disk}" "README lists a skill with no directory"
+}
+
+check_cross_references() {
+  echo "== Cross-references between skills =="
+  local name file other
+  while IFS= read -r name; do
+    file="${skills_dir}/${name}/SKILL.md"
+    while IFS= read -r other; do
+      [[ "${other}" == "${name}" ]] && continue
+      if grep -nE "\*\*\`?${other}\`?\*\*|\]\((\.\./)+${other}/|\]\(\.\./${other}/" "${file}" >/dev/null; then
+        fail "${name}/SKILL.md names the ${other} skill"
+      fi
+    done < <(disk_skills)
+  done < <(disk_skills)
+}
+
+check_validator() {
+  echo "== Skill validator =="
+  local name output
+  while IFS= read -r name; do
+    if ! output="$("${validator}" "${skills_dir}/${name}" 2>&1)"; then
+      grep -E 'FAIL|ERROR' <<<"${output}" >&2
+      fail "validator failed for ${name}"
+    fi
+  done < <(disk_skills)
+}
+
+check_shellcheck() {
+  echo "== ShellCheck =="
+  if ! command -v shellcheck >/dev/null 2>&1; then
+    echo "  skipped: shellcheck is not installed"
+    return
+  fi
+  local f
+  while IFS= read -r f; do
+    shellcheck "${f}" || fail "shellcheck failed for ${f#"${repo_root}"/}"
+  done < <(find "${skills_dir}" -path '*/scripts/*.sh' -type f | sort
+    printf '%s\n' "${repo_root}/run/install" "${repo_root}/run/check")
+}
+
+check_indexes
+check_cross_references
+check_validator
+check_shellcheck
+
+if ((failures > 0)); then
+  printf '\n%d check(s) failed.\n' "${failures}" >&2
+  exit 1
+fi
+echo
+echo "All checks passed."
