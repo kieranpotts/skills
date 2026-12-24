@@ -13,6 +13,9 @@
 #
 #   4. ShellCheck, if installed, passes for every bundled and dev script.
 #
+# By default, check the whole working tree. With --staged, check only the state
+# of the repository as it would exist in the next pushed commit.
+#
 # Exits non-zero if any check fails.
 #
 
@@ -23,6 +26,19 @@ readonly script_dir
 
 repo_root="$(cd "${script_dir}/.." && pwd)"
 readonly repo_root
+
+if [[ $# -eq 1 && $1 == --staged ]]; then
+  # Validators scan directories for companion files, so give them a clean
+  # copy of the index, including the staged checker and validator scripts.
+  snapshot="$(mktemp -d)" || exit 1
+  trap 'rm -rf -- "${snapshot}"' EXIT
+  git -C "${repo_root}" checkout-index --all --prefix="${snapshot}/" || exit 1
+  bash "${snapshot}/run/check"
+  exit $?
+elif (( $# )); then
+  echo "Usage: run/check [--staged]" >&2
+  exit 2
+fi
 
 readonly skills_dir="${repo_root}/skills"
 readonly manifest="${repo_root}/skills.sh.json"
