@@ -4,9 +4,8 @@
 
 **A collection of agentic workflow skills** — also known as rules or
 instructions — covering universal phases of the software development lifecycle
-— specifying, designing, planning, coding, committing, etc. — plus
-supporting activities like business discovery, issue triage, and session
-reflection.
+— specifying, designing, planning, coding, etc. — plus supporting activities
+like business discovery, issue triage, and session reflection.
 
 This is no grab-bag of random skills. It's a cohesive collection, designed to be
 composable into all sorts of agentic workflows. It's also intended to be
@@ -25,15 +24,15 @@ deterministic.
 
 The skills in this collection are loosely coupled from one another, to support
 their composability. But they can't just be dropped into any software project.
-They encode strong opinions — many of them derived from my own
-[technical standards](https://kieranpotts.com/standards) — and they assume a
-broader ecosystem of development tools and methods is in place. In particular,
+They encode strong opinions — many of them derived from the author's own
+[technical standards](https://kieranpotts.com/standards) — and they assume that
+a broader ecosystem of development tools and methods is in place. In particular,
 the skills instruct agents to read from and write to stores of software
 requirements, technical decisions, system designs, delivery plans, and so on.
-These stores serve as the external persistence layers between discrete agentic
-steps in a workflow. An agent working on an upstream task will write artifacts
-to one of these stores, which a downstream agent will read as context for its
-own task.
+These stores are expected to exist on the local filesystem, and they serve as
+the persistence layers between discrete agentic steps in a workflow. An agent
+working on an upstream task will write artifacts to one of these stores, which
+a downstream agent will read as context for its own task.
 
 The skills are not hard-wired to any particular implementation of these stores.
 Each skill resolves its store from the context it is given or from the local
@@ -44,22 +43,22 @@ That said, the skills have been designed and tested against the following
 template repositories, which serve as reference implementations of these
 stores.
 
-- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs).
+- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) —
   Captures what the system does, in business terms.
 
-- [**💬 Requests for Comments (RFC)**](https://github.com/kieranpotts/rfc).
+- [**💬 Requests for Comments (RFC)**](https://github.com/kieranpotts/rfc) —
   Records how significant technical decisions were made, and why.
 
-- [**📐 Design Docs**](https://github.com/kieranpotts/design).
+- [**📐 Design Docs**](https://github.com/kieranpotts/design) —
   Documents what the system looks like in production.
 
-- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits).
+- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) —
   Logs historical evaluations of the as-built system's structural integrity.
 
-- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans).
+- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) —
   Tracks when, and in what order, the work gets done.
 
-- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks).
+- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) —
   Records the inherent security and privacy risks the system carries.
 
 These templates run every store on version control. That means requirements,

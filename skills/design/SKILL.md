@@ -5,8 +5,9 @@ description: >-
   trade-offs made explicit. Use this skill when a change involves
   architecturally significant decisions, or when the user says something like
   "design this feature", "what are the options for building this?", or "work out
-  the architecture for this change". Do not use this skill o write requirements,
-  to decompose a design into delivery steps, or to implement anything.
+  the architecture for this change". Do not use this skill to write
+  requirements, to decompose a design into delivery steps, or to implement
+  anything.
 compatibility: >-
   requires Read, Write, Edit, Glob, Grep
 license: CC0-1.0

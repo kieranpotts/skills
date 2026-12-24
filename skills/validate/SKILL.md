@@ -6,8 +6,8 @@ description: >-
   specification. Use this skill when the user says something like "did we build
   the right thing?", "does the software fulfill its goals?", or "what gaps can
   you find in the requirements specification?". Do not use this skill to check
-  whether the code satisfies its acceptance criteria — that is is verification,
-  not validation, so use the **verify** skill for that.
+  whether the code satisfies its acceptance criteria — that is verification,
+  not validation.
 compatibility: >-
   requires Read, Write, Glob, Grep, Bash (running the software)
 license: CC0-1.0

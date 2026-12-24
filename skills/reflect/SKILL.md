@@ -5,8 +5,7 @@ description: >-
   agent's memory or the project's convention file. Use at session end, or when
   the user says something like "reflect on this session", "what should you
   remember from this?", or "save the lessons from our work today". Do not use
-  this skill to record where a task got to so work can resume later — use the
-  **handoff** skill for that.
+  this skill to record where a task got to so work can resume later.
 compatibility: >-
   requires Read, Write, Edit, Glob, Grep
 license: CC0-1.0

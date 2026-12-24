@@ -98,7 +98,9 @@ settle it.
     from the ACs before reading the implementation: reading the code first
     biases testing toward what the code does rather than what it should do.
 
-2.  Run the automated suite, in this order:
+2.  Run the automated suite. Where the project has a test script, eg.
+    `run/test`, run it, because it defines the project's tiers. Otherwise run
+    the tiers in this order:
 
     1. Smoke tests.
     2. Unit tests.

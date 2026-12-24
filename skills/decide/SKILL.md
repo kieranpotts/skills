@@ -2,7 +2,7 @@
 name: decide
 description: >-
   Frame a technical decision, weigh-up its alternatives, and write it up as an
-  an RFC or ADR that invites informed disagreement before the decision is
+  RFC or ADR that invites informed disagreement before the decision is
   settled. Use this skill when a decision about architecture, process,
   technology, or tooling needs stakeholder review, or when the user says
   something like "write an RFC/ADR for this", "draft an RFC/ADR proposing X",

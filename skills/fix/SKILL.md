@@ -95,8 +95,10 @@ session context and local environment do not settle it.
 3.  If auditing rather than responding to a named failure, run every available
     check first.
 
-    Run the project's build, compiler, linter, type-checker, and any other
-    static gate, in turn. Compile a list of distinct issues before fixing any,
+    Prefer the project's own check scripts, eg. `run/lint` or `run/check`,
+    which define what "every check" means there. Where it has none, run its
+    build, compiler, linter, type-checker, and any other static gate, in turn.
+    Compile a list of distinct issues before fixing any,
     because fixing one can resolve or mask another.
 
     A check that fails without naming its cause is out-of-scope. Set it aside
@@ -277,7 +279,10 @@ session context and local environment do not settle it.
   $ npm test -- cache.tenant-isolation
   PASS
 
-  $ git stash && npm test -- cache.tenant-isolation
+  # Revert only the fix, keeping the test. Never use `git stash` here: all
+  # worktrees of a repository share one stash stack.
+  $ git diff -- src/cache.ts > "$patch" && git apply -R "$patch"
+  $ npm test -- cache.tenant-isolation
   FAIL                                    # the test is testing the fix
-  $ git stash pop
+  $ git apply "$patch"
   ```
