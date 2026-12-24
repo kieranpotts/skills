@@ -54,35 +54,40 @@ Ask the user if a required input is missing or ambiguous.
    conventions and look for directories containing other skills. If the
    project has no convention, use `.agents/skills/` at the project root.
 
-2. Define the task, triggers, inputs, and expected result. Check similar
+2. Apply the skill-or-script test in the Rules below to the task, before
+   writing anything. If every step is procedural, stop and tell the user the
+   task belongs in a script, not a skill. If the task is mixed, plan to bundle
+   the procedural part as a script.
+
+3. Define the task, triggers, inputs, and expected result. Check similar
    skills for overlap and consult relevant tool documentation where needed.
    Decide whether the agent can finish without asking the user for input.
 
-3. Draft or revise `<skills-dir>/<skill-name>/SKILL.md` using the
+4. Draft or revise `<skills-dir>/<skill-name>/SKILL.md` using the
    [skill template](./assets/create-skill-template/skill-name/SKILL.md).
    Replace `skill-name` in paths and links. Remove author notes, unused
    sections, and sample files that the skill does not need.
    For a revision, review the whole workflow for consistency with the change.
 
-4. Add only the scripts, references, and assets the skill needs. Check their
+5. Add only the scripts, references, and assets the skill needs. Check their
    names for collisions. Link each resource where the agent needs it or in
    the appropriate section at the end of the skill.
 
-5. Write the sibling `README.md` using the
+6. Write the sibling `README.md` using the
    [README template](./assets/create-skill-template/skill-name/README.md).
    Give realistic requests a user could try. Explain any prompts, what
    changes, and which class of model suits the task.
 
-6. Check for indexes such as manifests, README tables, or navigation files.
+7. Check for indexes such as manifests, README tables, or navigation files.
    Add or update the skill in each relevant index. If an index includes a
    Mermaid workflow, check the node markers and styles against the
    [diagram conventions](./references/create-skill-workflow-diagrams.md).
 
-7. Walk through a README example from request to result. Check that the agent
+8. Walk through a README example from request to result. Check that the agent
    can resolve each input, follow each step, and verify the outcome. Remove
    repetition and fill in any missing decisions.
 
-8. Run the validator. Set `author_dir` to the directory containing these
+9. Run the validator. Set `author_dir` to the directory containing these
    instructions and `skill_dir` to the directory you just wrote or revised.
 
    ```sh
@@ -94,6 +99,30 @@ Ask the user if a required input is missing or ambiguous.
    checks along with the result.
 
 ## Rules
+
+### Skill or script
+
+- A task MUST be a script, not a skill, when all three of the following hold.
+  First, its inputs are machine-readable, such as refs, files, configuration,
+  or API responses, not prose intent, conversation, or what some code means.
+  Second, a given input has one correct output that a machine can check. Third,
+  every failure can be handled by refusing, ie. exiting non-zero and printing
+  why, not by reasoning about what to do instead.
+
+- A task MUST be a skill when any step needs interpretation: reading intent,
+  choosing among valid options, writing for an audience, or judging what code
+  means.
+
+- For a mixed task, you MUST bundle the deterministic part in `scripts/` and
+  keep in the skill only the steps that need interpretation. Where the main
+  output is a judgment artifact, such as prose or a code fix, the skill owns
+  the flow and calls the script for facts. Where it is a state change, such as
+  a tag or a merge, the script owns the flow and takes the judgment as an
+  argument.
+
+- You SHOULD revisit the test when a skill's steps quote exact commands and the
+  agent's only freedom is to stop, when every success criterion is a shell
+  check, or when the same plumbing repeats word for word in other skills.
 
 ### Scope
 
