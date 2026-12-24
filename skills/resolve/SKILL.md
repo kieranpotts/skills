@@ -8,7 +8,8 @@ description: >-
   not use this skill to triage, dismiss, or argue with comments — everything
   still open is implemented.
 compatibility: >-
-  requires Read, Write, Edit, Grep, Bash (git, review host CLI, test runner)
+  requires Read, Write, Edit, Grep, Bash (git, gh, resolve-threads.sh, test
+  runner)
 license: CC0-1.0
 ---
 
@@ -76,15 +77,18 @@ requirements, stop and alert the user with an error message.
 1.  Collect the open comments.
 
     Query the review host for the comment threads that are not resolved. Where
-    the host is GitHub:
+    the host is GitHub, run the bundled script. Set `skill_dir` to the directory
+    containing these instructions. The script prints one JSON object per open
+    thread.
 
     ```sh
-    gh pr view <number> --json reviewThreads \
-      --jq '.reviewThreads[] | select(.isResolved == false)'
+    "$skill_dir/scripts/resolve-threads.sh" list <number>
     ```
 
-    Capture each thread's identifier, anchored file and line, and requested
-    change. If there are no open comments, report that and stop.
+    Capture each thread's `id`, anchored `path` and `line`, and requested change
+    (`body`). A thread with `isOutdated` set was anchored to code that has since
+    changed, so re-anchor it in step 2. If there are no open comments, report
+    that and stop.
 
 2.  Pin the working base.
 
@@ -115,15 +119,12 @@ requirements, stop and alert the user with an error message.
 
     Leave a one-line reply stating what changed and where
     (`Fixed in <sha> — validates amount at the boundary, returns 400`), then
-    mark the thread resolved. Where the host is GitHub:
+    mark the thread resolved. Where the host is GitHub, write the reply to a
+    file and use the bundled script:
 
     ```sh
-    gh api graphql -f query='
-      mutation($threadId:ID!) {
-        resolveReviewThread(input:{threadId:$threadId}) {
-          thread { isResolved }
-        }
-      }' -F threadId=<threadId>
+    "$skill_dir/scripts/resolve-threads.sh" reply <thread-id> <body-file>
+    "$skill_dir/scripts/resolve-threads.sh" resolve <thread-id>
     ```
 
 7.  Commit the resolutions.
