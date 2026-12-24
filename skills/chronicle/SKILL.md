@@ -10,8 +10,7 @@ description: >-
   "unreleased" section to a released version, to edit released sections, or to
   commit the changelog.
 compatibility: >-
-  requires Bash (git status, git rev-parse, git worktree, git fetch,
-  git describe, git log, git diff), Edit, Glob, Grep, Read
+  requires Bash (chronicle-range.sh, git diff), Edit, Glob, Grep, Read
 license: CC0-1.0
 ---
 
@@ -33,32 +32,22 @@ requirements, stop and report.
   working directory sits inside a Git worktree, that is the current worktree.
   Otherwise identify the repository from the session context, eg. a path the
   user named, and use the worktree the context names, else the `default`
-  worktree. The repository MUST be a bare clone in a directory named `.bare`,
-  with each of its worktrees checked out in a directory beside it, eg.
-  `<project>/.bare` and `<project>/default`. It MUST already exist on disk — do
-  not clone an upstream repository. If no such worktree can be found, stop and
-  report.
+  worktree. It MUST already exist on disk — do not clone an upstream
+  repository. If no such worktree can be found, stop and report.
 
 - **The delivery pipeline (OPTIONAL)** — This is usually a major version number
   like "v1" or "v2", or the word "latest". It may be unnamed for
   continuously-released software that has a single perpetual delivery pipeline.
   Take it from the session context where it names one, eg. "update the v1
-  changelog". Otherwise determine it from the branch checked out in the current
-  worktree. Examples:
-
-  - `latest/dev` → "latest"
-  - `v1/temp/42-fix-auth` → "v1"
-  - `dev` → unnamed pipeline
-
-  Where the current worktree's `HEAD` is detached, use the pipeline of the
-  branch checked out in the `default` worktree.
+  changelog", and pass it to the script as `--pipeline`. Otherwise the script
+  determines it from the branch checked out in the current worktree.
 
   The name of the delivery pipeline, if any, forms the optional
   `[<pipeline>/]` component in branch names.
 
 - **The development trunk (REQUIRED)** — The branch `[<pipeline>/]dev`. The
   changelog edits land on it, in its own worktree, whichever branch the
-  current worktree has checked out.
+  current worktree has checked out. The script finds or creates that worktree.
 
 - **The changelog (REQUIRED)** — The `CHANGELOG.md` file is expected to be at
   the root of the trunk's worktree. Look for it there. If there is no such file,
@@ -86,72 +75,47 @@ requirements, stop and report.
 
 ## Step-by-step instructions
 
-1.  Run every Git command in the current worktree, unless a step names
-    another. Where the working directory lies elsewhere, pass
-    `-C <current-worktree>`, because a change of directory may not persist
-    between commands.
-
-    Check the repository layout before anything else. Stop and report unless
-    `git rev-parse --path-format=absolute --git-common-dir` prints a path
-    ending in `/.bare`, and the current worktree's top level, from
-    `git rev-parse --show-toplevel`, sits directly in the directory that holds
-    `.bare`. Call that directory `<project>`.
-
-2.  Resolve the development trunk's worktree. In
-    `git worktree list --porcelain`, it is the `worktree <path>` record with
-    the line `branch refs/heads/[<pipeline>/]dev`. Where no worktree has the
-    trunk checked out, create one in `<project>`, named after the branch with
-    each `/` replaced by `-`:
+1.  Prepare the range. Set `skill_dir` to the directory containing these
+    instructions, and run the bundled script from inside the current worktree,
+    adding `--pipeline <name>` where the context names the pipeline.
 
     ```sh
-    git worktree add <project>/latest-dev latest/dev
+    "$skill_dir/scripts/chronicle-range.sh" prepare
     ```
 
-    Stop and report if the trunk's worktree is not clean. Then run every later
-    command from inside it, so that `HEAD` means the trunk.
+    The script resolves the pipeline and the trunk's worktree, refuses unless
+    that worktree is clean, fetches, finds the release baseline, and checks
+    that the changelog and the pipeline agree. It exits 2 and prints a reason
+    on a refusal: stop and report that reason. Otherwise it prints a header of
+    `key=value` lines, a line holding `---`, and then the commits since the
+    baseline, oldest first, merges excluded. The header holds:
 
-3.  Update the remote-tracking branches and tags with `git fetch origin --tags`.
-    If the repository has no `origin` remote, skip the fetch, work from local
-    refs, and say so in your report.
+    - `trunk_worktree`: the path to edit in, and to run every later command
+      from.
+    - `pipeline`: the pipeline's name, empty if it is unnamed.
+    - `baseline`: the release tag the range starts from, empty if the
+      pipeline has had no release yet.
+    - `fetched`: `no` where the repository has no `origin`, in which case say
+      in your report that you worked from local refs.
 
-4.  Read the whole changelog, and learn its conventions and formatting before
-    writing anything. The newest releases are expected to be listed first, with
-    an "unreleased" section at the very top. Under each release, changelog
-    entries MAY be grouped under "Added", "Changed", "Deprecated", "Removed",
-    "Fixed", and "Security". For smaller releases, changelog entries may form
-    a single contiguous list.
+2.  Read the whole changelog in `trunk_worktree`, and learn its conventions and
+    formatting before writing anything. The newest releases are expected to be
+    listed first, with an "unreleased" section at the very top. Under each
+    release, changelog entries may be grouped under "Added", "Changed",
+    "Deprecated", "Removed", "Fixed", and "Security". For smaller releases,
+    changelog entries may form a single contiguous list.
 
-5.  Establish the release baseline. This is the delivery pipeline's most recent
-    release tag reachable from `HEAD`. Release tags take the form
-    `v<major>.<minor>.<patch>`. Where the pipeline is named for a version
-    series, eg. "v1" or "v2.4-LTS", narrow the pattern to that series, eg.
-    `v1.*` or `v2.4.*`. Otherwise match `v[0-9]*`. Exclude pre-release tags,
-    which never serve as a baseline.
+3.  Pick out the headline changes from the commits the script printed — those
+    that end users would notice and want to read about. These are new
+    capabilities, changes in behavior, deprecations, removals, fixes to defects
+    in a released version, security fixes, and marked shifts in performance,
+    compatibility, or supported platforms.
 
-    ```sh
-    git describe --tags --abbrev=0 --match '<pattern>' --exclude '*-*' HEAD
-    ```
-
-    If no tag matches, the delivery pipeline has not had a release yet, so
-    the commit range starts at the root of its history.
-
-6.  Gather the commits made since the baseline, leaving out merge commits,
-    which carry no changes of their own.
-
-    ```sh
-    git log --no-merges --reverse --format='%h %s%n%b' <baseline>..HEAD
-    ```
-
-    Where there is no baseline, drop `<baseline>..`. Work from the commit
-    messages alone, not their diffs, nor any uncommitted or untracked changes.
-    Uncommitted work may never ship, and the commit message states what a
-    change means in its author's words. Where a message is too thin to tell
-    what changed for end users, leave the commit out and report it.
-
-7.  Pick out the headline changes — those that end users would notice and want
-    to read about. These are new capabilities, changes in behavior, deprecations,
-    removals, fixes to defects in a released version, security fixes, and
-    marked shifts in performance, compatibility, or supported platforms.
+    Work from the commit messages alone, not their diffs, nor any uncommitted
+    or untracked changes. Uncommitted work may never ship, and the commit
+    message states what a change means in its author's words. Where a message
+    is too thin to tell what changed for end users, leave the commit out and
+    report it.
 
     Be selective, because a changelog that lists every tweak buries the
     changes that matter. Leave out minor adjustments, small fixes few end users
@@ -178,7 +142,7 @@ requirements, stop and report.
     | Flagged `BREAKING`                              | A breaking change                   |
     | Flagged `INCOMPAT`                              | None: internal only                 |
 
-8.  Reconcile the "unreleased" section with the headline changes:
+4.  Reconcile the "unreleased" section with the headline changes:
 
     - Keep an entry that is still accurate, and keep its wording too. A human
       may have written or moderated it.
@@ -196,12 +160,17 @@ requirements, stop and report.
       no "unreleased" section, create one above the most recent released
       section, in the changelog's heading style, eg. `## [Unreleased]`.
 
-9.  Leave the edits in the trunk's worktree. Do not stage or commit the
+5.  Leave the edits in the trunk's worktree. Do not stage or commit the
     changelog: committing it is a separate task, for a human or another tool to
-    take on. Check `git diff -- CHANGELOG.md` to confirm that your edits fall
-    inside the "unreleased" section only.
+    take on. Then verify them. The script exits 0 only if nothing but the
+    changelog changed, and every released section is byte-for-byte as it was.
+    Where it exits 2, fix your edits and run it again.
 
-10. Report. Open with `updated` where you edited the changelog, or
+    ```sh
+    "$skill_dir/scripts/chronicle-range.sh" check <trunk_worktree>
+    ```
+
+6.  Report. Open with `updated` where you edited the changelog, or
     `no changes` where it was already true, then give the trunk's worktree
     path, so the caller knows where to commit. Also list any commit you left
     out where the call was close, so a human can overrule you.
@@ -213,12 +182,9 @@ requirements, stop and report.
   release, rather than each branch carrying its own conflicting version of it.
 
 - You MUST NOT switch the branch checked out in any worktree, and you MUST
-  edit the trunk's worktree only where you found it clean: where
-  `git -C <path> status --porcelain` printed nothing,
-  `git -C <path> rev-parse -q --verify MERGE_HEAD` failed, and no file existed
-  at `git -C <path> rev-parse --path-format=absolute --git-path SQUASH_MSG`.
-  Each worktree belongs to whoever works in it, and uncommitted changes there
-  are someone's work in progress, which your edits would tangle with.
+  edit the trunk's worktree only after the script has found it clean. Each
+  worktree belongs to whoever works in it, and uncommitted changes there are
+  someone's work in progress, which your edits would tangle with.
 
 - You MUST write each new or revised entry as a complete sentence, from the end
   user's side of the change: what they can now do, what behaves differently,
@@ -239,21 +205,11 @@ requirements, stop and report.
 
 ## Edge cases
 
-- If the pipeline has no development trunk, ie. neither
-  `refs/heads/[<pipeline>/]dev` nor `refs/remotes/origin/[<pipeline>/]dev`
-  exists, then stop and report the missing trunk. Do not create one.
-
-- If `git worktree add` refuses, eg. because the directory already exists, or
-  a stale worktree record still claims the branch, then stop and report its
-  output. Do not remove, move, or prune any worktree.
-
-- If the changelog's most recent released version falls outside the
-  pipeline's version series, eg. it lists 2.0.0 on `v1/dev`, then stop and
-  report. The changelog and the pipeline disagree on which releases this
-  branch carries.
-
-- If the changelog lists a released version that has no tag, then stop and
-  report the missing tag, rather than treat the whole history as unreleased.
+- If the script refuses, ie. exits 2, then stop and report its message. It
+  covers a missing trunk, a refused `git worktree add`, a dirty trunk worktree,
+  a changelog whose latest release falls outside the pipeline's version series,
+  and a released version with no tag. Do not create the trunk, remove or prune
+  any worktree, or tag a release to get past a refusal.
 
 ## Examples
 

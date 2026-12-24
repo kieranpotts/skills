@@ -10,11 +10,11 @@ changelog only, and leaves the edits uncommitted, for a separate commit step to
 capture.
 
 The edits always land on the delivery pipeline's development trunk, eg.
-`latest/dev`. The repository must be a bare clone in a `.bare` directory, with
-its worktrees checked out in sibling directories, eg. `<project>/.bare` and
-`<project>/default`. The agent stops if the repository is laid out any other
-way. It works in the trunk's worktree, creating one if it does not already
-exist, and stops if that worktree has uncommitted changes.
+`latest/dev`. A bundled script finds the trunk's worktree. Where no worktree
+has the trunk checked out, the script creates one, but only in a bare clone
+whose worktrees sit beside its `.bare` directory, eg. `<project>/.bare` and
+`<project>/default`. The agent stops if the trunk's worktree has uncommitted
+changes.
 
 ## Interactivity
 
