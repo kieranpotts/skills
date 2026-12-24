@@ -5,5 +5,6 @@
 .PHONY: help
 
 help:
-	@echo "Available targets:"
-	@echo "  help     - Show this help message"
+	@echo "No Make targets are available for this project."
+	@echo "Run the development scripts in ./run/ directly,"
+	@echo "eg. ./run/install"
