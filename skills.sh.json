@@ -31,9 +31,9 @@
       "title": "Supporting",
       "description": "Skills that support multiple phases of the SDLC, including version control.",
       "skills": [
-        "chronicle",
         "commit",
         "handoff",
+        "logchanges",
         "proof",
         "reflect",
         "research",

@@ -54,11 +54,11 @@ flowchart LR
   %% Node labels and classes.
   code["🤖<br/>code"]:::agentic
   commit["🤖<br/>commit"]:::agentic
-  chronicle["🤖<br/>chronicle"]:::agentic
+  logchanges["🤖<br/>logchanges"]:::agentic
 
   %% Main workflow sequence.
   code ==> commit
-  commit ==> chronicle
+  commit ==> logchanges
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
@@ -69,7 +69,7 @@ flowchart LR
 
 ## Related skills
 
-- [**`chronicle`**](../chronicle/) — Summarizes the headline changes in the
+- [**`logchanges`**](../logchanges/) — Summarizes the headline changes in the
   commits since the last release.
 
 ## References

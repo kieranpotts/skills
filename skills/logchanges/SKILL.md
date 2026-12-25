@@ -1,5 +1,5 @@
 ---
-name: chronicle
+name: logchanges
 description: >-
   Write or update the "unreleased" section of the project's changelog, so that
   it summarizes the headline changes committed since the delivery pipeline's
@@ -10,11 +10,11 @@ description: >-
   "unreleased" section to a released version, to edit released sections, or to
   commit the changelog.
 compatibility: >-
-  requires Bash (chronicle-range.sh, git diff), Edit, Glob, Grep, Read
+  requires Bash (logchanges-range.sh, git diff), Edit, Glob, Grep, Read
 license: CC0-1.0
 ---
 
-# Chronicle
+# Logchanges
 
 Compare the changelog's "unreleased" section with the commits since the
 delivery pipeline's last release. Update it so end users get an accurate
@@ -77,7 +77,7 @@ determine them, stop and report what's missing.
     `--pipeline <name>` if the conversation identifies the pipeline.
 
     ```sh
-    "$skill_dir/scripts/chronicle-range.sh" prepare
+    "$skill_dir/scripts/logchanges-range.sh" prepare
     ```
 
     The script resolves the pipeline and the trunk's worktree, refuses unless
@@ -165,7 +165,7 @@ determine them, stop and report what's missing.
     Where it exits 2, fix your edits and run it again.
 
     ```sh
-    "$skill_dir/scripts/chronicle-range.sh" check <trunk_worktree>
+    "$skill_dir/scripts/logchanges-range.sh" check <trunk_worktree>
     ```
 
 6.  Report. Open with `updated` where you edited the changelog, or

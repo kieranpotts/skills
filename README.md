@@ -131,10 +131,10 @@ Each skill runs in one of two modes.
 
 ### 🔀 Version control skills
 
-| Skill                                  | Description                                   | Mode |
-|----------------------------------------|-----------------------------------------------|------|
-| [**`chronicle`**](./skills/chronicle/) | Keep unreleased changelog entries accurate.   | 🤖   |
-| [**`commit`**](./skills/commit/)       | Commit changes with conventional messages.    | 🤖   |
+| Skill                                    | Description                                   | Mode |
+|------------------------------------------|-----------------------------------------------|------|
+| [**`commit`**](./skills/commit/)         | Commit changes with conventional messages.    | 🤖   |
+| [**`logchanges`**](./skills/logchanges/) | Keep unreleased changelog entries accurate.   | 🤖   |
 
 ### 📎 Auxiliary skills
 
@@ -380,8 +380,6 @@ To use the custom installer, clone this repository anywhere on your machine,
 then execute `./run/install` from its root. A new clone checks out the latest
 release, on the `latest/release` branch. To get later releases, run `git pull`
 and then run the installer again.
-
-<!-- TODO: Swap for `make` -->
 
 ```sh
 # Claude only, installed in the user's home directory.

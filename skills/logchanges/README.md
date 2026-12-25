@@ -1,6 +1,6 @@
-# Chronicle
+# Logchanges
 
-The **`chronicle`** skill updates the "unreleased" section of a project's
+The **`logchanges`** skill updates the "unreleased" section of a project's
 changelog to accurately reflect the headline user-facing changes since the last
 release point, following the conventions defined in [TS-10: Releasing][TS-10].
 
@@ -56,12 +56,12 @@ the next version and its release. Commit the changelog edits before moving on.
 flowchart LR
   %% Node labels and classes.
   commit["🤖<br/>commit"]:::agentic
-  chronicle["🤖<br/>chronicle"]:::agentic
+  logchanges["🤖<br/>logchanges"]:::agentic
   commitChangelog["🤖<br/>commit"]:::agentic
 
   %% Main workflow sequence.
-  commit ==> chronicle
-  chronicle ==> commitChangelog
+  commit ==> logchanges
+  logchanges ==> commitChangelog
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px

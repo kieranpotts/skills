@@ -1,9 +1,9 @@
 #!/bin/sh
-# chronicle-range.sh — the deterministic Git work behind the chronicle skill.
+# logchanges-range.sh — the deterministic Git work behind the logchanges skill.
 #
 # Usage:
-#   chronicle-range.sh prepare [--pipeline <name>]
-#   chronicle-range.sh check <trunk-worktree>
+#   logchanges-range.sh prepare [--pipeline <name>]
+#   logchanges-range.sh check <trunk-worktree>
 #
 # prepare  Resolve the delivery pipeline and the development trunk's worktree
 #          (creating it in a bare-clone layout if needed), refuse unless that
@@ -25,7 +25,7 @@ usage() {
 }
 
 refuse() {
-  printf 'chronicle-range: %s\n' "$*" >&2
+  printf 'logchanges-range: %s\n' "$*" >&2
   exit 2
 }
 

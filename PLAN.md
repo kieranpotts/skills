@@ -7,7 +7,7 @@ added the principle to the readme: skills automate judgment, scripts automate
 fixed procedures.
 
 This file records only the work that remains. The rest has been done in this
-repository: `style` retired, `chronicle` and `resolve` given bundled scripts,
+repository: `style` retired, `logchanges` and `resolve` given bundled scripts,
 the skill-or-script gate added to `teach`, `run/check` added, and the
 minor defects fixed.
 
@@ -31,16 +31,16 @@ minor defects fixed.
 ## Remaining work
 
 - [ ] Commit the finished work as atomic changes: retire `style`; add
-      `resolve-threads.sh` and update `resolve`; add `chronicle-range.sh` and
-      update `chronicle`; add the `teach` gate and the `CONTRIBUTING.md`
+      `resolve-threads.sh` and update `resolve`; add `logchanges-range.sh` and
+      update `logchanges`; add the `teach` gate and the `CONTRIBUTING.md`
       link; add `run/check` with its hook, workflow, and `AGENTS.md` line; fix
       the skill-name references and typos; update `fix` and `test`.
 
-- [ ] Add `CHANGELOG.md` entries for the `chronicle` script, `run/check`, and
+- [ ] Add `CHANGELOG.md` entries for the `logchanges` script, `run/check`, and
       the `fix` and `test` edits. Only the `style` removal and the `resolve`
       fix are recorded so far.
 
-- [ ] Test the success paths of `chronicle-range.sh` against fixture
+- [ ] Test the success paths of `logchanges-range.sh` against fixture
       repositories: baseline lookup, the missing-tag and version-series
       refusals, trunk worktree creation, and the released-sections comparison
       in `check`. Only the usage errors and the dirty-tree refusal have been
@@ -106,7 +106,7 @@ side owns the flow depends on the main output:
 
 - If the main output is a judgment artifact, such as changelog prose or a code
   fix, the agent owns the flow and calls the script for facts. This is the
-  pattern for `chronicle` and `resolve`.
+  pattern for `logchanges` and `resolve`.
 
 - If the main output is a state change, such as a tag, a merge, or a version
   bump, the script owns the flow and takes the judgment as an argument.
