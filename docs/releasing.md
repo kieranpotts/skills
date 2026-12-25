@@ -1,10 +1,9 @@
 # Releasing
 
-These skills are continuously released. The `HEAD` commit of the `latest/dev`
-branch is always the current production-ready release.
+We release skills continuously. The `HEAD` commit on `latest/dev` is always the
+current production-ready release.
 
-Version tags are used only to mark important milestones in this project's
-history.
+We reserve version tags for important milestones in the project's history.
 
 ## Steps
 
@@ -12,14 +11,13 @@ history.
 
     Use [Semantic Versioning](https://semver.org/) – `MAJOR.MINOR.PATCH`.
 
-    - `PATCH`. Backwards-compatible bug fixes.
+    - `PATCH`. Backward-compatible bug fixes.
     - `MINOR`. New skills or extensions to existing ones.
     - `MAJOR`. Removal of existing skills.
 
-    For the purpose of this skills collection, changes to an existing skill that
-    are expected to change the behavior of agents are NOT considered to be
-    breaking changes. The `MAJOR` version number should be bumped only when
-    skills are removed from the collection.
+    Changes to an existing skill do NOT count as breaking changes, even when
+    you expect them to affect agent behavior. Increment `MAJOR` only when
+    removing skills from the collection.
 
 2.  **Update `CHANGELOG.md`.**
 

@@ -48,8 +48,8 @@ determine them, stop and report an error explaining what's missing.
 - Exactly one report MUST exist for this audit, written to the audit reports
   store, and following whatever conventions that store documents for itself.
 
-- Every finding MUST cite specific files and lines, state what is observed, and
-  describe the cost that the found pattern imposes. Unsubstantiated
+- Every finding MUST cite specific files and lines, describe what you observed,
+  and explain the cost of the pattern. Unsubstantiated
   generalizations such as "the API layer is messy" MUST NOT appear in the
   audit report.
 
@@ -60,7 +60,7 @@ determine them, stop and report an error explaining what's missing.
   branches, issues, or pull requests raised against it.
 
 - The audit report MUST NOT carry security, privacy, or runtime-performance
-  findings. These concerns fall outside of the scope of a basic code audit.
+  findings. These concerns fall outside the scope of a basic code audit.
 
 ## Step-by-step instructions
 
@@ -75,8 +75,8 @@ determine them, stop and report an error explaining what's missing.
     for domain entities, value objects, and other structures that describe the
     formats in which data flows through the software system at runtime.
 
-4.  Identify the major component parts of the system, and the architectural
-    tiers they sit in, eg. UI, services, domain, infrastructure, vendor, etc.
+4.  Identify the system's main components and their architectural tiers, such
+    as UI, services, domain, infrastructure, and vendor.
 
 5.  Identify the communication patterns and protocols between the tiers, and
     between the components within each tier.
@@ -103,7 +103,7 @@ determine them, stop and report an error explaining what's missing.
       wrong place.
 
     - Single-caller abstractions. An interface, base class, or helper used by
-      exactly one caller. Such abstractions probably are not earned.
+      exactly one caller. Such abstractions may add unnecessary complexity.
 
     - Repeated patterns not yet abstracted. Three or more places doing the same
       shape of work, none extracted. These patterns may be worth abstracting
@@ -156,5 +156,5 @@ determine them, stop and report an error explaining what's missing.
   and throughput. This audit is a review of _static_ code and data structures.
 
 - You MUST NOT flag style choices that are consistent across the codebase as
-  smells merely because the style is unconventional Stay within the codebase's
+  smells merely because the style is unconventional. Stay within the codebase's
   idioms. Report structural problems, not your preferences.

@@ -1,5 +1,5 @@
 #
-# Check that the skills collection is internally consistent.
+# Check the skill indexes, cross-references, skill files, and scripts.
 #
 
 name: Check

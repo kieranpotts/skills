@@ -1,11 +1,8 @@
 #
-# Synchronize this repository's labels with the
-# labels defined in the kieranpotts/.github repository,
-# which is the source-of-truth for all "community health"
-# configuration across my personal repositories.
+# Sync labels from kieranpotts/.github, the source of truth for
+# community health settings across my personal repositories.
 #
-# The job runs on an overnight schedule, or you can
-# trigger a run manually.
+# The job runs overnight. You can also trigger it manually.
 #
 # https://github.com/EndBug/label-sync
 #

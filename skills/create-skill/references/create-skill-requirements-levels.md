@@ -14,7 +14,7 @@ forms carry these meanings.
 Use "REQUIRED" or "OPTIONAL" in parameter labels.
 
 Each rule and success criterion MUST have at least one requirement keyword.
-Choose the requirement strength by asking whether a different approach could
+To choose the strength of a requirement, ask whether another approach could
 still produce a valid result.
 
 Write steps as direct commands. "Run the validator" is enough. Constraints that

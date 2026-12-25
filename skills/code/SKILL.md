@@ -40,16 +40,16 @@ determine this yourself.
   change. If what you are given still needs designing or decomposing, it is not
   a valid input to this task.
 
-- **The store holding the step (OPTIONAL)** — Where the plan, issue, or ticket
-  the step comes from is kept. Resolve it from the session context first, then
+- **The store holding the step (OPTIONAL)** — Where to find the plan, issue, or
+  ticket that defines the step. Resolve it from the session context first, then
   from the local environment — a convention file, a workspace manifest. The
   store may be a directory inside the target codebase, or a separate local
   repository. For a separate repository with worktrees, use the specified
   worktree or fall back to `default`. For a plain repository, use the current
   branch. If the store is identified but does not exist on disk, stop and alert
   the user — do not clone it. Do not assume a filesystem path or a document
-  structure. Absent any such store, the step as stated in the prompt is the
-  whole specification.
+  structure. If there is no store, treat the step in the prompt as the full
+  specification.
 
 - **The project's coding, testing, and commit conventions (OPTIONAL)** —
   Discover these the same way, then read and follow whatever the project
@@ -62,7 +62,7 @@ determine this yourself.
   together as a single reviewable diff.
 
 - Each behavior added MUST have at least one test that fails when that behavior
-  is removed. A test that passes either way is verifying nothing.
+  is removed. A test that passes either way cannot verify the new behavior.
 
 - The relevant test suite MUST pass with no tests skipped, pending, or newly
   flaky, and SHOULD run fast enough to re-run on every edit — a few seconds, not
@@ -125,7 +125,7 @@ determine this yourself.
     error handling, and logging idioms. Where the project documents coding
     standards, those win over local habit.
 
-6.  Review the diff as if you were the reviewer.
+6.  Review the diff from a reviewer's perspective.
 
     Put the quoted step beside the diff and check: is everything here in scope;
     are there unused imports, debug logs, or leftover markers; does each test
@@ -150,8 +150,8 @@ determine this yourself.
 
 - You MUST implement one step per session.
 
-  Bundling steps multiplies review surface, hides bugs, and makes rollback
-  painful. Finishing early is not a reason to start the next step; commit and
+  Bundling steps gives reviewers more to check, hides bugs, and complicates
+  rollback. Finishing early is not a reason to start the next step; commit and
   stop.
 
 - Out-of-scope work MUST be deferred to a follow-up step or its own throwaway

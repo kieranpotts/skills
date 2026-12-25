@@ -35,7 +35,8 @@ time and wait for the answer before continuing.
 
 - **Evidence for the trigger (REQUIRED)** — The observation that makes the
   change defensible: a test name, a measurement, a stakeholder quote, a UX
-  session. Ask for it if the trigger arrives without one.
+  session. If the user provides a trigger without evidence, ask for the
+  evidence.
 
 - **The specification store (REQUIRED)** — Where the requirements live, and how
   to edit them. Discover it rather than assuming it: check the session context
@@ -58,16 +59,16 @@ time and wait for the answer before continuing.
   expressed in that store's own conventions for acceptance criteria, measurable
   NFRs, and the explicit scope boundary.
 
-- Each edit MUST be presented as before and after, so a reviewer sees what
-  changed without diffing it in their head. For an addition, the "before" MUST
+- Each edit MUST show the original and revised wording so reviewers can see
+  exactly what changed. For an addition, the "before" MUST
   state plainly that nothing was specified.
 
 - A rationale MUST be filed with the edit, naming the trigger, the type of
   change, and the evidence — why, not just what, so a future reader can
   reconstruct the decision without re-litigating it.
 
-- Every acceptance criterion the refinement touches MUST end up in testable
-  form, including one that was untestable before the pass.
+- Every acceptance criterion you revise MUST be testable, even if it wasn't
+  testable before.
 
 - A downstream impact list MUST accompany the edit, naming each affected design
   decision, delivery step, code increment, and test case, and marking each as

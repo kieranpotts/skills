@@ -2,13 +2,11 @@
 
 This collection's installer merges each skill's `assets/*`, `references/*`,
 and `scripts/*` files into shared directories for Copilot and Cursor. If two
-skills have sub-files on the same relative path, a file in one skill could
-overwrite a file in the other skill.
+skills use the same relative path, one file can overwrite the other.
 
-To solve this, give every immediate child of these directories a unique name
-across all skills in the whole collection. Do this by using the skill's name as
-a namespace. The skill's name becomes a prefix for each asset, reference file,
-or script, as shown in the following example.
+Give each immediate child of these directories a name unique across the
+collection. Use the skill name as a prefix for each asset, reference file, or
+script, as in this example.
 
 ```plaintext
 review/
@@ -20,6 +18,6 @@ review/
     └── review-check-docs.sh
 ```
 
-Thus, the relative path `./assets/review-docs-report.md` is not only unique to
-the **`review`** skill, but to every other skill in the same collection. Risk
-of collisions in the installed artifacts are eliminated.
+With this convention, a path such as `./assets/review-docs-report.md` is unique
+to the **`review`** skill across the collection. This prevents collisions
+during installation.

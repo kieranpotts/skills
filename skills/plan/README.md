@@ -1,26 +1,23 @@
 # Plan
 
-The **`plan`** skill is all about decomposing delivery into small, stable
-increments. It turns an agreed design into a sequenced checklist of small
-construction steps that can be built through an iterative loop, so supporting
-continuous integration.
+The **`plan`** skill breaks delivery into small, stable increments. It turns an
+agreed design into an ordered checklist of steps that support iterative
+development and continuous integration.
 
-The agent is told to find the thinnest end-to-end first slice, split the rest
+The agent finds the smallest end-to-end first step, splits the rest
 of the work into steps that can each be merged, tested, and reverted on their
-own, and order them so the unknowns are resolved before the laborious work
-begins. Every step gets an observable pass/fail signal, a mode tag saying
-whether it needs a human, and a note of any flag, fixture, or migration it
-depends on. The agent writes the plan and stops: it is instructed not to
-touch the code.
+own, and orders them so the team resolves unknowns before starting
+time-consuming work. Every step gets an observable pass/fail signal, a mode tag
+saying whether it needs a human, and a note of any flag, fixture, or migration
+it depends on. The agent writes the plan and stops, leaving the code untouched.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively, so it is suitable for
-away-from-keyboard workflows. The agent will not ask questions about the
-substance of the plan; if it cannot determine the design or its acceptance
-criteria, it stops with an error instead. The one exception is locating
-artifacts: the agent may ask where the design, specification, or plan store
-lives when neither the session context nor the environment settles it.
+The agent runs non-interactively, so it suits unattended workflows. It never
+asks about the substance of the plan. If it can't determine the design or its
+acceptance criteria, it stops with an error. It may ask where to find the
+design, specification, or plan store only if the session context and
+environment don't identify the location.
 
 ## How to invoke
 

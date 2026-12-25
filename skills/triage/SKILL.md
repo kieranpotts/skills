@@ -53,12 +53,12 @@ posting comments, or closing an issue.
 
 ## Success criteria
 
-- A classification recommendation MUST have been presented to the maintainer
-  with its reasoning, and any label, comment, or closure MUST have been applied
-  only after the maintainer confirmed it.
+- You MUST explain your recommended classification to the maintainer. You MUST
+  wait for the maintainer's confirmation before applying labels, posting
+  comments, or closing the issue.
 
-- The triaged issue MUST end carrying exactly one category label and exactly one
-  state label, in whichever names the project uses.
+- After triage, the issue MUST have exactly one category label and exactly one
+  state label, using the project's own label names.
 
 - An issue left in the agent-ready state MUST carry a brief giving a problem
   statement, a reproduction, acceptance criteria, the files likely involved, and
@@ -140,7 +140,7 @@ posting comments, or closing an issue.
     project's record of rejected ideas for any prior rejection of a similar
     issue, and link to it.
 
-4.  For bugs, attempt reproduction.
+4.  For a bug report, try to reproduce the bug.
 
     Read the reporter's steps, trace the code, and run the failing command.
     Report one of:
@@ -151,7 +151,7 @@ posting comments, or closing an issue.
 
     A confirmed repro makes for a much stronger agent brief later.
 
-5.  Grill the issue into shape, where it needs it.
+5.  Ask follow-up questions to clarify the issue as needed.
 
     If the issue is under-specified for whichever state it's heading to,
     interrogate it — question the reporter and the code until its requirements

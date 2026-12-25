@@ -1,5 +1,5 @@
 #
-# Task runners for this project's development lifecycle.
+# Help for running the project's development scripts.
 #
 
 .PHONY: help

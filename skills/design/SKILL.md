@@ -57,11 +57,11 @@ ask the user to name the store before going further.
   the shape of the existing system, and the budget — MUST have been written down
   before the first option was enumerated.
 
-- The qualities that dominate this domain MUST have been named and ranked before
-  any option was compared against them.
+- You MUST identify and rank the most important qualities for this domain
+  before comparing options.
 
-- Each decision point MUST carry between two and four evaluated alternatives,
-  and each rejected alternative MUST be recorded with the reason it lost.
+- For each decision point, you MUST evaluate two to four alternatives. You MUST
+  record each rejected alternative and explain why you rejected it.
 
 - The rationale MUST be recorded exactly once, in the project's own decision
   store and in that store's own form, with no second copy of it elsewhere.
@@ -145,8 +145,8 @@ ask the user to name the store before going further.
     - Changeability: how easily can it adapt to plausible future requirements?
     - Simplicity: does it minimize unnecessary complexity?
 
-    Most options trade qualities against one another. Capture the trade
-    explicitly.
+    Most options improve some qualities at the expense of others. Describe each
+    trade-off explicitly.
 
 7.  Recommend one option per decision point, with reasoning.
 
@@ -215,7 +215,7 @@ ask the user to name the store before going further.
   dictate the technology stack, the database, and the deployment topology, and
   are expensive to retrofit.
 
-- You SHOULD cost the operational tail.
+- You SHOULD estimate ongoing operating costs.
 
   Designs do not end at "shipped". Account for monitoring, alerting, on-call
   burden, backup and restore, schema migration, and dependency lifecycle. Cheap

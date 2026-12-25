@@ -52,12 +52,12 @@ input, a fact about the system, or a rating. Ask one question at a time.
   the local environment, or to an answer from the user — never to an assumed
   path.
 
-- Exactly one dated, scoped session report MUST exist in the store, written
-  where and how that store places reports, using the store's own template where
-  it has one and the bundled fallback where it does not. It MUST cite the exact
-  system context assessed — components, data flows, and the revision under
-  assessment where applicable — so that it stands as a reproducible
-  point-in-time snapshot.
+- The store MUST contain exactly one dated report for the session, with the
+  scope clearly stated. Follow the store's conventions for report location and
+  format. Use its template if available, or the bundled template otherwise. The
+  report MUST identify the components, data flows, and, where applicable, the
+  exact revision assessed so readers can reproduce the assessment as of that
+  date.
 
 - The report MUST cover business context, technical scope, system decomposition,
   the threat assessment, the risks raised, mitigation strategies, and
@@ -113,7 +113,7 @@ you can build the report as you go.
     because a threat's impact is measured against what the business stands to
     lose.
 
-3.  Fix the technical scope.
+3.  Define the technical scope.
 
     Ask, one at a time:
 
@@ -147,7 +147,7 @@ you can build the report as you go.
     it. This step is load-bearing: you cannot assess threats against a
     system you have not decomposed.
 
-5.  Agree the framework.
+5.  Agree on the framework.
 
     Ask: "Which lens do we assess through — STRIDE for general security, LINDDUN
     for privacy, the OWASP Top 10, or a combination?" Whatever is chosen,
@@ -232,7 +232,7 @@ you can build the report as you go.
     countered already, or too trivial to track, stays in the report's assessment
     only. Record the promoted ones under risks raised.
 
-10. Agree a mitigation strategy per risk raised.
+10. Agree on a mitigation strategy for each risk raised.
 
     For each risk promoted to the register, ask: "What's the response — mitigate
     (how?), or a reasoned decision to accept it?" Then ask for the residual risk

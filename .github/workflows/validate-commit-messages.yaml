@@ -1,5 +1,5 @@
 #
-# Validate message format of newly-pushed commits.
+# Validate the format of commit messages in each push.
 #
 
 name: Validate Commit Messages
@@ -16,7 +16,7 @@ jobs:
 
     steps:
 
-      # Checkout the repository and fetch its full log history.
+      # Check out the repository and fetch its full history.
       # https://github.com/actions/checkout?tab=readme-ov-file#fetch-all-history-for-all-tags-and-branches
       - name: Checkout repository
         uses: actions/checkout@v4

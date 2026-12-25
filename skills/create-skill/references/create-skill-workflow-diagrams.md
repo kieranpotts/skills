@@ -12,9 +12,8 @@ markers and Mermaid classes below to show who or what performs each step.
 
 Mark a workflow step as "interactive" only if the skill _requires_ the user to
 take part, for example by answering interview questions or approving a change.
-If the agent only prompts the user for missing information, but otherwise runs
-unattended if it can discover all the information it needs from the conversation
-or environment, mark that step as "agentic".
+Mark a step as "agentic" if the agent runs unattended and only asks for
+information it can't find in the conversation or environment.
 
 Add the following class definitions to the Mermaid flowchart. A dashed border
 shows where a person takes part in the workflow.

@@ -1,14 +1,13 @@
 # Diagnose
 
-The **`diagnose`** skill finds the cause of unexpected behaviors and runtime
-issues. Use it when something is broken, throwing, failing, or has regressed
-in performance, yet the cause is not obvious from reading the code.
+The **`diagnose`** skill finds the cause of unexpected behavior and runtime
+issues. Use it when something breaks, throws an exception, fails, or slows down
+and the cause isn't obvious from the code.
 
-This skill instructs the agent to work a fixed loop: build a feedback loop →
+The agent follows a fixed sequence — build a feedback loop →
 reproduce → hypothesize → instrument → converge on one cause → capture a failing
-regression test → hand over. The whole thing turns on building a fast,
-deterministic, agent-runnable pass/fail signal for the bug _before_ forming any
-hypothesis about it.
+regression test → hand over. The key is to build a fast, deterministic
+pass/fail check the agent can run _before_ forming a hypothesis.
 
 The skill is evaluation only. It stops at a confirmed cause and applies no
 remedy. The outcome is a handover — the symptom, the repro command, the ranked
@@ -17,11 +16,10 @@ suggested remedy — plus a regression test left deliberately red.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively, so it suits
-away-from-keyboard workflows, including unattended and CI runs. The agent may
-prompt only to establish where an artifact lives or how to reach it. If it
-cannot build a reliable feedback loop, it is instructed to stop and report what
-it needs, rather than guessing at a cause.
+The agent runs non-interactively, making it suitable for unattended workflows,
+including continuous integration. The agent may prompt only to establish where
+an artifact lives or how to reach it. If it cannot build a reliable feedback
+loop, it stops and reports what it needs.
 
 ## How to invoke
 

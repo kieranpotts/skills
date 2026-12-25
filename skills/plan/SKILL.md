@@ -52,16 +52,16 @@ determine this yourself.
 
 ## Success criteria
 
-- The plan MUST be a numbered checklist of steps with tight descriptions, and
+- The plan MUST be a numbered checklist of steps with concise descriptions, and
   MUST NOT restate or stand in for the design document.
 
 - Every step MUST be independently mergeable, testable, and reversible.
 
-- The first step MUST be the thinnest plausible end-to-end slice — not the
-  easiest, not the most polished, the thinnest.
+- The first step MUST be the smallest viable end-to-end slice. Prioritize
+  minimal scope over ease or polish.
 
-- Steps carrying unknowns MUST be scheduled ahead of steps that are merely
-  laborious.
+- Steps that involve unknowns MUST come before steps that are time-consuming
+  but well understood.
 
 - Each step MUST carry an observable pass/fail signal: a test name, a command, a
   metric threshold — something a reader could run.
@@ -175,7 +175,7 @@ determine this yourself.
   its own type, so a behavior-preserving change is never mixed with a behavioral
   one.
 
-- You SHOULD treat the plan as revisable rather than sacred.
+- You SHOULD be willing to revise the plan.
 
   The plan made before step 1 is the plan with the least information. Update it
   as the work teaches you things — re-order, split, drop steps — and note why.

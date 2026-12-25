@@ -64,16 +64,16 @@ stop and ask the user to name the store before writing any code.
 
 ## Success criteria
 
-- The write-up MUST fix three things before the first line of spike code: the
-  question in one sentence, the evidence that would close it, and the time-box.
-  Evidence means a numerical threshold, an observable behavior, or a working
+- Before writing any spike code, you MUST record the question in one sentence,
+  the evidence that would answer it, and the time-box. Evidence means a
+  numerical threshold, an observable behavior, or a working
   integration.
 
 - The findings MUST be reproducible from the notes alone — the exact commands,
   the inputs, the local environment, and the measured results — so that a reader can
   re-run the experiment without the spike code in hand.
 
-- The write-up MUST land on a verdict of yes, no, or inconclusive. A spike that
+- The write-up MUST give a verdict of yes, no, or inconclusive. A spike that
   reaches its time-box without an answer MUST still report what the budget
   bought and what remains unknown; "needs more work" alone is not a finished
   spike.
@@ -83,7 +83,7 @@ stop and ask the user to name the store before writing any code.
   local environment, or to an answer from the user — never to an assumed path.
 
 - The spike code MUST be gone from every production path: deleted, or left in a
-  clearly-marked throwaway location carrying a readme naming the question, the
+  clearly marked throwaway location carrying a readme naming the question, the
   answer, and the date.
 
 - The production codebase MUST be unchanged. No source, configuration,
@@ -138,7 +138,7 @@ stop and ask the user to name the store before writing any code.
     matters even though the question did not ask about it. "Felt fast" is not
     evidence; a measurement with its command, dataset, and environment is.
 
-7.  Land on a verdict.
+7.  State the verdict.
 
     - Positive — the design question is closed, and the production version will
       be re-implemented from scratch.
@@ -154,7 +154,7 @@ stop and ask the user to name the store before writing any code.
 
     Update the artifact in whichever store owns the question, following that
     store's own conventions for form and lifecycle. Once the answer is captured,
-    delete the spike code, or move it to a clearly-marked throwaway location
+    delete the spike code, or move it to a clearly marked throwaway location
     with a readme naming the question, the answer, and the date.
 
 ## Rules

@@ -4,10 +4,10 @@ The **`decide`** skill frames a technical decision and writes it up as an RFC �
 proposal meant to be argued with before the decision is settled.
 
 It covers decisions about architecture, process, technology, and tooling, and
-any other technical decision that would be expensive to reverse. The agent is
-instructed to sharpen the decision into a single disagreeable sentence, weigh
-at least two genuine alternatives plus doing nothing, separate verified facts
-from assumptions, and state both the downsides of its recommendation and the
+any other technical decision that would be expensive to reverse. The agent
+states the decision in one sentence a reviewer could challenge, then weighs at
+least two genuine alternatives plus doing nothing, separates verified facts
+from assumptions, and states both the downsides of its recommendation and the
 conditions that would overturn it.
 
 The output is a decision record written against the target store's own template.
@@ -16,10 +16,9 @@ apply labels, or merge anything.
 
 ## Interactivity
 
-This skill is interactive. The agent is instructed to interview the user —
-about motivation, constraints, candidate options, and stakeholders — and to
-ask where the decision store lives when the session context and the environment
-do not settle it.
+This skill is interactive. The agent interviews you about motivation,
+constraints, options, and stakeholders. It asks where the decision store is if
+it can't find it in the session context or environment.
 
 ## How to invoke
 

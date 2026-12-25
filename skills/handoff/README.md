@@ -1,23 +1,24 @@
 # Handoff
 
-The **`handoff`** skill compacts a session so the next one can pick up the work.
+The **`handoff`** skill summarizes a session so the next one can pick up the
+work.
 
-The agent is instructed to write a single, ephemeral handoff document covering
-what was done, what remains open, the state of the codebase, suggested next
-steps, and any gotchas. Durable artifacts — specifications, designs, plans,
+The agent writes one temporary handoff document covering completed work,
+outstanding items, the state of the codebase, suggested next steps, and
+potential pitfalls. Durable artifacts — specifications, designs, plans,
 issues, commits — are referenced rather than copied, so the handoff cannot
 drift from them. Anything that turns out to be durable is promoted into the
 project's own artifacts instead.
 
-The document is written outside the project tree, to the OS temp directory by
-default, because it is disposable and should never be committed. The agent
-reports its absolute path and stops there.
+The agent writes the document outside the project tree, by default in the
+operating system's temporary directory. The document is disposable and should
+never be committed. The agent reports its absolute path and stops there.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively. It never blocks for
-user input, so it is safe in away-from-keyboard and unattended workflows. If
-it cannot determine what it needs, it stops with an error rather than asking.
+The agent runs non-interactively. It never blocks for user input, so it is safe
+in away-from-keyboard and unattended workflows. If it cannot determine what it
+needs, it stops with an error rather than asking.
 
 ## How to invoke
 

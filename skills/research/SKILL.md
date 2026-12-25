@@ -57,9 +57,9 @@ determine this yourself.
 
 ## Success criteria
 
-- One research report MUST exist in the resolved report store, following
-  whatever structure and naming that store documents for itself. Where the store
-  documents none, the report MUST follow the structure given under Examples.
+- One research report MUST exist in the resolved report store, following the
+  store's documented structure and naming conventions. If the store specifies
+  none, the report MUST follow the structure given under Examples.
 
 - The report MUST open with a direct answer to the framed question, or with a
   statement of why no answer was reachable and what would settle it. A reader
@@ -69,7 +69,7 @@ determine this yourself.
   can go stale MUST carry the version or date it holds for, so a reader can
   judge whether it is still current.
 
-- Sourced fact and your own inference MUST read as distinct categories
+- You MUST clearly distinguish sourced facts from your own inferences
   throughout the report.
 
 - Questions the research could not settle, including any deferred as
@@ -140,7 +140,7 @@ determine this yourself.
 - You MUST treat forums, blogs, and AI-generated content as leads to verify
   against a primary source, never as conclusions in themselves.
 
-- You MUST surface disagreement between sources rather than launder it.
+- You MUST explicitly report disagreements between sources.
 
   Present the conflict and your read of which source is more credible and why.
   Silently collapsing it into one confident answer hides exactly the uncertainty

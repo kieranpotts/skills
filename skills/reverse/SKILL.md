@@ -47,12 +47,12 @@ determine them, stop and report an error explaining what's missing.
 ## Success criteria
 
 - The design docs MUST show the boundary of the system or subsystem in scope,
-  the responsibilities of its components, and how they interact with one
+  each component's responsibilities, and how components interact with one
   another, external systems, and persistent data.
 
-- A reader MUST be able to follow at least one representative scenario from
-  its trigger through the participating components to its observable outcome
-  or the point at which the evidence runs out.
+- A reader MUST be able to trace at least one representative scenario from its
+  trigger through each participating component to the observable outcome or the
+  point where the evidence ends.
 
 - Each significant component and relationship MUST be traceable to specific
   evidence at the revision examined. The artifacts MUST distinguish what the
@@ -61,8 +61,9 @@ determine them, stop and report an error explaining what's missing.
 - The views MUST use consistent names and agree on the direction and meaning
   of each interaction. Links between the artifacts MUST resolve.
 
-- The report MUST identify the revision, coverage, artifacts written, checks
-  performed, and any questions the evidence leaves open.
+- The report MUST identify the revision examined, what you covered, which
+  artifacts you wrote, which checks you ran, and any questions the evidence
+  leaves open.
 
 ## Step-by-step instructions
 

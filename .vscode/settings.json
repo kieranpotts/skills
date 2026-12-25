@@ -9,14 +9,14 @@
     160
   ],
 
-  /* By default, wrap long lines at the viewport or 120 characters,
-  whichever is narrowest. */
+  /* Wrap long lines at 120 characters or the viewport width,
+  whichever is narrower. */
   "editor.wordWrap": "bounded",
   "editor.wordWrapColumn": 120,
 
   "[markdown]": {
-    /* Wrap documentation files at the viewport width. Hard-wrapping
-    should be applied at 80 characters, except for tables and long URLs. */
+    /* Display documentation at the viewport width. Hard-wrap prose
+    at 80 characters, except for tables and long URLs. */
     "editor.wordWrap": "on",
 
     /* Enable auto-formatting for Markdown files. */

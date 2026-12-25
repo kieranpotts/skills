@@ -1,15 +1,15 @@
 # Acknowledgements
 
-This project has been shaped by the prior work of others. I would like to
-acknowledge the following sources of inspiration and influence.
+I'd like to thank the people behind the following projects for shaping this
+collection.
 
 - [Matt Pocock's skills](https://github.com/mattpocock/skills) and
   [Owain Lewis's blueprint](https://github.com/owainlewis/blueprint/) were
   early inspirations for the goals and structure of this repository.
 
 - The [skills.sh leaderboard](https://www.skills.sh/), maintained by Vercel, was
-  a useful research tool for understanding the kinds of skills that were
-  possible and desirable to create. The [skills.sh CLI](https://www.skills.sh/docs/cli)
+  helpful in identifying which skills were feasible and worth creating. The
+  [skills.sh CLI](https://www.skills.sh/docs/cli)
   also makes these skills installable into a wide range of agent harnesses with
-  a single command, which was incredibly useful for testing the universality of
-  my skills across different tools.
+  a single command, which helped me test how well my skills worked across
+  tools.

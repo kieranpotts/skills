@@ -2,4 +2,4 @@
 
 ## [Unreleased]
 
-<!-- TODO: Generate description of first release. -->
+<!-- TODO: Describe the first release. -->

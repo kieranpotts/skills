@@ -36,9 +36,9 @@ determine this yourself.
   was specified, the `default` worktree. For a plain repository, use the
   current branch. The target MUST already exist locally. Do not clone it.
 
-- **The reported failure (REQUIRED)** — The symptom, where it shows up, and any
-  reproduction the user already has. For performance work, a numerical baseline
-  and a threshold stand in for the symptom.
+- **The reported failure (REQUIRED)** — The symptom, where it occurs, and any
+  reproduction steps the user has provided. For performance work, a numerical
+  baseline and a threshold stand in for the symptom.
 
 - **Handover store (OPTIONAL)** — Where the diagnosis is recorded for whoever
   performs the repair. Discover it from the last prompt, then from more recent
@@ -48,7 +48,7 @@ determine this yourself.
   the specified worktree or fall back to `default`. For a plain repository, use
   the current branch. If the store is identified but does not exist on disk,
   stop and alert the user — do not clone it. Do not assume a filesystem path.
-  Absent any store, return the handover in your final response.
+  If there is no store, return the handover in your final response.
 
 ## Success criteria
 
@@ -71,8 +71,8 @@ determine this yourself.
 - The working tree MUST contain no remedy and no experimental behavior change:
   the diff MUST hold the failing test and any recorded loop, and nothing else.
 
-- The handover MUST additionally carry a suggested remedy, so the repair can
-  proceed without re-deriving the diagnosis.
+- The handover MUST also suggest a remedy so whoever makes the repair can use
+  the existing diagnosis.
 
 ## Step-by-step instructions
 
@@ -108,9 +108,9 @@ determine this yourself.
     9. Differential loop. Run one input through two versions or two configs and
        diff the outputs.
 
-    10. Human-in-the-loop bash script. Last resort, where a human must click.
-        Drive them with a structured script so the loop stays automated, and
-        feed the captured output back to yourself.
+    10. Bash script with human input. Use this only as a last resort when
+        someone must click. Guide them through the action with a structured
+        script and feed the captured output back into the automated loop.
 
     Then iterate on the loop itself. Make it fast (cache setup, skip
     unrelated init, narrow the test scope), sharp (assert on the specific

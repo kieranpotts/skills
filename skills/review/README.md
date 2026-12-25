@@ -3,10 +3,10 @@
 The **`review`** skill audits a proposed code change against the specification
 it claims to satisfy and against the project's own standards.
 
-The agent is instructed to analyze the diff statically — pinned to an explicit
-comparison base and read in commit order — covering correctness, design,
-clarity, test coverage, security, and completeness. It reports findings and
-stops there: it makes no code or configuration changes of its own.
+The agent pins the diff to an explicit comparison base and analyzes it
+statically in commit order. It checks correctness, design, clarity, test
+coverage, security, and completeness. It reports its findings and leaves the
+code and configuration unchanged.
 
 Findings are specific and actionable, each carrying a severity (blocking,
 suggestion, nit, praise) and organized along two axes:
@@ -20,11 +20,11 @@ The review closes with a single verdict: approve, request changes, or comment.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively, so it suits
-away-from-keyboard workflows such as continuous integration. The one exception
-is location: where the session context and the environment do not settle where
-the specification, the decision records, or the standards live, the agent may
-ask. It never asks about the substance of the review.
+The agent runs non-interactively, so it suits
+away-from-keyboard workflows such as continuous integration. The agent may ask
+where to find the specification, decision records, or standards only if it
+can't locate them from the session context or environment. It never asks about
+the substance of the review.
 
 ## How to invoke
 

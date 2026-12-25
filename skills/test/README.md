@@ -3,11 +3,11 @@
 The **`test`** skill checks the evolving software for both functional correctness and
 runtime qualities.
 
-The agent is instructed to recover the full set of acceptance criteria from
-wherever the project keeps its specification, run the automated suite tier by
-tier, cover the non-automatable criteria by hand with captured evidence, and
-measure every non-functional requirement against its stated threshold. It then
-probes off-script within a time-box.
+The agent retrieves all acceptance criteria from the project's specification
+and runs the automated suite tier by tier. It manually checks criteria that
+can't be automated, captures evidence, and measures every non-functional
+requirement against its stated threshold. It then runs exploratory tests within
+a set time limit.
 
 The output is a verification report mapping every acceptance criterion to a
 status — PASS, FAIL, BLOCKED, or N/A — with a pointer to evidence, a record
@@ -15,12 +15,12 @@ of the environment the checks ran in, and one explicit verdict. Failures are
 classified as implementation defects or specification defects and handed back.
 The skill fixes neither, and does not release the change.
 
-Where a report store resolves, the report is persisted there; otherwise it is
-returned to the caller and the working tree is left exactly as found.
+If the agent finds a report store, it saves the report there. Otherwise, it
+returns the report to the caller and leaves the working tree unchanged.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively, so it suits
+The agent runs non-interactively, so it suits
 away-from-keyboard workflows such as continuous integration. The one
 exception is locating artifacts: the agent may ask where the specification
 lives, or how to reach it, when the session context and the environment do not

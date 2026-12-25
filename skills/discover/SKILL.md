@@ -30,7 +30,7 @@ for the PRD in conversation, one question at a time.
   paths, URLs, or pasted text. The seed MAY be vague, incomplete, or absent.
   Where it is absent, the outcome question in step 2 opens the session.
 
-- **Product requirements store (REQUIRED)** — Where the PRD is persisted. Check
+- **Product requirements store (REQUIRED)** — Where to save the PRD. Check
   the conversation first, then the local environment (a convention file, an
   existing directory of product documentation), then ask the user. The store
   may be a file inside the current repository, or a separate local repository.
@@ -44,9 +44,9 @@ for the PRD in conversation, one question at a time.
 - A PRD MUST exist in the resolved store, covering outcome, stakeholders, scope,
   rules, examples, non-functional requirements, assumptions, and open questions.
 
-- Every rule MUST carry at least one example and one counter-example. A rule
-  without a counter-example is not ready to specify from, because its boundary
-  is undefined.
+- Every rule MUST carry at least one example and one counterexample. A
+  counterexample establishes the boundary you need to turn a rule into a
+  specification.
 
 - The out-of-scope list MUST be non-empty, since discovery that names only what
   is included leaves the exclusions to be rediscovered during build.
@@ -100,8 +100,8 @@ shape the question that follows.
     - "Why now? What's the trigger for this requirement?"
     - "What measurable change would tell the customer this worked?"
 
-    Capture as problem, goal, why now, and success measure. This layer keeps the
-    why alive for whatever consumes the PRD next.
+    Record the problem, goal, reason to act now, and success measure. This
+    helps anyone using the PRD understand why the work matters.
 
 3.  Identify the stakeholders. Ask, one at a time:
 
@@ -122,15 +122,15 @@ shape the question that follows.
 
     Capture each rule as a single declarative sentence, and number them.
 
-6.  For each rule, elicit a concrete example and a counter-example. Ask:
+6.  For each rule, elicit a concrete example and a counterexample. Ask:
 
     - "Give me a real case where this rule applies. What's the situation, and
       what happens?"
     - "Now give me a case that looks similar but where the rule does NOT apply.
       What's different?"
 
-    Examples are the lifeblood of discovery — without them, rules are abstract
-    noise, and the counter-example is what forces a sharp boundary.
+    An example shows how a rule works in practice. A counterexample clarifies
+    where it stops applying.
 
     Capture examples in plain natural language, eg. "a premium customer with
     £600 in their cart sees free delivery presented at checkout". These are not

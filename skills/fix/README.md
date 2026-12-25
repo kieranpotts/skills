@@ -1,11 +1,12 @@
 # Fix
 
-The **`fix`** skill repairs something whose cause is already known, and prove the
+The **`fix`** skill repairs a problem with a known cause and verifies that the
 repair worked.
 
 The cause may have been named by a tool — a failing build, compile, lint, or
 type-check — or by a completed investigation that reproduced a bug and handed
-over a confirmed cause. Either way, no hypothesis remains to be formed.
+over a confirmed cause. In either case, the agent already knows what caused the
+problem.
 
 The skill tells the agent to read the failing tool's output literally rather
 than guessing at it, prefer automated fixes where they exist, make the minimal
@@ -15,12 +16,11 @@ when the change is reverted. Suppressions are allowed but must name the rule
 and state why it does not apply. Refactors, renames, and feature work are kept
 out of the diff.
 
-Where the cause is still unknown, the skill stops and says so rather than
-guessing repeatedly.
+If the cause is still unknown, the agent stops and reports that.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively, so it suits
+The agent runs non-interactively, so it suits
 away-from-keyboard workflows such as CI-triggered repairs. The agent may
 prompt only to establish where an artifact lives or how to access it — never
 to settle what the task requires. If the requirements cannot be determined,

@@ -1,7 +1,7 @@
 # Proof
 
-The **`proof`** skill proofreads, then conservatively edits, prose for spelling,
-grammar, and consistency.
+The **`proof`** skill checks prose for spelling, grammar, and consistency and
+makes conservative edits.
 
 The agent is instructed to make the edits a careful human editor would make on
 a final pass, and nothing more, across Markdown, AsciiDoc, reStructuredText,
@@ -10,19 +10,19 @@ genuinely awkward phrasing where the meaning is preserved; and makes
 terminology and capitalization consistent, editing in place one file at
 a time.
 
-The agent is instructed to leave code, markup syntax, links, identifiers,
-version numbers, and technical facts untouched. Anything that would amount to
-a rewrite — restructuring, deleting chatbot residue, unpicking a semicolon —
+The agent leaves code, markup syntax, links, identifiers, version numbers, and
+technical facts untouched. Anything that would amount to a rewrite —
+restructuring, deleting chatbot residue, unpicking a semicolon —
 is reported for the author rather than done.
 
 The agent stops at the edits. It does not stage or commit anything.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively. It never blocks for
-user input, so it suits away-from-keyboard workflows such as a pre-release
-pass or a CI job. Where it cannot work out what to proofread — no files named
-and a clean working tree — it stops with an error rather than asking.
+The agent runs non-interactively. It never blocks for user input, so it suits
+away-from-keyboard workflows such as a pre-release pass or a CI job. Where it
+cannot work out what to proofread — no files named and a clean working tree — it
+stops with an error rather than asking.
 
 ## How to invoke
 

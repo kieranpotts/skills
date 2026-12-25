@@ -61,8 +61,8 @@ determine this yourself.
   standard by file and rule.
 
 - Every finding MUST carry one of the severity labels Blocking, Suggestion, Nit,
-  or Praise. An unlabelled comment leaves the author guessing whether it gates
-  the merge.
+  or Praise. Without a label, the author has to guess whether the comment
+  blocks the merge.
 
 - The review MUST account for all six categories — correctness, design, clarity,
   test coverage, security, completeness — recording an explicit "no findings"
@@ -76,7 +76,7 @@ determine this yourself.
 
 ## Step-by-step instructions
 
-1.  Establish what the change is and why, before reading any code.
+1.  Before reading the code, establish what the change does and why.
 
     Read the PR description, linked issue, or commit body. Identify the
     acceptance criteria the change claims to satisfy and any documented design
@@ -171,7 +171,7 @@ determine this yourself.
     - Whether the change widens the attack surface with a new endpoint, file
       write, shell call, or dependency, and whether that was intentional.
 
-8.  Check completeness — whether the change carries everything it needs to ship.
+8.  Check that the change includes everything it needs to ship.
 
     Look for documentation updates, new configuration and environment variables
     documented, reversible migrations, feature-flag wiring with a cleanup issue
@@ -219,7 +219,7 @@ determine this yourself.
   Perfection blocks delivery. Where a comment is genuinely optional, label it
   Suggestion or Nit and approve anyway.
 
-- You SHOULD spend attention where machines cannot help.
+- You SHOULD focus on issues that automated checks cannot catch.
 
   Formatting, lint, and style belong to automated tooling. The highest-leverage
   finding is "you added behavior with no test for it"; naming nits SHOULD NOT

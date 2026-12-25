@@ -3,8 +3,8 @@
 Use the **`create-skill`** skill to turn a repeatable task into an agent skill,
 or to improve a skill you already use.
 
-Describe when the agent should use the skill, what output it should product,
-and under which conditions it should stop or prompt the user.
+Describe when the agent should use the skill, what it should produce, and when
+it should stop or prompt the user.
 
 ## Interactivity
 
@@ -30,9 +30,9 @@ The agent creates or updates a skill directory with `README.md` and `SKILL.md`
 files, plus any scripts, references, or assets a future agent may need to follow
 the skill.
 
-The agent checks the new or updated with the built-in validator. In addition, if
-the `skills-ref` program is installed locally, it will be run to validate the
-skill against the canonical Agent Skills checks.
+The agent runs the built-in validator on the new or updated skill. If
+`skills-ref` is installed locally, the validator also runs the canonical Agent
+Skills checks.
 
 > [!TIP]
 > Run `pipx install skills-ref` to install the validator, then run
@@ -42,7 +42,7 @@ skill against the canonical Agent Skills checks.
 
 A mid-tier model can adapt a well-defined checklist to a new skill, or make
 mechanical changes to an existing skill. Choose a stronger reasoning model when
-the agent needs to infer the workflow from examples, or reconcile competing
+the agent needs to infer the workflow from examples or reconcile competing
 requirements.
 
 ## Related skills

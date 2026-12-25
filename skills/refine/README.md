@@ -1,18 +1,17 @@
 # Refine
 
 The **`refine`** skill revises a requirements specification in response to
-acceptance testing feedback, or to real-world use of the working software.
+feedback from acceptance tests or real-world use of the software.
 
-The agent is instructed to edit the _specification_, never the code. It names
+The agent edits only the _specification_ and leaves the code unchanged. It names
 the trigger and the evidence behind it, resolves where the requirements actually
 live, classifies the change (correction, addition, removal, reclassification,
 threshold adjustment), drafts the edit in the store's own conventions as a
 before-and-after, files the rationale, and traces the downstream impact on
 design, plans, code, and tests.
 
-The boundary is sharp. If the specification was right and the code was wrong,
-that is a defect fix, not a refinement. And a net-new capability is a new
-specification, not a refinement of an old one.
+If the code fails to meet a correct specification, the task calls for a defect
+fix. A new capability needs its own specification.
 
 ## Interactivity
 

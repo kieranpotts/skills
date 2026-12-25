@@ -1,7 +1,7 @@
 ---
 name: decide
 description: >-
-  Frame a technical decision, weigh-up its alternatives, and write it up as an
+  Frame a technical decision, weigh the alternatives, and write it up as an
   RFC or ADR that invites informed disagreement before the decision is
   settled. Use this skill when a decision about architecture, process,
   technology, or tooling needs stakeholder review, or when the user says
@@ -62,8 +62,8 @@ Ask the user if a required input is missing or ambiguous.
   with their costs and risks stated — including the costs and risks of the
   recommended option.
 
-- Every load-bearing claim MUST be marked verified or assumed, and each
-  unverified one MUST also appear in the open questions.
+- Every claim the decision depends on MUST be marked verified or assumed. Each
+  unverified claim MUST also appear in the open questions.
 
 - The record MUST fill every section the store's template defines, leaving no
   boilerplate behind. Where the store publishes no template, the minimum section
@@ -85,8 +85,8 @@ Ask the user if a required input is missing or ambiguous.
     decision is expensive to reverse, crosses team or service boundaries, or
     sets a precedent others will follow.
 
-    Where it is cheap to reverse and touches one module, say so and stop,
-    rather than generating ceremony.
+    If the decision is easy to reverse and affects only one module, explain
+    this and stop.
 
     Where the decision is already settled and only needs recording, still write
     it here — same store, same shape, entered at the store's state for a
@@ -210,9 +210,9 @@ Ask the user if a required input is missing or ambiguous.
 
 - You SHOULD keep the record as short as the decision allows.
 
-  Reviewers ration attention. Length that does not carry argument spends that
-  ration without buying scrutiny. Push supporting detail — benchmark runs, raw
-  data, long diagrams — into linked artifacts alongside the record.
+  Reviewers have limited time. Cut details that don't support the argument.
+  Push supporting detail — benchmark runs, raw data, long diagrams — into linked
+  artifacts alongside the record.
 
 - You SHOULD name the stakeholders explicitly.
 

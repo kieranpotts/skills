@@ -3,12 +3,12 @@
 The **`research`** skill gathers external sources on a topic and produces a cited
 research report.
 
-The agent is instructed to frame the topic as specific, answerable questions,
-check the project's own documentation and memory before reaching outward, then
-search and retrieve authoritative external sources on whatever gap remains. It
-writes up a report that leads with a direct answer, cites and dates every claim
-the decision rests on, keeps sourced fact visibly separate from its own
-inference, and lists what it could not settle.
+The agent frames the topic as specific, answerable questions. It checks the
+project's documentation and memory first, then finds and retrieves
+authoritative external sources to fill any gaps. It writes a report that opens
+with a direct answer, cites and dates every claim the decision rests on, keeps
+sourced fact visibly separate from its own inference, and lists what it could
+not settle.
 
 Use this skill when a decision is blocked on missing knowledge — how a library
 behaves, what a protocol mandates, what a regulation requires, whether an
@@ -21,10 +21,10 @@ names where they should go and leaves that step to the caller.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively: it works from its
-inputs and the workspace alone, and stops with an error rather than asking
-the user to clarify the research question. It is therefore suitable for
-away-from-keyboard and continuous integration workflows.
+The agent runs non-interactively, using only its inputs and the workspace to
+identify the research question. If the question is unclear, it stops with an
+error. This makes the skill suitable for unattended workflows, including
+continuous integration.
 
 The one exception is locating artifacts. The agent may ask where the report
 should be written, or how to reach a knowledge source, when the session

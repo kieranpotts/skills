@@ -38,8 +38,8 @@ determine them, stop and report what's missing.
 ## Success criteria
 
 - `git log -1` MUST show exactly one new commit on the checked-out branch, with
-  at most one parent, and a message in the format the rules below define that
-  the project's commit-message hook, if any, accepted.
+  at most one parent, and a message that follows the format below and passes
+  the project's commit-message hook, if present.
 
 - The commit type MUST fit the semantics of the changeset. A `behavior` commit,
   for example, MUST change something observable from outside the system.
@@ -74,8 +74,8 @@ determine them, stop and report what's missing.
     EOF
     ```
 
-    If the commit-message hook rejects the message, fix it and retry, once
-    only. If any other hook rejects the commit, stop and report its output,
+    If the commit-message hook rejects the message, correct it and retry only
+    once. If any other hook rejects the commit, stop and report its output,
     leaving the changeset staged.
 
 5.  Run `git log -1 --stat`, and report.
@@ -86,7 +86,8 @@ determine them, stop and report what's missing.
   describe only what the changeset contains.
 
 - You MUST make exactly one commit, even where the changeset spans several
-  concerns. Only the user decides how to split a changeset, by staging.
+  concerns. Only the user decides how to split a changeset by choosing what to
+  stage.
 
 - You MUST NOT commit on a branch named `test`, `ready`, or `release`, with or
   without a pipeline prefix such as `latest/`. Those trunks only ever move by

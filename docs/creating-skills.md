@@ -1,6 +1,6 @@
 # Creating skills
 
-To author a new skill, or improve an existing one, use the
+To create a skill or improve an existing one, use the
 [**`create-skill`**](../skills/create-skill/SKILL.md) skill.
 
 ## References

@@ -14,7 +14,8 @@
 
 ## Summary
 
-A short, single-paragraph verdict on the security and privacy posture of the scoped system, and the headline risks this session surfaced. What is the shape of the exposure?
+In one short paragraph, assess the security and privacy of the system in scope.
+Describe the main risks the session uncovered and the extent of the exposure.
 
 ## Business context
 
@@ -24,7 +25,8 @@ What is the business impact of a security or privacy failure – financial, repu
 
 ## Technical scope
 
-What is being threat modeled? Define the system boundaries and in-scope components. What is expressly out-of-scope?
+Which system are you assessing? Define its boundaries and list the components
+in scope. What have you explicitly excluded?
 
 What is the technology stack? What are the deployment environments and the integration points with other (out-of-scope) systems?
 
@@ -61,7 +63,7 @@ How does the system work? Include or link to architecture diagrams, data-flow di
 
 ### Entry points
 
-The external interfaces, APIs, and user interfaces to the system.
+List the system's external interfaces, APIs, and user interfaces.
 
 ### Trust boundaries
 
@@ -81,7 +83,8 @@ Assess each component, data flow, and asset against the chosen framework(s). Rat
 
 ### Risks raised
 
-Which of the threats above are worth tracking over time, and were therefore promoted into the risk register. List their register references here. The register tracks their ongoing status.
+Which threats did you add to the risk register for ongoing tracking? List their
+register references here. The register tracks their status.
 
 - `TA1`: Forged payment-confirmation webhook.
 - `TA3`: Card number (PAN) leaked to application logs.
@@ -96,5 +99,5 @@ For each risk raised, capture the agreed mitigation strategy, or the reason for 
 ## Follow-ups
 
 - [ ] Create tickets for mitigation work in the relevant code repositories.
-- [ ] Add / update the corresponding rows in the risk register.
+- [ ] Add or update the corresponding rows in the risk register.
 - [ ] Schedule the next threat modeling session.

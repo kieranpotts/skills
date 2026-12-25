@@ -42,8 +42,8 @@ This guide covers a subset of the rules in
   blank lines between short items.
 
 - Number short, stable ordered lists sequentially (`1.`, `2.`, `3.`, etc.).
-  Lists should be readable as plain text without relying on the renderer
-  to supply the numbers.
+  Readers should be able to follow the sequence in plain text without relying
+  on the renderer to supply numbers.
 
 ## Code
 
@@ -70,8 +70,8 @@ This guide covers a subset of the rules in
 
 - Enclose placeholders in angle brackets in code and square brackets in prose.
 
-- Use a hard line break only when the line break affects meaning, as in an
-  address. End the line with a backslash. Avoid two trailing spaces because
+- Use a hard line break only when it affects meaning, as in an address. End the
+  line with a backslash. Avoid two trailing spaces because
   formatters can strip them.
 
 - Follow the collection's line wrapping conventions. If none are specified,

@@ -46,14 +46,14 @@ determine them, stop and report an error explaining what's missing.
 
 ## Success criteria
 
-- Every test that passed before MUST pass after, run with the project's own test
-  command.
+- Every test that passed before the refactor MUST still pass when run with the
+  project's own test command.
 
 - The test files MUST be absent from the diff. Editing the safety net to
   accommodate the change destroys the only evidence that behavior held.
 
-- Each commit MUST hold exactly one move, small enough to review in minutes and
-  to revert on its own.
+- Each commit MUST contain exactly one change that a reviewer can check in
+  minutes and revert independently.
 
 - The tests MUST have been green at every commit, not only at the end, so that
   any commit is a safe point to stop or roll back to.
@@ -101,7 +101,7 @@ determine them, stop and report an error explaining what's missing.
     If the tests go red and the test itself was correct, revert to the last
     green state rather than adjusting the test.
 
-5.  Watch for the refactor turning into a behavior change.
+5.  Watch for changes in behavior as you refactor.
 
     The signals are: a previously passing test now fails, or you feel the urge
     to fix a bug or add a small feature while you are in here. In every case,

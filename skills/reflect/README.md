@@ -1,14 +1,13 @@
 # Reflect
 
-The **`reflect`** skill distills durable lessons from an agent session and
-persists them, so that the next session starts better-informed than this one
-did.
+The **`reflect`** skill identifies lasting lessons from an agent session and
+saves them for future sessions.
 
 The agent scans the conversation for four signals — corrections, quietly
 accepted non-obvious choices, revealed preferences, and project decisions that
-are not in version control. It filters ruthlessly: anything derivable from
-the code, any standard best practice, and any one-off detail is dropped. Each
-surviving candidate is classified by type, which decides where it goes —
+are not in version control. It discards anything evident from the code,
+standard best practices, and one-off details. Each surviving candidate is
+classified by type, which decides where it goes —
 agent-private memory for working-style and project context, the project's
 committed convention file for codebase rules other contributors need to see.
 Nothing is written until the user approves it.
@@ -20,7 +19,7 @@ this user on this project. It does not record where a task got to.
 
 This skill is interactive. The agent proposes each candidate lesson individually
 — a summary, the proposed type and destination, and a draft of the entry — and
-blocks on the user's answer before persisting it. It may also prompt to
+waits for your approval before saving it. It may also prompt to
 establish where memory and the project's convention file live. It is therefore
 not suitable for unattended or CI use.
 

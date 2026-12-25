@@ -72,8 +72,8 @@ Wait for each answer before asking the next question.
   break it into implementation steps without re-asking the questions this
   session resolved.
 
-- Every open decision the draft carried MUST have been resolved, or deferred
-  with a stated reason and a named point at which it will be taken.
+- Every open decision in the draft MUST be resolved or explicitly deferred. For
+  each deferral, state why and when the decision will be made.
 
 - Every term resolved during the session MUST appear in the glossary with the
   agreed definition, written there as it was settled rather than at the end.
@@ -101,7 +101,7 @@ Wait for each answer before asking the next question.
     are loose, which assumptions have alternatives. This list is your scratchpad
     for walking the tree top-down.
 
-3.  Ask one question. Wait. Then the next.
+3.  Ask one question and wait for the answer before asking the next.
 
     For each open node, state the question precisely, offer your recommended
     answer with one-line reasoning, and wait. A good question is specific,
@@ -127,7 +127,7 @@ Wait for each answer before asking the next question.
     implemented behavior is the most valuable thing this skill finds, and it
     only stays valuable while it is still cheap to act on.
 
-7.  Capture each resolution the moment it lands.
+7.  Record each decision as soon as it's settled.
 
     Write resolved terms into the glossary and settled points back into the
     draft as you go. Write a decision record only where the three-criteria
@@ -160,8 +160,8 @@ Wait for each answer before asking the next question.
 
 - You MUST walk the tree parents-first.
 
-  Resolving a child decision before its parent often forces a re-decision, so
-  identify dependencies and ask in dependency order.
+  Identify dependencies and ask about parent decisions first. Otherwise, you
+  may have to revisit decisions that depend on them.
 
 - You MUST capture resolutions inline rather than at the end of the session.
 

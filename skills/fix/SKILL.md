@@ -53,15 +53,15 @@ determine this yourself.
 
 ## Success criteria
 
-- Re-running the exact command that originally failed MUST now exit zero, with
-  no remaining violations.
+- The exact command that originally failed MUST now exit with status zero and
+  report no violations.
 
 - The project's other checks MUST also pass after the change, since narrowing a
   type or moving a dependency can surface failures elsewhere.
 
 - Where a failing regression test was handed over, it MUST pass with the change
-  applied and fail again with it reverted. Where none was, the handed-over repro
-  MUST no longer reproduce.
+  applied and fail again with it reverted. If no test was supplied, the
+  original reproduction steps MUST no longer trigger the failure.
 
 - Every suppression directive introduced by the change MUST carry an inline
   justification: grep the diff for suppression directives and check each one.
@@ -76,7 +76,7 @@ determine this yourself.
 
 ## Step-by-step instructions
 
-1.  Establish which kind of repair this is.
+1.  Identify the type of repair needed.
 
     If a completed diagnosis confirmed the cause, go to step 5. If a tool
     identified the cause, follow steps 2–4.
@@ -146,7 +146,7 @@ determine this yourself.
     change and watch it go red again before restoring it. A test that passes
     either way proves nothing about the fix.
 
-9.  Record the change following whatever convention this project uses.
+9.  Record the change using the project's conventions.
 
     Discover the commit-message convention from the repository — its own
     convention files, or recent history — rather than assuming one. Where the

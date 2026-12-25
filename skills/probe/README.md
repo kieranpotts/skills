@@ -3,13 +3,12 @@
 The **`probe`** skill runs an interactive threat modeling workshop and records
 the security and privacy risks it surfaces.
 
-The agent is instructed to facilitate a workshop in which the target system is
-decomposed into its components, data flows, trust boundaries, and assets, and
-each part is then assessed against one or more threat modeling frameworks such
-as STRIDE, LINDDUN, or the OWASP Top 10. Every identified threat is rated for
-likelihood and impact, which combine into a severity by which threats are
-ranked. Threats carrying residual exposure worth watching are promoted into
-the project's living risk register; the rest stay in the session report.
+The agent guides participants through the system's components, data flows,
+trust boundaries, and assets. They assess each part against one or more threat
+modeling frameworks such as STRIDE, LINDDUN, or the OWASP Top 10. The agent
+rates each threat by likelihood and impact, then combines the ratings to rank
+threats by severity. The agent adds threats with residual exposure worth
+tracking to the project's risk register. The rest stay in the session report.
 
 The skill is discovery and record-keeping only. The agent is explicitly
 instructed not to change the assessed system, and threat identification never
@@ -18,9 +17,10 @@ register entries are written — it does not commit, branch, or file issues.
 
 ## Interactivity
 
-This skill is interactive, and cannot be run away from the keyboard. The agent
-acts as the security analyst facilitating the session, asking one question at
-a time. The user answers as the business, technical, and security stakeholders.
+This interactive skill requires your participation throughout the session. The
+agent acts as the security analyst facilitating the session, asking one question
+at a time. The user answers as the business, technical, and security
+stakeholders.
 
 ## How to invoke
 

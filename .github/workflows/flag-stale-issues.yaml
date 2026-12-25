@@ -1,5 +1,5 @@
 #
-# Flag old issues. Runs on a schedule overnight.
+# Flag stale issues during the scheduled overnight run.
 #
 
 name: Flag Stale Issues

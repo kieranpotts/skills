@@ -3,26 +3,26 @@
 The **`spike`** skill writes throwaway code to answer one falsifiable design
 question, records the answer, and disposes of the code.
 
-The agent is instructed to frame a single question — feasibility, performance,
-API ergonomics, or integration risk — to define up front the evidence that would
-close it, and to set a time-box before writing anything. It then takes the
+Before writing any code, the agent frames one question about feasibility,
+performance, API ergonomics, or integration risk. It defines the evidence
+needed to answer the question and sets a time limit. It then takes the
 shortest path to that evidence, skipping the tests, error handling, auth,
 configuration, and abstraction that production code carries, and keeps the
-experiment isolated from the production paths. The findings are filed in
-whichever of the project's own stores owns that class of question, and the
-spike code is then deleted or quarantined.
+experiment isolated from the production paths. The agent files the findings in
+the project store for that type of question, then deletes or quarantines the
+spike code.
 
 The agent stops at the answer. Resuming the design, revising the specification,
 and re-implementing anything for production are left to the caller.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively, so it suits
+The agent runs non-interactively, so it suits
 away-from-keyboard workflows. It does not prompt for answers about the
 question or the experiment; where the question is not falsifiable, or the
-budget is unbounded, it stops and says so rather than guessing. It will
-pause only to have a human name the store where the answer should be filed,
-when context and environment do not settle that.
+budget is unbounded, it stops and says so rather than guessing. It pauses only
+to ask where to file the answer if it can't determine that from the context or
+environment.
 
 ## How to invoke
 

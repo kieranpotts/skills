@@ -1,6 +1,6 @@
 # Commit
 
-The **`commit`** skill commits pending changes to Git as a single commit,
+The **`commit`** skill records pending changes in a single Git commit,
 following the conventions defined in [TS-9: Version Control][TS-9].
 
 The agent commits the staged changes, or everything (including untracked files)
@@ -9,7 +9,7 @@ the changeset, read alongside the session's conversation and the repository's
 recent history, in the format `<type>: <description>[ - <flag>]`. The message
 describes only what the commit contains.
 
-The skill works in any Git repository. The agent stops, rather than commit, if
+The skill works in any Git repository. The agent stops before committing if
 `HEAD` is detached, if a merge, rebase, cherry-pick, or revert is in progress,
 or if the checked-out branch is a `test`, `ready`, or `release` trunk. Where
 the project installs the [`validate-commit-message`][hooks] hook, the hook
@@ -17,11 +17,10 @@ enforces the message format.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively. The agent is told not
-to prompt the user for answers to anything it is not sure about. Instead, if
-the agent cannot complete its task from the initial single-shot prompt, it is
-instructed to stop and report. This makes the skill useful in away-from-keyboard
-workflows and automated delivery pipelines.
+The agent runs non-interactively. If it can't complete the task from the
+initial prompt, it stops and reports what's missing without asking questions.
+This makes the skill suitable for unattended workflows and automated delivery
+pipelines.
 
 Invoking the skill counts as permission to commit. The commit stays local
 until you push it, so you can still review it with `git show` and undo it with
@@ -40,9 +39,8 @@ until you push it, so you can still review it with `git show` and undo it with
 The target repository has one new commit on the checked-out branch. Nothing is
 pushed.
 
-The agent's report opens with the new commit's short hash on the first line, so
-an orchestrator can read it. This is followed by the commit's subject and the
-files it touched.
+The first line of the report gives the new commit's short hash so an
+orchestrator can read it. The commit subject and list of changed files follow.
 
 ## Recommended models
 

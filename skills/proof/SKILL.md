@@ -1,7 +1,7 @@
 ---
 name: proof
 description: >-
-  Proofread, then conservatively edit, prose for spelling, grammar, and
+  Proofread prose and make conservative edits for spelling, grammar, and
   consistency. Use this skill when polishing documentation, a readme, release
   notes, or any written content before it ships, or when the user says something
   like "proofread this document" or "check this for spelling and grammar". Do
@@ -43,8 +43,8 @@ determine them, stop and report an error explaining what's missing.
   target MUST already exist locally. Do not clone it.
 
 - **A set of prose files (REQUIRED)** — Markdown, AsciiDoc, reStructuredText, or
-  plain text, given as a file, a glob, or a directory to recurse. When the
-  request names no set, default to the prose files changed in the target
+  plain text. Accept a file, a glob, or a directory to search recursively. If
+  the request names no files, default to the prose files changed in the target
   codebase's working tree.
 
 ## Success criteria
@@ -66,7 +66,7 @@ determine them, stop and report an error explaining what's missing.
   were reviewed but left unchanged, which were skipped as generated or vendored,
   and every item flagged for the author to resolve.
 
-- The edits MUST have been left unstaged, uncommitted, and unpushed.
+- You MUST leave the edits unstaged, uncommitted, and unpushed.
   Proofreading ends at the edit. Filing the change belongs to the caller.
 
 ## Step-by-step instructions
@@ -100,7 +100,7 @@ determine them, stop and report an error explaining what's missing.
 4.  Report a summary and stop.
 
     Print a concise summary grouped by file. For each file that changed, give a
-    short bullet list of the kinds of edit made, eg. "3 typos, 1 subject-verb
+    short bulleted list of the types of edits, eg. "3 typos, 1 subject-verb
     agreement, standardized 'web-site' to 'website'". Name any file reviewed but
     left unchanged, and any file skipped as generated or vendored. List every
     item flagged for the author. Then stop.

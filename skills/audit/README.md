@@ -4,26 +4,23 @@ The **`audit`** skill evaluates the as-built architecture of a codebase for
 modularity, consistency, coupling, and the placement of its structural
 boundaries.
 
-The agent is instructed to conduct the evaluation on its own terms, with no
-reference to the documented architecture, and no knowledge of trade-offs
-already considered. That deliberate blindness is the point. It keeps the review
-unbiased, so the agent is more likely to surface genuinely useful suggestions
-about how the architecture could be improved.
+The agent evaluates the code without consulting the documented architecture or
+previous design trade-offs. This helps it assess the architecture independently
+and suggest useful improvements.
 
-The trade-off is a bit more noise in the output. The agent may retread design
-trade-offs that have long been settled.
+The report may include some noise because the agent can revisit design
+trade-offs you've already settled.
 
-This is an evaluation skill. It changes no code. The output is a single
-architectural audit report, written to a store the agent resolves from the
-context its given, else from the local environment.
+The agent leaves the code unchanged. It writes one architectural audit report
+to a store it locates using the supplied context or, failing that, the local
+environment.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively. The agent is told not
-to prompt the user for answers to anything it is not sure about. Instead, if
-the agent cannot complete its task from the initial single-shot prompt, it is
-instructed to stop and return an error message. This makes the skill useful in
-away-from-keyboard workflows and automated delivery pipelines.
+The agent runs non-interactively. If it can't complete the task from the
+initial prompt, it stops and returns an error message without asking questions.
+This makes the skill suitable for unattended workflows and automated delivery
+pipelines.
 
 ## How to invoke
 
@@ -49,9 +46,8 @@ requests.
 
 ## Recommended models
 
-A premium frontier reasoning model, with "thinking" dialled up, will be best
-suited to this task. This is open-ended analysis rather than mechanical
-transformation.
+A premium frontier reasoning model with a high reasoning setting is best suited
+to this open-ended analysis.
 
 ## Suggested workflows
 

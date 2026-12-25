@@ -3,25 +3,23 @@
 The **`discover`** skill runs a discovery workshop with the customer to elicit
 product requirements.
 
-The agent is instructed to run an interview that turns a vague business need
+The agent runs an interview that turns a vague business need
 into a clear product requirements document (PRD) covering the outcome,
-stakeholders, scope, business rules with examples and counter-examples,
+stakeholders, scope, business rules with examples and counterexamples,
 non-functional requirements, assumptions, and open questions. It acts as a
 business analyst, and the user answers as the customer — either directly, or
 by relaying what real customers have said.
 
-The agent is told to hold the line on two things in particular: everything
-stays in business language, and the session stops at the PRD. It does not
+The agent uses business language throughout and stops at the PRD. It does not
 write acceptance criteria, propose a design, or touch code.
 
-Use this skill when the product requirements are vague, ambiguous, or unclear
-in any way, or when you simply need help writing the PRD.
+Use this skill when the product requirements are unclear or you need help
+writing the PRD.
 
 ## Interactivity
 
-This skill is interactive. The agent runs a back-and-forth interview with the
-user, asking one question at a time and waiting for each answer, so it is not
-suited to unattended or CI use.
+This skill is interactive. The agent interviews you, asking one question at a
+time and waiting for each answer, so it is not suited to unattended or CI use.
 
 ## How to invoke
 
@@ -46,7 +44,7 @@ store. Code, configuration, and tests are unchanged.
 
 A frontier model with strong conversational reasoning. The value here is in the
 follow-up questions: noticing a vague answer, spotting a contradiction between
-two rules, and pushing for the counter-example that pins a boundary down.
+two rules, and pushing for the counterexample that pins a boundary down.
 Smaller models tend to accept the first answer and move on.
 
 ## Suggested workflows

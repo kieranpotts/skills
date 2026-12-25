@@ -6,10 +6,10 @@
 # Install the framework:
 #   pipx install pre-commit
 #
-# Install the git hook scripts:
+# Install the Git hook scripts.
 #   pre-commit install
 #
-# Run against all files (useful after adding new hooks):
+# Check all files after adding new hooks.
 #   pre-commit run --all-files
 #
 

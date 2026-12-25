@@ -9,8 +9,8 @@ license: CC0-1.0
 
 # Skill name
 
-Check the requested Markdown files and report any violations. Leave edits
-to the author.
+Check the requested Markdown files for violations of project conventions.
+Report any violations and leave edits to the author.
 
 <!-- Replace sample content and tools. Remove author notes. -->
 
@@ -39,8 +39,8 @@ report what you need.
   or the project's existing reports directory. For a separate repository,
   use the specified worktree or its `default` worktree, or the current
   checkout of a plain repository. If the repository is missing, stop and
-  report it. If no store is specified or discoverable, return the report
-  in the conversation.
+  report it. If the user specifies no store and you can't find one, return the
+  report in the conversation.
 
 ## Success criteria
 

@@ -39,11 +39,11 @@ determine them, stop and report an error explaining what's missing.
 
 ## Success criteria
 
-- One handoff document MUST exist at a path outside the project tree, and its
-  absolute path MUST have been reported to the user.
+- One handoff document MUST exist outside the project tree. You MUST report its
+  absolute path to the user.
 
-- The document MUST carry the sections shown under Examples, omitting any
-  section with nothing to report.
+- The document MUST include the sections shown under Examples. Omit any section
+  with nothing to report.
 
 - Every durable artifact the work produced — specifications, designs, plans,
   decision records, issues, branches, pull requests, commits — MUST be
@@ -55,8 +55,8 @@ determine them, stop and report an error explaining what's missing.
 - A reader with no access to this session MUST be able to act on the document
   alone.
 
-- No file in the project MUST have changed. Writing a handoff is a reporting
-  task, and MUST NOT touch code, configuration, or documentation.
+- All project files MUST remain unchanged. Writing a handoff MUST NOT affect
+  code, configuration, or documentation.
 
 ## Step-by-step instructions
 

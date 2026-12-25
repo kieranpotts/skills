@@ -1,8 +1,8 @@
 # Triage
 
-The **`triage`** skills verified that a reported bug or enhancement request is
-real, reproducible, and well specified, then recommends how it should be
-classified and progressed.
+The **`triage`** skill checks whether a reported bug or enhancement request is
+genuine, reproducible, and well specified. It then recommends how to classify
+the issue and what to do next.
 
 The agent takes a single issue from the project's tracker, reads the whole
 thread, explores the code it touches, and tries to reproduce any reported bug.
@@ -10,14 +10,14 @@ It then proposes a category label and a state label, drawn from the vocabulary
 the project actually uses, and — once the maintainer agrees — posts the
 accompanying comment and applies the labels.
 
-The agent is instructed to _recommend_ rather than _decide_. A human makes the
-final call before an issue is handed to a person or an agent to work on. The
-agent is also instructed to stop at classification: it does not write the fix,
-nor the specification the fix works from.
+The agent's role is to _recommend_ a classification. The maintainer must
+_decide_ before anyone assigns the issue to a person or an agent. The
+agent stops at classification. It writes neither the fix nor the specification
+for it.
 
 ## Interactivity
 
-This skill is interactive, and cannot be run away from the keyboard.
+This interactive skill requires a maintainer's participation.
 
 The agent pauses for a human decision at the point of classification, and
 prompts for anything it cannot discover on its own: which issue to work on,

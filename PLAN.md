@@ -1,7 +1,7 @@
 # Plan: move procedural work out of skills
 
-An analysis of all 27 skills in this collection, asking which of them, or which
-parts of them, would be better as procedural scripts. It continues the work of
+This plan examines which of the 27 skills, or parts of them, would work better
+as scripts. It builds on
 `cc033e2`, which moved `branch`, `merge`, `release`, and `version` to gitex and
 added the principle to the readme: skills automate judgment, scripts automate
 fixed procedures.
@@ -9,7 +9,7 @@ fixed procedures.
 This file records only the work that remains. The rest has been done in this
 repository: `style` retired, `chronicle` and `resolve` given bundled scripts,
 the skill-or-script gate added to `create-skill`, `run/check` added, and the
-cheap defects fixed.
+minor defects fixed.
 
 ## Summary
 
@@ -91,10 +91,10 @@ A task belongs in a script when all three of these hold.
 1.  Its inputs are machine-readable: refs, files, config, API responses. They
     are not prose intent, conversation, or what some code means.
 
-2.  For given inputs there is one correct output, and a machine can check it.
+2.  Each set of inputs has one correct output that a machine can verify.
 
-3.  Every failure can be handled by refusing (exit non-zero, print why), not
-    by reasoning about what to do instead.
+3.  The script can handle every failure by explaining why it stopped and
+    exiting with a nonzero status. No judgment is needed to choose a response.
 
 A task belongs in a skill when any step needs interpretation. That means
 reading intent from prose or conversation, choosing among valid options,
@@ -124,8 +124,8 @@ be a script:
 
 ## Findings by skill
 
-Only the skills with outstanding work are listed. The other skills are all
-judgment work, and need no change.
+Only skills with outstanding work appear here. The others require judgment
+throughout and need no changes.
 
 | Skill     | Verdict                          | Reason                                                                                                       |
 | --------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -171,7 +171,7 @@ guarantee today.
   branch names.
 
 - Keep the rules in the skill: the agent needs the format to write a message.
-  The hook makes them verified rather than merely stated.
+  The hook verifies that the message follows those rules.
 
 Watch for this interaction: Claude Code adds a `Co-Authored-By` trailer by
 default. A hook that rejects trailers will reject those commits unless
@@ -189,7 +189,7 @@ repository, but each skill could hand its procedural fragment to tooling.
   judgment.
 
 - `triage`: the step-2 queue query, especially "awaiting information, with new
-  reporter activity since the last triage note", is a fiddly but deterministic
+  reporter activity since the last triage note", is a complex but deterministic
   tracker query. A bundled helper would help only if triage runs often enough
   to justify it.
 

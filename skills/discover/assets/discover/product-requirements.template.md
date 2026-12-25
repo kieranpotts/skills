@@ -6,8 +6,7 @@
 
 **Problem:**
 
-<The problem being solved — what is wrong or missing today, from the customer's
-point of view.>
+<What is wrong or missing today from the customer's point of view?>
 
 **Goal:**
 
@@ -15,11 +14,11 @@ point of view.>
 
 **Why now:**
 
-<The trigger — why this matters at this moment.>
+<What triggered the need to act now?>
 
 **Success measure:**
 
-<How we'll know it worked.>
+<How will we know we succeeded?>
 
 ## Stakeholders
 
@@ -44,7 +43,7 @@ point of view.>
 
 - **Rule 1, applies:** <Concrete case in natural language.>
 
-- **Rule 1, doesn't apply:** <Counter-example showing the boundary.>
+- **Rule 1, doesn't apply:** <Counterexample showing the boundary.>
 
 - **Rule 2, applies:** ...
 

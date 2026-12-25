@@ -1,17 +1,17 @@
 # Validate
 
-The **`validate`** skill is all about asking, "did we build the right thing?"
+The **`validate`** skill asks, "Did we build the right thing?"
 
-The agent is instructed to recover the originating statement of need, walk
-through the working software as the user pursuing their goal, and surface the
-gaps where what was _specified_ has diverged from what the user actually wanted.
-Each gap is classified, evidenced, and priced, and the whole set is bounded to
-the five to ten findings that matter most.
+The agent finds the original statement of need and walks through the software
+as a user pursuing that goal. It identifies gaps between what was _specified_
+and what the user actually wanted. The agent classifies each gap, cites
+evidence, and estimates the cost of addressing it. It reports the five to ten
+findings that matter most.
 
 This is evaluation only. The agent produces a prioritized report and an
 explicit verdict — MEETS THE NEED or GAPS FOUND — but changes no specification
-and no code. Where a report store resolves, the report is persisted there;
-otherwise it is returned to the caller.
+and no code. If the agent finds a report store, it saves the report there.
+Otherwise, it returns the report to the caller.
 
 Note the distinction from verification: checking the code against its acceptance
 criteria is a different job. Validation questions the acceptance criteria
@@ -19,9 +19,9 @@ themselves.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively. It resolves the
-specification, the statement of need, and the running software from context
-and the environment, and stops with an error rather than prompting the user.
+The agent runs non-interactively. It uses the context and environment to find
+the specification, the statement of need, and the running software. If any are
+missing, it stops with an error without prompting the user.
 It is therefore safe in away-from-keyboard and continuous integration workflows.
 
 ## How to invoke

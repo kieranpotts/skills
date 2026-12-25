@@ -1,8 +1,7 @@
 #
-# This file helps to enforce a consistent coding style across different editors.
+# Keep coding style consistent across editors.
 #
-# Single-line comments, rather than end-of-line comments, are used for
-# compatibility with Neovim!
+# Put comments on their own lines for compatibility with Neovim.
 #
 # https://editorconfig.org/
 # https://github.com/editorconfig/editorconfig/wiki/editorconfig-properties
@@ -29,12 +28,11 @@ indent_size = 2
 # For VCS, end files with an empty line.
 insert_final_newline = true
 
-# Forces hard line wrapping at a max column count. Not universally supported,
-# eg. ignored by VS Code but supported by Zed and JetBrains.
-# Unset to default to using the editor's own settings.
+# Set a column limit for hard wrapping. Zed and JetBrains support this
+# setting, but VS Code ignores it. Leave it unset to use the editor's default.
 max_line_length = unset
 
-# No whitespace on the end of lines.
+# Remove trailing whitespace.
 trim_trailing_whitespace = true
 
 # Go overrides.

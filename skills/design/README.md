@@ -1,7 +1,6 @@
 # Design
 
-The **`design`** skill is all about exploring architectural options and their
-trade-offs.
+The **`design`** skill explores architectural options and their trade-offs.
 
 The agent takes an approved software requirements specification, or a proposed
 set of changes to one, and enumerates design options for each architecturally
@@ -9,19 +8,18 @@ significant decision needed to realize a solution. Each option is evaluated
 against nine qualities: completeness, correctness, performance, reliability,
 experience, habitability, cohesiveness, changeability, and simplicity.
 
-The outcome is one recommended option per decision, with well-articulated
-reasoning, captured in whatever decision store the project already keeps. The
-agent is told to stop there: it does not write the requirements, decompose the
-design into delivery steps, or touch the software itself.
+The agent records one recommendation per decision and explains its reasoning in
+the project's existing decision store. The agent stops there. It doesn't write
+requirements, break the design into delivery steps, or change the software.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively, so it suits
+The agent runs non-interactively, so it suits
 away-from-keyboard workflows. It does not prompt for answers about the
 substance of the design; where the requirements are unclear or unapproved, it
-stops with an error instead of guessing. The one thing it may have to ask about
-is where the specification and decision stores live, if neither the session
-context nor the project's own convention files settle it.
+stops with an error instead of guessing. It may ask only where the
+specification and decision stores are, and only if the session context and
+project conventions don't identify them.
 
 ## How to invoke
 

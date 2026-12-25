@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 #
-# Install skills into AI agents — Claude Code, Pi, Cursor, GitHub Copilot,
+# Install skills for AI agents — Claude Code, Pi, Cursor, GitHub Copilot,
 # plus the agent-agnostic .agents/skills convention.
 #
 # Specify target harnesses with the flags --claude, --pi, --cursor,
@@ -9,17 +9,17 @@
 # .agents/skills/, a vendor-neutral location that an increasing number of
 # harnesses auto-discover.
 #
-# The target directory is set via --dir. It defaults to ~ for a
+# Set the target directory with --dir. It defaults to ~ for a
 # user-level install. Pass any other path for a project-level install.
 #
 # Every install first compiles agent-specific artifacts into ./build/. For
 # example, Cursor rules (.mdc) and Copilot instructions (.instructions.md) are
 # generated from the source files. All harness targets are then installed from
 # the built artifacts. By default, skills/rules/instructions are copied to their
-# target directories. Pass the --symlinks option to install them as system
-# links to the built artifacts — this is useful for development.
+# target directories. For development, pass --symlinks to create symbolic
+# links to the built artifacts.
 #
-# Use --help to get more guidance.
+# Use --help for details.
 #
 
 set -euo pipefail
@@ -59,8 +59,8 @@ Options:
                         to skills are picked up immediately by new agent
                         sessions. Useful for evaluating skills during
                         development.
-  --uninstall           Remove installs. Combine with target flags.
-  --dry-run             Print outcomes without performing them.
+  --uninstall           Remove skills for the selected targets.
+  --dry-run             Show what would change without applying it.
   --help, -h            Show this help.
 
 Target paths (relative to DIR):

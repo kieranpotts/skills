@@ -1,6 +1,5 @@
 #
-# Apply this repository's configuration, declared in .github/settings.yml,
-# to the repository's actual GitHub settings.
+# Apply the settings in .github/settings.yml to this GitHub repository.
 #
 # https://github.com/Vivswan/github-settings-as-code
 #
@@ -18,8 +17,7 @@ on:
 permissions:
   contents: read
 
-# Only the newest run per branch is useful. Cancel any run that a
-# subsequent push has superseded.
+# Cancel older runs when a new push arrives on the same branch.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true

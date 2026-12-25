@@ -52,7 +52,7 @@ Ask the user if a required input is missing or ambiguous.
 
 ## Step-by-step instructions
 
-1. Locate the skill. If revising an existing skill, read the existing
+1. Locate the skill. When revising a skill, read its
    `SKILL.md`, readme, and bundled files. For a new skill, check the project's
    conventions and look for directories containing other skills. If the
    project has no convention, use `.agents/skills/` at the project root.
@@ -69,10 +69,10 @@ Ask the user if a required input is missing or ambiguous.
    [skill template](./assets/create-skill-template/skill-name/SKILL.md).
    Replace `skill-name` in paths and links. Remove author notes, unused
    sections, and sample files that the skill does not need.
-   For a revision, review the whole workflow for consistency with the change.
+   When revising a skill, check that the change fits the entire workflow.
 
-5. Add only the scripts, references, and assets the skill needs. Check their
-   names for collisions. Link each resource where the agent needs it or in
+5. Add only the scripts, references, and assets the skill needs. Check for
+   naming conflicts. Link each resource where the agent needs it or in
    the appropriate section at the end of the skill.
 
 6. Write the sibling `README.md` using the
@@ -311,8 +311,8 @@ validate-api/
   before editing Markdown.
 
 - [Diagram conventions](./references/create-skill-workflow-diagrams.md) — Read
-  this when adding or editing Mermaid diagrams to explain to humans how agent
-  skills fit into wider agentic workflows.
+  this when adding or editing Mermaid diagrams that show how skills fit into a
+  workflow.
 
 - [Interactivity](./references/create-skill-interactive.md) — Read this when
   choosing a runtime mode for an agent — interactive or non-interactive.

@@ -44,12 +44,12 @@ lesson to the user and wait for their answer before saving anything.
 
 ## Success criteria
 
-- Every persisted lesson MUST be non-obvious and capable of changing a future
-  agent's behavior, such that a reader of the entry can say what an agent would
-  do differently because of it. Persisting nothing is a valid outcome.
+- Every saved lesson MUST be non-obvious and capable of changing a future
+  agent's behavior. A reader should be able to say what the agent would do
+  differently. Saving nothing is a valid outcome.
 
-- Every persisted lesson MUST have been approved by the user during the
-  walk-through. Candidates the user declined, and lessons the user never saw,
+- The user MUST approve each lesson during the walkthrough before you save it.
+  Candidates the user declined, and lessons the user never saw,
   MUST NOT appear in any store.
 
 - Entries MUST match the memory entry format given in the examples, and
@@ -97,7 +97,7 @@ lesson to the user and wait for their answer before saving anything.
     Load the memory entries and the project's convention file, so that each
     candidate can be checked against what is already recorded.
 
-3.  Filter the candidates against the drop criteria in the rules below.
+3.  Discard candidates that meet the exclusion criteria in the rules below.
 
 4.  Classify each surviving candidate. The type drives both the entry format and
     the destination:

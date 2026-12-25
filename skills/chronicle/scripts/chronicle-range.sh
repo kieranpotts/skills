@@ -40,7 +40,7 @@ released_part() {
   '
 }
 
-# Succeed if the worktree at $1 has no work in progress in it.
+# Succeed if the worktree at $1 has no work in progress.
 worktree_clean() {
   [ -z "$(git -C "$1" status --porcelain)" ] || return 1
   ! git -C "$1" rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1 || return 1
@@ -139,7 +139,7 @@ prepare() {
   baseline=$(git -C "$trunk_wt" describe --tags --abbrev=0 \
     --match "$pattern" --exclude '*-*' HEAD 2>/dev/null || true)
 
-  # The changelog's latest release must belong to the pipeline, and be tagged.
+  # The latest release in the changelog must belong to the pipeline and have a tag.
   latest=$(sed -n 's/^## \[\{0,1\}\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*[^] ]*\)\]\{0,1\}.*/\1/p' \
     "$changelog" | head -n 1)
   if [ -n "$latest" ]; then

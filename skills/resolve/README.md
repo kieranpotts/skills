@@ -1,28 +1,27 @@
 # Resolve
 
-The **`resolve`** skill is all about actioning the open review comments on a pull
-request, and marking them as resolved.
+The **`resolve`** skill addresses open review comments on a pull request and
+marks them as resolved.
 
-The agent is instructed to take every comment thread still open on the pull
-request, implement the change it asks for, verify the change with a test,
-reply with what changed and where, and then mark the thread resolved. The
-fixes are committed separately from the commits under review, and the branch
-is pushed for re-review.
+For each open thread, the agent implements the requested change, verifies it
+with a test, replies with what changed and where, and marks the thread
+resolved. The agent commits fixes separately from the changes under review and
+pushes the branch for another review.
 
 It assumes the review has already been curated, such that every comment still
 open requires a resolution. Comments that need no action are assumed to have
 been resolved already by the author.
 
-Any comment the agent cannot action is left open and reported, with a reason.
-The skill stops at that point — it does not merge, close, or otherwise advance
-the pull request.
+If the agent cannot address a comment, it leaves the thread open and explains
+why in its report. The skill stops at that point — it does not merge, close, or
+otherwise advance the pull request.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively. It never blocks for
-user input, so it is suitable for away-from-keyboard and CI workflows. Where
-it cannot determine the pull request, the review host, or the base commit, it
-stops with an error instead of asking.
+The agent runs non-interactively. It never blocks for user input, so it is
+suitable for away-from-keyboard and CI workflows. Where it cannot determine the
+pull request, the review host, or the base commit, it stops with an error
+instead of asking.
 
 ## How to invoke
 

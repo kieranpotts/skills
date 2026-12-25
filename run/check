@@ -13,10 +13,10 @@
 #
 #   4. ShellCheck, if installed, passes for every bundled and dev script.
 #
-# By default, check the whole working tree. With --staged, check only the state
-# of the repository as it would exist in the next pushed commit.
+# By default, check the whole working tree. With --staged, check the snapshot
+# that would go into the next commit.
 #
-# Exits non-zero if any check fails.
+# Exit with a nonzero status if any check fails.
 #
 
 set -uo pipefail

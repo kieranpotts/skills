@@ -14,8 +14,7 @@ designed to produce consistent, predictable outputs across mainstream coding
 models.
 
 Each skill is portable and independent. No skill hands off to another skill.
-You can install or delete any one skill on its own, and orchestrate them into
-all sorts of workflows.
+You can install or remove skills individually and combine them into workflows.
 
 Every `SKILL.md` file SHOULD be token-efficient — RECOMMENDED limit: 500 lines,
 including blank lines — and MUST pass the validator checks described below.
@@ -35,8 +34,8 @@ including blank lines — and MUST pass the validator checks described below.
 - **`skills/`** — One subdirectory per skill, each containing a `SKILL.md`
   (for agents) and a `README.md` (for humans).
 
-- **`skills/create-skill/`** — Use this skill to author new skills, and modify
-  existing ones, in this collection. It bundles the canonical skill template
+- **`skills/create-skill/`** — Use this skill to create or revise skills in
+  this collection. It bundles the canonical skill template
   (`assets/create-skill-template/`), the validator (`scripts/`), and reference
   docs (`references/`).
 
@@ -64,8 +63,8 @@ including blank lines — and MUST pass the validator checks described below.
 - **`./run/check`** to check that the skill indexes, cross-references, validator
   results, and bundled scripts are consistent across the whole collection.
 
-- **`pre-commit run --all-files`** for linting commit messages. Requires
-  `pipx install pre-commit && pre-commit install` to be run, first.
+- **`pre-commit run --all-files`** for linting commit messages. First run
+  `pipx install pre-commit && pre-commit install`.
 
 ## Rules
 
@@ -84,8 +83,8 @@ including blank lines — and MUST pass the validator checks described below.
 
 ## References
 
-The following technical standards (TS) govern this project. Fetch and ingest the
-relevant standards as-and-when required for the task at hand.
+The following technical standards (TS) govern this project. Consult the
+standards relevant to the task.
 
 - [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025/AGENTS.md)
 - [**TS-26: Technical Writing Style Guide**](https://kieranpotts.com/standards/026/AGENTS.md)

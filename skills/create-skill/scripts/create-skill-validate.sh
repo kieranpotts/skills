@@ -4,9 +4,8 @@
 # Validate a skill directory against the canonical Agent Skills spec and this
 # repo's additional conventions.
 #
-# If `skills-ref` is installed on the host, it is used for the canonical
-# checks (front-matter, naming, required fields). Repo-specific checks always
-# run regardless.
+# If installed, `skills-ref` checks front matter, naming, and required fields.
+# The repository's own checks always run.
 #
 
 set -euo pipefail
@@ -77,7 +76,7 @@ run_skills_ref() {
   return 1
 }
 
-# A shorter fence inside an example cannot close the outer block.
+# A shorter fence inside an example cannot close the enclosing block.
 # Use the same parser for structure checks and language checks.
 scan_markdown() {
   awk -v mode="$2" '

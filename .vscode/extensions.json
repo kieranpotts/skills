@@ -1,7 +1,7 @@
 {
   "recommendations": [
 
-    /* EditorConfig — `.editorconfig` file support. */
+    /* Use EditorConfig to apply the settings in `.editorconfig`. */
     "editorconfig.editorconfig",
 
   ]

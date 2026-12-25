@@ -68,13 +68,12 @@ determine this yourself.
   evidence a reviewer can re-examine without repeating the work: a test name and
   line, a measured number, a log excerpt, a screenshot.
 
-- Where a report store is resolved, the report MUST be written there, following
-  whatever conventions that store documents for itself. Where none is resolved,
-  the report MUST still be returned in full to the caller.
+- If you locate a report store, you MUST write the report there using its
+  documented conventions. Otherwise, you MUST return the full report to the
+  caller.
 
-- Each FAIL in the report MUST carry a classification, either an implementation
-  defect or a specification defect, so the caller knows which artifact to take
-  it to.
+- The report MUST classify each FAIL as an implementation defect or a
+  specification defect so the caller knows where to address it.
 
 - The report MUST record the environment the checks ran in — build under test,
   hardware, dataset, traffic profile — because an NFR measurement is
@@ -111,7 +110,7 @@ determine this yourself.
     higher-level failure usually masks lower-level ones, and a lower-level
     failure invalidates the higher-level results above it.
 
-3.  Cover the non-automatable ACs by hand.
+3.  Manually check the ACs that cannot be automated.
 
     Walk each such scenario end-to-end through the running application and
     capture evidence: console output, log excerpt, screenshot, screen recording.
@@ -126,7 +125,7 @@ determine this yourself.
     retry, timeout, and failure-mode behavior for reliability. Where an NFR
     cites a standard, run that standard's own conformance check.
 
-5.  Probe off-script, within the time-box.
+5.  Run exploratory tests within the time-box.
 
     Try inputs the specification did not anticipate, combine the change with
     existing features, push at edge cases, and smoke-test the single most

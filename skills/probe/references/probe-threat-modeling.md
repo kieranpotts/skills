@@ -2,9 +2,9 @@
 
 ...
 
-Read this when the target store documents no threat modeling method of its own:
-no framework definitions, no rating scheme, no prompt questions. Where the store
-does document one, the store wins.
+Use this guide when the target store provides no threat modeling method,
+framework definitions, rating scheme, or prompt questions. If the store
+documents a method, follow it.
 
 ## STRIDE
 
@@ -22,10 +22,10 @@ flow, and trust boundary.
 
 Prompt questions, one or two per category:
 
-- Spoofing: Who is identity-verified before data is processed? How are
-  credentials transmitted and validated?
-- Tampering: How is input validated? Are stored and transmitted data
-  integrity-checked?
+- Spoofing: Whose identity does the system verify before processing data? How
+  are credentials transmitted and validated?
+- Tampering: How is input validated? How does the system check data integrity
+  in storage and in transit?
 - Repudiation: Which actions are logged, and could the actor alter the log?
 - Information disclosure: Where is sensitive data stored, sent, or logged? Who
   can read it?
@@ -100,8 +100,8 @@ damage potential.
 | Medium               | Medium   |
 | Low                  | Low      |
 
-The overall severity follows the higher of the two ratings. Whatever scale is
-used, apply it consistently across every threat in the report.
+Use the higher of the two ratings as the overall severity. Apply the same scale
+to every threat in the report.
 
 ## Mitigation strategies
 

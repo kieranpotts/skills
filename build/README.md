@@ -1,1 +1,3 @@
-Artifacts compiled by the `./run/install` script will be saved to this directory. The artifacts are excluded from source control, but they should not be deleted, since some may be the targets of symlinks from the user's home directory and project directories.
+`./run/install` saves compiled artifacts here. Git ignores these files. Keep
+them in place because symlinks in your home or project directories may point to
+them.

@@ -4,7 +4,7 @@
   "groupings": [
     {
       "title": "SDLC",
-      "description": "One skill for each discrete phases of the software development life cycle.",
+      "description": "One skill for each phase of the software development lifecycle.",
       "skills": [
         "audit",
         "code",
@@ -29,7 +29,7 @@
     },
     {
       "title": "Supporting",
-      "description": "Cross-cutting skills that support the SDLC steps, including version control.",
+      "description": "Skills that support multiple phases of the SDLC, including version control.",
       "skills": [
         "chronicle",
         "commit",

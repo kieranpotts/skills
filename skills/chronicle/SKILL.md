@@ -35,7 +35,7 @@ determine them, stop and report what's missing.
 
 - **The delivery pipeline (OPTIONAL)** — This is usually a major version number
   like "v1" or "v2", or the word "latest". It may be unnamed for
-  continuously-released software that has a single perpetual delivery pipeline.
+  continuously released software that has a single perpetual delivery pipeline.
   Take it from the session context where it names one, eg. "update the v1
   changelog", and pass it to the script as `--pipeline`. Otherwise the script
   determines it from the branch checked out in the current worktree.
@@ -47,9 +47,8 @@ determine them, stop and report what's missing.
   changelog edits land on it, in its own worktree, whichever branch the
   current worktree has checked out. The script finds or creates that worktree.
 
-- **The changelog (REQUIRED)** — The `CHANGELOG.md` file is expected to be at
-  the root of the trunk's worktree. Look for it there. If there is no such file,
-  stop and report.
+- **The changelog (REQUIRED)** — Look for `CHANGELOG.md` at the root of the
+  trunk's worktree. If it's missing, stop and report it.
 
 ## Success criteria
 
@@ -142,7 +141,7 @@ determine them, stop and report what's missing.
 
 4.  Reconcile the "unreleased" section with the headline changes:
 
-    - Keep an entry that is still accurate, and keep its wording too. A human
+    - Keep the exact wording of each entry that is still accurate. A human
       may have written or moderated it.
 
     - Revise an entry whose change has since grown or been altered, and merge
@@ -151,8 +150,9 @@ determine them, stop and report what's missing.
     - Remove an entry whose change was reverted within the range, or released
       before the baseline.
 
-    - Keep, and report, an entry that no commit in the range accounts for, for
-      any other reason. A human may have written it ahead of the work.
+    - If an entry has no matching commit in the range and neither removal
+      condition applies, keep it and report it. A human may have written it
+      ahead of the work.
 
     - Add an entry for each headline change no entry yet covers. Where there is
       no "unreleased" section, create one above the most recent released
@@ -169,7 +169,7 @@ determine them, stop and report what's missing.
     ```
 
 6.  Report. Open with `updated` where you edited the changelog, or
-    `no changes` where it was already true, then give the trunk's worktree
+    `no changes` if it was already accurate, then give the trunk's worktree
     path, so the caller knows where to commit. Also list any commit you left
     out where the call was close, so a human can overrule you.
 

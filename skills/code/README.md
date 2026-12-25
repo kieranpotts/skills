@@ -1,9 +1,9 @@
 # Code
 
-The **`code`** skill writes the code and the tests for one small, already-designed
-step of work, and commits it as a single reviewable diff.
+The **`code`** skill implements one small step whose design is settled. It
+commits the code and tests together as a single reviewable diff.
 
-The agent is instructed to establish a fast test feedback loop, then work red →
+The agent sets up a fast test feedback loop, then works red →
 green → refactor in single cycles — one test, one implementation, repeat —
 writing unit tests and, where appropriate, integration tests alongside the code.
 It reviews its own diff against the quoted step before committing, and stops at
@@ -15,10 +15,10 @@ for review.
 
 ## Interactivity
 
-This skill instructs the agent to run non-interactively, so it is suitable for
-away-from-keyboard and continuous integration workflows. The agent may prompt
-only to establish where an artifact lives or how to reach it; it must never ask
-about the substance of the work. If the step is ambiguous, too large, or still
+The agent runs non-interactively, so it is suitable for
+away-from-keyboard and continuous integration workflows. The agent may ask only
+where to find an artifact or how to access it. It never asks about the
+substance of the work. If the step is ambiguous, too large, or still
 needs designing, the agent stops and reports rather than guessing.
 
 ## How to invoke

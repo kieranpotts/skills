@@ -1,6 +1,6 @@
 # Skill name
 
-Explain what the skill does, when someone would use it, and where it stops.
+Explain what the skill does, when to use it, and where it stops.
 If the skill launches subagents, explain why and what extra work they do.
 
 ## Interactivity
@@ -25,7 +25,7 @@ result. If another tool reads the report, include any required opening line.
 
 ## Examples
 
-Optional. Show a typical input alongside the output a user can expect.
+Optional. Pair a typical input with its expected output.
 
 ## Recommended models
 

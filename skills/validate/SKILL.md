@@ -63,8 +63,8 @@ determine them, stop and report an error explaining what's missing.
   bounded list forces a judgment about what matters; an exhaustive wishlist
   defers that judgment to the reader.
 
-- The report MUST cite the originating need it judged against, or name the
-  absence of any surviving statement of need as its first finding.
+- The report MUST cite the original statement of need. If no such statement
+  survives, make its absence the first finding.
 
 - Every finding MUST rest on cited evidence — an observed behavior, a
   measurement against a success metric, or a concrete step in the user's flow.
@@ -78,9 +78,9 @@ determine them, stop and report an error explaining what's missing.
 - The report MUST state one of two verdicts explicitly, MEETS THE NEED or
   GAPS FOUND. An implied verdict does not count.
 
-- Where a report store is resolved, the report MUST be written there, following
-  whatever conventions that store documents for itself. Where none is resolved,
-  the report MUST still be returned in full to the caller.
+- If you locate a report store, you MUST write the report there using its
+  documented conventions. Otherwise, you MUST return the full report to the
+  caller.
 
 - The working tree MUST be unchanged when the task ends, beyond the validation
   report itself where a report store resolved: no specification edits, no code
@@ -96,7 +96,7 @@ determine them, stop and report an error explaining what's missing.
     your first finding and reconstruct the need as best you can from the
     available evidence.
 
-2.  Walk the working software as the user, against that need.
+2.  Walk through the working software as a user trying to meet that need.
 
     Exercise the completed, tested increments end-to-end, pursuing the user's
     actual goal rather than the specified steps. For each outcome the
@@ -111,7 +111,7 @@ determine them, stop and report an error explaining what's missing.
     over-specification, or stale assumption — and tie it to the evidence
     gathered in step 2.
 
-4.  Prioritize by need-impact against change-cost.
+4.  Weigh the impact on the user's need against the cost of each change.
 
     Rank gaps by how much closing them serves the real need, weighed against
     how disruptive the specification change would be. "Leave it" is a valid

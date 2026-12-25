@@ -1,17 +1,17 @@
 # Elaborate
 
 The **`elaborate`** skill refines a proposed solution by interrogating the design
-documentation. It is a highly interactive session with one objective: to nail
-down an architectural design and mitigate the major risks within it.
+documentation. The interactive session aims to settle the architectural design
+and mitigate its main risks.
 
-For input it needs a draft design in any textual format (some models will also
-process images), plus access to the code that design would touch. The agent
-reads the draft, maps its open decisions in dependency order, then interviews
-the user one question at a time on the rationale behind each choice. Every
-question carries a recommended answer, so the user can agree quickly or
-articulate a disagreement. Along the way the agent pins down fuzzy terms in the
-project's glossary, probes assertions with concrete scenarios, and surfaces
-contradictions between the stated design and what the code actually does.
+Provide a draft design in any text format and access to the code it would
+affect. Some models also accept images. The agent reads the draft, maps its open
+decisions in dependency order, then interviews the user one question at a time
+on the rationale behind each choice. Every question carries a recommended
+answer, so the user can agree quickly or articulate a disagreement. Along the
+way the agent pins down fuzzy terms in the project's glossary, probes assertions
+with concrete scenarios, and surfaces contradictions between the stated design
+and what the code actually does.
 
 The agent writes only to the glossary, the project's decision store, and the
 draft itself. It does not touch application code, and it stops short of
@@ -41,8 +41,8 @@ The project is changed in the following ways.
 
 - Terms settled during the session are added to the project's glossary.
 
-- Decision records are written to the decision store, for the decisions
-  significant enough to warrant one.
+- The agent saves a record in the decision store for each decision that
+  warrants one.
 
 Application code, configuration, and tests are unchanged.
 
@@ -50,7 +50,7 @@ Application code, configuration, and tests are unchanged.
 
 A frontier reasoning model is best suited to this task. The work is open-ended
 analysis — spotting unstated assumptions, judging which decisions genuinely
-warrant a record, and holding a long multi-turn interview on track.
+warrant a record, and keeping a long interview on track.
 
 ## Suggested workflows
 

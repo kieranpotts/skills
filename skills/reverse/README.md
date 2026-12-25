@@ -3,14 +3,14 @@
 The **`reverse`** skill recovers the architecture of a legacy software system
 and documents it for the people who maintain it.
 
-The agent works in both directions. It starts with what the existing docs say
-about the system and checks those claims against the implementation. It also
-works up from the code, build scripts, data structures, and configuration to
-find relationships the docs miss. Where there are no docs, it starts with
-what users and other systems can do.
+The agent works in both directions. It checks the claims in the existing
+documentation against the implementation. It also examines the code, build
+scripts, data structures, and configuration for relationships the documentation
+overlooks. Where there are no docs, it starts with what users and other systems
+can do.
 
 The agent then walks through representative scenarios to check that the
-different views of the system tell the same story. A trace can confirm what
+different views of the system agree. A trace can confirm what
 happened in one run. The code may reveal other paths, including what happens
 when an operation fails halfway through.
 

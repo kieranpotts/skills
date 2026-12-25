@@ -5,10 +5,9 @@
 # "Apply GitHub Settings as Code" workflow.
 #
 # Explicit ownership of this file MUST be defined in `CODEOWNERS`. Otherwise,
-# anyone who can push changes to this file to the default branch have admin
-# control over the repository's settings (the apply-settings workflow runs
-# under an admin-scoped token). Users don't need admin privileges themselves
-# to trigger this workflow. The solution is to lock down who can commit/approve
+# anyone who can push changes to this file on the default branch has admin
+# control over repository settings. The workflow uses an admin token, so users
+# can trigger it without admin privileges. Restrict who can commit or approve
 # changes to this file on the main trunk.
 #
 # https://github.com/Vivswan/github-settings-as-code
@@ -63,7 +62,7 @@ repository:
   enable_automated_security_fixes: false
 
   # Enable vulnerability alerts?
-  # Required to be true in order to configure automated security fixes.
+  # Must be true to configure automated security fixes.
   enable_vulnerability_alerts: true
 
   # Enable private vulnerability reporting?
@@ -124,7 +123,7 @@ rulesets:
 # Per-user repository permissions.
 ##collaborators:
 
-# Term permissions (org only).
+# Team permissions (organizations only).
 ##teams:
 
 # Repository Actions secrets.
@@ -139,10 +138,10 @@ rulesets:
 # Codespaces development secrets.
 ##codespaces_secrets:
 
-# Copilot agents secrets.
+# Secrets for Copilot agents.
 ##agents_secrets:
 
-# Copilot agents variables.
+# Variables for Copilot agents.
 ##agents_variables:
 
 # Per-workflow enable/disable state.

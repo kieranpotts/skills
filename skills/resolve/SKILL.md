@@ -50,9 +50,9 @@ determine them, stop and report an error explaining what's missing.
 
 ## Success criteria
 
-- Every open comment MUST be dispositioned: either resolved — fixed, verified,
-  replied to, thread marked resolved — or left open and reported as blocked with
-  a specific reason. None MUST be silently skipped.
+- For each open comment, you MUST either fix the issue, verify the fix, reply,
+  and mark the thread resolved, or leave it open. For every thread left open,
+  you MUST report the specific reason it's blocked.
 
 - Every thread marked resolved MUST have a passing verification behind it: a
   test that fails before the fix and passes after, or a green run of the
@@ -61,8 +61,8 @@ determine them, stop and report an error explaining what's missing.
 - Every resolved thread MUST carry a reply naming what changed and where, so the
   reviewer can confirm the fix without re-reading the diff.
 
-- The diff MUST contain nothing that no open comment asked for. Unrequested
-  refactors, drive-by fixes, and formatting churn are out-of-scope.
+- The diff MUST contain only changes requested in open comments. Unrequested
+  refactors, unrelated fixes, and formatting changes are out of scope.
 
 - The resolution work MUST sit in its own commit(s), distinct from the commits
   under review, and the branch MUST be pushed so re-review and CI see the fixes.
@@ -113,7 +113,7 @@ determine them, stop and report an error explaining what's missing.
     and passes after. For a missing-test finding, add the missing test.
     Otherwise, run the existing tests covering the touched code.
 
-6.  Reply, then resolve, each thread.
+6.  Reply to each thread before marking it resolved.
 
     Leave a one-line reply stating what changed and where
     (`Fixed in <sha> — validates amount at the boundary, returns 400`), then

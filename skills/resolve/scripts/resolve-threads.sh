@@ -1,6 +1,6 @@
 #!/bin/sh
 # resolve-threads.sh — list, reply to, and resolve GitHub pull request review
-# threads. GitHub only; requires an authenticated `gh` CLI.
+# threads. This GitHub-only script requires an authenticated `gh` CLI.
 #
 # Usage:
 #   resolve-threads.sh list <pr-number>
@@ -8,7 +8,8 @@
 #   resolve-threads.sh resolve <thread-id>
 #
 # `list` prints one JSON object per unresolved thread, with the keys id, path,
-# line, originalLine, isOutdated, url, author, and body (the first comment's).
+# line, originalLine, isOutdated, url, author, and body. The last three fields
+# describe the first comment.
 # Exits 0 on success, 1 on failure, 2 on bad usage.
 
 set -eu

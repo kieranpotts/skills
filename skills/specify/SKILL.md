@@ -52,7 +52,7 @@ how to file changes if you can't determine this yourself.
   criterion, and each feature MUST name who it is for, what they achieve, and
   why — carried from the PRD's outcome and stakeholders.
 
-- The specification MUST cover functional and non-functional requirements both,
+- The specification MUST cover both functional and non-functional requirements,
   stating explicitly that there are no new NFRs beyond the system baseline where
   that is the case, and MUST carry an explicit out-of-scope list naming deferred
   features and adjacent functionality.
@@ -60,9 +60,8 @@ how to file changes if you can't determine this yourself.
 - The specification MUST read as behavior only, with no implementation detail
   leaking in — no chosen technology, schema, algorithm, or module layout.
 
-- Where the PRD fell short of the store's readiness bar, nothing MUST have been
-  written to the store, and the output MUST instead be an itemized list of the
-  gaps.
+- If the PRD fails the store's readiness checks, the store MUST remain
+  unchanged and the output MUST list each gap.
 
 - The software itself MUST be unchanged — no application code, tests, build
   configuration, or dependencies touched — and the specification MUST NOT have
@@ -125,7 +124,7 @@ how to file changes if you can't determine this yourself.
     If the store documents no procedure at all, infer its conventions from the
     artifacts already in it, and say in your report what you inferred.
 
-5.  Scaffold the change by the store's own procedure.
+5.  Follow the store's procedure to scaffold the change.
 
     Create the document from the store's template and set up whatever review
     vehicle it uses. Derive the change description, its identifier, and its type
@@ -150,7 +149,7 @@ how to file changes if you can't determine this yourself.
     If the store defines a readiness checklist and checking it surfaces a gap
     stemming from missing PRD information, return to step 2 and reject.
 
-7.  Mark the change ready by the store's own procedure.
+7.  Follow the store's procedure to mark the change ready.
 
     Once the content meets whatever readiness bar the store defines, carry out
     its checks and advance the change to its "ready for review" state.
