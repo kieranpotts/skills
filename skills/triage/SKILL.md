@@ -16,23 +16,20 @@ license: CC0-1.0
 
 # Triage
 
-Move a single issue in a project's issue tracker through a small state machine
-of category and state labels, recommending each transition and letting the
-maintainer decide. Do not fix the issue you triage.
+Guide one issue through the project's triage process using category and state
+labels. Recommend each transition and let the maintainer decide whether to
+proceed. Do not fix the issue.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment, if possible. If you're uncertain
-about the required parameters, prompt the user for clarification. This skill is
-interactive throughout: triage is a maintainer's decision, so present a
-recommendation and wait for direction before applying labels, posting comments,
-or closing anything.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous. Present your
+recommendation and wait for the maintainer's decision before applying labels,
+posting comments, or closing an issue.
 
-- **The target issue (REQUIRED)** — Look in the user's last input prompt for an
-  explicit reference to a target issue. This may be a full URL or an ID like
-  "#42". Where the user names a queue rather than one issue, select a single
-  issue from it and triage that.
+- **The target issue (REQUIRED)** — Look for an issue URL or ID such as "#42"
+  in the user's latest message. If the user names a queue, choose one issue
+  from it to triage.
 
 - **The issue tracker (REQUIRED)** — How to read and write issues for this
   project. Check this session context first, then the local environment (a
@@ -45,14 +42,14 @@ or closing anything.
   project's convention file says about them, before mapping them onto the
   default model below.
 
-- **Where rejected ideas are recorded (REQUIRED for a `wontfix` outcome)** — The
-  project's durable record of what is deliberately out-of-scope. Discover it as
-  above. It may be a directory inside the repository the current working
-  directory sits in, or a separate repository on the local disk, in which case
-  work in the worktree the context names, else its `default` worktree, else a
-  plain repository's checked-out branch. If the record is identified but does
-  not exist on disk, stop and alert the user — do not clone it. Where a project
-  has none, propose a location rather than assuming one.
+- **Where rejected ideas are recorded (REQUIRED for a `wontfix` outcome)** —
+  The project's durable record of what is deliberately out-of-scope. Discover
+  it as above. It may be a directory inside the current repository, or a
+  separate local repository. For a separate repository with worktrees, use the
+  specified worktree or fall back to `default`. For a plain repository, use the
+  current branch. If the record is identified but does not exist on disk, stop
+  and alert the user — do not clone it. Where a project has none, propose a
+  location rather than assuming one.
 
 ## Success criteria
 
@@ -81,9 +78,9 @@ or closing anything.
 
 1.  Establish the tracker and the label vocabulary.
 
-    Resolve which tracker this project uses and how to read and write to it.
-    Then establish its label vocabulary from the labels that tracker actually
-    defines, plus anything the project's convention file says about them.
+    Identify the project's issue tracker and how to read and update issues.
+    Check which labels the tracker defines and what the project's convention
+    file says about them.
 
     The model below is the default shape to map onto — two category labels and
     five state labels. Where the project already has an equivalent vocabulary

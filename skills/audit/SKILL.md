@@ -13,32 +13,31 @@ license: CC0-1.0
 
 # Audit
 
-Audit the as-built static structure of a software system and report the code
-smells and anti-patterns you find, such as shallow abstractions, misnamed
-abstractions, tangled dependencies, inverted dependencies, single-caller
-wrappers, and unhandled failure modes.
+Inspect the static structure of the system as implemented. Report any code
+smells and anti-patterns you find, such as shallow or misnamed abstractions,
+tangled or inverted dependencies, single-caller wrappers, and unhandled failure
+modes.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements. If you cannot determine the
-requirements, stop and alert the user with an error message.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing.
 
 - **Target codebase (REQUIRED)** — The codebase you will audit. If the current
-  working directory sits inside a Git worktree, that worktree is the target.
-  Otherwise identify the target repository from the session context, eg. a path
-  the user named. In a bare repository with worktrees, the target is the
-  worktree the context names, else the `default` worktree. In a plain
-  repository, the target is its checked-out branch. The target MUST already
-  exist on disk — do not clone an upstream repository.
+  directory is in a Git worktree, use that worktree. Otherwise, identify the
+  repository from the conversation, for example from a path the user mentioned.
+  For a bare repository, use the specified worktree or, if none was specified,
+  the `default` worktree. For a plain repository, use the current branch. The
+  target MUST already exist locally. Do not clone it.
 
 - **Audit reports store (REQUIRED)** — Where you will file your audit report.
   Resolve it from the session context, then from the local environment. The
-  store may be a directory inside the target codebase, or a separate repository
-  on the local disk, in which case work in the worktree the context names, else
-  its `default` worktree, else a plain repository's checked-out branch. If the
-  store does not exist on disk, stop and alert the user — do not clone it.
+  store may be a directory inside the target codebase, or a separate local
+  repository. For a separate repository with worktrees, use the specified
+  worktree or fall back to `default`. For a plain repository, use the current
+  branch. If the store does not exist on disk, stop and alert the user — do not
+  clone it.
 
 - **Revision (OPTIONAL)** — A specific revision, usually a Git commit hash,
   that is the subject of the audit, eg. `owner/repo@<commit-sha>`. Default to
@@ -65,9 +64,9 @@ requirements, stop and alert the user with an error message.
 
 ## Step-by-step instructions
 
-1.  Decide what is in scope — which repositories, services, or directories. Pin
-    the codebase to a specific revision so the findings stay attributable when
-    the code moves on.
+1.  Identify the repositories, services, or directories in scope. Pin the
+    codebase to a specific revision so readers can trace each finding to the
+    code you audited.
 
 2.  Read all the source code.
 

@@ -15,35 +15,32 @@ license: CC0-1.0
 
 # Validate
 
-Ask whether the software serves the users' actual needs, and report the gaps
-between what the requirements specification says and what the users were likely
-to have wanted. This is an evaluation: report prioritized suggestions, and
-change no specification and no code.
+Assess how well the software meets users' needs. Identify gaps between the
+specification and what users likely wanted, then suggest improvements in
+priority order. Leave the specification and code unchanged.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements. If you cannot determine the
-requirements, stop and alert the user with an error message.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing.
 
 - **Target codebase (REQUIRED)** — The codebase of the system under validation.
-  If the current working directory sits inside a Git worktree, that worktree is
-  the target. Otherwise identify the target repository from the session context,
-  eg. a path the user named. In a bare repository with worktrees, the target is
-  the worktree the context names, else the `default` worktree. In a plain
-  repository, the target is its checked-out branch. The target MUST already
-  exist on disk — do not clone an upstream repository.
+  If the current directory is in a Git worktree, use that worktree. Otherwise,
+  identify the repository from the conversation, for example from a path the
+  user mentioned. For a bare repository, use the specified worktree or, if none
+  was specified, the `default` worktree. For a plain repository, use the
+  current branch. The target MUST already exist locally. Do not clone it.
 
 - **Requirements specification (REQUIRED)** — The specification under
-  validation. Resolve where it lives from the last prompt, then from the session
-  context, then from the local environment — a convention file, a workspace
-  manifest, an existing directory of specifications. The store may be a
-  directory inside the target codebase, or a separate repository on the local
-  disk, in which case work in the worktree the context names, else its `default`
-  worktree, else a plain repository's checked-out branch. If the store does not
-  exist on disk, stop and alert the user — do not clone it. Do not assume a
-  filesystem path, a file name, or a document structure.
+  validation. Resolve where it lives from the last prompt, then from the
+  session context, then from the local environment — a convention file, a
+  workspace manifest, an existing directory of specifications. The store may be
+  a directory inside the target codebase, or a separate local repository. For a
+  separate repository with worktrees, use the specified worktree or fall back
+  to `default`. For a plain repository, use the current branch. If the store
+  does not exist on disk, stop and alert the user — do not clone it. Do not
+  assume a filesystem path, a file name, or a document structure.
 
 - **Statement of need (OPTIONAL)** — A preserved product requirements document,
   discovery report, or equivalent capturing the business requirements and user
@@ -93,11 +90,11 @@ requirements, stop and alert the user with an error message.
 
 1.  Recover the original need, not just the acceptance criteria.
 
-    Take the originating intent from the strongest source available, in order:
-    the preserved statement of need, the specification's own outcome, goal, or
-    success-measure sections, then the discovery record. If no statement of
-    need survives anywhere, report that absence as the first finding and
-    proceed on the best reconstruction you can defend.
+    Look first for the original statement of need. Next, check the
+    specification's sections on outcomes, goals, or measures of success. Then
+    consult the discovery record. If you find no statement of need, make that
+    your first finding and reconstruct the need as best you can from the
+    available evidence.
 
 2.  Walk the working software as the user, against that need.
 

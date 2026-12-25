@@ -14,25 +14,22 @@ license: CC0-1.0
 
 # Refactor
 
-Improve the internal quality of existing code without changing its observable
-behavior, working in small reversible moves that keep the tests green
-throughout. Restructure and stop there: fixing bugs, adding features, and
-integrating the result are someone else's job.
+Improve the internal quality of the code without changing its observable
+behavior. Work in small, reversible steps and keep the tests passing
+throughout. Leave bug fixes, new features, and integration to others.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements. If you cannot determine the
-requirements, stop and alert the user with an error message.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing.
 
-- **Target codebase (REQUIRED)** — The codebase holding the code to restructure.
-  If the current working directory sits inside a Git worktree, that worktree is
-  the target. Otherwise identify the target repository from the session context,
-  eg. a path the user named. In a bare repository with worktrees, the target is
-  the worktree the context names, else the `default` worktree. In a plain
-  repository, the target is its checked-out branch. The target MUST already
-  exist on disk — do not clone an upstream repository.
+- **Target codebase (REQUIRED)** — The project you plan to refactor. If the
+  current directory is in a Git worktree, use that worktree. Otherwise,
+  identify the repository from the conversation, for example from a path the
+  user mentioned. For a bare repository, use the specified worktree or, if none
+  was specified, the `default` worktree. For a plain repository, use the
+  current branch. The target MUST already exist locally. Do not clone it.
 
 - **Target code (REQUIRED)** — The existing code to restructure, within the
   target codebase. Take it from the user's prompt, the current diff, or the
@@ -71,8 +68,8 @@ requirements, stop and alert the user with an error message.
 
 ## Step-by-step instructions
 
-1.  State the quality you are improving, in one sentence naming the code and the
-    defect.
+1.  In one sentence, identify the code, describe the defect, and name the
+    quality you want to improve.
 
     For example: "Improve cohesion: this module mixes order parsing with email
     rendering — split them." Or "Improve changeability: the price calculation is

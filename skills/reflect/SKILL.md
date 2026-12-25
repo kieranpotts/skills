@@ -13,18 +13,16 @@ license: CC0-1.0
 
 # Reflect
 
-Extract durable lessons from the current session — corrections, validated
-approaches, revealed preferences, and project decisions — and persist the ones
-the user approves. Record how to work with this user on this project; do not
-record task state.
+Identify lessons from the current session that will help you work with this
+user on this project. Look for corrections, approaches that worked, user
+preferences, and project decisions. Save only the lessons the user approves and
+leave out the current state of the task.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment, if possible. If you're uncertain
-about the required parameters, prompt the user for clarification. This skill is
-interactive throughout: it proposes each candidate lesson to the user and blocks
-on their answer before persisting anything.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous. Present each proposed
+lesson to the user and wait for their answer before saving anything.
 
 - **The current session's conversation (REQUIRED)** — The source of durable
   lessons: corrections, validated approaches, revealed preferences, and project
@@ -38,11 +36,11 @@ on their answer before persisting anything.
   codebase conventions, and a store to check against before proposing. Discover
   it rather than assuming it: it may be `AGENTS.md`, `CLAUDE.md`, a contributor
   guide, or something else. Check the session context first, then the local
-  environment, then ask. It lives in the repository the current working
-  directory sits in, or else in a repository the session context names, in which
-  case work in the worktree the context names, else its `default` worktree, else
-  a plain repository's checked-out branch. If the file's repository does not
-  exist on disk, stop and alert the user — do not clone it.
+  environment, then ask. It lives in the current repository, or in a repository
+  named in the conversation. For a separate repository with worktrees, use the
+  specified worktree or fall back to `default`. For a plain repository, use the
+  current branch. If the file's repository does not exist on disk, stop and
+  alert the user — do not clone it.
 
 ## Success criteria
 
@@ -79,7 +77,7 @@ on their answer before persisting anything.
 
 1.  Scan the conversation for non-obvious lessons.
 
-    Walk the session looking for four signal types:
+    Look for four kinds of lessons in the conversation.
 
     - Corrections. The user redirected the approach: "no, don't do that", "we
       don't do it that way here", "stop doing X".

@@ -18,16 +18,15 @@ license: CC0-1.0
 
 # Refine
 
-Revise the requirements specification in response to feedback from acceptance
-testing, or from real-world use of working software. Capture what was learned,
-and refine the acceptance criteria it disproved. Do not change code or tests.
+Revise the requirements specification in light of acceptance tests or feedback
+from real-world use. Record what you learned and update the acceptance criteria
+the evidence proved wrong. Leave code and tests unchanged.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment, if possible. If you're uncertain
-about the required parameters, prompt the user for clarification. Ask one
-question at a time, and wait for the answer before continuing.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous. Ask one question at a
+time and wait for the answer before continuing.
 
 - **A feedback trigger (REQUIRED)** — The event that prompted the refinement: a
   failing acceptance criterion, an exploratory-testing finding, a stakeholder
@@ -41,12 +40,12 @@ question at a time, and wait for the answer before continuing.
 - **The specification store (REQUIRED)** — Where the requirements live, and how
   to edit them. Discover it rather than assuming it: check the session context
   first, then the local environment (a convention file, a workspace manifest).
-  If neither settles it, ask. The store may be a directory inside the repository
-  the current working directory sits in, or a separate repository on the local
-  disk, in which case work in the worktree the context names, else its `default`
-  worktree, else a plain repository's checked-out branch. If the store does not
-  exist on disk, stop and alert the user — do not clone it. Do not assume a
-  filesystem path, a file name, or a document structure.
+  If neither settles it, ask. The store may be a directory inside the current
+  repository, or a separate local repository. For a separate repository with
+  worktrees, use the specified worktree or fall back to `default`. For a plain
+  repository, use the current branch. If the store does not exist on disk, stop
+  and alert the user — do not clone it. Do not assume a filesystem path, a file
+  name, or a document structure.
 
 - **Where the rationale is filed (OPTIONAL)** — A commit body, a pull request
   description, or a refinement log the store keeps for itself. Follow the
@@ -83,7 +82,7 @@ question at a time, and wait for the answer before continuing.
 
 ## Step-by-step instructions
 
-1.  Name the trigger in one sentence, and state the evidence behind it.
+1.  Describe what prompted the change in one sentence and cite the evidence.
 
     Without a named trigger you are not refining, you are second-guessing.
     Typical triggers are a test failure that on inspection reflects a

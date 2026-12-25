@@ -16,17 +16,15 @@ license: CC0-1.0
 
 # Decide
 
-Frame a technical decision, work through its genuine alternatives, and write it
-up as an RFC — a document whose purpose is to be argued with *before* the
-decision is settled. Author the record's content only: moving it through
-whatever lifecycle the decision store defines belongs to that store's own
-workflow.
+Describe the technical decision at hand, weigh the viable alternatives, and
+write an RFC that invites debate before anyone settles the question. Write only
+the content of the decision record. Leave each change in its status to the
+decision store's own workflow.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment, if possible. If you're uncertain
-about the required parameters, prompt the user for clarification.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous.
 
 - **A decision that needs making (REQUIRED)** — Supplied as the user's
   description, an issue, a discussion thread, or an upstream design document.
@@ -35,16 +33,15 @@ about the required parameters, prompt the user for clarification.
   user during the session.
 
 - **The decision store (REQUIRED)** — Where decision records live and how to
-  write to them. Discover this rather than assuming it: check the session
-  context first, then the local environment (a convention file, a workspace
-  manifest), then ask the user. The store may be a directory inside the
-  repository the current working directory sits in, or a separate repository on
-  the local disk, in which case work in the worktree the context names, else its
-  `default` worktree, else a plain repository's checked-out branch. If the store
+  write to them. Check the conversation first, then the local environment (a
+  convention file, a workspace manifest), then ask the user. The store may be a
+  directory inside the current repository, or a separate local repository. For
+  a separate repository with worktrees, use the specified worktree or fall back
+  to `default`. For a plain repository, use the current branch. If the store
   does not exist on disk, stop and alert the user — do not clone it. Do not
   assume a filesystem path, a file name, or a document structure. Projects
-  variously call this an RFC archive, a decision log, an ADR directory, or a set
-  of key design decisions; they are the same role.
+  variously call this an RFC archive, a decision log, an ADR directory, or a
+  set of key design decisions; they are the same role.
 
 - **The record's state on entry (OPTIONAL)** — Whichever state the store uses
   for a proposal still open to comment. Where the decision has already been
@@ -80,10 +77,9 @@ about the required parameters, prompt the user for clarification.
 1.  Write the decision statement. Use one sentence naming exactly what is being
     decided, then list what is explicitly *out* of scope.
 
-    Test it: could a reasonable colleague disagree with that sentence? A
-    statement too vague to disagree with ("improve our tooling") is not yet a
-    decision — sharpen it until it is ("adopt pnpm as the package manager for
-    all TypeScript services").
+    Could a reasonable colleague disagree with that sentence? A goal like
+    "improve our tooling" is too vague to debate. Make the choice specific, as
+    in "adopt pnpm as the package manager for all TypeScript services".
 
 2.  Check the decision warrants a record. A record earns its cost when the
     decision is expensive to reverse, crosses team or service boundaries, or

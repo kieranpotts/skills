@@ -17,27 +17,24 @@ license: CC0-1.0
 
 # Fix
 
-Repair something whose cause is already established, and prove the repair
-worked. A cause counts as established when a tool named it precisely, or when a
-completed diagnosis confirmed it; if any hypothesis remains to be formed and
-tested, stop and hand the work back for systematic diagnosis instead.
+Fix a problem and verify the repair once a tool has pinpointed the cause or a
+completed diagnosis has confirmed it. If you still need to form or test a
+hypothesis, stop and hand the problem back for systematic diagnosis.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements. If you cannot determine the
-requirements, stop and alert the user with an error message. You MAY prompt
-solely to establish where an artifact lives or how to access it, when the
-session context and local environment do not settle it.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing. You MAY ask
+only where to find an artifact or how to access it, and only if you can't
+determine this yourself.
 
-- **Target codebase (REQUIRED)** — The codebase that holds the breakage. If the
-  current working directory sits inside a Git worktree, that worktree is the
-  target. Otherwise identify the target repository from the session context, eg.
-  a path the user named. In a bare repository with worktrees, the target is the
-  worktree the context names, else the `default` worktree. In a plain
-  repository, the target is its checked-out branch. The target MUST already
-  exist on disk — do not clone an upstream repository.
+- **Target codebase (REQUIRED)** — The codebase with the problem. If the
+  current directory is in a Git worktree, use that worktree. Otherwise,
+  identify the repository from the conversation, for example from a path the
+  user mentioned. For a bare repository, use the specified worktree or, if none
+  was specified, the `default` worktree. For a plain repository, use the
+  current branch. The target MUST already exist locally. Do not clone it.
 
 - **The breakage (REQUIRED)** — Either a specific failing command with its
   output, a bug that a diagnosis has already reproduced, or an instruction to
@@ -81,8 +78,8 @@ session context and local environment do not settle it.
 
 1.  Establish which kind of repair this is.
 
-    If a diagnosis has handed over a confirmed cause, go to step 5. Otherwise
-    the cause comes from a tool, and steps 2-4 apply.
+    If a completed diagnosis confirmed the cause, go to step 5. If a tool
+    identified the cause, follow steps 2–4.
 
 2.  Run the check and read its output literally.
 

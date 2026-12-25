@@ -16,24 +16,22 @@ license: CC0-1.0
 
 # Chronicle
 
-Reconcile the changelog's "unreleased" section with the commits made since the
-delivery pipeline's last release, until it gives end users a true account of the
-headline changes in the next release. Edit the changelog, and nothing else, and
-leave the edits uncommitted in the development trunk's worktree.
+Compare the changelog's "unreleased" section with the commits since the
+delivery pipeline's last release. Update it so end users get an accurate
+summary of the main changes in the next release. Edit only the changelog and
+leave the changes uncommitted in the development trunk's worktree.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements. If you cannot determine the
-requirements, stop and report.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report what's missing.
 
-- **The current worktree (REQUIRED)** — The worktree to work in. If the current
-  working directory sits inside a Git worktree, that is the current worktree.
-  Otherwise identify the repository from the session context, eg. a path the
-  user named, and use the worktree the context names, else the `default`
-  worktree. It MUST already exist on disk — do not clone an upstream
-  repository. If no such worktree can be found, stop and report.
+- **The current worktree (REQUIRED)** — If the current directory is in a Git
+  worktree, use that worktree. Otherwise, identify the repository from the
+  conversation and use the specified worktree or, if none was specified, the
+  `default` worktree. It MUST already exist locally. If you can't find it, stop
+  and report the missing worktree. Do not clone the repository.
 
 - **The delivery pipeline (OPTIONAL)** — This is usually a major version number
   like "v1" or "v2", or the word "latest". It may be unnamed for
@@ -76,8 +74,8 @@ requirements, stop and report.
 ## Step-by-step instructions
 
 1.  Prepare the range. Set `skill_dir` to the directory containing these
-    instructions, and run the bundled script from inside the current worktree,
-    adding `--pipeline <name>` where the context names the pipeline.
+    instructions. Run the bundled script from the current worktree. Add
+    `--pipeline <name>` if the conversation identifies the pipeline.
 
     ```sh
     "$skill_dir/scripts/chronicle-range.sh" prepare

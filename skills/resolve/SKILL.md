@@ -15,24 +15,23 @@ license: CC0-1.0
 
 # Resolve
 
-Action the open review comments on a pull request. Implement each fix in code,
-verify it, reply, and mark the thread resolved. Stop there: judging whether the
-comments were worth making is not part of this task.
+Address the open review comments on a pull request. Implement and verify each
+fix, reply to the comment, and mark the thread as resolved. Do not judge
+whether the reviewer was right to raise the issue.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements. If you cannot determine the
-requirements, stop and alert the user with an error message.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing.
 
 - **Target codebase (REQUIRED)** — The codebase whose pull request is under
-  review. If the current working directory sits inside a Git worktree, that
-  worktree is the target. Otherwise identify the target repository from the
-  session context, eg. a path the user named. In a bare repository with
-  worktrees, the target is the worktree the context names, else the `default`
-  worktree. In a plain repository, the target is its checked-out branch. The
-  target MUST already exist on disk — do not clone an upstream repository.
+  review. If the current directory is in a Git worktree, use that worktree.
+  Otherwise, identify the repository from the conversation, for example from a
+  path the user mentioned. For a bare repository, use the specified worktree
+  or, if none was specified, the `default` worktree. For a plain repository,
+  use the current branch. The target MUST already exist locally. Do not clone
+  it.
 
 - **The pull request under review (REQUIRED)** — The change whose open comments
   are to be actioned. Discover it from the last prompt, then from recent session
@@ -76,10 +75,9 @@ requirements, stop and alert the user with an error message.
 
 1.  Collect the open comments.
 
-    Query the review host for the comment threads that are not resolved. Where
-    the host is GitHub, run the bundled script. Set `skill_dir` to the directory
-    containing these instructions. The script prints one JSON object per open
-    thread.
+    Ask the review host for all unresolved comment threads. For GitHub, set
+    `skill_dir` to the directory containing these instructions and run the
+    bundled script. It prints one JSON object per open thread.
 
     ```sh
     "$skill_dir/scripts/resolve-threads.sh" list <number>

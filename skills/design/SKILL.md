@@ -15,17 +15,16 @@ license: CC0-1.0
 
 # Design
 
-Explore architectural options for a feature or other change in requirements,
-evaluate each against the nine design qualities, and recommend one with clear
-reasoning for why its trade-offs are the right ones here. This is design work
-only: you MUST NOT change the software's code or configuration.
+Explore architectural options for a feature or a change in requirements.
+Evaluate each option against the nine design qualities and recommend one.
+Explain why its trade-offs suit this project. You MUST NOT change the
+software's code or configuration.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements. If you cannot determine the
-requirements, stop and alert the user with an error message.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing.
 
 - **An approved specification (REQUIRED)** — The functional acceptance criteria
   and non-functional requirements the design must satisfy, already reviewed and
@@ -40,13 +39,13 @@ requirements, stop and alert the user with an error message.
   call it an RFC archive, a decision log, or an ADR directory; they are the same
   role.
 
-Either store may be a directory inside the repository the current working
-directory sits in, or a separate repository on the local disk, in which case
-work in the worktree the context names, else its `default` worktree, else a
-plain repository's checked-out branch. If a store does not exist on disk, stop
-and alert the user — do not clone it. You MUST NOT assume a filesystem path, a
-file name, or a document structure. If session context and local environment
-settle neither, stop and ask the user to name the store before going further.
+Either store may be a directory inside the current repository, or a separate
+local repository. For a separate repository with worktrees, use the specified
+worktree or fall back to `default`. For a plain repository, use the current
+branch. If a store does not exist on disk, stop and alert the user — do not
+clone it. You MUST NOT assume a filesystem path, a file name, or a document
+structure. If session context and local environment settle neither, stop and
+ask the user to name the store before going further.
 
 ## Success criteria
 
@@ -75,13 +74,12 @@ settle neither, stop and ask the user to name the store before going further.
 
 ## Step-by-step instructions
 
-1.  Check the entry gate.
+1.  Check that the specification is approved.
 
-    Resolve the specification store, then confirm the relevant requirements are
-    approved — whatever state that store uses to mean "agreed and ready to
-    build". If they are still draft, still under review, or missing entirely,
-    stop, tell the user the design phase is gated on an approved specification,
-    and direct them to approve or write one first.
+    Find the specification store and check how it marks requirements as
+    approved and ready to build. If any relevant requirements are missing,
+    still in draft, or under review, stop. Explain that design work needs an
+    approved specification and ask the user to write or approve one first.
 
 2.  Gather the constraints.
 

@@ -15,26 +15,23 @@ license: CC0-1.0
 
 # Spike
 
-Answer one falsifiable question — feasibility, performance, ergonomics, or
-integration risk — with the smallest experiment that produces evidence, then
-record the answer and throw the code away. The work is time-boxed and
-scope-collapsed. Research only: you MUST NOT change the production software, and
-nothing you write here is ever promoted to it.
+Set a time limit and run the smallest experiment that can answer one
+falsifiable question about feasibility, performance, ergonomics, or integration
+risk. Record the answer and discard the experimental code. You MUST NOT change
+the production software or incorporate any of the experiment into it.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements. If you cannot determine the
-requirements, stop and alert the user with an error message.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing.
 
 - **Target codebase (REQUIRED)** — The codebase the question concerns. If the
-  current working directory sits inside a Git worktree, that worktree is the
-  target. Otherwise identify the target repository from the session context, eg.
-  a path the user named. In a bare repository with worktrees, the target is the
-  worktree the context names, else the `default` worktree. In a plain
-  repository, the target is its checked-out branch. The target MUST already
-  exist on disk — do not clone an upstream repository.
+  current directory is in a Git worktree, use that worktree. Otherwise,
+  identify the repository from the conversation, for example from a path the
+  user mentioned. For a bare repository, use the specified worktree or, if none
+  was specified, the `default` worktree. For a plain repository, use the
+  current branch. The target MUST already exist locally. Do not clone it.
 
 - **One falsifiable question (REQUIRED)** — A single feasibility, performance,
   ergonomics, or integration-risk question that reasoning alone cannot close. If
@@ -57,13 +54,13 @@ requirements, stop and alert the user with an error message.
   scratch directory outside any tracked path instead, so the user's checkout is
   left alone.
 
-A store may be a directory inside the target codebase, or a separate repository
-on the local disk, in which case work in the worktree the context names, else
-its `default` worktree, else a plain repository's checked-out branch. If a store
-does not exist on disk, stop and alert the user — do not clone it. You MUST NOT
-assume a filesystem path, a file name, or a document structure. If session
-context and local environment settle it, proceed; if not, stop and ask the user
-to name the store before writing any code.
+A store may be a directory inside the target codebase, or a separate local
+repository. For a separate repository with worktrees, use the specified
+worktree or fall back to `default`. For a plain repository, use the current
+branch. If a store does not exist on disk, stop and alert the user — do not
+clone it. You MUST NOT assume a filesystem path, a file name, or a document
+structure. If session context and local environment settle it, proceed; if not,
+stop and ask the user to name the store before writing any code.
 
 ## Success criteria
 
@@ -97,7 +94,8 @@ to name the store before writing any code.
 
 1.  Frame one question.
 
-    State it in one sentence, and make it falsifiable:
+    State the question in one sentence. Make sure the experiment can rule out a
+    possible answer.
 
     - ❌ "See if Postgres works for this." (Not a question.)
 

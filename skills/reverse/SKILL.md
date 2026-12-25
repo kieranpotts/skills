@@ -14,34 +14,32 @@ license: CC0-1.0
 
 # Reverse
 
-Reverse engineer a software system from its implementation. Write the
-architectural artifacts a maintainer needs to understand how the parts fit
-together, how they run, and what happens when someone uses the system.
+Reverse engineer the system from its implementation. Document the architecture
+so maintainers can see how the parts fit together, how they run, and what
+happens when someone uses the system.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements. If you cannot determine the
-requirements, stop and alert the user with an error message.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing.
 
 - **Target codebase (REQUIRED)** — The codebase to reverse engineer. If the
-  current working directory sits inside a Git worktree, that worktree is the
-  target. Otherwise identify the target repository from the session context,
-  eg. a path the user named. In a bare repository with worktrees, the target is
-  the worktree the context names, else the `default` worktree. In a plain
-  repository, the target is its checked-out branch. The target MUST already
-  exist on disk — do not clone an upstream repository.
+  current directory is in a Git worktree, use that worktree. Otherwise,
+  identify the repository from the conversation, for example from a path the
+  user mentioned. For a bare repository, use the specified worktree or, if none
+  was specified, the `default` worktree. For a plain repository, use the
+  current branch. The target MUST already exist locally. Do not clone it.
 
 - **Design documentation store (REQUIRED)** — Where to write the architectural
   artifacts. Resolve it from the user's prompt, then the session context, then
-  the local environment, eg. a workspace manifest or existing design docs.
-  The store may be a directory inside the target codebase or a separate
-  repository on the local disk, in which case work in the worktree the context
-  names, else its `default` worktree, else a plain repository's checked-out
-  branch. If the store is ambiguous or does not exist on disk, stop and
-  explain which location needs clarifying. Do not clone it or assume a path,
-  file name, or document structure.
+  the local environment, eg. a workspace manifest or existing design docs. The
+  store may be a directory inside the target codebase or a separate local
+  repository. For a separate repository with worktrees, use the specified
+  worktree or fall back to `default`. For a plain repository, use the current
+  branch. If the store is ambiguous or does not exist on disk, stop and explain
+  which location needs clarifying. Do not clone it or assume a path, file name,
+  or document structure.
 
 - **Scope (OPTIONAL)** — A subsystem, workflow, or architectural question.
   Default to an overview of the whole system for a new maintainer.
@@ -70,9 +68,9 @@ requirements, stop and alert the user with an error message.
 
 1.  Establish the baseline.
 
-    Resolve the codebase and store. Read the store's conventions, templates,
-    indexes, and existing views. Find out which version and environment the
-    documentation describes.
+    Locate the codebase and the documentation store. Read the store's
+    conventions, templates, indexes, and existing views. Check which version
+    and environment the documentation describes.
 
     Record the codebase revision with `git rev-parse HEAD`. Check
     `git status --short` in each worktree before editing. Identify local

@@ -16,26 +16,24 @@ license: CC0-1.0
 
 <!-- TODO: Review me! -->
 
-Write the code and the tests for one small, already-designed step of work, then
-commit it. Do not design the work, and do not carry on past the commit into
-review, release, or the next step.
+Implement one small step whose design is already settled. Write the tests and
+code, then commit them together. Stop at the commit, before review, release, or
+the next step.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements. If you cannot determine the
-requirements, stop and alert the user with an error message. You MAY prompt
-solely to establish where an artifact lives or how to reach it, when the session
-context and local environment do not settle it.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing. You MAY ask
+only where to find an artifact or how to access it, and only if you can't
+determine this yourself.
 
-- **Target codebase (REQUIRED)** — The codebase the step changes. If the current
-  working directory sits inside a Git worktree, that worktree is the target.
-  Otherwise identify the target repository from the session context, eg. a path
-  the user named. In a bare repository with worktrees, the target is the
-  worktree the context names, else the `default` worktree. In a plain
-  repository, the target is its checked-out branch. The target MUST already
-  exist on disk — do not clone an upstream repository.
+- **Target codebase (REQUIRED)** — The codebase the step changes. If the
+  current directory is in a Git worktree, use that worktree. Otherwise,
+  identify the repository from the conversation, for example from a path the
+  user mentioned. For a bare repository, use the specified worktree or, if none
+  was specified, the `default` worktree. For a plain repository, use the
+  current branch. The target MUST already exist locally. Do not clone it.
 
 - **The step to implement (REQUIRED)** — One scoped unit of work whose design is
   already settled: a numbered step of a delivery plan, or a small standalone
@@ -45,12 +43,13 @@ context and local environment do not settle it.
 - **The store holding the step (OPTIONAL)** — Where the plan, issue, or ticket
   the step comes from is kept. Resolve it from the session context first, then
   from the local environment — a convention file, a workspace manifest. The
-  store may be a directory inside the target codebase, or a separate repository
-  on the local disk, in which case work in the worktree the context names, else
-  its `default` worktree, else a plain repository's checked-out branch. If the
-  store is identified but does not exist on disk, stop and alert the user — do
-  not clone it. Do not assume a filesystem path or a document structure. Absent
-  any such store, the step as stated in the prompt is the whole specification.
+  store may be a directory inside the target codebase, or a separate local
+  repository. For a separate repository with worktrees, use the specified
+  worktree or fall back to `default`. For a plain repository, use the current
+  branch. If the store is identified but does not exist on disk, stop and alert
+  the user — do not clone it. Do not assume a filesystem path or a document
+  structure. Absent any such store, the step as stated in the prompt is the
+  whole specification.
 
 - **The project's coding, testing, and commit conventions (OPTIONAL)** —
   Discover these the same way, then read and follow whatever the project
@@ -85,9 +84,9 @@ context and local environment do not settle it.
 
 1.  Restate the step's scope.
 
-    Quote the step as written, then state in one sentence what is in scope and
-    what is out-of-scope. This quote is the yardstick you will measure the
-    finished diff against in step 6, so capture it verbatim.
+    Quote the step verbatim, then summarize what's in and out of scope in one
+    sentence. In step 6, you'll compare the final diff with the original
+    wording.
 
     If the step is ambiguous or larger than a single reviewable diff, stop and
     report that rather than guessing.

@@ -13,21 +13,18 @@ license: CC0-1.0
 
 # Research
 
-Research a topic — a library, a protocol, a pattern, a regulation, or any other
-prior art — by gathering external sources, analyzing them, and producing a
-structured, cited research report.
-
-Discovery and synthesis only. You MUST NOT change code or configuration, or any
-documentation other than the research report itself.
+Gather and analyze external sources on a topic such as a library, protocol,
+pattern, regulation, or other prior art. Write a structured research report and
+cite your sources. You MUST NOT change code, configuration, or any
+documentation apart from the report itself.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements; if you cannot determine them, stop
-and alert the user with an error message. You MAY prompt solely to establish
-where an artifact lives or how to access it, when session context and local
-environment do not settle it.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing. You MAY ask
+only where to find an artifact or how to access it, and only if you can't
+determine this yourself.
 
 - **A knowledge gap to close (REQUIRED)** — A topic or question blocked on
   knowledge you do not hold and cannot derive from the codebase — how a library
@@ -48,13 +45,12 @@ environment do not settle it.
 - **The report store (OPTIONAL)** — Where the report is persisted. Resolve it
   from the last prompt, then from more recent session context, then from the
   local environment — a convention file, a workspace manifest, an existing
-  directory of research notes. The store may be a directory inside the
-  repository the current working directory sits in, or a separate repository on
-  the local disk, in which case work in the worktree the context names, else its
-  `default` worktree, else a plain repository's checked-out branch. If the store
-  is identified but does not exist on disk, stop and alert the user — do not
-  clone it. Do not assume a path or a file format. Where nothing settles it,
-  ask.
+  directory of research notes. The store may be a directory inside the current
+  repository, or a separate local repository. For a separate repository with
+  worktrees, use the specified worktree or fall back to `default`. For a plain
+  repository, use the current branch. If the store is identified but does not
+  exist on disk, stop and alert the user — do not clone it. Do not assume a
+  path or a file format. Where nothing settles it, ask.
 
 - **As-of date (OPTIONAL)** — The date the findings are photographed at. Default
   to today.
@@ -87,11 +83,11 @@ environment do not settle it.
 
 1.  Frame the question.
 
-    Restate the topic as one or more specific, answerable questions. A good
-    frame is falsifiable and scoped: "Does library X support streaming
-    responses, and from which version?" beats "research library X". Note what
-    decision the answer unblocks — that decision sets the depth and the stopping
-    point.
+    Turn the topic into one or more specific questions you can answer by
+    testing claims against evidence. For example, narrow "research library X"
+    to "Does library X support streaming responses, and from which version?"
+    Identify the decision the answer will inform. Use it to judge how far to
+    investigate and when to stop.
 
     Where the request is too broad to answer in one pass, narrow it to the
     questions that actually block progress and list the rest as deferred.

@@ -15,20 +15,17 @@ license: CC0-1.0
 
 # Specify
 
-Turn a product requirements document (PRD), or other informal requirements
-written in business language, into a formal software requirements specification
-expressed as testable acceptance criteria. Reject requirements too vague or
-incomplete to specify rather than filling the gaps yourself. This is
-specification work only: make no changes to the software itself.
+Turn a product requirements document (PRD) or other informal business
+requirements into a formal software requirements specification with testable
+acceptance criteria. Reject requirements that are too vague or incomplete to
+specify without guessing. Leave the software unchanged.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on the substance of the requirements; if the PRD is inadequate,
-reject it rather than asking. You MAY prompt solely to establish where the
-specification lives and how to file into it, when session context and local
-environment do not settle it.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the requirements. Reject the PRD if it
+lacks the detail you need. You MAY ask only where to find the specification and
+how to file changes if you can't determine this yourself.
 
 - **A PRD to transform (REQUIRED)** — Supplied as a file path, pasted text, or
   the output of an earlier step in this session. It is expected to be complete
@@ -36,15 +33,14 @@ environment do not settle it.
   the user.
 
 - **The specification store (REQUIRED)** — Where the project keeps its
-  requirements, and how to file into it. Discover this rather than assuming it:
-  check the session context first, then the local environment (a convention file
-  such as `AGENTS.md`, a workspace manifest). If neither settles it, ask the
-  user. The store may be a directory inside the repository the current working
-  directory sits in, or a separate repository on the local disk, in which case
-  work in the worktree the context names, else its `default` worktree, else a
-  plain repository's checked-out branch. If the store does not exist on disk,
-  stop and alert the user — do not clone it. Do not assume a filesystem path, a
-  file name, or a document structure.
+  requirements, and how to file into it. Check the conversation first, then the
+  local environment (a convention file such as `AGENTS.md`, a workspace
+  manifest). If neither settles it, ask the user. The store may be a directory
+  inside the current repository, or a separate local repository. For a separate
+  repository with worktrees, use the specified worktree or fall back to
+  `default`. For a plain repository, use the current branch. If the store does
+  not exist on disk, stop and alert the user — do not clone it. Do not assume a
+  filesystem path, a file name, or a document structure.
 
 ## Success criteria
 
@@ -80,10 +76,10 @@ environment do not settle it.
 
 1.  Read the PRD.
 
-    Obtain it from the supplied file path, pasted text, or earlier session
-    output, and read it in full before doing anything else. If no PRD is
-    supplied and none can be found, reject immediately and tell the user a PRD
-    must be gathered first.
+    Read the entire PRD before doing anything else. Look for it at the supplied
+    path, in pasted text, or in earlier session output. If you can't find a
+    PRD, stop immediately and explain that you need a PRD before you can
+    proceed.
 
 2.  Validate the PRD for completeness.
 

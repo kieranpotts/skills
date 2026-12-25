@@ -15,36 +15,32 @@ license: CC0-1.0
 
 # Probe
 
-Facilitate a structured threat modeling workshop: decompose the system into
-components, data flows, trust boundaries, and assets, assess each against a
-named framework, and rate every threat by likelihood and impact to yield a
-severity. Capture the outcome in a session report, and promote the threats worth
-tracking into the project's living risk register. Analysis only — you MUST NOT
-change the assessed system, and you MUST NOT exploit it.
+Lead a threat modeling workshop. Identify the system's components, data flows,
+trust boundaries, and assets, assess each against a named framework, and rate
+each threat's severity by likelihood and impact. Write a session report and add
+threats worth tracking to the project's risk register. You MUST NOT change the
+system under assessment, and you MUST NOT exploit it.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment, if possible. This skill is
-interactive: the workshop is itself a conversation, so you SHOULD prompt the
-user whenever a parameter, a fact about the system, or a rating is uncertain —
-one question at a time.
+Infer the inputs from the conversation, working directory, and environment.
+During the workshop, you SHOULD ask the user whenever you're unsure about an
+input, a fact about the system, or a rating. Ask one question at a time.
 
 - **What to assess (REQUIRED)** — A subsystem, service, data flow, feature, or
   design. The user MAY point at a codebase, a design document, or a diagram, or
   simply describe it in the session. This MAY be vague at the start; the
   decomposition sharpens it.
 
-- **Where the risk store lives, and how to write to it (REQUIRED)** — Discover
-  this rather than assuming it: check the session context first, then the local
-  environment (a convention file, a workspace manifest, a directory that plainly
-  holds risk records). If neither settles it, ask the user. The store may be a
-  directory inside the repository the current working directory sits in, or a
-  separate repository on the local disk, in which case work in the worktree the
-  context names, else its `default` worktree, else a plain repository's
-  checked-out branch. If the store does not exist on disk, stop and alert the
-  user — do not clone it. Do not assume a filesystem path, a file name, or a
-  document structure.
+- **Where the risk store lives, and how to write to it (REQUIRED)** — Check the
+  conversation first, then the local environment (a convention file, a
+  workspace manifest, a directory that plainly holds risk records). If neither
+  settles it, ask the user. The store may be a directory inside the current
+  repository, or a separate local repository. For a separate repository with
+  worktrees, use the specified worktree or fall back to `default`. For a plain
+  repository, use the current branch. If the store does not exist on disk, stop
+  and alert the user — do not clone it. Do not assume a filesystem path, a file
+  name, or a document structure.
 
 - **Threat modeling framework (OPTIONAL)** — The lens to assess through. Ask the
   user; where they express no preference, default to STRIDE, adding LINDDUN when
@@ -85,10 +81,9 @@ one question at a time.
 
 ## Step-by-step instructions
 
-Facilitate the session as a structured workshop. Ask one question at a time
-and wait for each answer before asking the next, letting each answer shape the
-question that follows. Take notes continuously — you are building the report
-as you go.
+Run the workshop as a structured conversation. Ask one question at a time, wait
+for the answer, and use it to shape the next question. Take notes throughout so
+you can build the report as you go.
 
 1.  Locate the risk store and confirm the seed.
 

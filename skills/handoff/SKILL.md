@@ -15,16 +15,15 @@ license: CC0-1.0
 
 # Handoff
 
-Compact the current session into a single handoff document, so a fresh agent or
-human can pick up the work without repeating it. Reference the durable artifacts
-the work has already produced, rather than replicating them.
+Summarize the current session in a single handoff document so another agent or
+person can pick up where you left off. Refer readers to existing artifacts
+without copying their contents.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements. If you cannot determine the
-requirements, stop and alert the user with an error message.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing.
 
 - **The current session's context (REQUIRED)** — The work done, the decisions
   made, the durable artifacts already produced, and the state of the codebase.
@@ -63,10 +62,10 @@ requirements, stop and alert the user with an error message.
 
 1.  Scope the handoff.
 
-    Ask yourself: if this conversation vanished now, what would a fresh reader
-    need in order to not repeat the work, not re-litigate settled decisions, and
-    not re-walk dead ends? Where the user named a focus for the next session,
-    narrow to what serves it.
+    Imagine the next reader has no access to this conversation. What do they
+    need to avoid repeating work, reopening settled decisions, or pursuing dead
+    ends? If the user specified a focus for the next session, include only
+    what's relevant to it.
 
 2.  Inventory the durable artifacts the work has produced.
 

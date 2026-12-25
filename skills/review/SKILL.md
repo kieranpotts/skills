@@ -15,26 +15,24 @@ license: CC0-1.0
 
 # Review
 
-Audit a code change for correctness, design, clarity, test coverage, security,
-and completeness, classifying every finding as blocking or non-blocking. Review
-only: report the findings and stop, changing no code or configuration yourself.
+Review a code change for correctness, design, clarity, test coverage, security,
+and completeness. Classify each finding as blocking or non-blocking. Report the
+findings and leave the code and configuration unchanged.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements; if you cannot determine them, stop
-and alert the user with an error message. You MAY prompt solely to establish
-where an artifact lives or how to access it, when session context and local
-environment do not settle it.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing. You MAY ask
+only where to find an artifact or how to access it, and only if you can't
+determine this yourself.
 
 - **Target codebase (REQUIRED)** — The codebase the change applies to. If the
-  current working directory sits inside a Git worktree, that worktree is the
-  target. Otherwise identify the target repository from the session context, eg.
-  a path the user named. In a bare repository with worktrees, the target is the
-  worktree the context names, else the `default` worktree. In a plain
-  repository, the target is its checked-out branch. The target MUST already
-  exist on disk — do not clone an upstream repository.
+  current directory is in a Git worktree, use that worktree. Otherwise,
+  identify the repository from the conversation, for example from a path the
+  user mentioned. For a bare repository, use the specified worktree or, if none
+  was specified, the `default` worktree. For a plain repository, use the
+  current branch. The target MUST already exist locally. Do not clone it.
 
 - **A code change to audit (REQUIRED)** — A pull request, a peer's branch, or
   one's own diff before opening a PR. The comparison base is pinned explicitly.
@@ -46,10 +44,10 @@ environment do not settle it.
   records, and the project's standards live. Discover each rather than assuming
   it: check the session context first, then the local environment (a convention
   file, a workspace manifest). If none settles it, ask the user. A store may be
-  a directory inside the target codebase, or a separate repository on the local
-  disk, in which case work in the worktree the context names, else its `default`
-  worktree, else a plain repository's checked-out branch. If a store does not
-  exist on disk, stop and alert the user — do not clone it. Do not assume a
+  a directory inside the target codebase, or a separate local repository. For a
+  separate repository with worktrees, use the specified worktree or fall back
+  to `default`. For a plain repository, use the current branch. If a store does
+  not exist on disk, stop and alert the user — do not clone it. Do not assume a
   filesystem path, a file name, or a document structure.
 
 ## Success criteria
@@ -80,11 +78,10 @@ environment do not settle it.
 
 1.  Establish what the change is and why, before reading any code.
 
-    Read the PR description, linked issue, or commit body, and identify the
-    acceptance criteria it claims to satisfy along with any captured design
-    decision behind it. Do not reverse-engineer intent from the diff: a
-    reviewer who infers the goal from the code can only ever confirm that the
-    code does what the code does.
+    Read the PR description, linked issue, or commit body. Identify the
+    acceptance criteria the change claims to satisfy and any documented design
+    decisions behind it. Don't infer the goal from the diff. You need an
+    independent account of what the code should do to judge whether it does it.
 
 2.  Pin the comparison base, then read the diff in commit order.
 

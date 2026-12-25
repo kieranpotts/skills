@@ -16,27 +16,25 @@ license: CC0-1.0
 
 # Diagnose
 
-Find the cause of a bug or performance regression whose cause is not obvious:
-build a reliable feedback loop, reproduce the failure, then test ranked
-falsifiable hypotheses one variable at a time until exactly one survives. Stop
-at the confirmed cause and hand over the evidence — do not apply the remedy.
+Investigate a bug or performance regression with no obvious cause. Build a
+reliable feedback loop, reproduce the failure, then rank and test falsifiable
+hypotheses one variable at a time until only one holds up. Report the confirmed
+cause and the evidence, and leave the fix for later.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements. If you cannot determine the
-requirements, stop and alert the user with an error message. You MAY prompt
-solely to establish where an artifact lives or how to access it, when the
-session context and local environment do not settle it.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing. You MAY ask
+only where to find an artifact or how to access it, and only if you can't
+determine this yourself.
 
 - **Target codebase (REQUIRED)** — The codebase in which the failure shows up.
-  If the current working directory sits inside a Git worktree, that worktree is
-  the target. Otherwise identify the target repository from the session context,
-  eg. a path the user named. In a bare repository with worktrees, the target is
-  the worktree the context names, else the `default` worktree. In a plain
-  repository, the target is its checked-out branch. The target MUST already
-  exist on disk — do not clone an upstream repository.
+  If the current directory is in a Git worktree, use that worktree. Otherwise,
+  identify the repository from the conversation, for example from a path the
+  user mentioned. For a bare repository, use the specified worktree or, if none
+  was specified, the `default` worktree. For a plain repository, use the
+  current branch. The target MUST already exist locally. Do not clone it.
 
 - **The reported failure (REQUIRED)** — The symptom, where it shows up, and any
   reproduction the user already has. For performance work, a numerical baseline
@@ -46,9 +44,9 @@ session context and local environment do not settle it.
   performs the repair. Discover it from the last prompt, then from more recent
   session context, then from the local environment — a convention file, a
   workspace manifest. The store may be a directory inside the target codebase,
-  or a separate repository on the local disk, in which case work in the worktree
-  the context names, else its `default` worktree, else a plain repository's
-  checked-out branch. If the store is identified but does not exist on disk,
+  or a separate local repository. For a separate repository with worktrees, use
+  the specified worktree or fall back to `default`. For a plain repository, use
+  the current branch. If the store is identified but does not exist on disk,
   stop and alert the user — do not clone it. Do not assume a filesystem path.
   Absent any store, return the handover in your final response.
 
@@ -80,9 +78,9 @@ session context and local environment do not settle it.
 
 1.  Build a feedback loop.
 
-    A loop is a fast, deterministic, agent-runnable pass/fail signal for the
-    bug. Have one before forming any hypothesis. Try these construction methods
-    in roughly this order, taking the first that fits:
+    Before forming a hypothesis, find a quick check you can run yourself that
+    reliably tells you whether the bug is present. Try the following methods in
+    roughly this order and use the first one that fits.
 
     1. Failing test at whatever seam reaches the bug — unit, integration, e2e.
 

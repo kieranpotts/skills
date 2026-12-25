@@ -12,9 +12,9 @@ license: CC0-1.0
 
 # Create skill
 
-Write a skill file, containing a set of rules, instructions, and success
-criteria, for an agent to follow independently, plus a readme that helps
-humans decide when and how to nudge agents into using the skill.
+Write a skill that an agent can follow independently. Include rules,
+instructions, and success criteria. Write a readme that helps
+people decide when and how to ask an agent to use the skill.
 
 Interpret capitalized requirement keywords as defined in IETF RFC 2119.
 
@@ -23,21 +23,19 @@ Interpret capitalized requirement keywords as defined in IETF RFC 2119.
 Infer the inputs from the conversation, working directory, and environment.
 Ask the user if a required input is missing or ambiguous.
 
-- **Task (REQUIRED)** — Identify the workflow to capture in a new skill, or the
-  existing skill to revise. Establish the scope of the skill, and what artifacts
-  an agent will produce by following it.
+- **Task (REQUIRED)** — Identify the workflow to capture in a new skill or the
+  existing skill to revise. Define the skill's scope and what the agent should
+  produce.
 
-- **Triggers (REQUIRED)** — Identify situations and user requests that should
-  trigger agents into using the skill.
+- **Triggers (REQUIRED)** — Identify the situations and user requests that
+  should prompt an agent to use the skill.
 
-- **Target project (OPTIONAL)** — Where should the skill be installed? Target
-  the project the user names explicitly. The project is expected to exist on
-  the local filesystem. Otherwise, check if the current working directory is a
-  Git repository or a Git worktree — if it is, assume that it is the target
-  project. Work in the current checked-out branch, even if there are already
-  dirty working changes. If you can't identify a target project in which to
-  install the script, ask the user if they want to install it in their home
-  directory at `$HOME/.agents/skills/<skill-name>/`.
+- **Target project (OPTIONAL)** — Use the project the user names. It must
+  already exist locally. If the user doesn't name a project, use the Git
+  repository or worktree that contains the current working directory. Work
+  on the current branch even if there are uncommitted changes. If you can't
+  identify a target project, ask the user whether to install the skill in
+  `$HOME/.agents/skills/<skill-name>/`.
 
 ## Success criteria
 
@@ -59,10 +57,9 @@ Ask the user if a required input is missing or ambiguous.
    conventions and look for directories containing other skills. If the
    project has no convention, use `.agents/skills/` at the project root.
 
-2. Apply the skill-or-script test in the Rules below to the task, before
-   writing anything. If every step is procedural, stop and tell the user the
-   task belongs in a script, not a skill. If the task is mixed, plan to bundle
-   the procedural part as a script.
+2. Before writing anything, apply the test under "Skill or script" below.
+   If every step is procedural, stop and explain why the task calls for a
+   script. If only some steps are procedural, plan to bundle them in a script.
 
 3. Define the task, triggers, inputs, and expected result. Check similar
    skills for overlap and consult relevant tool documentation where needed.
@@ -80,12 +77,12 @@ Ask the user if a required input is missing or ambiguous.
 
 6. Write the sibling `README.md` using the
    [readme template](./assets/create-skill-template/skill-name/README.md).
-   Give realistic requests a user could try. Explain any prompts, what
-   changes, and which class of model suits the task.
+   Give examples of requests a user could try. Explain what the agent might
+   ask, what it will change, and which class of model suits the task.
 
 7. Check for indexes such as manifests, readme tables, or navigation files.
-   Add or update the skill in each relevant index. For any Mermaid workflow
-   diagram, in a readme or an index, check the node markers and styles against
+   Add or update the skill in each relevant index. For each Mermaid workflow
+   diagram in a readme or index, check the node markers and styles against
    the [diagram conventions](./references/create-skill-workflow-diagrams.md).
    When a skill changes mode, update every diagram that includes it.
 
@@ -108,27 +105,31 @@ Ask the user if a required input is missing or ambiguous.
 
 ### Skill or script
 
-- A task MUST be a script, not a skill, when all three of the following hold.
-  First, its inputs are machine-readable, such as refs, files, configuration,
-  or API responses, not prose intent, conversation, or what some code means.
-  Second, a given input has one correct output that a machine can check. Third,
-  every failure can be handled by refusing, ie. exiting non-zero and printing
-  why, not by reasoning about what to do instead.
+- You MUST use a script when all three conditions hold.
 
-- A task MUST be a skill when any step needs interpretation: reading intent,
-  choosing among valid options, writing for an audience, or judging what code
-  means.
+  1. The task takes machine-readable inputs such as refs, files, configuration,
+     or API responses. It requires no interpretation of user intent,
+     conversation, or code.
+
+  2. Each input has one correct output that a machine can verify.
+
+  3. The script can handle every failure by printing an explanation and
+     exiting with a nonzero status.
+
+- You MUST use a skill when any step requires interpretation, such as
+  inferring intent, choosing among valid options, writing for an audience,
+  or judging what code means.
 
 - For a mixed task, you MUST bundle the deterministic part in `scripts/` and
-  keep in the skill only the steps that need interpretation. Where the main
-  output is a judgment artifact, such as prose or a code fix, the skill owns
-  the flow and calls the script for facts. Where it is a state change, such as
-  a tag or a merge, the script owns the flow and takes the judgment as an
-  argument.
+  keep only the steps that need interpretation in the skill. If the main
+  output requires judgment, as with prose or a code fix, let the skill
+  guide the work and call the script to gather facts. If the main goal is
+  to change state, as with a tag or a merge, let the script run the workflow
+  and pass the agent's decision to it as an argument.
 
-- You SHOULD revisit the test when a skill's steps quote exact commands and the
-  agent's only freedom is to stop, when every success criterion is a shell
-  check, or when the same plumbing repeats word for word in other skills.
+- You SHOULD revisit this test if the skill dictates every command and the
+  agent can only decide whether to stop, if every success criterion is a
+  shell check, or if several skills repeat the same steps verbatim.
 
 ### Scope
 

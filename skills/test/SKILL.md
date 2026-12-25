@@ -17,26 +17,25 @@ license: CC0-1.0
 
 # Test
 
-Verify a completed change against its acceptance criteria (AC), functional and
-non-functional, mapping each AC to observable evidence. Report every failure as
-either an implementation defect or a specification defect, and fix neither.
+Check a completed change against its functional and non-functional acceptance
+criteria (AC). Link each criterion to observable evidence. Classify each
+failure as an implementation defect or a specification defect without
+attempting a fix.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user about
-the substance of the task; if you cannot determine it, stop and alert the user
-with an error message. You MAY prompt solely to establish where an artifact
-lives or how to reach it, when session context and local environment do not
-settle it.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing. You MAY ask
+only where to find an artifact or how to access it, and only if you can't
+determine this yourself.
 
 - **Target codebase (REQUIRED)** — The codebase holding the change. If the
-  current working directory sits inside a Git worktree, that worktree is the
-  target. Otherwise identify the target repository from the session context, eg.
-  a path the user named. In a bare repository with worktrees, the target is the
-  worktree the context names, else the `default` worktree. In a plain
-  repository, the target is its checked-out branch. The target MUST already
-  exist on disk — do not clone an upstream repository.
+  current directory is in a Git worktree, use that worktree. Otherwise,
+  identify the repository from the conversation, for example from a path the
+  user mentioned. For a bare repository, use the specified worktree or, if none
+  was specified, the `default` worktree. For a plain repository, use the
+  current branch. The target MUST already exist locally. Do not clone it.
 
 - **A completed change (REQUIRED)** — The change under test. It has already
   cleared review, so its static qualities are settled; this task covers the
@@ -46,12 +45,12 @@ settle it.
 - **The specification (REQUIRED)** — The full set of acceptance criteria the
   change is meant to satisfy. Discover where it lives rather than assuming:
   check the session context first, then the local environment (a convention
-  file, a workspace manifest, an existing directory), then ask. Its store may be
-  a directory inside the target codebase, or a separate repository on the local
-  disk, in which case work in the worktree the context names, else its `default`
-  worktree, else a plain repository's checked-out branch. If the store does not
-  exist on disk, stop and alert the user — do not clone it. Do not assume a
-  filesystem path, a file name, or a document structure.
+  file, a workspace manifest, an existing directory), then ask. Its store may
+  be a directory inside the target codebase, or a separate local repository.
+  For a separate repository with worktrees, use the specified worktree or fall
+  back to `default`. For a plain repository, use the current branch. If the
+  store does not exist on disk, stop and alert the user — do not clone it. Do
+  not assume a filesystem path, a file name, or a document structure.
 
 - **Exploratory time-box (OPTIONAL)** — How long to spend probing off-script.
   Default to 15-30 minutes of work for a typical change, and longer where the
@@ -93,10 +92,10 @@ settle it.
 
 1.  Recover the acceptance criteria.
 
-    Read the specification and extract the full set of ACs, functional and
-    non-functional. Where the specification is hosted externally, fetch it. Work
-    from the ACs before reading the implementation: reading the code first
-    biases testing toward what the code does rather than what it should do.
+    Fetch the specification if it's hosted externally. Read it and list every
+    functional and non-functional acceptance criterion before looking at the
+    implementation. Reading the code first can bias you toward testing what it
+    already does.
 
 2.  Run the automated suite. Where the project has a test script, eg.
     `run/test`, run it, because it defines the project's tiers. Otherwise run

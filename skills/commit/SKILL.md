@@ -15,24 +15,21 @@ license: CC0-1.0
 
 # Commit
 
-Commit the pending changes in the target codebase as one commit, with a message
-derived from an analysis of the changeset. Do not modify any file in the
-working tree.
+Make a single commit in the target codebase. Review the changes to write the
+commit message. Leave all files in the working tree untouched.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements. If you cannot determine the
-requirements, stop and report.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report what's missing.
 
 - **Target codebase (REQUIRED)** — The repository to commit in. If the current
-  working directory sits inside a Git worktree, that worktree is the target.
-  Otherwise identify the target repository from the session context, eg. a path
-  the user named. In a bare repository with worktrees, the target is the
-  worktree the context names, else the `default` worktree. In a plain
-  repository, the target is its checked-out branch. The target MUST already
-  exist on disk — do not clone an upstream repository.
+  directory is in a Git worktree, use that worktree. Otherwise, identify the
+  repository from the conversation, for example from a path the user mentioned.
+  For a bare repository, use the specified worktree or, if none was specified,
+  the `default` worktree. For a plain repository, use the current branch. The
+  target MUST already exist locally. Do not clone it.
 
 - **Context (OPTIONAL)** — Anything in the user's prompt or the session's
   conversation that bears on the changeset, eg. the problem it solves, why it
@@ -54,8 +51,8 @@ requirements, stop and report.
 
 1.  Run `git status` in the target codebase. Stop and report if `HEAD` is
     detached, if a merge, rebase, cherry-pick, or revert is in progress, or if
-    the checked-out branch is one the rules forbid committing on. `git commit`
-    would conclude an operation in progress, rather than refuse it.
+    the rules prohibit commits on the current branch. Running `git commit`
+    could complete an operation already in progress.
 
 2.  If the index is empty, stage everything, including untracked files, with
     `git add -A`. Otherwise, the changeset is the index alone. Stop and report

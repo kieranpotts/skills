@@ -16,19 +16,17 @@ license: CC0-1.0
 
 # Plan
 
-Break delivery of an agreed design into a sequence of steps, each one
-independently mergeable, testable, and reversible, ordered so that the unknowns
-are resolved first. This is planning only: you MUST NOT change the software's
-code or configuration.
+Break the agreed design into steps that can each be merged, tested, and
+reversed independently. Order the steps so they resolve uncertainties first.
+You MUST NOT change the software's code or configuration.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on the substance of the task; if you cannot determine it, stop and
-alert the user with an error message. You MAY prompt solely to establish where
-an artifact lives or how to access it, when session context and local
-environment do not settle that.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing. You MAY ask
+only where to find an artifact or how to access it, and only if you can't
+determine this yourself.
 
 - **An agreed design and its acceptance criteria (REQUIRED)** — The chosen
   option and the acceptance criteria it must deliver, for a change larger than
@@ -44,14 +42,13 @@ environment do not settle that.
 - **The design, specification, and plan stores (REQUIRED)** — Where each lives
   and how to read or write it. Discover them: check the session context first,
   then the local environment — a convention file, a workspace manifest, an
-  existing directory. Each may be a directory inside the repository the current
-  working directory sits in, or a separate repository on the local disk, in
-  which case work in the worktree the context names, else its `default`
-  worktree, else a plain repository's checked-out branch. If a store does not
-  exist on disk, stop and alert the user — do not clone it. You MUST NOT assume
-  a filesystem path, a file name, or a document structure. If neither session
-  context nor local environment settles a store, ask the user to name it before
-  going further.
+  existing directory. Each may be a directory inside the current repository, or
+  a separate local repository. For a separate repository with worktrees, use
+  the specified worktree or fall back to `default`. For a plain repository, use
+  the current branch. If a store does not exist on disk, stop and alert the
+  user — do not clone it. You MUST NOT assume a filesystem path, a file name,
+  or a document structure. If neither session context nor local environment
+  settles a store, ask the user to name it before going further.
 
 ## Success criteria
 
@@ -85,11 +82,10 @@ environment do not settle that.
 
 1.  Restate the goal and constraints.
 
-    Pull the acceptance criteria from the specification and the chosen option
-    from the design, then state in one or two sentences what is being built and
-    what the user-visible end state is. If this cannot be stated cleanly, the
-    specification or design is not ready: stop and send the user back rather
-    than planning against a guess.
+    Read the acceptance criteria in the specification and the chosen option in
+    the design. In one or two sentences, describe what you're building and what
+    users will see when it's ready. If you can't do that clearly, stop and tell
+    the user what needs clarifying in the specification or design.
 
 2.  Find the thinnest first slice.
 

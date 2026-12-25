@@ -15,32 +15,29 @@ license: CC0-1.0
 
 # Discover
 
-Run a structured discovery session with the customer, or their representative,
-to elicit business requirements before specification, and record them as a
-product requirements document (PRD) in business language. This is discovery only
-— you MUST NOT change any code, configuration, or tests.
+Interview the customer or their representative to understand the business
+requirements before work begins on the specification. Record the requirements
+in a product requirements document (PRD) using business language. You MUST NOT
+change any code, configuration, or tests.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment, if possible. If you're uncertain
-about the required parameters, prompt the user for clarification. Beyond these
-parameters, this skill is interactive throughout: you elicit the substance of
-the PRD from the user in conversation, one question at a time.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user if a required input is missing or ambiguous. Gather the details
+for the PRD in conversation, one question at a time.
 
 - **A seed (OPTIONAL)** — A draft PRD or similar artifacts, supplied as file
   paths, URLs, or pasted text. The seed MAY be vague, incomplete, or absent.
   Where it is absent, the outcome question in step 2 opens the session.
 
-- **Product requirements store (REQUIRED)** — Where the PRD is persisted.
-  Discover this rather than assuming it: check the session context first, then
-  the local environment (a convention file, an existing directory of product
-  documentation), then ask the user. The store may be a file inside the
-  repository the current working directory sits in, or a separate repository on
-  the local disk, in which case work in the worktree the context names, else its
-  `default` worktree, else a plain repository's checked-out branch. If the store
-  does not exist on disk, stop and alert the user — do not clone it. Do not
-  assume a filesystem path or file name.
+- **Product requirements store (REQUIRED)** — Where the PRD is persisted. Check
+  the conversation first, then the local environment (a convention file, an
+  existing directory of product documentation), then ask the user. The store
+  may be a file inside the current repository, or a separate local repository.
+  For a separate repository with worktrees, use the specified worktree or fall
+  back to `default`. For a plain repository, use the current branch. If the
+  store does not exist on disk, stop and alert the user — do not clone it. Do
+  not assume a filesystem path or file name.
 
 ## Success criteria
 
@@ -78,10 +75,9 @@ shape the question that follows.
 
 1.  Confirm the seed.
 
-    Restate what the user has brought you, in one sentence: "You want to
-    understand the requirements for [feature/capability] — is that right?"
-    Clarify before proceeding if the seed is ambiguous, since a discovery built
-    on a misread seed produces an invalid PRD.
+    Summarize the request in one sentence. "You want to understand the
+    requirements for [feature/capability] — is that right?" Clear up any
+    ambiguity before you build the PRD on a misunderstanding.
 
     If the user supplies existing artifacts, read them in full first, then ask
     which way to proceed:

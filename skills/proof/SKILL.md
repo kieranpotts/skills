@@ -23,26 +23,24 @@ https://github.com/blader/humanizer/blob/main/SKILL.md
 
 # Proof
 
-Proofread prose, making the conservative copy edits a careful human editor would
-make on a final pass — spelling, grammar, punctuation, typos, awkward phrasing,
-and consistency of terminology and capitalization. Change words, never code,
-markup, structure, or technical meaning.
+Give the prose a conservative final edit. Correct spelling, grammar,
+punctuation, and typos, smooth out awkward phrasing, and use consistent
+terminology and capitalization. Leave code, markup, structure, and technical
+meaning unchanged.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment. You MUST NOT prompt the user for
-clarification on this task's requirements. If you cannot determine the
-requirements, stop and alert the user with an error message.
+Infer the inputs from the conversation, working directory, and environment.
+You MUST NOT ask the user to clarify the task's requirements. If you can't
+determine them, stop and report an error explaining what's missing.
 
-- **Target codebase (OPTIONAL)** — The codebase whose changed prose files to
-  proofread. Needed only when the request names no set of files. If the current
-  working directory sits inside a Git worktree, that worktree is the target.
-  Otherwise identify the target repository from the session context, eg. a path
-  the user named. In a bare repository with worktrees, the target is the
-  worktree the context names, else the `default` worktree. In a plain
-  repository, the target is its checked-out branch. The target MUST already
-  exist on disk — do not clone an upstream repository.
+- **Target codebase (OPTIONAL)** — Use the codebase to find changed prose files
+  only if the user did not specify which files to proofread. If the current
+  directory is in a Git worktree, use that worktree. Otherwise, identify the
+  repository from the conversation, for example from a path the user mentioned.
+  For a bare repository, use the specified worktree or, if none was specified,
+  the `default` worktree. For a plain repository, use the current branch. The
+  target MUST already exist locally. Do not clone it.
 
 - **A set of prose files (REQUIRED)** — Markdown, AsciiDoc, reStructuredText, or
   plain text, given as a file, a glob, or a directory to recurse. When the
@@ -75,9 +73,9 @@ requirements, stop and alert the user with an error message.
 
 1.  Resolve the set of files to proofread.
 
-    Expand the requested file, glob, or directory into a concrete list,
-    recursing directories for prose files. Where the request names no set, take
-    the prose files changed in the working tree:
+    List the files that match the requested path or glob. For directories,
+    include prose files in all subdirectories. If the user didn't specify any
+    files, use the prose files changed in the working tree.
 
     ```sh
     git status --porcelain

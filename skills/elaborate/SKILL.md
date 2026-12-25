@@ -17,18 +17,16 @@ license: CC0-1.0
 
 # Elaborate
 
-Interview the user, one question at a time, to stress-test and sharpen a draft
-design: walk its open decisions in dependency order, sharpen fuzzy language,
-probe assertions against the code, and capture each resolution as it lands. This
-is discovery work — you MUST NOT change the software itself.
+Ask the user one question at a time to test and refine a draft design. Work
+through open decisions in dependency order, clarify vague terms, check claims
+against the code, and record each decision as you go. You MUST NOT change the
+software itself.
 
 ## Parameters
 
-Determine the following information from the session context, the current
-working directory, and the local environment, if possible. This skill is
-interactive: where session context and local environment leave a parameter
-unsettled, prompt the user for it, one question at a time, and wait for the
-answer before asking the next.
+Infer the inputs from the conversation, working directory, and environment.
+Ask the user about any missing or ambiguous inputs, one question at a time.
+Wait for each answer before asking the next question.
 
 - **A draft design with soft edges (REQUIRED)** — A design document, decision
   record, or pull request description carrying unresolved trade-offs, ambiguous
@@ -36,12 +34,11 @@ answer before asking the next.
   skill does not originate the design; it consumes a draft to sharpen.
 
 - **Target codebase (REQUIRED)** — The codebase the draft design would change.
-  If the current working directory sits inside a Git worktree, that worktree is
-  the target. Otherwise identify the target repository from the session context,
-  eg. a path the user named. In a bare repository with worktrees, the target is
-  the worktree the context names, else the `default` worktree. In a plain
-  repository, the target is its checked-out branch. The target MUST already
-  exist on disk — do not clone an upstream repository.
+  If the current directory is in a Git worktree, use that worktree. Otherwise,
+  identify the repository from the conversation, for example from a path the
+  user mentioned. For a bare repository, use the specified worktree or, if none
+  was specified, the `default` worktree. For a plain repository, use the
+  current branch. The target MUST already exist locally. Do not clone it.
 
 - **The code the design touches (REQUIRED)** — The modules, public interfaces,
   and tests the draft would change, so its claims can be checked against what is
@@ -63,11 +60,11 @@ answer before asking the next.
   decision log, or an ADR directory; they are the same role.
 
   Neither store's location is safe to assume. Either may be a file inside the
-  target codebase, or a separate repository on the local disk, in which case
-  work in the worktree the context names, else its `default` worktree, else a
-  plain repository's checked-out branch. If a store does not exist on disk, stop
-  and alert the user — do not clone it. Do not assume a filesystem path, a file
-  name, or a document structure.
+  target codebase, or a separate local repository. For a separate repository
+  with worktrees, use the specified worktree or fall back to `default`. For a
+  plain repository, use the current branch. If a store does not exist on disk,
+  stop and alert the user — do not clone it. Do not assume a filesystem path, a
+  file name, or a document structure.
 
 ## Success criteria
 
@@ -94,9 +91,9 @@ answer before asking the next.
 
 1.  Load the context.
 
-    Read the draft design, the acceptance criteria, the code it touches, and any
-    glossary or decision-store entries covering this area. Anything the code can
-    answer, answer from the code before the session starts.
+    Read the draft design, acceptance criteria, relevant code, and any related
+    glossary entries or decision records. Before the session, use the code to
+    answer as many questions as you can.
 
 2.  Map the decision tree.
 
