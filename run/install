@@ -105,15 +105,15 @@ discover_skills() {
   find "${skills_dir}" -mindepth 2 -maxdepth 2 -name SKILL.md -printf '%h\n' | sort
 }
 
-extract_description() {
+# Copy the YAML field verbatim, including indented lines and blank lines.
+# Let the reader interpret folding, quoting, and trailing newlines.
+emit_description() {
   local skill_md="$1"
   awk '
-    /^---$/ { c++; next }
-    c == 1 && /^description:/ {
-      sub(/^description:[[:space:]]*/, "")
-      print
-      exit
-    }
+    NR == 1 { if ($0 != "---") exit; next }
+    /^---$/ { exit }
+    /^[^[:space:]]/ { copying = /^description:/ }
+    copying { print }
   ' "${skill_md}"
 }
 
@@ -167,10 +167,9 @@ build_artifacts() {
   mkdir -p "${build_dir}/claude" "${build_dir}/pi" "${build_dir}/agents" \
            "${build_dir}/cursor" "${build_dir}/copilot"
 
-  local skill_path skill_name description
+  local skill_path skill_name
   while IFS= read -r skill_path; do
     skill_name="$(basename "${skill_path}")"
-    description="$(extract_description "${skill_path}/SKILL.md")"
 
     cp -R "${skill_path}" "${build_dir}/claude/${skill_name}"
     cp -R "${skill_path}" "${build_dir}/pi/${skill_name}"
@@ -178,7 +177,7 @@ build_artifacts() {
 
     {
       printf -- "---\n"
-      printf "description: %s\n" "${description}"
+      emit_description "${skill_path}/SKILL.md"
       printf "alwaysApply: true\n"
       printf -- "---\n\n"
       printf "%s\n\n" "${marker}"

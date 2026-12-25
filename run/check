@@ -11,7 +11,9 @@
 #
 #   3. The `teach` validator passes for every skill in the collection.
 #
-#   4. ShellCheck, if installed, passes for every bundled and dev script.
+#   4. Cursor rules preserve multiline skill descriptions.
+#
+#   5. ShellCheck, if installed, passes for every bundled and dev script.
 #
 # By default, check the whole working tree. With --staged, check the snapshot
 # that would go into the next commit.
@@ -113,6 +115,37 @@ check_validator() {
   done < <(disk_skills)
 }
 
+# Run the installer in isolation so checks never rebuild linked installations.
+check_cursor_description() (
+  echo "== Cursor description =="
+  local fixture
+  fixture="$(mktemp -d)" || exit 1
+  trap 'rm -rf -- "${fixture}"' EXIT
+  mkdir -p "${fixture}"/{run,build,skills/example} || exit 1
+  cp "${repo_root}/run/install" "${fixture}/run/" || exit 1
+  cat > "${fixture}/skills/example/SKILL.md" <<'EOF'
+---
+name: example
+description: >-
+  Check a file: report errors.
+  Use for files with a # heading.
+license: CC0-1.0
+---
+
+# Example
+EOF
+  bash "${fixture}/run/install" --cursor --dir "${fixture}/project" >/dev/null || exit 1
+  local rule="${fixture}/project/.cursor/rules/example.mdc"
+  diff -u - <(sed -n '1,/^---$/p' "${rule}") <<'EOF'
+---
+description: >-
+  Check a file: report errors.
+  Use for files with a # heading.
+alwaysApply: true
+---
+EOF
+)
+
 check_shellcheck() {
   echo "== ShellCheck =="
   if ! command -v shellcheck >/dev/null 2>&1; then
@@ -129,6 +162,7 @@ check_shellcheck() {
 check_indexes
 check_cross_references
 check_validator
+check_cursor_description || fail "Cursor rule did not preserve the skill description"
 check_shellcheck
 
 if ((failures > 0)); then
