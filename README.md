@@ -103,14 +103,15 @@ Each skill operates in one of two possible modes.
 - Most of the skills in this collection instruct the agent to run
   **non-interactively (🤖)**. The agent is told to discover for itself all the
   information it needs from its context and the environment. If it cannot
-  complete the task without prompting, the agent is instructed to stop and
-  alert with an error message. These skills are designed to be used in
-  away-from-keyboard contexts.
+  determine what the task requires, it is instructed to stop with an error
+  message. These skills are designed to be used in away-from-keyboard contexts.
+  The one exception is that some of them may ask where an artifact lives, if
+  neither the context nor the environment settles it.
 
-- A small number of skills are necessarily **interactive (🧑)**. The value in
-  these skills is in discovery of requirements through collaboration with the
-  user. These skills are NOT designed to be used in automated specs-to-code
-  delivery pipelines, though they may serve as triggers for such workflows.
+- A small number of skills are necessarily **interactive (🤖🧑)**. Their value
+  is in discovery and decision-making through collaboration with the user.
+  These skills are NOT designed to be used in automated specs-to-code delivery
+  pipelines, though they may serve as triggers for such workflows.
 
 ### ➡️ Workflow skills
 
@@ -118,23 +119,23 @@ Each skill operates in one of two possible modes.
 |-------------------------------------------|--------------------------------------------------------------------------------------------------------|------|
 | ✅ [**`audit`**](./skills/audit/)         | Evaluate the as-built static structure of a system for modularity, consistency, coupling, etc.         | 🤖   |
 | ⭕ [**`code`**](./skills/code/)           | Write code, verified by tests, for one small increment.                                                | 🤖   |
-| ⭕ [**`decide`**](./skills/decide/)       | Frame a technical decision as an RFC or ADR.                                                           | 🧑   |
+| ⭕ [**`decide`**](./skills/decide/)       | Frame a technical decision as an RFC or ADR.                                                           | 🤖🧑 |
 | ⭕ [**`design`**](./skills/design/)       | Explore architectural options and their trade-offs.                                                    | 🤖   |
 | ⭕ [**`diagnose`**](./skills/diagnose/)   | Find the cause of unexpected behaviors and runtime issues.                                             | 🤖   |
-| ⭕ [**`discover`**](./skills/discover/)   | Run a discovery workshop with the customer to elicit product requirements.                             | 🧑   |
-| ⭕ [**`elaborate`**](./skills/elaborate/) | Refine a proposed solution by interrogating the design docs.                                           | 🧑   |
+| ⭕ [**`discover`**](./skills/discover/)   | Run a discovery workshop with the customer to elicit product requirements.                             | 🤖🧑 |
+| ⭕ [**`elaborate`**](./skills/elaborate/) | Refine a proposed solution by interrogating the design docs.                                           | 🤖🧑 |
 | ⭕ [**`fix`**](./skills/fix/)             | Fix anything broken whose cause is already known — failing builds, lints, type-checks, diagnosed bugs. | 🤖   |
 | ⭕ [**`plan`**](./skills/plan/)           | Decompose delivery into small, stable increments.                                                      | 🤖   |
-| ⭕ [**`probe`**](./skills/probe/)         | Run an interactive threat-modeling session. Record security risks.                                     | 🧑   |
+| ⭕ [**`probe`**](./skills/probe/)         | Run an interactive threat-modeling session. Record security risks.                                     | 🤖🧑 |
 | ⭕ [**`refactor`**](./skills/refactor/)   | Iterate the design while maintaining stability through system testing.                                 | 🤖   |
-| ⭕ [**`refine`**](./skills/refine/)       | Produce new business requirements in response to acceptance testing feedback.                          | 🧑   |
+| ⭕ [**`refine`**](./skills/refine/)       | Produce new business requirements in response to acceptance testing feedback.                          | 🤖🧑 |
 | ⭕ [**`resolve`**](./skills/resolve/)     | Address open review comments. Mark them as resolved.                                                   | 🤖   |
 | ⭕ [**`reverse`**](./skills/reverse/)     | Reverse engineer a legacy system and document its as-built architecture.                               | 🤖   |
 | ⭕ [**`review`**](./skills/review/)       | Evaluate code for style conventions and pattern consistency.                                           | 🤖   |
 | ⭕ [**`specify`**](./skills/specify/)     | Specify functional and non-functional requirements as testable acceptance criteria.                    | 🤖   |
 | ⭕ [**`spike`**](./skills/spike/)         | Develop throwaway code to answer design questions.                                                     | 🤖   |
 | ⭕ [**`test`**](./skills/test/)           | Check the evolving software for both functional correctness and runtime qualities.                     | 🤖   |
-| ⭕ [**`triage`**](./skills/triage/)       | Verify that a reported bug or incident is real and reproducible.                                       | 🤖   |
+| ⭕ [**`triage`**](./skills/triage/)       | Verify that a reported bug or incident is real and reproducible.                                       | 🤖🧑 |
 | ⭕ [**`validate`**](./skills/validate/)   | Ask, "did we build the right thing?"                                                                   | 🤖   |
 
 ### 🔀 Version control skills
@@ -156,8 +157,8 @@ Each skill operates in one of two possible modes.
 | Skill                                           | Description                                             | Mode |
 |-------------------------------------------------|---------------------------------------------------------|------|
 | ⭕ [**`handoff`**](./skills/handoff/)           | Compact a conversation for the next session to pick up. | 🤖   |
-| ⭕ [**`reflect`**](./skills/reflect/)           | Distill durable lessons from the session into memory.   | 🤖   |
-| ⭕ [**`create-skill`**](./skills/create-skill/) | Author a new skill, or improve an existing one.         | 🧑   |
+| ⭕ [**`reflect`**](./skills/reflect/)           | Distill durable lessons from the session into memory.   | 🤖🧑 |
+| ✅ [**`create-skill`**](./skills/create-skill/) | Author a new skill, or improve an existing one.         | 🤖🧑 |
 
 ## ⌨️ Usage
 
@@ -207,6 +208,15 @@ combination. Almost the entire workflow runs in the background through a
 Humans are only brought into the loop (🧑) where failure modes in the loop
 cannot be fully handled by agents or scripts.
 
+> [!NOTE]
+> This workflow runs in the background as long as the locations of all the
+> persistence stores between the steps are automatically loaded into each
+> agent's context, eg. using `AGENTS.md`. Otherwise, an agent may pause to
+> ask where a store lives.
+
+**Key:** 🤖 agent, unattended (blue, solid border) · 🤖🧑 agent, interactive
+(blue, dashed border) · 🧑 human (green, dashed border) · ⚙️ script (grey).
+
 ```mermaid
 flowchart LR
   specify["🤖<br/>specify"]:::agentic
@@ -214,7 +224,7 @@ flowchart LR
   plan["🤖<br/>plan"]:::agentic
   code["🤖<br/>code"]:::agentic
   build["⚙️<br/>build"]:::scripted
-  test["⚙️<br/>test"]:::scripted
+  test["⚙️<br/>run tests"]:::scripted
   review["🤖<br/>review"]:::agentic
   resolve["🤖<br/>resolve"]:::agentic
   deploy["⚙️<br/>deploy"]:::scripted
@@ -236,14 +246,15 @@ flowchart LR
   resolve -- fail --> human
 
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 The flow diagram below represents a more cautious workflow. A human gate (🧑)
 follows each agentic step. Each agent persists its output — the
 software spec, the design, the plan, the code — for a human to approve before
-the next agent (🤖) or pipeline (⚙️) picks it up. A rejected artifact is
+the next agent or pipeline (⚙️) picks it up. A rejected artifact is
 returned to the agent that produced it for another pass, guided by the human's
 feedback. This trades throughput for control, which suits high-risk changes or
 teams still building trust in agentic workflows.
@@ -275,8 +286,9 @@ flowchart LR
   gate4 -- fail --> code
 
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ### 🧭 Orchestration
@@ -285,17 +297,18 @@ Agentic workflows may themselves be orchestrated by a supervisor agent (🤖), a
 script (⚙️), or a human (🧑) — or a combination of all three.
 
 To allow for fully agentic workflows, in which no human checkpoints are needed
-at all, most of the workflow skills are designed to be run non-interactively (🤖).
-These skills instruct the agents to take everything they need from the context
-window and the environment. The agents either complete their tasks autonomously,
-or they fail with a specific account of what input is missing. They're
-instructed not to prompt users for input beyond the initial prompt.
+at all, most of the workflow skills are designed to run non-interactively (🤖),
+without asking about the substance of their tasks. These skills instruct the
+agents to take what they need from the context window and the environment. The
+agents either complete their tasks autonomously, or they fail with a specific
+account of what input is missing. Some of them may still ask where an artifact
+lives, if neither the context nor the environment settles it.
 
-But a small number of skills will prompt the user to make decisions as the agent
-explores options to move forward. For example, the
+But a small number of skills are interactive, and will prompt the user to make
+decisions as the agent explores options to move forward. For example, the
 [**`discover`**](./skills/discover/) skill asks questions to elicit product
 requirements, while the [**`elaborate`**](./skills/elaborate/) skill
-interrogates a proposed architectural design. These interactive skills (🧑) are
+interrogates a proposed architectural design. These interactive skills (🤖🧑) are
 intended to be invoked directly by humans.
 
 Interactive skills are not meant to be used away-from-keyboard, and therefore
@@ -310,8 +323,8 @@ flowchart LR
   plan["🤖<br/>plan"]:::agentic
   code["🤖<br/>code"]:::agentic
 
-  discover["🧑<br/>discover"]:::anthropic
-  elaborate["🧑<br/>elaborate"]:::anthropic
+  discover["🤖🧑<br/>discover"]:::interactive
+  elaborate["🤖🧑<br/>elaborate"]:::interactive
 
   specify ==> design
   design ==> plan
@@ -322,7 +335,9 @@ flowchart LR
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## 📦 Installation
@@ -382,6 +397,8 @@ user's home directory by default.
 
 To use the custom installer, clone this repository anywhere on your machine,
 then execute `./run/install` from its root.
+
+<!-- TODO: Swap for `make` -->
 
 ```sh
 # Claude only, installed in the user's home directory.

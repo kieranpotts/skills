@@ -1,9 +1,9 @@
 ---
 name: create-skill
 description: >-
-  Create or revise a reusable agent skill in a collection or a project.
-  Use when the user asks to write, add, revise, or improve a skill, or to turn
-  a workflow into a skill.
+  Create or revise a reusable agent skill. Use when the user asks to write,
+  add, revise, or improve a skill, or to turn an existing workflow into a
+  reusable skill.
 compatibility: >-
   requires Read, Write, Edit, Glob, Grep, WebFetch,
   Bash (create-skill-validate.sh)
@@ -12,45 +12,50 @@ license: CC0-1.0
 
 # Create skill
 
-Write instructions an agent can follow independently and a README that helps
-people decide when and how to use the skill. Interpret capitalized requirement
-keywords as defined in RFC 2119.
+Write a skill file, containing a set of rules, instructions, and success
+criteria, for an agent to follow independently, plus a readme that helps
+humans decide when and how to nudge agents into using the skill.
+
+Interpret capitalized requirement keywords as defined in IETF RFC 2119.
 
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
 Ask the user if a required input is missing or ambiguous.
 
-- **Task (REQUIRED)** — Identify the workflow to capture or the existing skill
-  to revise. Establish what the skill produces and where its job ends.
+- **Task (REQUIRED)** — Identify the workflow to capture in a new skill, or the
+  existing skill to revise. Establish the scope of the skill, and what artifacts
+  an agent will produce by following it.
 
 - **Triggers (REQUIRED)** — Identify situations and user requests that should
-  activate the skill. For a revision, start with the existing description.
+  trigger agents into using the skill.
 
-- **Target project (OPTIONAL)** — Use the project the user names. Otherwise,
-  use the Git worktree containing the working directory, then look for a
-  project in the conversation. For a bare repository, use the specified
-  worktree or its `default` worktree. For a plain repository, use its current
-  checkout. If no project is identifiable, ask before using
-  `$HOME/.agents/skills/<skill-name>/`.
+- **Target project (OPTIONAL)** — Where should the skill be installed? Target
+  the project the user names explicitly. The project is expected to exist on
+  the local filesystem. Otherwise, check if the current working directory is a
+  Git repository or a Git worktree — if it is, assume that it is the target
+  project. Work in the current checked-out branch, even if there are already
+  dirty working changes. If you can't identify a target project in which to
+  install the script, ask the user if they want to install it in their home
+  directory at `$HOME/.agents/skills/<skill-name>/`.
 
 ## Success criteria
 
-- The target directory MUST contain `SKILL.md`, `README.md`, and all resources
-  needed to follow the instructions.
+- The skill directory MUST be self-contained. It MUST include a `SKILL.md`,
+  `README.md`, and all resources needed to follow the skill's instructions.
 
 - Each bundled resource MUST be reachable from `SKILL.md`. The agent MUST be
   able to tell when and how to use it.
 
-- The README's examples, interactivity, and outcomes MUST agree with the
-  instructions. Each relevant index MUST list the skill accurately.
+- The readme's examples, interactivity, and outcomes MUST agree with the
+  skill's instructions.
 
-- The bundled validator MUST exit successfully for the target directory.
+- The validator MUST exit without error.
 
 ## Step-by-step instructions
 
-1. Locate the skill. For a revision, read the existing `SKILL.md`, README, and
-   bundled files before editing. For a new skill, check the project's
+1. Locate the skill. If revising an existing skill, read the existing
+   `SKILL.md`, readme, and bundled files. For a new skill, check the project's
    conventions and look for directories containing other skills. If the
    project has no convention, use `.agents/skills/` at the project root.
 
@@ -74,16 +79,17 @@ Ask the user if a required input is missing or ambiguous.
    the appropriate section at the end of the skill.
 
 6. Write the sibling `README.md` using the
-   [README template](./assets/create-skill-template/skill-name/README.md).
+   [readme template](./assets/create-skill-template/skill-name/README.md).
    Give realistic requests a user could try. Explain any prompts, what
    changes, and which class of model suits the task.
 
-7. Check for indexes such as manifests, README tables, or navigation files.
-   Add or update the skill in each relevant index. If an index includes a
-   Mermaid workflow, check the node markers and styles against the
-   [diagram conventions](./references/create-skill-workflow-diagrams.md).
+7. Check for indexes such as manifests, readme tables, or navigation files.
+   Add or update the skill in each relevant index. For any Mermaid workflow
+   diagram, in a readme or an index, check the node markers and styles against
+   the [diagram conventions](./references/create-skill-workflow-diagrams.md).
+   When a skill changes mode, update every diagram that includes it.
 
-8. Walk through a README example from request to result. Check that the agent
+8. Walk through a readme example from request to result. Check that the agent
    can resolve each input, follow each step, and verify the outcome. Remove
    repetition and fill in any missing decisions.
 
@@ -132,7 +138,7 @@ Ask the user if a required input is missing or ambiguous.
 
 - Each skill MUST do one job. Its instructions MUST work independently and
   MUST NOT name or invoke other skills, even within a family of skills.
-  Describe the next stage by purpose if readers need that context. A README
+  Describe the next stage by purpose if readers need that context. A readme
   MAY link to related skills for human readers.
 
 - New names MUST use kebab-case and SHOULD start with a verb. Prefer a single
@@ -166,7 +172,7 @@ Ask the user if a required input is missing or ambiguous.
 
 - Declare `Agent` only when the workflow depends on subagents. In that case,
   a step MUST say when to launch them, a rule MUST govern their use, and the
-  README MUST explain why the extra work is necessary.
+  readme MUST explain why the extra work is necessary.
 
 ### Structure and wording
 
@@ -196,6 +202,13 @@ Ask the user if a required input is missing or ambiguous.
   Steps SHOULD use direct commands without keywords. Explain conditions
   plainly, as in "Skip the fetch if there is no remote."
 
+<!--
+Distinguish between rules and success criteria. A rule constrains the work. For
+example, "The review MUST leave the source files unchanged." A criterion
+describes a result. For example, "The report MUST include a result for every
+file in scope."
+-->
+
 - `## Edge cases` MAY cover unusual situations. Each bullet MUST follow
   the form "If …, then …" and include any further guidance for that case.
   Surprising facts an agent needs before acting MUST stay in `SKILL.md`.
@@ -205,10 +218,10 @@ Ask the user if a required input is missing or ambiguous.
   Use `## Assets` for static resources such as templates and `## References`
   for supporting material. Each entry MUST explain when to use the file.
 
-- The README MUST include `Interactivity`, `How to invoke`, `Outcomes`, and
-  `Recommended models`. Any workflow diagram MUST use the shared styles and
-  match each skill's documented interactivity. Follow the collection's own
-  notation if it differs.
+- The readme MUST include `Interactivity`, `How to invoke`, `Outcomes`, and
+  `Recommended models`. Any workflow diagram MUST use the shared markers and
+  styles, and mark an agent step as interactive only if talking to the user is
+  part of the job. Asking only where an artifact lives does not count.
 
 - Prose SHOULD wrap at 80 characters. Keep links, code spans, emphasis, and
   table rows intact. Fold long YAML values with `>-`. In the skill body,
@@ -290,15 +303,18 @@ validate-api/
 
 ## References
 
-- [Markdown conventions](./references/create-skill-markdown.md) —
-  Read before editing Markdown. Follow the collection's own formatting rules
-  where they differ.
+- [Requirement levels](./references/create-skill-requirements-levels.md) — Read
+  this when assigning requirement levels to parameters, rules, and criteria.
 
-- [Interactivity](./references/create-skill-interactive.md) —
-  Read when choosing a mode or handling a confirmation requirement.
+- [Markdown conventions](./references/create-skill-markdown.md) — Read this
+  before editing Markdown.
 
-- [Requirement levels](./references/create-skill-requirements-levels.md) —
-  Read when assigning requirement levels to parameters, rules, and criteria.
+- [Diagram conventions](./references/create-skill-workflow-diagrams.md) — Read
+  this when adding or editing Mermaid diagrams to explain to humans how agent
+  skills fit into wider agentic workflows.
 
-- [Resource names](./references/create-skill-collision-safety.md) —
-  Read before adding scripts, references, or assets.
+- [Interactivity](./references/create-skill-interactive.md) — Read this when
+  choosing a runtime mode for an agent — interactive or non-interactive.
+
+- [Resource names](./references/create-skill-collision-safety.md) — Read this
+  before adding scripts, references, or assets.

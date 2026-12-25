@@ -78,10 +78,10 @@ report what you need.
 
 ## Assets
 
-- [Report template](./assets/skill-name/template.md) —
-  Use this layout when writing the report.
+- [Report template](./assets/skill-name/template.md) — Use this layout when
+  writing the report.
 
 ## References
 
-- [Heading checks](./references/skill-name-headings.md) —
-  Read when reviewing Markdown headings.
+- [Heading checks](./references/skill-name-headings.md) — Read when reviewing
+  Markdown headings.

@@ -2,7 +2,7 @@
 name: proof
 description: >-
   Proofread, then conservatively edit, prose for spelling, grammar, and
-  consistency. Use this skill when polishing documentation, a README, release
+  consistency. Use this skill when polishing documentation, a readme, release
   notes, or any written content before it ships, or when the user says something
   like "proofread this document" or "check this for spelling and grammar". Do
   not use this skill to rewrite, restructure, or fact-check a document. This

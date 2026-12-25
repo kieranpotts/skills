@@ -57,7 +57,7 @@ flowchart LR
   design["🤖<br/>design"]:::agentic
   plan["🤖<br/>plan"]:::agentic
   spike["🤖<br/>spike"]:::agentic
-  elaborate["🤖🧑<br/>elaborate"]:::anthropic
+  elaborate["🤖🧑<br/>elaborate"]:::interactive
 
   %% Main workflow sequence.
   specify ==> design
@@ -69,8 +69,9 @@ flowchart LR
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## Related skills

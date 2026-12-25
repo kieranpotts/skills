@@ -31,7 +31,7 @@ history.
     - step: increment toward new feature - EXPERIMENT
     - maintenance: update dependencies
     - fix: fix a bug - INCOMPAT
-    - chore: update README
+    - chore: update readme
     - refactor: refactor code
     - quality: cut p95 latency on the search endpoint
     ```
@@ -57,7 +57,7 @@ history.
     - step: increment toward new feature - EXPERIMENT
     - maintenance: update dependencies
     - fix: fix a bug - INCOMPAT
-    - chore: update README
+    - chore: update readme
     - refactor: refactor code
     - quality: cut p95 latency on the search endpoint
     ```

@@ -10,6 +10,6 @@
 # software stacks here: https://github.com/github/gitignore
 #
 
-# Build artifacts — but keep the README.
+# Build artifacts — but keep the readme.
 build/*
 !build/README.md

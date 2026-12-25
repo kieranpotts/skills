@@ -1,26 +1,20 @@
 # Interactivity
 
-Choose a mode before drafting the parameters. State it in the preamble to
-`## Parameters` and in the README's `## Interactivity` section. Check that
-the steps and edge cases follow the same policy.
+Choose a runtime mode for each agent skill before drafting its parameters. A
+skill may be run either interactively or non-interactively.
 
-- An interactive skill can pause for an answer. Choose this mode for an
-  interview or when the user may need to clarify the scope. Explain which
-  questions the agent may ask, even if most runs need no input.
+- An **interactive** skill instructs the agent to prompt the user for
+  decisions and answers. The skill should specify exactly what the agent is
+  allowed to prompt for.
 
-- A non-interactive skill runs unattended, for example in continuous
-  integration. Supply defaults for optional inputs. If a required input is
-  missing, stop and report what is missing.
+- A **non-interactive** skill instructs the agent to run unattended as best
+  it can. Such skills define defaults for all optional inputs. If the agent
+  cannot determine required inputs from the context or environment, the skill
+  instructs the agent to stop with an error message as its output, rather than
+  attempting to guess and move forward.
 
-## When an action needs confirmation
+State the runtime mode in the preamble to the **Parameters** section, and also
+in the readme's **Interactivity** section.
 
-If the project requires approval and the user hasn't given it, leave the
-action pending. An interactive skill can ask for approval before proceeding.
-
-A non-interactive skill must leave the protected state unchanged. Describe
-the proposed action, the approval it needs, and any work that depends on it.
-Continue only with independent work. If the action is necessary for success,
-report the run as incomplete.
-
-For example, if deleting a file needs confirmation, list the file and explain
-why it appears obsolete. Leave it in place, even in an uncommitted worktree.
+Check that all the steps and edge cases defined in the skill follow the
+runtime policy correctly.

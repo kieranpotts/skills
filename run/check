@@ -4,7 +4,7 @@
 # Check that this collection is internally consistent.
 #
 #   1. Every `skills/<name>/` directory is listed in `skills.sh.json` and in the
-#      `README` tables, and nothing listed there is missing on disk.
+#      readme tables, and nothing listed there is missing on disk.
 #
 #   2. No `SKILL.md` names another skill in bold or as a link. Skills are
 #      portable and independent, so none may depend on another.
@@ -84,8 +84,8 @@ check_indexes() {
 
   missing_from "${disk}" "${manifest_names}" "skill not in skills.sh.json"
   missing_from "${manifest_names}" "${disk}" "skills.sh.json lists a skill with no directory"
-  missing_from "${disk}" "${readme_names}" "skill not in README tables"
-  missing_from "${readme_names}" "${disk}" "README lists a skill with no directory"
+  missing_from "${disk}" "${readme_names}" "skill not in readme tables"
+  missing_from "${readme_names}" "${disk}" "Readme lists a skill with no directory"
 }
 
 check_cross_references() {

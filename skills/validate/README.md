@@ -57,7 +57,7 @@ flowchart LR
   audit["🤖<br/>audit"]:::agentic
   validate["🤖<br/>validate"]:::agentic
   deploy["⚙️<br/>deploy"]:::scripted
-  refine["🤖🧑<br/>refine"]:::anthropic
+  refine["🤖🧑<br/>refine"]:::interactive
 
   %% Main workflow sequence.
   audit ==> validate
@@ -68,8 +68,9 @@ flowchart LR
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
-  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:2px
-  classDef anthropic fill:#fff3cd,stroke:#856404,color:#856404,stroke-width:1px,stroke-dasharray:2 3
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
 ## Related skills

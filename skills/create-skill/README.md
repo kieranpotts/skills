@@ -1,15 +1,17 @@
 # Create skill
 
-Use **`create-skill`** to turn a repeatable task into an agent skill or revise
-one you already use. Describe when the skill should run, what it should
-produce, and where it should stop. An example request and the result you
-expect are a useful starting point.
+Use the **`create-skill`** skill to turn a repeatable task into an agent skill,
+or to improve a skill you already use.
+
+Describe when the agent should use the skill, what output it should product,
+and under which conditions it should stop or prompt the user.
 
 ## Interactivity
 
-This skill is interactive. The agent asks about missing requirements or an
-unclear destination. If it can't identify a project, it asks before writing
-to `$HOME/.agents/skills/`.
+This skill is interactive. The agent asks about missing requirements. If it
+can't identify a target project in which to install the new skill, it will
+assume the target is `$HOME/.agents/skills/` — but it will prompt for your
+confirmation before writing to your home directory.
 
 ## How to invoke
 
@@ -19,33 +21,32 @@ to `$HOME/.agents/skills/`.
 > Turn the release checklist we just used into a skill for this project.
 > Stop before publishing.
 
-> Review the deploy skill for clarity. Update its instructions and README
+> Review the deploy skill for clarity. Update its instructions and readme
 > in place.
 
 ## Outcomes
 
-The agent creates or updates a skill directory with
-[instructions](./assets/create-skill-template/skill-name/SKILL.md),
-a [README](./assets/create-skill-template/skill-name/README.md), and any
-scripts, references, or assets the skill needs. It updates existing skill
-indexes where applicable.
+The agent creates or updates a skill directory with `README.md` and `SKILL.md`
+files, plus any scripts, references, or assets a future agent may need to follow
+the skill.
 
-For a new skill, the agent follows the project's directory conventions.
-If there are none, it uses `.agents/skills/<skill-name>/` in the project root.
-An existing skill keeps its name and location.
+The agent checks the new or updated with the built-in validator. In addition, if
+the `skills-ref` program is installed locally, it will be run to validate the
+skill against the canonical Agent Skills checks.
 
-The agent checks the result with the
-[bundled validator](./scripts/create-skill-validate.sh). The validator always
-runs local checks and also runs the canonical Agent Skills checks when
-`skills-ref` is installed.
+> [!TIP]
+> Run `pipx install skills-ref` to install the validator, then run
+> `skills-ref --help` to check that it's on your `PATH`.
 
 ## Recommended models
 
-A mid-tier model can adapt a well-defined checklist or revise an existing
-skill. Choose a stronger reasoning model when the agent needs to infer the
-workflow from examples or reconcile competing requirements.
+A mid-tier model can adapt a well-defined checklist to a new skill, or make
+mechanical changes to an existing skill. Choose a stronger reasoning model when
+the agent needs to infer the workflow from examples, or reconcile competing
+requirements.
 
 ## Related skills
 
-- [**`reflect`**](../reflect/) helps identify lessons from a session. If a
-  lesson describes a repeatable task, it may be worth turning into a skill.
+- [**`reflect`**](../reflect/) helps identify lessons from an agent session. If
+  a lesson describes a repeatable task, it may be worth turning that into a
+  reusable agent skill.

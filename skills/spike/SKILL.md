@@ -86,7 +86,7 @@ to name the store before writing any code.
   local environment, or to an answer from the user — never to an assumed path.
 
 - The spike code MUST be gone from every production path: deleted, or left in a
-  clearly-marked throwaway location carrying a README naming the question, the
+  clearly-marked throwaway location carrying a readme naming the question, the
   answer, and the date.
 
 - The production codebase MUST be unchanged. No source, configuration,
@@ -157,7 +157,7 @@ to name the store before writing any code.
     Update the artifact in whichever store owns the question, following that
     store's own conventions for form and lifecycle. Once the answer is captured,
     delete the spike code, or move it to a clearly-marked throwaway location
-    with a README naming the question, the answer, and the date.
+    with a readme naming the question, the answer, and the date.
 
 ## Rules
 
@@ -260,7 +260,7 @@ to name the store before writing any code.
   will be implemented from scratch, applying our error handling,
   telemetry, and configuration conventions.
 
-  Disposal: spike retained in the throwaway location with a README
+  Disposal: spike retained in the throwaway location with a readme
   naming the question, the answer, and the date. Not merged.
   ```
 

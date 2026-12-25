@@ -162,7 +162,7 @@ build_artifacts() {
 
   printf "Building artifacts → %s\n" "${build_dir}"
 
-  # Wipe everything except the README, then recreate the per-agent dirs.
+  # Wipe everything except the readme, then recreate the per-agent dirs.
   find "${build_dir}" -mindepth 1 -maxdepth 1 ! -name 'README.md' -exec rm -rf {} +
   mkdir -p "${build_dir}/claude" "${build_dir}/pi" "${build_dir}/agents" \
            "${build_dir}/cursor" "${build_dir}/copilot"

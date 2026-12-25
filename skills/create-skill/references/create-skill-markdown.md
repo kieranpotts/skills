@@ -1,44 +1,54 @@
 # Markdown conventions
 
-Read this before writing or editing any Markdown in a skill, including the
-`SKILL.md`, its README, and bundled references. A collection's own rules, such
-as its line-wrapping rule, win over these.
+Read this guide before writing or editing Markdown in a skill, including
+`SKILL.md`, the readme, and any bundled references and assets.
 
-## Baseline
+This guide covers a subset of the rules in
+[**TS:27 Markdown**](https://kieranpotts.com/standards/027/AGENTS.md).
 
-- Target CommonMark. GitHub Flavored Markdown extensions, such as tables and
-  task lists, MAY be used where the renderer supports them. Avoid extensions
-  that other renderers would degrade.
+## Markdown dialects
+
+- Target [CommonMark](https://commonmark.org/).
+
+- You MAY use [GitHub Flavored Markdown](https://github.github.com/gfm/)
+  extensions, such as tables and task lists, sparingly and only when the
+  target platform supports them.
 
 - Use the `.md` extension.
 
-- Use front matter only when a tool requires it. The opening
-  `---` MUST be the first line.
+- `SKILL.md` files MUST have a YAML front-matter block. The opening `---` MUST
+  be the first line of the file. Other Markdown files MAY include YAML front
+  matter only if a specific tool requires it.
 
 ## Headings
 
 - Use ATX headings (`#`), never setext underlines. Put one space after the
-  number signs and a blank line before and after.
+  number signs. Leave a blank line before and after each heading.
 
 - Use a single level 1 heading as the document title.
 
 - Increase heading levels one step at a time. Never skip a level.
 
-- Give each heading unique, descriptive text.
+- Give each heading unique, descriptive text. Keep it on one line.
 
 ## Lists
 
-- Indent nested items and continuation blocks to align with the first character
-  of the parent item's text, consistently throughout the list. A fenced code
-  block inside an item uses the same indent.
+- Start each unordered list item with a hyphen followed by one space.
 
-- Separate items written as full sentences with a blank line. Short items MAY be
-  kept tight.
+- Align nested items and continuation blocks with the first character of the
+  parent item's text. Use the same indentation for fenced code blocks.
 
-- Number short, stable ordered lists sequentially. Long or frequently edited
-  ones MAY repeat `1.`.
+- Leave a blank line between items written as full sentences. You may omit
+  blank lines between short items.
+
+- Number short, stable ordered lists sequentially (`1.`, `2.`, `3.`, etc.).
+  Lists should be readable as plain text without relying on the renderer
+  to supply the numbers.
 
 ## Code
+
+- Use single backticks for inline code. Use double backticks when the code
+  itself contains a backtick.
 
 - Use fenced code blocks with a language identifier, or `plaintext` where none
   applies.
@@ -56,10 +66,27 @@ as its line-wrapping rule, win over these.
 ## Inline content
 
 - Apply emphasis to words or short phrases, not whole paragraphs.
+  Use underscores for italics and double asterisks for bold.
 
-- Use a hard line break only where a break is semantically required, such as in
-  an address. Write it as a trailing backslash, not as two trailing spaces,
-  which formatters strip.
+- Enclose placeholders in angle brackets in code and square brackets in prose.
 
-- Wrap prose as the collection does. If it gives no guidance, wrap at 80
-  characters. Keep links, code spans, and emphasis on one line.
+- Use a hard line break only when the line break affects meaning, as in an
+  address. End the line with a backslash. Avoid two trailing spaces because
+  formatters can strip them.
+
+- Follow the collection's line wrapping conventions. If none are specified,
+  wrap prose at 80 characters. Keep links, code spans, and emphasized text on
+  one line.
+
+## Links
+
+- Use descriptive link text. Enclose bare URLs in angle brackets.
+
+- Use explicit file paths, including file extensions. Minimize parent
+  directory traversal.
+
+- Encode spaces in link destinations as `%20`.
+
+- Verify links to headings whenever you rename a heading.
+
+- Provide alternative text for every image.
