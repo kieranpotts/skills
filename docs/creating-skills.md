@@ -1,7 +1,7 @@
 # Creating skills
 
 To create a skill or improve an existing one, use the
-[**`create-skill`**](../skills/create-skill/SKILL.md) skill.
+[**`teach`**](../skills/teach/SKILL.md) skill.
 
 ## References
 

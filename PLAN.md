@@ -8,7 +8,7 @@ fixed procedures.
 
 This file records only the work that remains. The rest has been done in this
 repository: `style` retired, `chronicle` and `resolve` given bundled scripts,
-the skill-or-script gate added to `create-skill`, `run/check` added, and the
+the skill-or-script gate added to `teach`, `run/check` added, and the
 minor defects fixed.
 
 ## Summary
@@ -32,7 +32,7 @@ minor defects fixed.
 
 - [ ] Commit the finished work as atomic changes: retire `style`; add
       `resolve-threads.sh` and update `resolve`; add `chronicle-range.sh` and
-      update `chronicle`; add the `create-skill` gate and the `CONTRIBUTING.md`
+      update `chronicle`; add the `teach` gate and the `CONTRIBUTING.md`
       link; add `run/check` with its hook, workflow, and `AGENTS.md` line; fix
       the skill-name references and typos; update `fix` and `test`.
 

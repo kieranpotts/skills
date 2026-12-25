@@ -1,6 +1,6 @@
-# Create skill
+# Teach
 
-Use the **`create-skill`** skill to turn a repeatable task into an agent skill,
+Use the **`teach`** skill to turn a repeatable task into an agent skill,
 or to improve a skill you already use.
 
 Describe when the agent should use the skill, what it should produce, and when

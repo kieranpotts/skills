@@ -12,7 +12,7 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-Usage: create-skill-validate.sh <skill_dir>
+Usage: teach-validate.sh <skill_dir>
 
 Validate a skill directory containing a SKILL.md.
 
@@ -123,7 +123,7 @@ run_repo_checks() {
 
   printf "\n== Repo-specific checks ==\n" >&2
 
-  # Sibling README.md is required (see create-skill SKILL.md success criteria).
+  # Sibling README.md is required (see the success criteria in teach/SKILL.md).
   if [[ -f "${skill_dir}/README.md" ]]; then
     printf "  [PASS] README.md present\n" >&2
     check_readme_sections "${skill_dir}/README.md" || failed=1
@@ -178,7 +178,7 @@ run_repo_checks() {
   done
 
   # The body should open with a level 1 heading matching the skill name in
-  # sentence case, hyphens replaced by spaces — 'create-skill' -> 'Create skill'.
+  # sentence case, hyphens replaced by spaces — 'review-docs' -> 'Review docs'.
   # Advisory only: this derivation is wrong for acronyms ('APT'), all-caps
   # headings ('RFC'), and correctly-hyphenated compounds ('cross-references'),
   # so a mismatch here is not necessarily a defect — read the actual heading

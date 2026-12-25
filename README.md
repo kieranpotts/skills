@@ -149,7 +149,7 @@ Each skill runs in one of two modes.
 |----------------------------------------------|---------------------------------------------------------|------|
 | [**`handoff`**](./skills/handoff/)           | Summarize a conversation for the next session.          | 🤖   |
 | [**`reflect`**](./skills/reflect/)           | Distill durable lessons from the session into memory.   | 🤖🧑 |
-| [**`create-skill`**](./skills/create-skill/) | Create a skill or improve an existing one.              | 🤖🧑 |
+| [**`teach`**](./skills/teach/)               | Create a skill or improve an existing one.              | 🤖🧑 |
 
 ## ⌨️ Usage
 

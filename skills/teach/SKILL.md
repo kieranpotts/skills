@@ -1,16 +1,16 @@
 ---
-name: create-skill
+name: teach
 description: >-
   Create or revise a reusable agent skill. Use when the user asks to write,
   add, revise, or improve a skill, or to turn an existing workflow into a
   reusable skill.
 compatibility: >-
   requires Read, Write, Edit, Glob, Grep, WebFetch,
-  Bash (create-skill-validate.sh)
+  Bash (teach-validate.sh)
 license: CC0-1.0
 ---
 
-# Create skill
+# Teach
 
 Write a skill that an agent can follow independently. Include rules,
 instructions, and success criteria. Write a readme that helps
@@ -66,7 +66,7 @@ Ask the user if a required input is missing or ambiguous.
    Decide whether the agent can finish without asking the user for input.
 
 4. Draft or revise `<skills-dir>/<skill-name>/SKILL.md` using the
-   [skill template](./assets/create-skill-template/skill-name/SKILL.md).
+   [skill template](./assets/teach-template/skill-name/SKILL.md).
    Replace `skill-name` in paths and links. Remove author notes, unused
    sections, and sample files that the skill does not need.
    When revising a skill, check that the change fits the entire workflow.
@@ -76,14 +76,14 @@ Ask the user if a required input is missing or ambiguous.
    the appropriate section at the end of the skill.
 
 6. Write the sibling `README.md` using the
-   [readme template](./assets/create-skill-template/skill-name/README.md).
+   [readme template](./assets/teach-template/skill-name/README.md).
    Give examples of requests a user could try. Explain what the agent might
    ask, what it will change, and which class of model suits the task.
 
 7. Check for indexes such as manifests, readme tables, or navigation files.
    Add or update the skill in each relevant index. For each Mermaid workflow
    diagram in a readme or index, check the node markers and styles against
-   the [diagram conventions](./references/create-skill-workflow-diagrams.md).
+   the [diagram conventions](./references/teach-workflow-diagrams.md).
    When a skill changes mode, update every diagram that includes it.
 
 8. Walk through a readme example from request to result. Check that the agent
@@ -94,7 +94,7 @@ Ask the user if a required input is missing or ambiguous.
    instructions and `skill_dir` to the directory you just wrote or revised.
 
    ```sh
-   "$author_dir/scripts/create-skill-validate.sh" "$skill_dir"
+   "$author_dir/scripts/teach-validate.sh" "$skill_dir"
    ```
 
    Fix failures and rerun the validator. Review warnings. If `skills-ref` is
@@ -143,7 +143,7 @@ Ask the user if a required input is missing or ambiguous.
   MAY link to related skills for human readers.
 
 - New names MUST use kebab-case and SHOULD start with a verb. Prefer a single
-  verb such as `deploy` or add a noun for clarity, as in `create-skill`.
+  verb such as `deploy` or add a noun for clarity, as in `review-docs`.
   Revisions MUST preserve the existing name and directory.
 
 - You MAY draw on similar skills for domain knowledge. You MUST adapt the
@@ -304,18 +304,18 @@ validate-api/
 
 ## References
 
-- [Requirement levels](./references/create-skill-requirements-levels.md) — Read
+- [Requirement levels](./references/teach-requirements-levels.md) — Read
   this when assigning requirement levels to parameters, rules, and criteria.
 
-- [Markdown conventions](./references/create-skill-markdown.md) — Read this
+- [Markdown conventions](./references/teach-markdown.md) — Read this
   before editing Markdown.
 
-- [Diagram conventions](./references/create-skill-workflow-diagrams.md) — Read
+- [Diagram conventions](./references/teach-workflow-diagrams.md) — Read
   this when adding or editing Mermaid diagrams that show how skills fit into a
   workflow.
 
-- [Interactivity](./references/create-skill-interactive.md) — Read this when
+- [Interactivity](./references/teach-interactive.md) — Read this when
   choosing a runtime mode for an agent — interactive or non-interactive.
 
-- [Resource names](./references/create-skill-collision-safety.md) — Read this
+- [Resource names](./references/teach-collision-safety.md) — Read this
   before adding scripts, references, or assets.

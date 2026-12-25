@@ -9,7 +9,7 @@
 #   2. No `SKILL.md` names another skill in bold or as a link. Skills are
 #      portable and independent, so none may depend on another.
 #
-#   3. The `create-skill` validator passes for every skill in the collection.
+#   3. The `teach` validator passes for every skill in the collection.
 #
 #   4. ShellCheck, if installed, passes for every bundled and dev script.
 #
@@ -43,7 +43,7 @@ fi
 readonly skills_dir="${repo_root}/skills"
 readonly manifest="${repo_root}/skills.sh.json"
 readonly readme="${repo_root}/README.md"
-readonly validator="${skills_dir}/create-skill/scripts/create-skill-validate.sh"
+readonly validator="${skills_dir}/teach/scripts/teach-validate.sh"
 
 failures=0
 
