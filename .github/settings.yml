@@ -5,10 +5,10 @@
 # "Apply GitHub Settings as Code" workflow.
 #
 # Explicit ownership of this file MUST be defined in `CODEOWNERS`. Otherwise,
-# anyone who can push changes to this file on the default branch has admin
+# anyone who can push changes to this file on `latest/dev` has admin
 # control over repository settings. The workflow uses an admin token, so users
 # can trigger it without admin privileges. Restrict who can commit or approve
-# changes to this file on the main trunk.
+# changes to this file on that branch.
 #
 # https://github.com/Vivswan/github-settings-as-code
 #
@@ -43,8 +43,9 @@ repository:
   # Enable downloads?
   has_downloads: false
 
-  # The default branch.
-  default_branch: latest/dev
+  # The default branch. This is what users get when they clone the repository or
+  # install skills from it, so it is the release trunk, not the dev trunk.
+  default_branch: latest/release
 
   # Allow PRs to be squash-merged.
   allow_squash_merge: true
@@ -103,13 +104,31 @@ rulesets:
     enforcement: active
     conditions:
       ref_name:
-        include: ['~DEFAULT_BRANCH']
+        include: ['latest/dev', 'latest/release']
         exclude: []
     rules:
       - type: deletion
       - type: non_fast_forward
       - type: required_linear_history
     bypass_actors: []
+
+  # Nobody can push to or merge into the release trunk, admins included. Only
+  # the "Release" workflow can update it, using a deploy key. The rules in the
+  # "Trunks" ruleset have no bypass, so they still limit the workflow to
+  # fast-forwards.
+  - name: Release trunk
+    target: branch
+    enforcement: active
+    conditions:
+      ref_name:
+        include: ['latest/release']
+        exclude: []
+    rules:
+      - type: update
+    bypass_actors:
+      - actor_id: null
+        actor_type: DeployKey
+        bypass_mode: always
 
 # Deployment environments and required reviewers.
 ##environments:

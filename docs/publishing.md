@@ -19,7 +19,11 @@ anonymous telemetry.
 - Each `SKILL.md` needs YAML front matter with at least `name` (lowercase,
   hyphens) and `description`.
 
-Run this command to check which skills the CLI can find.
+The CLI installs from the repository's default branch, `latest/release`. New and
+changed skills on `latest/dev` reach users only after the next
+[release](./releasing.md).
+
+Run this command to check which skills the CLI can find in the latest release.
 
 ```sh
 npx skills add kieranpotts/skills --list

@@ -1,6 +1,8 @@
 #
 # Apply the settings in .github/settings.yml to this GitHub repository.
 #
+# Settings always come from `latest/dev`, so they take effect without a release.
+#
 # https://github.com/Vivswan/github-settings-as-code
 #
 
@@ -30,8 +32,12 @@ jobs:
 
     steps:
 
+      # Manual runs start from the default branch, `latest/release`, which may
+      # hold older settings.
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: latest/dev
 
       # `ADMIN_TOKEN` is a fine-grained PAT with at least `administration: write`
       # on this repository. See the developer docs for setup instructions.

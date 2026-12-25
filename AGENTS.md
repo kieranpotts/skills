@@ -53,6 +53,15 @@ including blank lines — and MUST pass the validator checks described below.
 
 - **`CONTRIBUTING.md`** — Contributing guidelines for humans only.
 
+## Branches
+
+- **`latest/dev`** — Development trunk. All changes start here.
+
+- **`latest/release`** — Release trunk and GitHub default branch. It points at
+  the latest release. Pushing a version tag on `latest/dev` triggers a workflow
+  that fast-forwards this branch to the tag. See
+  [`docs/releasing.md`](./docs/releasing.md).
+
 ## Tools
 
 - **`./run/install --help`** to build and install skills into supported agents.
@@ -67,6 +76,9 @@ including blank lines — and MUST pass the validator checks described below.
   `pipx install pre-commit && pre-commit install`.
 
 ## Rules
+
+- MUST NOT commit, merge, or push to `latest/release`. MUST base all work on
+  `latest/dev`, even though it is not the default branch.
 
 - MUST NOT commit anything under `build/`. It is git-ignored, except for
   `build/README.md`.

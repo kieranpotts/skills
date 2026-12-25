@@ -1,9 +1,20 @@
 # Releasing
 
-We release skills continuously. The `HEAD` commit on `latest/dev` is always the
-current production-ready release.
+This repository has two permanent branches.
 
-We reserve version tags for important milestones in the project's history.
+- **`latest/dev`** is the development trunk. All changes are committed here.
+
+- **`latest/release`** is the release trunk, and the default branch on GitHub.
+  It always points at the latest release. This is the version users get when
+  they install the skills or clone the repository.
+
+To make a release, tag a commit on `latest/dev` and push the tag. The
+[release workflow](../.github/workflows/release.yaml) then fast-forwards
+`latest/release` to the tagged commit.
+
+You cannot commit, push, or merge to `latest/release` directly. A GitHub ruleset
+blocks everyone, including administrators. Only the release workflow can update
+the branch, using a [deploy key](./repository-settings.md#setting-up-the-release-deploy-key).
 
 ## Steps
 
@@ -47,7 +58,13 @@ We reserve version tags for important milestones in the project's history.
     git tag -a v<version>
     ```
 
+    This tags the `HEAD` commit. To release an earlier commit on `latest/dev`,
+    add its SHA to the end of the command. The tag must be annotated (`-a`).
+
 4.  **Write a release message.**
+
+    Git opens your editor for the tag message. Everything below the first line
+    becomes the GitHub release notes.
 
     ```
     v0.0.0
@@ -66,5 +83,19 @@ We reserve version tags for important milestones in the project's history.
     git push --follow-tags
     ```
 
-The release workflow in GitHub Actions will automatically generate a new GitHub
-release from the version tag.
+## What happens next
+
+Pushing a `v<major>.<minor>.<patch>` tag triggers the release workflow. It does
+the following:
+
+1.  Runs `./run/check` against the tagged commit.
+2.  Verifies that the tag is annotated and that its commit is on `latest/dev`.
+3.  Fast-forwards `latest/release` to the tagged commit.
+4.  Creates a GitHub release from the tag message.
+
+If any step fails, the later steps do not run. If the cause is outside the
+tagged commit, such as a missing deploy key, fix it and re-run the workflow.
+Otherwise, commit a fix to `latest/dev` and release it under a new version
+number. Never move or reuse a tag that has been pushed.
+
+Pre-release tags, such as `v1.2.0-rc.0`, do not trigger the workflow.

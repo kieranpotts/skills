@@ -356,7 +356,8 @@ npx skills add kieranpotts/skills -g
 npx skills add kieranpotts/skills --list
 ```
 
-Re-run the `skills add` command periodically to pick up upstream changes.
+The CLI installs the latest release, from the default `latest/release` branch.
+Re-run the `skills add` command periodically to pick up new releases.
 
 Every mainstream agent harness is supported
 — [see the list here](https://www.skills.sh/agent).
@@ -376,7 +377,9 @@ The custom [`./run/install`](./run/install) script installs the skills into the
 user's home directory by default.
 
 To use the custom installer, clone this repository anywhere on your machine,
-then execute `./run/install` from its root.
+then execute `./run/install` from its root. A new clone checks out the latest
+release, on the `latest/release` branch. To get later releases, run `git pull`
+and then run the installer again.
 
 <!-- TODO: Swap for `make` -->
 
@@ -475,7 +478,8 @@ discovery paths. The links point to the built artifacts in this repository.
 This offers a useful "dev mode" when iterating and evaluating these skills.
 Changes made to the skills in this repository will be immediately detected by
 new agent sessions, providing you with fast feedback on the effectiveness of
-the changes.
+the changes. Check out the `latest/dev` branch first, because `latest/release`
+does not accept commits.
 
 Symlinked files don't port well between environments via version control, so
 you should configure Git to ignore any symlinked skills you put inside your

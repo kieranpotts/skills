@@ -14,7 +14,7 @@
 
 # The `apply-gh-settings-as-code` workflow uses an admin token to apply
 # `settings.yml` to GitHub. Anyone who can push changes to this file on the
-# upstream default branch can effectively administer repository settings.
+# upstream `latest/dev` branch can effectively administer repository settings.
 # Explicit code owners are therefore RECOMMENDED for this file. They need to
 # approve all changes to the file and hence to the repository settings.
 /.github/settings.yml   @kieranpotts

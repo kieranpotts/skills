@@ -1,0 +1,93 @@
+#
+# Release a version when its tag is pushed.
+#
+# Checks the tagged revision, fast-forwards `latest/release` to it, and creates
+# a GitHub release from the tag's message. See `docs/releasing.md`.
+#
+
+name: Release
+
+on:
+  push:
+    tags:
+      # Stable versions only, eg. `v1.2.0`. Pre-release tags, eg. `v1.2.0-rc.0`,
+      # do not move the release trunk.
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+# Run releases one at a time, and never cancel one partway through.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check the tagged revision
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run checks
+        run: bash run/check
+
+  release:
+    name: Fast-forward latest/release
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    permissions:
+      contents: write # Required to create the GitHub release.
+
+    env:
+      TAG: ${{ github.ref_name }}
+
+    steps:
+      # The `Release trunk` ruleset lets only deploy keys update
+      # `latest/release`. The built-in `GITHUB_TOKEN` cannot bypass it.
+      - name: Checkout tag with full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
+
+      # Fetch the tag object explicitly, because the checkout action may leave
+      # a lightweight tag in place of an annotated one.
+      - name: Verify the tag
+        run: |
+          git fetch --force origin \
+            "refs/tags/${TAG}:refs/tags/${TAG}" \
+            "+refs/heads/latest/dev:refs/remotes/origin/latest/dev"
+
+          if [[ "$(git cat-file -t "refs/tags/${TAG}")" != tag ]]; then
+            echo "::error::${TAG} is not an annotated tag."
+            exit 1
+          fi
+
+          if ! git merge-base --is-ancestor "${TAG}^{commit}" origin/latest/dev; then
+            echo "::error::${TAG} is not on latest/dev."
+            exit 1
+          fi
+
+      # Without `--force`, Git rejects anything but a fast-forward.
+      - name: Fast-forward latest/release to the tag
+        run: git push origin "${TAG}^{commit}:refs/heads/latest/release"
+
+      # Skipped if the release exists, so that a failed run can be re-run.
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            echo "Release ${TAG} already exists."
+            exit 0
+          fi
+
+          git tag -l --format='%(contents:body)' "${TAG}" |
+            gh release create "${TAG}" --verify-tag --title "${TAG}" --notes-file -
