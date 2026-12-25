@@ -1,48 +1,60 @@
 # Skill name
 
-Explain what the skill does, when to use it, and where it stops.
-If the skill launches subagents, explain why and what extra work they do.
+<!-- Replace the sample text and title. Remove author notes and any optional
+sections you don't need. If the skill launches subagents, explain why. -->
+
+Use this skill to check Markdown files against your project's writing guide.
+The agent reports violations and leaves the files unchanged.
 
 ## Interactivity
 
-State whether the skill is interactive. List any questions the agent may
-ask. For a non-interactive skill, explain what happens when a required
-input is missing or an action needs approval.
+This skill is interactive. The agent asks which project, files, or conventions
+to use if it can't work them out from your request and the project.
+
+<!-- For a non-interactive skill, explain when the agent stops and what it
+reports. Mention any exception for locating or accessing artifacts. -->
 
 ## How to invoke
 
-Give realistic requests that demonstrate the task and its optional inputs.
+> Review README.md and CONTRIBUTING.md against our Markdown conventions.
 
-> Review the Markdown files I changed against our documentation conventions.
-
-> Review the files in docs/ and save the report in the project's reports
-> directory.
+> Review the Markdown files under docs/ and save the report in reports/.
 
 ## Outcomes
 
-Describe what a successful run creates or changes and where to find the
-result. If another tool reads the report, include any required opening line.
+You get a result for each file, with a suggested fix for each violation. If
+the agent can't read a file, it marks the file as unchecked and explains why.
+
+The agent saves the report in the directory you specify and gives you its
+path. If you omit the destination, it uses your project's existing reports
+directory or returns the report in the conversation.
 
 ## Examples
 
-Optional. Pair a typical input with its expected output.
+<!-- Optional. Pair a representative input with its expected output. -->
+
+If your writing guide requires a title and `notes.md` is empty, the report
+flags the missing title and suggests adding a level 1 heading.
 
 ## Recommended models
 
-Recommend a class of model and explain what makes it a good fit.
+A mid-tier model can apply a short, explicit guide. Choose a stronger reasoning
+model if the guide contains exceptions that depend on the intended audience.
 
 ## Suggested workflows
 
-Optional. Explain where the skill fits in a wider process. If a diagram helps,
-adapt the steps, markers, and classes to the actual workflow.
+<!-- Optional. Adapt the steps, markers, and classes to the actual workflow. -->
+
+Run the link checker first. Then review the Markdown with the agent and
+decide which suggestions to apply yourself.
 
 ```mermaid
 flowchart LR
-  build["⚙️<br/>Build docs"]:::scripted
-  check["🤖<br/>Check links"]:::agentic
-  review["🤖🧑<br/>Review findings"]:::interactive
+  check["⚙️<br/>Check links"]:::scripted
+  review["🤖🧑<br/>Review Markdown"]:::interactive
+  decide["🧑<br/>Choose fixes"]:::anthropic
 
-  build ==> check ==> review
+  check ==> review ==> decide
 
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
   classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
@@ -52,9 +64,8 @@ flowchart LR
 
 ## Related skills
 
-Optional. Link to related skills and explain when a reader might use each.
+<!-- Optional. Link to related skills and explain when to use each. -->
 
 ## References
 
-Optional. Link to relevant standards, tool documentation, or other sources
-for readers who want more detail.
+<!-- Optional. Link to further reading for people who use the skill. -->

@@ -10,10 +10,13 @@ markers and Mermaid classes below to show who or what performs each step.
 | Human works alone                       | 🧑     | `anthropic`   |
 | Script runs without an agent            | ⚙️     | `scripted`    |
 
-Mark a workflow step as "interactive" only if the skill _requires_ the user to
-take part, for example by answering interview questions or approving a change.
-Mark a step as "agentic" if the agent runs unattended and only asks for
-information it can't find in the conversation or environment.
+Use the skill's [interactivity mode](./teach-interactive.md) for agent steps.
+Use `interactive` if the agent may ask about requirements or seek a decision,
+even when a complete request would let it finish without asking. A limited
+exception for locating or accessing an artifact still counts as `agentic`.
+
+Use `scripted` for an independent script step. If the agent calls a helper
+script as part of its own work, keep the agent's marker for that step.
 
 Add the following class definitions to the Mermaid flowchart. A dashed border
 shows where a person takes part in the workflow.
@@ -25,7 +28,9 @@ classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,
 classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
-Example:
+In this example, an agent writes code and a script runs the tests. A failed
+test or an issue found during the interactive review sends the work back to
+the agent. A person approves the release after the review passes.
 
 ```mermaid
 flowchart LR

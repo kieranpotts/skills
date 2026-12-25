@@ -1,9 +1,10 @@
 # Review report
 
-Repeat this section for each file in scope.
+<!-- Repeat the section below for each file. Replace the heading with the
+file path. Keep one result and omit details for files that passed. -->
 
-## File path
+## [File path]
 
-- Result — Passed, findings, or unchecked.
-- Details — Give the location, convention, and fix for each finding.
-  If you couldn't check the file, explain why.
+- Result — [Passed, Findings, or Unchecked].
+- Details — [Location, convention, and fix for each finding, or the reason
+  the file was unchecked.]

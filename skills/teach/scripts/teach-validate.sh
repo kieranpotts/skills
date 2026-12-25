@@ -20,7 +20,7 @@ Arguments:
   <skill_dir>   Path to a skill directory (must contain SKILL.md).
 
 Exit codes:
-  0   All checks passed.
+  0   All available checks passed.
   1   One or more checks failed, or invalid invocation.
 EOF
 }
@@ -28,9 +28,13 @@ EOF
 main() {
   local skill_dir="${1:-}"
 
-  if [[ -z "${skill_dir}" || "${skill_dir}" == "-h" || "${skill_dir}" == "--help" ]]; then
+  if [[ $# -ne 1 || -z "${skill_dir}" ]]; then
+    usage >&2
+    exit 1
+  fi
+  if [[ "${skill_dir}" == "-h" || "${skill_dir}" == "--help" ]]; then
     usage
-    [[ -z "${skill_dir}" ]] && exit 1 || exit 0
+    exit 0
   fi
 
   if [[ ! -d "${skill_dir}" ]]; then
@@ -80,6 +84,20 @@ run_skills_ref() {
 # Use the same parser for structure checks and language checks.
 scan_markdown() {
   awk -v mode="$2" '
+    # Author notes must not supply missing sections or requirement levels.
+    !width {
+      while (comment || (start = index($0, "<!--"))) {
+        if (!comment) {
+          prefix = substr($0, 1, start - 1)
+          $0 = substr($0, start + 4)
+          comment = 1
+        }
+        stop = index($0, "-->")
+        if (!stop) { $0 = prefix; prefix = ""; break }
+        $0 = prefix substr($0, stop + 3)
+        comment = 0
+      }
+    }
     match($0, /^[[:space:]]*(```+|~~~+)/) {
       marker = substr($0, 1, RLENGTH)
       sub(/^[[:space:]]*/, "", marker)
@@ -89,7 +107,7 @@ scan_markdown() {
         char = substr(marker, 1, 1)
         sub(/^[[:space:]]*/, "", rest)
         sub(/[[:space:]].*$/, "", rest)
-        if (mode == "languages" && rest != "") print rest
+        if (mode == "languages") print (rest == "" ? "[missing language]" : rest)
       } else if (substr(marker, 1, 1) == char && length(marker) >= width &&
                  rest ~ /^[[:space:]]*$/) {
         width = 0
@@ -177,14 +195,23 @@ run_repo_checks() {
     fi
   done
 
+  # Check the name even when skills-ref is unavailable.
+  local name
+  name="$(front_matter "${skill_md}" | sed -nE 's/^name:[[:space:]]*//p' | head -1)"
+  name="$(sed -E "s/[[:space:]]+#.*$//; s/[[:space:]]+$//; s/^['\"]|['\"]$//g" <<<"${name}")"
+  if [[ "${name}" != "${skill_dir##*/}" ]]; then
+    printf "  [FAIL] Skill name '%s' must match directory '%s'\n" \
+      "${name}" "${skill_dir##*/}" >&2
+    failed=1
+  fi
+
   # The body should open with a level 1 heading matching the skill name in
   # sentence case, hyphens replaced by spaces — 'review-docs' -> 'Review docs'.
   # Advisory only: this derivation is wrong for acronyms ('APT'), all-caps
   # headings ('RFC'), and correctly-hyphenated compounds ('cross-references'),
   # so a mismatch here is not necessarily a defect — read the actual heading
   # before assuming it needs changing.
-  local name expected_h1 actual_h1
-  name="$(front_matter "${skill_md}" | sed -nE 's/^name:[[:space:]]*//p' | head -1)"
+  local expected_h1 actual_h1
   expected_h1="$(tr '-' ' ' <<<"${name}")"
   expected_h1="${expected_h1^}"
   actual_h1="$(strip_fences "${skill_md}" | sed -nE 's/^# +//p' | head -1)"
@@ -243,29 +270,7 @@ run_repo_checks() {
     failed=1
   fi
 
-  # Every top-level item under '## Rules' and '## Success criteria' should
-  # carry a requirement level. Continuation lines are folded into their item,
-  # so a keyword anywhere in the item counts.
-  local no_keyword
-  no_keyword="$(strip_fences "${skill_md}" | awk '
-      /^## +/ {
-        if (item != "") print item
-        item = ""
-        in_section = /^## +(Rules|Success criteria)[[:space:]]*$/
-        next
-      }
-      !in_section { next }
-      /^- / { if (item != "") print item; item = $0; next }
-      item != "" { item = item " " $0 }
-      END { if (item != "") print item }
-    ' | grep -cvE '(^|[^A-Za-z])(MUST|SHOULD|REQUIRED|RECOMMENDED|OPTIONAL|MAY)([^A-Za-z]|$)' || true)"
-  if [[ "${no_keyword}" -eq 0 ]]; then
-    printf "  [PASS] Every rule and criterion carries a requirement level\n" >&2
-  else
-    printf "  [FAIL] %d rule(s)/criteria without an RFC 2119 keyword\n" "${no_keyword}" >&2
-    printf "         A rule with no requirement level is ambiguous\n" >&2
-    failed=1
-  fi
+  check_requirements "${skill_md}" || failed=1
 
   # Step-by-step instructions are all expected to be followed, so they
   # generally carry no requirement level. Advisory only: a step may
@@ -294,12 +299,43 @@ run_repo_checks() {
   return "${failed}"
 }
 
-#
-# A fenced code block's info string names a real language, or is left blank
-# for plain text. A copy-pasted CLI name (eg. '```gh' for a `gh` command's
-# GraphQL or shell output) is neither, and renders with no highlighting. Flag
-# any fence language outside a known set.
-#
+# Fold continuation lines into their bullet. A keyword in the following
+# heading or in a different rule cannot satisfy the current item.
+check_requirements() {
+  if strip_fences "$1" | awk '
+    function finish_item() {
+      if (item != "" && item !~ /(^|[^A-Za-z])(MUST|SHOULD|REQUIRED|RECOMMENDED|OPTIONAL|MAY)([^A-Za-z]|$)/) {
+        printf "  [FAIL] Missing requirement level in %s: %.80s\n", section, item
+        failed = 1
+      }
+      item = ""
+    }
+    function finish_section() {
+      finish_item()
+      if (section && !count) {
+        printf "  [FAIL] %s needs at least one bullet\n", section
+        failed = 1
+      }
+      count = 0
+    }
+    /^## +/ {
+      finish_section()
+      section = /^## +(Rules|Success criteria)[[:space:]]*$/ ? $0 : ""
+      next
+    }
+    !section { next }
+    /^### +/ { finish_item(); next }
+    /^- / { finish_item(); item = $0; count++; next }
+    item != "" { item = item " " $0 }
+    END { finish_section(); exit failed }
+  ' >&2; then
+    printf "  [PASS] Every rule and criterion carries a requirement level\n" >&2
+  else
+    return 1
+  fi
+}
+
+# Use a language identifier even for plain text.
 check_fence_languages() {
   local file="$1"
   local known=" sh bash zsh shell text plaintext md markdown mermaid json \
@@ -395,16 +431,25 @@ check_bundled_resources() {
       base="$(basename "${child}")"
       found_any=1
 
-      if [[ "${base}" != "${name}"* ]]; then
-        printf "  [FAIL] %s/%s is not namespaced (expected '%s' prefix)\n" \
-          "${subdir}" "${base}" "${name}" >&2
+      if [[ "${base}" != "${name}" && "${base}" != "${name}"[.-]* ]]; then
+        printf "  [FAIL] %s/%s must use '%s' as its name or start with '%s-' or '%s.'\n" \
+          "${subdir}" "${base}" "${name}" "${name}" "${name}" >&2
         failed=1
       fi
 
       # Match on the path, not the bare name. A directory named after the
       # skill would otherwise match trivially, the skill's own name being
       # all over its SKILL.md.
-      if ! grep -qF "${subdir}/${base}" "${skill_md}"; then
+      if ! awk -v path="${subdir}/${base}" '
+        {
+          while ((pos = index($0, path))) {
+            before = substr($0, 1, pos - 1)
+            $0 = substr($0, pos + length(path))
+            if (before !~ /[[:alnum:]_.-]$/ && $0 !~ /^[[:alnum:]_.-]/) found = 1
+          }
+        }
+        END { exit !found }
+      ' "${skill_md}"; then
         printf "  [FAIL] %s/%s is not referenced from SKILL.md\n" \
           "${subdir}" "${base}" >&2
         failed=1

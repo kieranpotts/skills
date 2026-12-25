@@ -4,7 +4,8 @@ Read this guide before writing or editing Markdown in a skill, including
 `SKILL.md`, the readme, and any bundled references and assets.
 
 This guide covers a subset of the rules in
-[**TS:27 Markdown**](https://kieranpotts.com/standards/027/AGENTS.md).
+[TS-27 Markdown](https://kieranpotts.com/standards/027/AGENTS.md).
+Interpret capitalized requirement keywords as defined in IETF RFC 2119.
 
 ## Markdown dialects
 
@@ -31,6 +32,8 @@ This guide covers a subset of the rules in
 
 - Give each heading unique, descriptive text. Keep it on one line.
 
+- Use sentence case. Preserve the spelling of proper names and acronyms.
+
 ## Lists
 
 - Start each unordered list item with a hyphen followed by one space.
@@ -44,6 +47,12 @@ This guide covers a subset of the rules in
 - Number short, stable ordered lists sequentially (`1.`, `2.`, `3.`, etc.).
   Readers should be able to follow the sequence in plain text without relying
   on the renderer to supply numbers.
+
+## Example requests
+
+Use a separate block quote for each request in the readme. Prefix each line
+with `>` and a space. Keep the marker on blank lines inside a single request.
+Leave an unquoted blank line between requests.
 
 ## Code
 
@@ -84,6 +93,9 @@ This guide covers a subset of the rules in
 
 - Use explicit file paths, including file extensions. Minimize parent
   directory traversal.
+
+- Resolve relative links from the document containing them. When adapting a
+  template, check each destination from the finished skill directory.
 
 - Encode spaces in link destinations as `%20`.
 

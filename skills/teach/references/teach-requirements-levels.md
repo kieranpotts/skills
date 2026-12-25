@@ -1,21 +1,28 @@
 # Requirement levels
 
-Use the following keywords with the meanings defined in
-[IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt). Only the uppercase
-forms carry these meanings.
+Use the keywords defined in [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
+Only the uppercase forms carry these meanings. Declare this convention near
+the start of the skill.
 
-| Keywords                        | Meaning                                                             |
-| ------------------------------- | ------------------------------------------------------------------- |
-| REQUIRED, MUST                  | An obligation.                                                      |
-| MUST NOT                        | A prohibition.                                                      |
-| RECOMMENDED, SHOULD, SHOULD NOT | A strong default. Depart from it only for a reason you can justify. |
-| OPTIONAL, MAY                   | A choice. Either option is valid.                                   |
+| Keywords | Meaning |
+| --- | --- |
+| MUST, REQUIRED | The requirement is mandatory. |
+| MUST NOT | The action is prohibited. |
+| SHOULD, RECOMMENDED | Follow this advice unless a specific reason justifies an exception. |
+| SHOULD NOT | Avoid the action unless a specific reason justifies an exception. |
+| MAY, OPTIONAL | Either choice is valid. |
 
-Use "REQUIRED" or "OPTIONAL" in parameter labels.
+Label each parameter `REQUIRED` or `OPTIONAL`. A required input can come from
+the environment. An optional input needs a default, which can be to omit a
+step or return the result in the conversation.
 
-Each rule and success criterion MUST have at least one requirement keyword.
-To choose the strength of a requirement, ask whether another approach could
-still produce a valid result.
+Give each rule and success criterion at least one keyword. Choose its strength
+by asking whether another approach could still produce a valid result.
 
-Write steps as direct commands. "Run the validator" is enough. Constraints that
-apply across one or more steps MUST be defined as rules or success criteria.
+- A rule constrains the work. "The review MUST leave source files unchanged."
+
+- A success criterion describes a result. "The report MUST give a result for
+  every file in scope."
+
+- A step tells the agent what to do. Use a direct command such as "Compare the
+  report with the list of files."
