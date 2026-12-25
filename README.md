@@ -106,50 +106,50 @@ Each skill runs in one of two modes.
 
 ### ➡️ Workflow skills
 
-| Skill                                     | Description                                                                                            | Mode |
-|-------------------------------------------|--------------------------------------------------------------------------------------------------------|------|
-| ✅ [**`audit`**](./skills/audit/)         | Evaluate the as-built static structure of a system for modularity, consistency, coupling, etc.         | 🤖   |
-| ⭕ [**`code`**](./skills/code/)           | Write and test the code for one small increment.                                                       | 🤖   |
-| ⭕ [**`decide`**](./skills/decide/)       | Frame a technical decision as an RFC or ADR.                                                           | 🤖🧑 |
-| ⭕ [**`design`**](./skills/design/)       | Explore architectural options and their trade-offs.                                                    | 🤖   |
-| ⭕ [**`diagnose`**](./skills/diagnose/)   | Find the cause of unexpected behaviors and runtime issues.                                             | 🤖   |
-| ⭕ [**`discover`**](./skills/discover/)   | Run a discovery workshop with the customer to elicit product requirements.                             | 🤖🧑 |
-| ⭕ [**`elaborate`**](./skills/elaborate/) | Refine a proposed solution by examining the design documents.                                          | 🤖🧑 |
-| ⭕ [**`fix`**](./skills/fix/)             | Fix build failures, lint errors, type errors, and other bugs with known causes.                        | 🤖   |
-| ⭕ [**`plan`**](./skills/plan/)           | Decompose delivery into small, stable increments.                                                      | 🤖   |
-| ⭕ [**`probe`**](./skills/probe/)         | Run an interactive threat-modeling session. Record security risks.                                     | 🤖🧑 |
-| ⭕ [**`refactor`**](./skills/refactor/)   | Iterate the design while maintaining stability through system testing.                                 | 🤖   |
-| ⭕ [**`refine`**](./skills/refine/)       | Produce new business requirements in response to acceptance testing feedback.                          | 🤖🧑 |
-| ⭕ [**`resolve`**](./skills/resolve/)     | Address open review comments. Mark them as resolved.                                                   | 🤖   |
-| ⭕ [**`reverse`**](./skills/reverse/)     | Reverse engineer a legacy system and document its as-built architecture.                               | 🤖   |
-| ⭕ [**`review`**](./skills/review/)       | Evaluate code for style conventions and pattern consistency.                                           | 🤖   |
-| ⭕ [**`specify`**](./skills/specify/)     | Specify functional and non-functional requirements as testable acceptance criteria.                    | 🤖   |
-| ⭕ [**`spike`**](./skills/spike/)         | Develop throwaway code to answer design questions.                                                     | 🤖   |
-| ⭕ [**`test`**](./skills/test/)           | Check the evolving software for both functional correctness and runtime qualities.                     | 🤖   |
-| ⭕ [**`triage`**](./skills/triage/)       | Verify that a reported bug or incident is real and reproducible.                                       | 🤖🧑 |
-| ⭕ [**`validate`**](./skills/validate/)   | Ask, "Did we build the right thing?"                                                                   | 🤖   |
+| Skill                                  | Description                                                                                            | Mode |
+|----------------------------------------|--------------------------------------------------------------------------------------------------------|------|
+| [**`audit`**](./skills/audit/)         | Evaluate the as-built static structure of a system for modularity, consistency, coupling, etc.         | 🤖   |
+| [**`code`**](./skills/code/)           | Write and test the code for one small increment.                                                       | 🤖   |
+| [**`decide`**](./skills/decide/)       | Frame a technical decision as an RFC or ADR.                                                           | 🤖🧑 |
+| [**`design`**](./skills/design/)       | Explore architectural options and their trade-offs.                                                    | 🤖   |
+| [**`diagnose`**](./skills/diagnose/)   | Find the cause of unexpected behaviors and runtime issues.                                             | 🤖   |
+| [**`discover`**](./skills/discover/)   | Run a discovery workshop with the customer to elicit product requirements.                             | 🤖🧑 |
+| [**`elaborate`**](./skills/elaborate/) | Refine a proposed solution by examining the design documents.                                          | 🤖🧑 |
+| [**`fix`**](./skills/fix/)             | Fix build failures, lint errors, type errors, and other bugs with known causes.                        | 🤖   |
+| [**`plan`**](./skills/plan/)           | Decompose delivery into small, stable increments.                                                      | 🤖   |
+| [**`probe`**](./skills/probe/)         | Run an interactive threat-modeling session. Record security risks.                                     | 🤖🧑 |
+| [**`refactor`**](./skills/refactor/)   | Iterate the design while maintaining stability through system testing.                                 | 🤖   |
+| [**`refine`**](./skills/refine/)       | Produce new business requirements in response to acceptance testing feedback.                          | 🤖🧑 |
+| [**`resolve`**](./skills/resolve/)     | Address open review comments. Mark them as resolved.                                                   | 🤖   |
+| [**`reverse`**](./skills/reverse/)     | Reverse engineer a legacy system and document its as-built architecture.                               | 🤖   |
+| [**`review`**](./skills/review/)       | Evaluate code for style conventions and pattern consistency.                                           | 🤖   |
+| [**`specify`**](./skills/specify/)     | Specify functional and non-functional requirements as testable acceptance criteria.                    | 🤖   |
+| [**`spike`**](./skills/spike/)         | Develop throwaway code to answer design questions.                                                     | 🤖   |
+| [**`test`**](./skills/test/)           | Check the evolving software for both functional correctness and runtime qualities.                     | 🤖   |
+| [**`triage`**](./skills/triage/)       | Verify that a reported bug or incident is real and reproducible.                                       | 🤖🧑 |
+| [**`validate`**](./skills/validate/)   | Ask, "Did we build the right thing?"                                                                   | 🤖   |
 
 ### 🔀 Version control skills
 
-| Skill                                     | Description                                   | Mode |
-|-------------------------------------------|-----------------------------------------------|------|
-| ⭕ [**`chronicle`**](./skills/chronicle/) | Keep unreleased changelog entries accurate.   | 🤖   |
-| ⭕ [**`commit`**](./skills/commit/)       | Commit changes with conventional messages.    | 🤖   |
+| Skill                                  | Description                                   | Mode |
+|----------------------------------------|-----------------------------------------------|------|
+| [**`chronicle`**](./skills/chronicle/) | Keep unreleased changelog entries accurate.   | 🤖   |
+| [**`commit`**](./skills/commit/)       | Commit changes with conventional messages.    | 🤖   |
 
 ### 📎 Auxiliary skills
 
-| Skill                                   | Description                                                                       | Mode |
-|-----------------------------------------|-----------------------------------------------------------------------------------|------|
-| ⭕ [**`research`**](./skills/research/) | Gather external sources on a topic and produce a cited research report.           | 🤖   |
-| ⭕ [**`proof`**](./skills/proof/)       | Make light edits to improve spelling, grammar, and consistency.                   | 🤖   |
+| Skill                                | Description                                                                       | Mode |
+|--------------------------------------|-----------------------------------------------------------------------------------|------|
+| [**`research`**](./skills/research/) | Gather external sources on a topic and produce a cited research report.           | 🤖   |
+| [**`proof`**](./skills/proof/)       | Make light edits to improve spelling, grammar, and consistency.                   | 🤖   |
 
 ### 🤖 Agentic workflow-optimization skills
 
-| Skill                                           | Description                                             | Mode |
-|-------------------------------------------------|---------------------------------------------------------|------|
-| ⭕ [**`handoff`**](./skills/handoff/)           | Summarize a conversation for the next session.          | 🤖   |
-| ⭕ [**`reflect`**](./skills/reflect/)           | Distill durable lessons from the session into memory.   | 🤖🧑 |
-| ✅ [**`create-skill`**](./skills/create-skill/) | Create a skill or improve an existing one.              | 🤖🧑 |
+| Skill                                        | Description                                             | Mode |
+|----------------------------------------------|---------------------------------------------------------|------|
+| [**`handoff`**](./skills/handoff/)           | Summarize a conversation for the next session.          | 🤖   |
+| [**`reflect`**](./skills/reflect/)           | Distill durable lessons from the session into memory.   | 🤖🧑 |
+| [**`create-skill`**](./skills/create-skill/) | Create a skill or improve an existing one.              | 🤖🧑 |
 
 ## ⌨️ Usage
 
