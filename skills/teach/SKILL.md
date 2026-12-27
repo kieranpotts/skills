@@ -12,9 +12,8 @@ license: CC0-1.0
 
 # Teach
 
-Write instructions an agent can follow independently, plus a readme that helps
-people decide when and how to use the skill. Check both against the same
-example request.
+Create or revise a reusable agent skill, plus a human-friendly readme that helps
+people decide when and how to use the skill.
 
 > [!IMPORTANT]
 > Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
@@ -23,22 +22,26 @@ example request.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Ask the user if a required input is missing or ambiguous.
+Ask the user if a required input is missing, or if any input is ambiguous.
 
-- **Task (REQUIRED)** — Identify the workflow to capture in a new skill or the
-  existing skill to revise. Define the skill's scope and what the agent should
-  produce.
+- **Skill (REQUIRED)** — A description of the rules and instructions to be
+  encoded in a `SKILL.md` file. The skill may already exist, or it may be
+  entirely new. Identify the scope of the skill, and what output an agent
+  following it is expected to produce.
 
 - **Triggers (REQUIRED)** — Identify the situations and user requests that
   should prompt an agent to use the skill.
 
-- **Target project (OPTIONAL)** — Use the local project or skill path the
-  user identifies. Otherwise, use the Git worktree containing the working
-  directory. For a bare repository, use the specified worktree or its
-  `default` worktree. For a plain repository, use its current checkout.
-  If a named project is missing, stop and report it. If no project is evident
-  for a new skill, offer to create it in `$HOME/.agents/skills/<skill-name>/`
-  and wait for confirmation before using that fallback.
+- **Target project (OPTIONAL)** — Skills may be installed into a specific
+  project, or in the user's home directory for global use. If the user
+  explicitly names, in their last input, a project that exists on the
+  local filesystem, assume that is the target for installation of the skill.
+  Otherwise, if the current working directory is within a Git repository or
+  worktree, assume that is the target project in which to install the skill.
+  You will write changes to the current checked-out branch. If no target project
+  is evident, offer to create it in the user's home directory at
+  `$HOME/.agents/skills/<skill-name>/` — prompt the user for confirmation that
+  this is their intention.
 
 ## Success criteria
 
@@ -46,10 +49,11 @@ Ask the user if a required input is missing or ambiguous.
   `README.md`, and all resources needed to follow the skill's instructions.
 
 - An agent following `SKILL.md` MUST be able to locate each bundled resource
-  and tell when and how to use it.
+  (assets, references, and scripts) and understand when and how to use each
+  one.
 
 - The readme's examples, interactivity, and outcomes MUST agree with the
-  skill's instructions.
+  skill's own instructions and rules.
 
 - The finished skill MUST pass the bundled validator.
 
@@ -58,15 +62,14 @@ Ask the user if a required input is missing or ambiguous.
 
 ## Step-by-step instructions
 
-1. Locate the source. For a revision, read the existing `SKILL.md`, readme,
-   and bundled files. Check for local edits and trace the requested change
-   through the workflow. For a new skill, follow the project's conventions
+1. If updating an existing skill, read the `SKILL.md`, readme, and bundled
+   assets, references, and scripts. For a new skill, follow the project's conventions
    for skill directories. If there are none, use `.agents/skills/` at the
    project root.
 
 2. Apply the [skill or script test](#skill-or-script) to the workflow the
-   skill would teach. If all three conditions hold for the whole task, stop
-   before writing files and explain why a script fits. For a mixed task,
+   skill would teach. If all three conditions hold for the whole skill, stop
+   before writing files and explain why a script fits. For a mixed skill,
    identify which operations to automate and where the agent makes decisions.
 
 3. Describe a request that should trigger the skill and a similar request
@@ -84,13 +87,15 @@ Ask the user if a required input is missing or ambiguous.
 
 5. Check [resource names](./references/teach-collision-safety.md) before
    adding scripts, references, or assets. Link each resource where the agent
-   needs it or in the appropriate section at the end of the skill. For a
-   script, show how to invoke it and handle its results and failures.
+   needs it or in the appropriate section at the end of the skill. For Bash
+   scripts, adapt the
+   [script template](./assets/teach-template/skill-name/scripts/skill-name-script.sh).
+   Show how to invoke each script and handle its results and failures.
 
 6. Write the sibling `README.md` using the
    [readme template](./assets/teach-template/skill-name/README.md).
    Give examples of requests a user could try. Explain what the agent might
-   ask, what it will change, and which class of model suits the task.
+   ask, what it will change, and which class of model suits the skill.
    Replace sample content, including `skill-name` in paths, links, and front
    matter. Remove author notes, unused sections, and unused sample files.
 
@@ -124,7 +129,7 @@ Ask the user if a required input is missing or ambiguous.
 
 - You MUST use a script when all three conditions hold.
 
-  1. The task takes machine-readable inputs such as refs, files, configuration,
+  1. The skill takes machine-readable inputs such as refs, files, configuration,
      or API responses. It requires no interpretation of user intent,
      conversation, or code.
 
@@ -137,7 +142,7 @@ Ask the user if a required input is missing or ambiguous.
   inferring intent, choosing among valid options, writing for an audience,
   or judging what code means.
 
-- For a mixed task, you MUST bundle the deterministic part in `scripts/` and
+- For a mixed skill, you MUST bundle the deterministic part in `scripts/` and
   keep only the steps that need interpretation in the skill. If the main
   output requires judgment, as with prose or a code fix, let the skill
   guide the work and call the script to gather facts. If the main goal is
@@ -166,14 +171,14 @@ Ask the user if a required input is missing or ambiguous.
 - You MAY draw on similar skills for domain knowledge. You MUST adapt the
   method to the target project and write the instructions in your own words.
 
-### Front matter
+### Front-matter
 
-- Every `SKILL.md` MUST open with YAML front matter containing `name`,
+- Every `SKILL.md` MUST open with YAML front-matter containing `name`,
   `description`, `compatibility`, and `license`. The name MUST match the
   directory. For new skills, the license SHOULD default to `CC0-1.0` unless
   the user specifies another license.
 
-- The description MUST start with a sentence stating the task. The second
+- The description MUST start with a sentence stating the skill. The second
   sentence MUST begin with "Use" and give concrete triggers. A third sentence
   MAY exclude a likely false match.
 
@@ -268,7 +273,7 @@ Ask the user if a required input is missing or ambiguous.
 
 ### Detail and supporting files
 
-- `SKILL.md` MUST fit within 500 lines, including front matter and blank lines.
+- `SKILL.md` MUST fit within 500 lines, including front-matter and blank lines.
   Move detailed background into `references/`, reusable templates into
   `assets/`, and repeated operations into `scripts/`.
 

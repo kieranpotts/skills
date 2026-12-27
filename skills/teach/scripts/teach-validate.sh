@@ -4,7 +4,7 @@
 # Validate a skill directory against the canonical Agent Skills spec and this
 # repo's additional conventions.
 #
-# If installed, `skills-ref` checks front matter, naming, and required fields.
+# If installed, `skills-ref` checks front-matter, naming, and required fields.
 # The repository's own checks always run.
 #
 
@@ -32,6 +32,7 @@ main() {
     usage >&2
     exit 1
   fi
+
   if [[ "${skill_dir}" == "-h" || "${skill_dir}" == "--help" ]]; then
     usage
     exit 0
@@ -276,6 +277,7 @@ run_repo_checks() {
   # generally carry no requirement level. Advisory only: a step may
   # legitimately quote a keyword, eg. one that edits another document's rules.
   local step_keywords
+
   # The backticks in the pattern are literal: a keyword quoted as code is not
   # a requirement level.
   # shellcheck disable=SC2016
@@ -358,11 +360,9 @@ check_fence_languages() {
   fi
 }
 
-#
 # 'compatibility' names the agent tools a skill needs. External commands are
 # not agent tools: they belong in a parenthetical after Bash, eg.
 # 'Bash (git diff)'. Advisory for now — some skills still name a bare command.
-#
 check_compatibility_tools() {
   local skill_md="$1"
   local allowed=" Agent Bash Edit Glob Grep Read WebFetch WebSearch Write "
@@ -404,7 +404,6 @@ check_compatibility_tools() {
   fi
 }
 
-#
 # Bundled resources under assets/, references/, and scripts/ are merged into
 # one shared directory per agent when a skill is compiled for flat-file
 # targets such as Copilot and Cursor. Two skills shipping the same path there
@@ -415,7 +414,6 @@ check_compatibility_tools() {
 # Each immediate child must also be reachable from SKILL.md, carrying the
 # condition under which the agent loads or runs it. Nesting below that level
 # is the skill's own business; only the entry point needs naming.
-#
 check_bundled_resources() {
   local skill_dir="$1"
   local skill_md="$2"
@@ -466,14 +464,12 @@ check_bundled_resources() {
   return "${failed}"
 }
 
-#
 # The human-facing README.md carries a fixed set of sections, in a fixed
 # order. 'Interactivity', 'How to invoke', 'Outcomes', and 'Recommended
 # models' are required — every skill has an interactivity mode, an invocation,
 # an outcome, and a model class. 'Examples', 'Suggested workflows', 'Related
 # skills', and 'References' are contingent on the skill, so they are optional,
 # but must sit in their canonical positions when present.
-#
 check_readme_sections() {
   local readme="$1"
   local failed=0

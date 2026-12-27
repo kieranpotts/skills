@@ -5,26 +5,25 @@ Read this guide before writing or editing Markdown in a skill, including
 
 This guide covers a subset of the rules in
 [TS-27 Markdown](https://kieranpotts.com/standards/027/AGENTS.md).
-Interpret capitalized requirement keywords as defined in IETF RFC 2119.
 
 ## Markdown dialects
 
 - Target [CommonMark](https://commonmark.org/).
 
-- You MAY use [GitHub Flavored Markdown](https://github.github.com/gfm/)
-  extensions, such as tables and task lists, sparingly and only when the
-  target platform supports them.
+- Use [GitHub Flavored Markdown (GFM)](https://github.github.com/gfm/)
+  extensions to CommonMark, such as tables and task lists. Do so sparingly — not
+  all rendering engines support GFM.
 
 - Use the `.md` extension.
 
-- `SKILL.md` files MUST have a YAML front-matter block. The opening `---` MUST
-  be the first line of the file. Other Markdown files MAY include YAML front
-  matter only if a specific tool requires it.
+- `SKILL.md` files require a YAML front-matter block, with the opening `---`
+  being the very first line of the file. Other Markdown files may include YAML
+  front-matter if a specific tool requires it.
 
 ## Headings
 
-- Use ATX headings (`#`), never setext underlines. Put one space after the
-  number signs. Leave a blank line before and after each heading.
+- Use ATX headings (`#`), never setext underlines. Put one space after
+  the number signs. Leave a blank line before and after each heading.
 
 - Use a single level 1 heading as the document title.
 
@@ -48,11 +47,15 @@ Interpret capitalized requirement keywords as defined in IETF RFC 2119.
   Readers should be able to follow the sequence in plain text without relying
   on the renderer to supply numbers.
 
-## Example requests
+## Blockquotes
 
-Use a separate block quote for each request in the readme. Prefix each line
-with `>` and a space. Keep the marker on blank lines inside a single request.
-Leave an unquoted blank line between requests.
+- Use blockquote syntax to give examples of input prompts that initiate a
+  skill.
+
+- Use a separate blockquote for each example. Leave a single blank line between
+  examples.
+
+- Prefix each line within a blockquote with `>` followed by a space.
 
 ## Code
 
@@ -80,11 +83,9 @@ Leave an unquoted blank line between requests.
 - Enclose placeholders in angle brackets in code and square brackets in prose.
 
 - Use a hard line break only when it affects meaning, as in an address. End the
-  line with a backslash. Avoid two trailing spaces because
-  formatters can strip them.
+  line with a backslash. Avoid trailing spaces, because formatters can strip them.
 
-- Follow the collection's line wrapping conventions. If none are specified,
-  wrap prose at 80 characters. Keep links, code spans, and emphasized text on
+- Wrap prose at 80 characters. Keep links, code spans, and emphasized text on
   one line.
 
 ## Links
