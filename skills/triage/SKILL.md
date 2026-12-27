@@ -20,6 +20,10 @@ Guide one issue through the project's triage process using category and state
 labels. Recommend each transition and let the maintainer decide whether to
 proceed. Do not fix the issue.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

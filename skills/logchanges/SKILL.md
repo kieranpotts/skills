@@ -21,6 +21,10 @@ delivery pipeline's last release. Update it so end users get an accurate
 summary of the main changes in the next release. Edit only the changelog and
 leave the changes uncommitted in the development trunk's worktree.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

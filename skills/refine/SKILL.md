@@ -22,6 +22,10 @@ Revise the requirements specification in light of acceptance tests or feedback
 from real-world use. Record what you learned and update the acceptance criteria
 the evidence proved wrong. Leave code and tests unchanged.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

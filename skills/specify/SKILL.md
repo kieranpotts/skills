@@ -20,6 +20,10 @@ requirements into a formal software requirements specification with testable
 acceptance criteria. Reject requirements that are too vague or incomplete to
 specify without guessing. Leave the software unchanged.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

@@ -20,6 +20,10 @@ falsifiable question about feasibility, performance, ergonomics, or integration
 risk. Record the answer and discard the experimental code. You MUST NOT change
 the production software or incorporate any of the experiment into it.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

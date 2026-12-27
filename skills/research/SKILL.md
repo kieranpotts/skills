@@ -18,6 +18,10 @@ pattern, regulation, or other prior art. Write a structured research report and
 cite your sources. You MUST NOT change code, configuration, or any
 documentation apart from the report itself.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

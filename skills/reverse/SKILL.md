@@ -18,6 +18,10 @@ Reverse engineer the system from its implementation. Document the architecture
 so maintainers can see how the parts fit together, how they run, and what
 happens when someone uses the system.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

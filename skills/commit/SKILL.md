@@ -18,6 +18,10 @@ license: CC0-1.0
 Make a single commit in the target codebase. Review the changes to write the
 commit message. Leave all files in the working tree untouched.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

@@ -21,6 +21,10 @@ Fix a problem and verify the repair once a tool has pinpointed the cause or a
 completed diagnosis has confirmed it. If you still need to form or test a
 hypothesis, stop and hand the problem back for systematic diagnosis.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

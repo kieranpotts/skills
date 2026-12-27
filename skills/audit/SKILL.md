@@ -18,6 +18,10 @@ smells and anti-patterns you find, such as shallow or misnamed abstractions,
 tangled or inverted dependencies, single-caller wrappers, and unhandled failure
 modes.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

@@ -19,6 +19,10 @@ Address the open review comments on a pull request. Implement and verify each
 fix, reply to the comment, and mark the thread as resolved. Do not judge
 whether the reviewer was right to raise the issue.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

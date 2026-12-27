@@ -16,7 +16,9 @@ Write instructions an agent can follow independently, plus a readme that helps
 people decide when and how to use the skill. Check both against the same
 example request.
 
-Interpret capitalized requirement keywords as defined in IETF RFC 2119.
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
 
 ## Parameters
 

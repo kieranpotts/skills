@@ -21,6 +21,10 @@ reliable feedback loop, reproduce the failure, then rank and test falsifiable
 hypotheses one variable at a time until only one holds up. Report the confirmed
 cause and the evidence, and leave the fix for later.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

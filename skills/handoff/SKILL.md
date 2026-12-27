@@ -19,6 +19,10 @@ Summarize the current session in a single handoff document so another agent or
 person can pick up where you left off. Refer readers to existing artifacts
 without copying their contents.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

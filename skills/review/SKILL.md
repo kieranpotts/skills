@@ -19,6 +19,10 @@ Review a code change for correctness, design, clarity, test coverage, security,
 and completeness. Classify each finding as blocking or non-blocking. Report the
 findings and leave the code and configuration unchanged.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

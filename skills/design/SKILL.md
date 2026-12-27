@@ -20,6 +20,10 @@ Evaluate each option against the nine design qualities and recommend one.
 Explain why its trade-offs suit this project. You MUST NOT change the
 software's code or configuration.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

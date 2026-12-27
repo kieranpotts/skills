@@ -21,6 +21,10 @@ each threat's severity by likelihood and impact. Write a session report and add
 threats worth tracking to the project's risk register. You MUST NOT change the
 system under assessment, and you MUST NOT exploit it.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

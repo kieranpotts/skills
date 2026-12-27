@@ -21,6 +21,10 @@ write an RFC that invites debate before anyone settles the question. Write only
 the content of the decision record. Leave each change in its status to the
 decision store's own workflow.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

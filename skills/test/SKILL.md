@@ -22,6 +22,10 @@ criteria (AC). Link each criterion to observable evidence. Classify each
 failure as an implementation defect or a specification defect without
 attempting a fix.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

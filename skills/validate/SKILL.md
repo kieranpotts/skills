@@ -19,6 +19,10 @@ Assess how well the software meets users' needs. Identify gaps between the
 specification and what users likely wanted, then suggest improvements in
 priority order. Leave the specification and code unchanged.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

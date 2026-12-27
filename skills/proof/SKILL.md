@@ -28,6 +28,10 @@ punctuation, and typos, smooth out awkward phrasing, and use consistent
 terminology and capitalization. Leave code, markup, structure, and technical
 meaning unchanged.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
@@ -183,7 +187,7 @@ determine them, stop and report an error explaining what's missing.
   changes sentence structure, so it is out-of-scope — quote each instance in the
   summary.
 
-- You MUST treat front matter and metadata conservatively.
+- You MUST treat front-matter and metadata conservatively.
 
   Proofread human-readable values, such as a title or a description, but never
   the keys, and never structural metadata such as slugs, IDs, dates, and tags.

@@ -22,6 +22,10 @@ through open decisions in dependency order, clarify vague terms, check claims
 against the code, and record each decision as you go. You MUST NOT change the
 software itself.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

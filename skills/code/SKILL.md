@@ -20,6 +20,10 @@ Implement one small step whose design is already settled. Write the tests and
 code, then commit them together. Stop at the commit, before review, release, or
 the next step.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

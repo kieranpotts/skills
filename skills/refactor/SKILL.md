@@ -18,6 +18,10 @@ Improve the internal quality of the code without changing its observable
 behavior. Work in small, reversible steps and keep the tests passing
 throughout. Leave bug fixes, new features, and integration to others.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

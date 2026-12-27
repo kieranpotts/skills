@@ -18,6 +18,10 @@ user on this project. Look for corrections, approaches that worked, user
 preferences, and project decisions. Save only the lessons the user approves and
 leave out the current state of the task.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.

@@ -20,6 +20,10 @@ Break the agreed design into steps that can each be merged, tested, and
 reversed independently. Order the steps so they resolve uncertainties first.
 You MUST NOT change the software's code or configuration.
 
+> [!IMPORTANT]
+> Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
+> <https://www.ietf.org/rfc/rfc2119.txt>.
+
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
