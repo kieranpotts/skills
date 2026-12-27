@@ -75,10 +75,10 @@ Ask the user if a required input is missing, or if any input is ambiguous.
     assets, references, and scripts. If the skill is incompatible with the Agent
     Skills standard, stop and explain why.
 
-3.  Apply the [skill or script test](#skill-or-script) to the workflow the
-    skill would teach. If all three conditions hold for the whole skill, stop
-    before writing files and explain why a script fits. For a mixed skill,
-    identify which operations to automate and where the agent makes decisions.
+3.  Determine what parts of the task would be appropriate for an agent to
+    handle, and which parts should be offloaded to regular scripts. Often the
+    optimum design for an agent skill will be a mix of agentic judgment and
+    classical computation.
 
 4.  Describe a request that should trigger the skill and a similar request
     outside its scope. Check nearby skills for overlap. Identify the inputs,
@@ -132,34 +132,6 @@ Ask the user if a required input is missing, or if any input is ambiguous.
     cause if you can't complete validation.
 
 ## Rules
-
-### Skill or script
-
-- You MUST use a script when all three conditions hold.
-
-  1. The skill takes machine-readable inputs such as refs, files, configuration,
-     or API responses. It requires no interpretation of user intent,
-     conversation, or code.
-
-  2. Each set of inputs has one correct output that a machine can verify.
-
-  3. The script can handle every failure by printing an explanation and
-     exiting with a nonzero status.
-
-- You MUST use a skill when any step requires interpretation, such as
-  inferring intent, choosing among valid options, writing for an audience,
-  or judging what code means.
-
-- For a mixed skill, you MUST bundle the deterministic part in `scripts/` and
-  keep only the steps that need interpretation in the skill. If the main
-  output requires judgment, as with prose or a code fix, let the skill
-  guide the work and call the script to gather facts. If the main goal is
-  to change state, as with a tag or a merge, let the script run the workflow
-  and pass the agent's decision to it as an argument.
-
-- You SHOULD revisit this test if the skill dictates every command and the
-  agent can only decide whether to stop, if every success criterion is a
-  shell check, or if several skills repeat the same steps verbatim.
 
 ### Scope
 
@@ -300,6 +272,16 @@ Ask the user if a required input is missing, or if any input is ambiguous.
 - For dependent steps, you SHOULD provide a checklist. For batch or
   destructive operations, you SHOULD have the agent prepare and validate a
   plan before acting. Validation errors MUST identify what needs fixing.
+
+### Scripts
+
+- The `SKILL.md` file MUST describe steps and rules that require interpretation,
+  such as inferring intent, choosing among valid options, writing for an
+  audience, or judging what code means.
+
+- Deterministic parts MUST be bundled in `scripts/` and references from the
+  `SKILL.md` file. Define clearly the conditions under which agents should
+  run the bundled scripts.
 
 ## Edge cases
 

@@ -38,9 +38,6 @@ The agent creates or updates a skill directory containing `SKILL.md` for agents
 and a `README.md` for humans. It includes any scripts, references, and assets
 an agent would need to follow the skill.
 
-If the whole workflow can run as a deterministic script, the agent will stop
-and explain why that may be a better option than creating a new agent skill.
-
 The agent walks through an example and a failure case, then runs the
 built-in validator against the new or updated skill. It reports the files it
 changed, the checks it ran, and any warnings or skipped checks.
