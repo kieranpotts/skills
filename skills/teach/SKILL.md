@@ -24,24 +24,28 @@ people decide when and how to use the skill.
 Infer the inputs from the conversation, working directory, and environment.
 Ask the user if a required input is missing, or if any input is ambiguous.
 
-- **Skill (REQUIRED)** — A description of the rules and instructions to be
-  encoded in a `SKILL.md` file. The skill may already exist, or it may be
-  entirely new. Identify the scope of the skill, and what output an agent
-  following it is expected to produce.
+- **Target project (OPTIONAL)** — Skills may be installed into a specific
+  project, or in the user's home directory for global use. If the user
+  explicitly names a project that exists on the local filesystem, assume that
+  is the project in which the skill is to be created or updated. Otherwise, if
+  the current working directory is within a Git repository or worktree, assume
+  that is the target project in which to install the skill. You will write
+  changes to the current checked-out branch. If no target project is evident,
+  offer to create it in the user's home directory at — prompt the user for
+  confirmation that this is their intention.
+
+- **Skill name (REQUIRED)** — The user MUST explicitly name the skill they
+  want to create or update. Stop and alert if you cannot determine the skill
+  name. The skill's name will determine its installation path.
+
+- **Skill description (REQUIRED)** — A description of the rules and instructions
+  to be encoded in the `SKILL.md` file. From the conversation, identify the
+  scope of the skills, and what output an agent following the skill is expected
+  to produce. Otherwise, if the skill already exists, what does the user want
+  changed?
 
 - **Triggers (REQUIRED)** — Identify the situations and user requests that
   should prompt an agent to use the skill.
-
-- **Target project (OPTIONAL)** — Skills may be installed into a specific
-  project, or in the user's home directory for global use. If the user
-  explicitly names, in their last input, a project that exists on the
-  local filesystem, assume that is the target for installation of the skill.
-  Otherwise, if the current working directory is within a Git repository or
-  worktree, assume that is the target project in which to install the skill.
-  You will write changes to the current checked-out branch. If no target project
-  is evident, offer to create it in the user's home directory at
-  `$HOME/.agents/skills/<skill-name>/` — prompt the user for confirmation that
-  this is their intention.
 
 ## Success criteria
 
@@ -62,66 +66,70 @@ Ask the user if a required input is missing, or if any input is ambiguous.
 
 ## Step-by-step instructions
 
-1. If updating an existing skill, read the `SKILL.md`, readme, and bundled
-   assets, references, and scripts. For a new skill, follow the project's conventions
-   for skill directories. If there are none, use `.agents/skills/` at the
-   project root.
+1.  Identify the target installation path. The skill may already exist, or it
+    may be entirely new. Use the skill's name to locate its directory at
+    `.agents/skills/<skill-name>/` relative to the target project root or, for
+    a global skill, the user's home directory.
 
-2. Apply the [skill or script test](#skill-or-script) to the workflow the
-   skill would teach. If all three conditions hold for the whole skill, stop
-   before writing files and explain why a script fits. For a mixed skill,
-   identify which operations to automate and where the agent makes decisions.
+2.  If revising an existing skill, read its `SKILL.md`, readme, and bundled
+    assets, references, and scripts. If the skill is incompatible with the Agent
+    Skills standard, stop and explain why.
 
-3. Describe a request that should trigger the skill and a similar request
-   outside its scope. Check nearby skills for overlap. Identify the inputs,
-   expected result, stopping conditions, and tools. Consult relevant tool
-   documentation as needed. Choose the skill's
-   [interactivity mode](./references/teach-interactive.md).
+3.  Apply the [skill or script test](#skill-or-script) to the workflow the
+    skill would teach. If all three conditions hold for the whole skill, stop
+    before writing files and explain why a script fits. For a mixed skill,
+    identify which operations to automate and where the agent makes decisions.
 
-4. Follow the [Markdown conventions](./references/teach-markdown.md) and
-   [requirement levels](./references/teach-requirements-levels.md).
-   For a new skill, adapt the
-   [skill template](./assets/teach-template/skill-name/SKILL.template.md)
-   as `<skills-dir>/<skill-name>/SKILL.md`. For a revision, use the template
-   as a checklist and edit the source in place.
+4.  Describe a request that should trigger the skill and a similar request
+    outside its scope. Check nearby skills for overlap. Identify the inputs,
+    expected result, stopping conditions, and tools. Consult relevant tool
+    documentation as needed. Choose the skill's
+    [interactivity mode](./references/teach-interactive.md).
 
-5. Check [resource names](./references/teach-collision-safety.md) before
-   adding scripts, references, or assets. Link each resource where the agent
-   needs it or in the appropriate section at the end of the skill. For Bash
-   scripts, adapt the
-   [script template](./assets/teach-template/skill-name/scripts/skill-name-script.sh).
-   Show how to invoke each script and handle its results and failures.
+5.  Follow the [Markdown conventions](./references/teach-markdown.md) and
+    [requirement levels](./references/teach-requirements-levels.md).
+    For a new skill, adapt the
+    [skill template](./assets/teach-template/skill-name/SKILL.template.md)
+    as `SKILL.md` in the skill directory. For a revision, use the template as
+    a checklist and edit the source in place.
 
-6. Write the sibling `README.md` using the
-   [readme template](./assets/teach-template/skill-name/README.md).
-   Give examples of requests a user could try. Explain what the agent might
-   ask, what it will change, and which class of model suits the skill.
-   Replace sample content, including `skill-name` in paths, links, and front
-   matter. Remove author notes, unused sections, and unused sample files.
+6.  Check [resource names](./references/teach-collision-safety.md) before
+    adding scripts, references, or assets. Link each resource where the agent
+    needs it or in the appropriate section at the end of the skill. For Bash
+    scripts, adapt the
+    [script template](./assets/teach-template/skill-name/scripts/skill-name-script.sh).
+    Show how to invoke each script and handle its results and failures.
 
-7. Check for indexes such as manifests, readme tables, or navigation files.
-   Update the relevant entries. Check any workflow diagrams that include
-   the skill against the
-   [diagram conventions](./references/teach-workflow-diagrams.md).
-   If the mode changes, update the markers and styles too.
+7.  Write the sibling `README.md` using the
+    [readme template](./assets/teach-template/skill-name/README.md).
+    Give examples of requests a user could try. Explain what the agent might
+    ask, what it will change, and which class of model suits the skill.
+    Replace sample content, including `skill-name` in paths, links, and front
+    matter. Remove author notes, unused sections, and unused sample files.
 
-8. Walk through a readme example from request to result. Trace each input
-   to its source, follow the links, and check the result against every
-   success criterion. Repeat with a missing required input or a failed
-   operation. Check that the agent knows when to ask, stop, or continue.
-   Test changed scripts with safe examples of success and failure.
+8.  Check for indexes such as manifests, readme tables, or navigation files.
+    Update the relevant entries. Check any workflow diagrams that include
+    the skill against the
+    [diagram conventions](./references/teach-workflow-diagrams.md).
+    If the mode changes, update the markers and styles too.
 
-9. Run the validator. Set `author_dir` to the directory containing these
-   instructions and `skill_dir` to the directory you just wrote or revised.
+9.  Walk through a readme example from request to result. Trace each input
+    to its source, follow the links, and check the result against every
+    success criterion. Repeat with a missing required input or a failed
+    operation. Check that the agent knows when to ask, stop, or continue.
+    Test changed scripts with safe examples of success and failure.
 
-   ```sh
-   "$author_dir/scripts/teach-validate.sh" "$skill_dir"
-   ```
+10. Run the validator. Set `author_dir` to the directory containing these
+    instructions and `skill_dir` to the directory you just wrote or revised.
 
-   The script checks structure and resource names. If `skills-ref` is
-   installed, it also runs `skills-ref validate`. Review warnings, fix
-   failures, and rerun after edits. Report any remaining failure and its
-   cause if you can't complete validation.
+    ```sh
+    "$author_dir/scripts/teach-validate.sh" "$skill_dir"
+    ```
+
+    The script checks structure and resource names. If `skills-ref` is
+    installed, it also runs `skills-ref validate`. Review warnings, fix
+    failures, and rerun after edits. Report any remaining failure and its
+    cause if you can't complete validation.
 
 ## Rules
 
@@ -154,6 +162,9 @@ Ask the user if a required input is missing, or if any input is ambiguous.
   shell check, or if several skills repeat the same steps verbatim.
 
 ### Scope
+
+- You MUST only install or revise skills compatible with the Agent Skills
+  standard.
 
 - Changes MUST stay within the target skill directory and its entries in
   existing indexes. Preserve unrelated edits. Leave generated copies,

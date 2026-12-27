@@ -8,9 +8,11 @@ Describe when the skill should run, what it should produce, and when it should
 stop or ask for help. Depending on the capability of the model you're using, an
 example request and the result you expect can often be enough to get started.
 
-The skill will be installed in the project in the current working directory,
-unless you specify an alternative target. Alternatively, you can prompt the
-agent to install the skill globally — it will go in your home directory at
+This only installs or revises skills compatible with the Agent Skills standard.
+It uses `.agents/skills/<skill-name>/` at the root of the project identified
+from the current working directory, unless you name another project that exists
+elsewhere on the local filesystem. Alternatively you can prompt to install
+the skill globally — it will be put in your home directory, at
 `$HOME/.agents/skills/<skill-name>/`.
 
 ## Interactivity
