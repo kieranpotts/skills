@@ -14,6 +14,8 @@ license: CC0-1.0
 
 # Reverse
 
+<!-- 📝 DRAFT -->
+
 Reverse engineer the system from its implementation. Document the architecture
 so maintainers can see how the parts fit together, how they run, and what
 happens when someone uses the system.

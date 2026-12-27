@@ -15,6 +15,8 @@ license: CC0-1.0
 
 # Probe
 
+<!-- 📝 DRAFT -->
+
 Lead a threat modeling workshop. Identify the system's components, data flows,
 trust boundaries, and assets, assess each against a named framework, and rate
 each threat's severity by likelihood and impact. Write a session report and add

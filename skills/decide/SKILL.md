@@ -16,6 +16,8 @@ license: CC0-1.0
 
 # Decide
 
+<!-- 📝 DRAFT -->
+
 Describe the technical decision at hand, weigh the viable alternatives, and
 write an RFC that invites debate before anyone settles the question. Write only
 the content of the decision record. Leave each change in its status to the

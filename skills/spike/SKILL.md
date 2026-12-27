@@ -15,6 +15,8 @@ license: CC0-1.0
 
 # Spike
 
+<!-- 📝 DRAFT -->
+
 Set a time limit and run the smallest experiment that can answer one
 falsifiable question about feasibility, performance, ergonomics, or integration
 risk. Record the answer and discard the experimental code. You MUST NOT change

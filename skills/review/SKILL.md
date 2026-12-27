@@ -15,6 +15,8 @@ license: CC0-1.0
 
 # Review
 
+<!-- 📝 DRAFT -->
+
 Review a code change for correctness, design, clarity, test coverage, security,
 and completeness. Classify each finding as blocking or non-blocking. Report the
 findings and leave the code and configuration unchanged.

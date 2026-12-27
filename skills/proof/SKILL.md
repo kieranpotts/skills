@@ -23,6 +23,8 @@ https://github.com/blader/humanizer/blob/main/SKILL.md
 
 # Proof
 
+<!-- 📝 DRAFT -->
+
 Give the prose a conservative final edit. Correct spelling, grammar,
 punctuation, and typos, smooth out awkward phrasing, and use consistent
 terminology and capitalization. Leave code, markup, structure, and technical

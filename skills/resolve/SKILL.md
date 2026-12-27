@@ -15,6 +15,8 @@ license: CC0-1.0
 
 # Resolve
 
+<!-- 📝 DRAFT -->
+
 Address the open review comments on a pull request. Implement and verify each
 fix, reply to the comment, and mark the thread as resolved. Do not judge
 whether the reviewer was right to raise the issue.

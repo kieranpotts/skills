@@ -18,6 +18,8 @@ license: CC0-1.0
 
 # Refine
 
+<!-- 📝 DRAFT -->
+
 Revise the requirements specification in light of acceptance tests or feedback
 from real-world use. Record what you learned and update the acceptance criteria
 the evidence proved wrong. Leave code and tests unchanged.

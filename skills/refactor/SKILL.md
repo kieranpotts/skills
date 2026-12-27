@@ -14,6 +14,8 @@ license: CC0-1.0
 
 # Refactor
 
+<!-- 📝 DRAFT -->
+
 Improve the internal quality of the code without changing its observable
 behavior. Work in small, reversible steps and keep the tests passing
 throughout. Leave bug fixes, new features, and integration to others.

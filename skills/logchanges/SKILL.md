@@ -16,6 +16,8 @@ license: CC0-1.0
 
 # Logchanges
 
+<!-- 📝 DRAFT -->
+
 Compare the changelog's "unreleased" section with the commits since the
 delivery pipeline's last release. Update it so end users get an accurate
 summary of the main changes in the next release. Edit only the changelog and

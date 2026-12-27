@@ -15,6 +15,8 @@ license: CC0-1.0
 
 # Discover
 
+<!-- 📝 DRAFT -->
+
 Interview the customer or their representative to understand the business
 requirements before work begins on the specification. Record the requirements
 in a product requirements document (PRD) using business language. You MUST NOT

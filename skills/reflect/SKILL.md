@@ -13,6 +13,8 @@ license: CC0-1.0
 
 # Reflect
 
+<!-- 📝 DRAFT -->
+
 Identify lessons from the current session that will help you work with this
 user on this project. Look for corrections, approaches that worked, user
 preferences, and project decisions. Save only the lessons the user approves and

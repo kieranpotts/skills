@@ -15,6 +15,8 @@ license: CC0-1.0
 
 # Validate
 
+<!-- 📝 DRAFT -->
+
 Assess how well the software meets users' needs. Identify gaps between the
 specification and what users likely wanted, then suggest improvements in
 priority order. Leave the specification and code unchanged.

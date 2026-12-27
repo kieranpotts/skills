@@ -13,6 +13,8 @@ license: CC0-1.0
 
 # Audit
 
+<!-- 📝 DRAFT -->
+
 Inspect the static structure of the system as implemented. Report any code
 smells and anti-patterns you find, such as shallow or misnamed abstractions,
 tangled or inverted dependencies, single-caller wrappers, and unhandled failure

@@ -13,6 +13,8 @@ license: CC0-1.0
 
 # Research
 
+<!-- 📝 DRAFT -->
+
 Gather and analyze external sources on a topic such as a library, protocol,
 pattern, regulation, or other prior art. Write a structured research report and
 cite your sources. You MUST NOT change code, configuration, or any

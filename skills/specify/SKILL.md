@@ -15,6 +15,8 @@ license: CC0-1.0
 
 # Specify
 
+<!-- 📝 DRAFT -->
+
 Turn a product requirements document (PRD) or other informal business
 requirements into a formal software requirements specification with testable
 acceptance criteria. Reject requirements that are too vague or incomplete to

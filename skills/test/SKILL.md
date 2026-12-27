@@ -17,6 +17,8 @@ license: CC0-1.0
 
 # Test
 
+<!-- 📝 DRAFT -->
+
 Check a completed change against its functional and non-functional acceptance
 criteria (AC). Link each criterion to observable evidence. Classify each
 failure as an implementation defect or a specification defect without

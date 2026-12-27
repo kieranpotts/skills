@@ -15,6 +15,8 @@ license: CC0-1.0
 
 # Design
 
+<!-- 📝 DRAFT -->
+
 Explore architectural options for a feature or a change in requirements.
 Evaluate each option against the nine design qualities and recommend one.
 Explain why its trade-offs suit this project. You MUST NOT change the

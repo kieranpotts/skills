@@ -14,7 +14,7 @@ license: CC0-1.0
 
 # Code
 
-<!-- TODO: Review me! -->
+<!-- 📝 DRAFT -->
 
 Implement one small step whose design is already settled. Write the tests and
 code, then commit them together. Stop at the commit, before review, release, or

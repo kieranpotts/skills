@@ -16,6 +16,8 @@ license: CC0-1.0
 
 # Diagnose
 
+<!-- 📝 DRAFT -->
+
 Investigate a bug or performance regression with no obvious cause. Build a
 reliable feedback loop, reproduce the failure, then rank and test falsifiable
 hypotheses one variable at a time until only one holds up. Report the confirmed

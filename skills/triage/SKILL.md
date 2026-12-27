@@ -16,6 +16,8 @@ license: CC0-1.0
 
 # Triage
 
+<!-- 📝 DRAFT -->
+
 Guide one issue through the project's triage process using category and state
 labels. Recommend each transition and let the maintainer decide whether to
 proceed. Do not fix the issue.

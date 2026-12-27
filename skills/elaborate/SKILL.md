@@ -17,6 +17,8 @@ license: CC0-1.0
 
 # Elaborate
 
+<!-- 📝 DRAFT -->
+
 Ask the user one question at a time to test and refine a draft design. Work
 through open decisions in dependency order, clarify vague terms, check claims
 against the code, and record each decision as you go. You MUST NOT change the

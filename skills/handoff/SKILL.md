@@ -15,6 +15,8 @@ license: CC0-1.0
 
 # Handoff
 
+<!-- 📝 DRAFT -->
+
 Summarize the current session in a single handoff document so another agent or
 person can pick up where you left off. Refer readers to existing artifacts
 without copying their contents.

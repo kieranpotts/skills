@@ -16,6 +16,8 @@ license: CC0-1.0
 
 # Plan
 
+<!-- 📝 DRAFT -->
+
 Break the agreed design into steps that can each be merged, tested, and
 reversed independently. Order the steps so they resolve uncertainties first.
 You MUST NOT change the software's code or configuration.
