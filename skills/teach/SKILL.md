@@ -24,112 +24,100 @@ people decide when and how to use the skill.
 Infer the inputs from the conversation, working directory, and environment.
 Ask the user if a required input is missing, or if any input is ambiguous.
 
-- **Target project (OPTIONAL)** — Skills may be installed into a specific
-  project, or in the user's home directory for global use. If the user
-  explicitly names a project that exists on the local filesystem, assume that
-  is the project in which the skill is to be created or updated. Otherwise, if
-  the current working directory is within a Git repository or worktree, assume
-  that is the target project in which to install the skill. You will write
-  changes to the current checked-out branch. If no target project is evident,
-  offer to create it in the user's home directory at — prompt the user for
-  confirmation that this is their intention.
+- **Skill name (REQUIRED)** — The user MUST explicitly name the skill. If
+  the name is unclear or missing, stop and ask for it.
 
-- **Skill name (REQUIRED)** — The user MUST explicitly name the skill they
-  want to create or update. Stop and alert if you cannot determine the skill
-  name. The skill's name will determine its installation path.
-
-- **Skill description (REQUIRED)** — A description of the rules and instructions
-  to be encoded in the `SKILL.md` file. From the conversation, identify the
-  scope of the skills, and what output an agent following the skill is expected
-  to produce. Otherwise, if the skill already exists, what does the user want
-  changed?
+- **Skill description (REQUIRED)** — Identify the workflow, scope, rules,
+  and expected output. For a revision to an existing skill, identify the
+  requested changes.
 
 - **Triggers (REQUIRED)** — Identify the situations and user requests that
   should prompt an agent to use the skill.
 
+- **Target project (OPTIONAL)** — Use the named local project, otherwise the
+  Git repository or worktree containing the working directory. Write to its
+  checked-out branch. If no project is evident, offer a global installation
+  in the user's home directory and wait for confirmation.
+
 ## Success criteria
 
-- The skill directory MUST be self-contained. It MUST include a `SKILL.md`,
-  `README.md`, and all resources needed to follow the skill's instructions.
+- The skill directory MUST contain `SKILL.md`, `README.md`, and all resources
+  needed to follow the instructions.
 
-- An agent following `SKILL.md` MUST be able to locate each bundled resource
-  (assets, references, and scripts) and understand when and how to use each
-  one.
+- `SKILL.md` MUST explain where, when, and how to use each bundled resource.
 
-- The readme's examples, interactivity, and outcomes MUST agree with the
-  skill's own instructions and rules.
+- The readme's examples, interactivity, and outcomes MUST match `SKILL.md`.
 
-- The finished skill MUST pass the bundled validator.
+- The skill MUST pass the bundled validator.
 
 - The final report MUST identify the changed files, the checks run, and any
   warnings or skipped checks.
 
 ## Step-by-step instructions
 
-1.  Identify the target installation path. The skill may already exist, or it
-    may be entirely new. Use the skill's name to locate its directory at
-    `.agents/skills/<skill-name>/` relative to the target project root or, for
-    a global skill, the user's home directory.
+1.  Look for `.agents/skills/<skill-name>/` in the project root. For a global
+    skill, look in the user's home directory instead. If it doesn't exist,
+    you'll create a new skill from scratch, rather than update an existing one.
 
-2.  If revising an existing skill, read its `SKILL.md`, readme, and bundled
-    assets, references, and scripts. If the skill is incompatible with the Agent
-    Skills standard, stop and explain why.
+2.  If you're updating a skill, read its `SKILL.md`, `README.md`, and every
+    file that's bundled with it.
 
-3.  Determine what parts of the task would be appropriate for an agent to
-    handle, and which parts should be offloaded to regular scripts. Often the
-    optimum design for an agent skill will be a mix of agentic judgment and
-    classical computation.
+3.  If the existing skill doesn't follow the Agent Skills standard, stop
+    and explain why it is not compliant. See <https://agentskills.io/>.
 
-4.  Describe a request that should trigger the skill and a similar request
-    outside its scope. Check nearby skills for overlap. Identify the inputs,
-    expected result, stopping conditions, and tools. Consult relevant tool
-    documentation as needed. Choose the skill's
-    [interactivity mode](./references/teach-interactive.md).
+4.  Check whether other skills in the same project or home directory already
+    cover the triggers and workflows of the skill you're creating or updating.
+    If there are conflicts or significant overlaps with existing skills, prompt
+    the user for clarification.
 
-5.  Follow the [Markdown conventions](./references/teach-markdown.md) and
-    [requirement levels](./references/teach-requirements-levels.md).
-    For a new skill, adapt the
-    [skill template](./assets/teach-template/skill-name/SKILL.template.md)
-    as `SKILL.md` in the skill directory. For a revision, use the template as
-    a checklist and edit the source in place.
+5.  From the inputs, determine the scope of the skill. List the information an
+    agent would need to get started on following the skill's instructions.
+    Describe what the agent should produce and the tools it may use.
 
-6.  Check [resource names](./references/teach-collision-safety.md) before
-    adding scripts, references, or assets. Link each resource where the agent
-    needs it or in the appropriate section at the end of the skill. For Bash
-    scripts, adapt the
-    [script template](./assets/teach-template/skill-name/scripts/skill-name-script.sh).
-    Show how to invoke each script and handle its results and failures.
+6.  Specify the scenarios in which the agent should stop what it's doing, and
+    when it should ask the user questions. [See here](./references/teach-interactive.md)
+    for guidelines on choosing the runtime mode of skills.
 
-7.  Write the sibling `README.md` using the
-    [readme template](./assets/teach-template/skill-name/README.md).
-    Give examples of requests a user could try. Explain what the agent might
-    ask, what it will change, and which class of model suits the skill.
-    Replace sample content, including `skill-name` in paths, links, and front
-    matter. Remove author notes, unused sections, and unused sample files.
+7.  Use the [skill template](./assets/teach-template/skill-name/SKILL.template.md)
+    to write the `SKILL.md` file. For an existing skill, edit the file in place
+    using the template as a reference point.
 
-8.  Check for indexes such as manifests, readme tables, or navigation files.
-    Update the relevant entries. Check any workflow diagrams that include
-    the skill against the
-    [diagram conventions](./references/teach-workflow-diagrams.md).
-    If the mode changes, update the markers and styles too.
+8.  Write any references, assets, and scripts required by agents to follow the
+    skill's instructions and rules. Include cross-references to all bundled
+    resources from `SKILL.md`, including descriptions of when each resource
+    should be used and how.
 
-9.  Walk through a readme example from request to result. Trace each input
-    to its source, follow the links, and check the result against every
-    success criterion. Repeat with a missing required input or a failed
-    operation. Check that the agent knows when to ask, stop, or continue.
-    Test changed scripts with safe examples of success and failure.
+9.  Use the [readme template](./assets/teach-template/skill-name/README.template.md)
+    for the `README.md`. Save it alongside `SKILL.md`. Give examples of requests
+    people can try to trigger the skill. Describe the questions the agent might
+    ask. Explain what the agent will change. Recommend a type of model for the
+    task.
 
-10. Run the validator. Set `author_dir` to the directory containing these
-    instructions and `skill_dir` to the directory you just wrote or revised.
+10. Tidy up. Replace the sample content in every file you adapted. Look for
+    `skill-name` in paths, links, and YAML front matter, and update it to the
+    actual skill name. Delete the template's notes for authors. Remove unused
+    sections. Remove sample files the skill doesn't need. Check workflow
+    diagrams.
+
+11. Look elsewhere in the project for any readmes, manifests, or other indexes
+    in which the project's skills are listed. Update them accordingly.
+
+12. Optionally, use a subagent, running in a scratchpad, to try the new or
+    updated skill. Follow the instructions from start to finish with an example
+    request from the readme. Compare the result again each success criterion.
+    Try the example again with a required input missing or an operation that
+    fails. Test each script you changed with safe examples that cover both
+    success and failure.
+
+13. Run the validator to check the skill's structure and resource names. Set
+    `author_dir` to the directory containing these instructions. Set `skill_dir`
+    to the directory of the skill you wrote or revised. Review any warnings.
+    Fix any errors. Run the validator again after each round of edits. Explain
+    any remaining warnings and errors, and what's causing them.
 
     ```sh
     "$author_dir/scripts/teach-validate.sh" "$skill_dir"
     ```
-
-    The script checks structure and resource names. If `skills-ref` is
-    installed, it also runs `skills-ref validate`. Review warnings, fix
-    failures, and rerun after edits. Report any remaining failure and its
-    cause if you can't complete validation.
 
 ## Rules
 
@@ -138,39 +126,33 @@ Ask the user if a required input is missing, or if any input is ambiguous.
 - You MUST only install or revise skills compatible with the Agent Skills
   standard.
 
-- Changes MUST stay within the target skill directory and its entries in
-  existing indexes. Preserve unrelated edits. Leave generated copies,
-  application code, build configuration, and dependencies untouched.
+- Changes MUST stay within the target skill directory, plus any entries in skill
+  indexes and manifests within the same project. Preserve any unrelated file
+  edits in the Git working tree. Leave application code, build configuration,
+  and dependencies untouched.
 
 - Each skill MUST do one job. Its instructions MUST work independently and
   MUST NOT name or invoke other skills, even within a family of skills.
-  Describe the next stage by purpose if readers need that context. A readme
-  MAY link to related skills for human readers.
+  Only the readme, for human readers, MAY link to related skills.
 
-- New names MUST use lowercase kebab-case and SHOULD start with a verb.
+- You MAY draw on similar skills for domain knowledge and language.
+
+### Naming
+
+- New skill names MUST use lowercase kebab-case and SHOULD start with a verb.
   Prefer a single verb such as `deploy` or add a noun, as in `review-docs`.
-  Revisions MUST preserve the existing name and directory.
-
-- You MAY draw on similar skills for domain knowledge. You MUST adapt the
-  method to the target project and write the instructions in your own words.
+  Revisions to existing skills MUST preserve the existing name and directory.
 
 ### Front-matter
 
-- Every `SKILL.md` MUST open with YAML front-matter containing `name`,
+- Every `SKILL.md` MUST open with YAML front matter containing `name`,
   `description`, `compatibility`, and `license`. The name MUST match the
   directory. For new skills, the license SHOULD default to `CC0-1.0` unless
   the user specifies another license.
 
-- The description MUST start with a sentence stating the skill. The second
+- The description MUST start with a sentence stating the task. The second
   sentence MUST begin with "Use" and give concrete triggers. A third sentence
   MAY exclude a likely false match.
-
-  ```yaml
-  description: >-
-    Review Markdown against the project's writing guide. Use when the user
-    asks for a documentation review or a list of style violations. Skip
-    requests to rewrite the files.
-  ```
 
 - The `compatibility` field MUST start with `requires` and list the tools
   the instructions use. Choose from `Agent`, `Bash`, `Edit`, `Glob`, `Grep`,
@@ -178,110 +160,71 @@ Ask the user if a required input is missing, or if any input is ambiguous.
   parentheses after `Bash`, as in `requires Read, Bash (git diff)`.
 
 - Declare `Agent` only when the workflow depends on subagents. In that case,
-  a step MUST say when to launch them, a rule MUST govern their use, and the
-  readme MUST explain why the extra work is necessary.
+  a step MUST say when to launch subagents, a rule MUST govern their use, and
+  the readme MUST explain why the extra overhead is necessary.
 
 ### Structure and wording
 
-- The body MUST start with a level 1 heading derived from the skill name.
-  Replace hyphens with spaces and use sentence case. Preserve acronyms and
-  conventional spelling. Follow the heading with one to three sentences
-  telling the agent what to do.
+- The rules in the [Markdown styleguide](./references/teach-markdown.md) MUST
+  be followed.
 
-- Both files MUST follow their templates' level 2 headings and section order.
-  Omit optional sections that add no useful information. Use level 3 headings
-  to group long sets of rules.
+- The body of the `SKILL.md` file MUST open with a level 1 heading derived from
+  the skill name. Replace hyphens with spaces and use sentence case. Preserve
+  acronyms and conventional spelling.
 
-- `## Parameters` MUST start with the template preamble for the chosen mode.
-  Give each input its own bullet, even for a single input. Use the form
-  `- **Scope (REQUIRED)** — Description.` Explain how to resolve each input
-  and give a default for each optional input.
+- The H1 MUST be followed with one to three sentences of instruction.
 
-- `## Success criteria` MUST follow the parameters. Describe the output here,
-  including its format and destination. Give each observable result its own
-  bullet. Include deterministic checks where possible.
+- Both the `SKILL.md` and `README.md` MUST follow their templates' level 2
+  headings and order. Omit unhelpful optional sections. Group long rule sets
+  under level 3 headings.
 
-- Include `## Step-by-step instructions` for a sequence of actions and
-  `## Rules` for constraints that apply throughout. At least one of these
-  sections MUST appear. Number the steps and list each rule as a bullet.
+- `## Parameters` MUST open with the template preamble for the chosen mode.
+  Give each input a bullet like `- **Scope (REQUIRED)** — Description.`
+  Explain how to resolve it and give a default for each optional input.
 
-- Each rule and success criterion MUST include a requirement keyword. State
-  the meaning of the keywords near the start of the skill. Steps SHOULD use
-  direct commands without keywords.
+- `## Success criteria` MUST follow the parameters. Specify output format
+  and destination. Give each observable result its own bullet and include
+  deterministic checks where possible.
 
-- `## Edge cases` MAY cover unusual situations. Each bullet MUST follow
-  the form "If …, then …" and include any further guidance for that case.
-  Surprising facts an agent needs before acting MUST stay in `SKILL.md`.
-  For example, state up front if a query includes deleted records by default.
+- You MUST include either `## Step-by-step instructions` or `## Rules`, or both.
+  Number sequential actions and list ongoing constraints as bullets.
 
-- `## Examples` MAY show representative inputs and expected outputs.
-  Use `## Assets` for static resources such as templates and `## References`
-  for supporting material. Each entry MUST explain when to use the file.
+- Define requirement keywords near the start. Each rule and success criterion
+  MUST include at least one IETF RFC 2119 keyword. See
+  [requirement levels](./references/teach-requirements-levels.md)
+
+- Each `## Edge cases` bullet MUST use "If …, then …" and include any further
+  guidance. Surprising facts needed before acting MUST stay in `SKILL.md`.
+  `## Examples` MAY pair representative inputs with expected outputs.
 
 - The readme MUST include `Interactivity`, `How to invoke`, `Outcomes`, and
-  `Recommended models`. Its examples, diagrams, and description of when the
-  agent can prompt the user MUST match the mode chosen in `## Parameters`.
+  `Recommended models`.
 
-- Prose SHOULD wrap at 80 characters. Keep links, code spans, emphasis, and
-  table rows intact. Fold long YAML values with `>-`. In the skill body,
-  reserve bold for parameter labels. Use one term for each concept.
+- Workflow diagrams in the readme MUST be rendered using Mermaid and MUST
+  follow [these conventions](./references/teach-workflow-diagrams.md).
 
-### Projects and artifacts
+- Prose SHOULD wrap at 80 characters. Fold long YAML values with `>-`.
+  Reserve bold in the skill body for parameter labels. Use one term per
+  concept.
 
-- Each repository parameter MUST explain how to find its own checkout.
-  Follow the target project example in the template. Repositories MUST
-  already exist locally. If a named repository is missing, stop and tell
-  the user. Never clone, download, or copy it. Fetching into an existing
-  repository is allowed. Use the conversation and working directory to
-  identify the project. Do not search for convention files to select it.
+### Supporting resources
 
-- A skill that creates worktrees or relies on a bare clone MUST require
-  `<project>/.bare` with sibling worktrees such as `<project>/default`.
-  Stop if the layout differs. Create new worktrees beside the existing ones.
+- `SKILL.md` SHOULD fit within 500 lines, including front matter and blank lines.
+  Extract detailed background to `references/` and reusable templates to `assets/`.
 
-- Inputs that can be inferred from a branch, such as a delivery pipeline,
-  SHOULD be optional. Use the target branch first. If it cannot supply the
-  value, try the branch checked out in the `default` worktree if it exists.
+- `SKILL.md` MUST guide decisions requiring interpretation. You MUST bundle
+  deterministic operations in `scripts/` and explain when and how to run
+  each script, interpret its results, and handle failures.
 
-- Reusable skills MUST discover where the project keeps artifacts such as
-  requirements, decisions, and audit reports. Resolve the project first.
-  Then check the conversation, local conventions, manifests, and existing
-  directories for the artifact location. Ask only if the parameter preamble
-  permits it. If a required location remains unknown, stop and report it.
+- Resources MUST follow the
+  [naming conventions](./references/teach-collision-safety.md).
 
-- An artifact store MUST be a local directory or repository. Follow its
-  conventions for filenames, formats, templates, and lifecycle. A project
-  skill MAY specify its own project's layout directly. It MUST still discover
-  locations and services outside that project.
+- Link each resource or group entry point from `SKILL.md`. Link inline or
+  use the sections `## Assets` for static files and `## References` for
+  supporting material. Each entry MUST explain when to use the file.
 
-### Detail and supporting files
-
-- `SKILL.md` MUST fit within 500 lines, including front-matter and blank lines.
-  Move detailed background into `references/`, reusable templates into
-  `assets/`, and repeated operations into `scripts/`.
-
-- Supporting files MUST follow the resource naming conventions. For a
-  directory of related files, link the entry point and explain how to use it.
-  References in the skill's `## References` section MUST be local. Summarize
-  essential external guidance in the bundle.
-
-- Instructions SHOULD teach a reusable method. Give a default approach and
-  explain when to depart from it. Specify exact commands and ordering when
-  mistakes are costly. Explain the reason for non-obvious constraints.
-
-- For dependent steps, you SHOULD provide a checklist. For batch or
-  destructive operations, you SHOULD have the agent prepare and validate a
-  plan before acting. Validation errors MUST identify what needs fixing.
-
-### Scripts
-
-- The `SKILL.md` file MUST describe steps and rules that require interpretation,
-  such as inferring intent, choosing among valid options, writing for an
-  audience, or judging what code means.
-
-- Deterministic parts MUST be bundled in `scripts/` and references from the
-  `SKILL.md` file. Define clearly the conditions under which agents should
-  run the bundled scripts.
+- References in `## References` MUST be local. Summarize essential external
+  guidance in the bundle.
 
 ## Edge cases
 
@@ -298,22 +241,27 @@ produce and verify the list. For "Review the changed Markdown files against
 our writing guide", a script can gather the same list, but an agent needs
 to interpret the guide and explain each finding.
 
-A skill with no supporting files needs only two documents.
+## Assets
 
-```plaintext
-deploy/
-├── SKILL.md
-└── README.md
-```
+- [Skill template](./assets/teach-template/skill-name/) — Boilerplate for new
+  skills.
 
-A skill that validates an API definition might also need a script and a guide.
+## References
 
-```plaintext
-validate-api/
-├── SKILL.md
-├── README.md
-├── scripts/
-│   └── validate-api-check.sh
-└── references/
-    └── validate-api-errors.md
-```
+- [Naming bundled resources](./references/teach-collision-safety.md) — Follow
+  these guidelines when naming bundled resource files under `assets/`,
+  `references/`, or `scripts/`.
+
+- [Interactivity](./references/teach-interactive.md) — Follow these guidelines
+  when deciding whether a skill should aim to run unattended, or if the skill
+  is inherently interactive, for example requiring conversation or turn-taking
+  with the user.
+
+- [Markdown conventions](./references/teach-markdown.md) — Follow this
+  styleguide when writing or editing Markdown files.
+
+- [Requirement levels](./references/teach-requirements-levels.md) — Covers rules
+  for using IETF RFC 2119 keywords in skills.
+
+- [Workflow diagrams](./references/teach-workflow-diagrams.md) — Conventions for
+  Mermaid workflow diagrams in readmes.

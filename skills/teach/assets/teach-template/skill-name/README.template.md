@@ -1,7 +1,8 @@
 # [Skill name]
 
 <!-- This is a template for a skill readme. The rendered text is placeholder
-content — replace it, but keep the headings. Remove all authoring contents. -->
+content — replace it, but keep the headings. Remove all authoring contents.
+Save the file as `README.md`. -->
 
 Use this skill to check Markdown files against your project's writing guide.
 The agent reports violations and leaves the files unchanged.

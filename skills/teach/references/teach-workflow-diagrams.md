@@ -1,4 +1,4 @@
-# Skill workflow diagrams
+# Workflow diagrams
 
 When documenting an agentic workflow in a readme or other user guide, use the
 markers and Mermaid classes below to show who or what performs each step.
