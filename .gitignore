@@ -11,3 +11,6 @@
 # Build artifacts — but keep the readme.
 build/*
 !build/README.md
+
+# Temporary files.
+tmp/*

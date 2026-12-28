@@ -93,6 +93,9 @@ including blank lines — and MUST pass the validator checks described below.
   unbroken anything that reads better as long lines, such as tables and long
   URLs. MUST NOT break a line inside a link, code span, or emphasis.
 
+- Agents SHOULD use `tmp/` at the repository root as their scratchpad. Create
+  the directory as needed. Git ignores its contents.
+
 ## References
 
 The following technical standards (TS) govern this project. Consult the
