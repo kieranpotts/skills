@@ -13,8 +13,8 @@ build/*
 !build/README.md
 
 # Python caches.
-__pycache__/*
-.pytest_cache/*
+test/__pycache__/*
+test/.pytest_cache/*
 
 # Temporary files.
 tmp/*

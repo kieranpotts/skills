@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+#
+# Run the test suite for the bundled scripts.
+#
+# Usage:
+#   run/test [<pytest args>...]
+#
+# Use the installed pytest if there is one. Otherwise, use `uvx` to run it from
+# a temporary environment.
+#
+
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+if python3 -c 'import pytest' >/dev/null 2>&1; then
+  exec python3 -m pytest "$@"
+elif command -v uvx >/dev/null 2>&1; then
+  exec uvx --from 'pytest>=8,<9' pytest "$@"
+fi
+
+echo "run/test: install pytest or uv first" >&2
+exit 1

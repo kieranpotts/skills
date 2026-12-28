@@ -25,6 +25,8 @@ including blank lines — and MUST pass the validator checks described below.
 
 - **`pre-commit`** (Python) for Git hooks.
 
+- **`pytest`** (Python) for testing bundled scripts.
+
 - **`skills-ref`** (Python) for canonical `SKILL.md` validation.
 
 - **GitHub Actions** for delivery pipelines.
@@ -43,6 +45,8 @@ including blank lines — and MUST pass the validator checks described below.
   Do not edit directly.
 
 - **`run/`** — Dev scripts, including the install script, `./run/install`.
+
+- **`test/`** — Pytest suite for the scripts bundled with skills.
 
 - **`docs/`** — Documentation for maintainers and contributors to this project.
 
@@ -71,6 +75,9 @@ including blank lines — and MUST pass the validator checks described below.
 
 - **`./run/check`** to check that the skill indexes, cross-references, validator
   results, and bundled scripts are consistent across the whole collection.
+
+- **`./run/test`** to test the bundled scripts, after changing one. Requires
+  pytest or `uv`.
 
 - **`pre-commit run --all-files`** for linting commit messages. First run
   `pipx install pre-commit && pre-commit install`.

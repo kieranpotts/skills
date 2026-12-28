@@ -156,7 +156,8 @@ check_shellcheck() {
   while IFS= read -r f; do
     shellcheck "${f}" || fail "shellcheck failed for ${f#"${repo_root}"/}"
   done < <(find "${skills_dir}" -path '*/scripts/*.sh' -type f | sort
-    printf '%s\n' "${repo_root}/run/install" "${repo_root}/run/check")
+    printf '%s\n' "${repo_root}/run/install" "${repo_root}/run/check" \
+      "${repo_root}/run/test")
 }
 
 check_indexes

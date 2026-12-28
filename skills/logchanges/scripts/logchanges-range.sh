@@ -31,21 +31,26 @@ refuse() {
 
 command -v git >/dev/null 2>&1 || refuse "git is not installed"
 
-# Print the changelog text from the first released heading onward, ie. the
-# first level-2 heading that does not name the unreleased section.
+# Print the changelog in file $1 from the first released heading onward, ie. the
+# first level-2 heading that does not name the unreleased section. Print with
+# tail, because awk would add a final newline where the file lacks one.
 released_part() {
-  awk '
-    released { print; next }
-    /^## / && tolower($0) !~ /unreleased/ { released = 1; print }
-  '
+  start=$(awk '/^## / && tolower($0) !~ /unreleased/ { print NR; exit }' "$1")
+  [ -z "$start" ] || tail -n "+$start" "$1"
 }
 
-# Succeed if the worktree at $1 has no work in progress.
+# Succeed if the worktree at $1 has no work in progress. An operation can be
+# stopped partway with nothing to show in `git status --porcelain`, so look for
+# the state that Git keeps for each one.
 worktree_clean() {
-  [ -z "$(git -C "$1" status --porcelain)" ] || return 1
-  ! git -C "$1" rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1 || return 1
-  sq=$(git -C "$1" rev-parse --path-format=absolute --git-path SQUASH_MSG)
-  [ ! -e "$sq" ] || return 1
+  changes=$(git -C "$1" status --porcelain) || return 1
+  [ -z "$changes" ] || return 1
+  for state in MERGE_HEAD SQUASH_MSG CHERRY_PICK_HEAD REVERT_HEAD sequencer \
+    rebase-merge rebase-apply; do
+    state_path=$(git -C "$1" rev-parse --path-format=absolute \
+      --git-path "$state") || return 1
+    [ ! -e "$state_path" ] || return 1
+  done
 }
 
 # Print the path of the worktree that has branch $1 checked out, if any.
@@ -172,7 +177,8 @@ check() {
   wt=$1
   [ -d "$wt" ] || refuse "no such directory: $wt"
 
-  status=$(git -C "$wt" status --porcelain)
+  status=$(git -C "$wt" status --porcelain) ||
+    refuse "cannot read the Git status of $wt"
   case $status in
   '' | ' M CHANGELOG.md') ;;
   *) refuse "the worktree holds changes beyond CHANGELOG.md:
@@ -181,8 +187,10 @@ $status" ;;
 
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp"' EXIT INT TERM
-  git -C "$wt" show HEAD:CHANGELOG.md | released_part >"$tmp/before"
-  released_part <"$wt/CHANGELOG.md" >"$tmp/after"
+  git -C "$wt" show HEAD:CHANGELOG.md >"$tmp/committed" ||
+    refuse "no CHANGELOG.md is committed at HEAD"
+  released_part "$tmp/committed" >"$tmp/before"
+  released_part "$wt/CHANGELOG.md" >"$tmp/after"
   cmp -s "$tmp/before" "$tmp/after" ||
     refuse "a released section of the changelog has changed"
   printf 'ok\n'

@@ -9,6 +9,7 @@
 > agentic workflow around _your_ chosen methods and tools.
 
 - [**Creating skills**](./docs/creating-skills.md)
+- [**Checks and tests**](./docs/checks-and-tests.md)
 - [**Publishing to skills.sh**](./docs/publishing.md)
 - [**Releasing**](./docs/releasing.md)
 - [**Repository settings**](./docs/repository-settings.md)

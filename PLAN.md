@@ -32,17 +32,16 @@ minor defects fixed.
 
 In the suggested order. Work through one item at a time.
 
-- [ ] Test the success paths of `logchanges-range.sh` against fixture
-      repositories: baseline lookup, the missing-tag and version-series
-      refusals, trunk worktree creation, and the released-sections comparison
-      in `check`. Only the usage errors and the dirty-tree refusal have been
-      run.
+- [x] Test `logchanges-range.sh` against fixture repositories, and settle the
+      test harness: a pytest suite in `test/`, run with `run/test`.
 
-  - Settle the test harness at the same time. This repository has none for
-    scripts, and the validator itself has no tests. The suggestion is a small
-    pytest suite along the lines of gitex's.
-  - Test `resolve-threads.sh` separately, when a suitable pull request is
-    available. It needs a real one.
+- [x] Fix the three defects in `logchanges-range.sh` that the suite exposed:
+      undetected cherry-picks and other stopped operations, a lost final
+      newline passing `check`, and an undocumented exit code.
+
+- [ ] Extend the tests to the other scripts: the `teach` validator, and
+      `resolve-threads.sh`, which needs a real pull request. Run `run/test` in
+      the `check.yaml` workflow.
 
 - [ ] Finish the gitex pipeline commands, in `gitex`, as a separate project.
       See [Dependencies and risks](#dependencies-and-risks).

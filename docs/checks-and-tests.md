@@ -1,0 +1,60 @@
+# Checks and tests
+
+Two scripts tell you whether a change is safe to commit. Run them from the
+repository root, directly or through Make.
+
+| Script        | Make target  | Run it                                  |
+| ------------- | ------------ | --------------------------------------- |
+| `./run/check` | `make check` | After any change to the collection.     |
+| `./run/test`  | `make test`  | After changing a script that has tests. |
+
+Both exit with a nonzero status if anything fails.
+
+## Checking the collection
+
+`./run/check` checks that:
+
+- every skill is listed in `skills.sh.json` and in the readme tables, and
+  nothing is listed that doesn't exist;
+- no `SKILL.md` depends on another skill;
+- every skill passes the
+  [validator](../skills/teach/scripts/teach-validate.sh);
+- the installer preserves multiline descriptions in Cursor rules; and
+- the bundled scripts and the scripts in `run/` pass
+  [ShellCheck](https://www.shellcheck.net/). This check is skipped if
+  ShellCheck isn't installed.
+
+By default it checks your working tree. To check only what you have staged, use
+`./run/check --staged`. The pre-commit hook does this for you, once you have
+run `pre-commit install`. GitHub Actions also runs the check on every push to a
+branch.
+
+## Testing the bundled scripts
+
+`./run/test` runs the [pytest](https://docs.pytest.org/) suite in
+[`test/`](../test/). It uses your installed pytest. If you don't have one, it
+uses [`uvx`](https://docs.astral.sh/uv/) to run pytest in a temporary
+environment.
+
+Any arguments are passed to pytest:
+
+```sh
+# Run only the tests with "Check" in their names, and list each one.
+./run/test -k Check -v
+```
+
+The tests create throwaway Git repositories in the system's temporary directory.
+They don't read your Git configuration or touch your own repositories.
+
+The suite covers only the `logchanges` skill's
+[`logchanges-range.sh`](../skills/logchanges/scripts/logchanges-range.sh) so
+far. Neither the pre-commit hook nor GitHub Actions runs it, so run it yourself.
+
+### Adding tests
+
+Name the file after the script, as in `test/test_logchanges_range.py`. Use the
+fixtures in [`test/conftest.py`](../test/conftest.py) to create repositories:
+
+- `make_repo` creates a plain repository with a committed changelog.
+- `make_bare_layout` clones one into a bare-clone project, with worktrees beside
+  `.bare`.
