@@ -57,8 +57,9 @@ The suite covers two scripts so far:
 Tests reported as `xfailed` record known defects. When you fix one, its test
 fails until you remove its `xfail` marker.
 
-GitHub Actions runs the suite on every push to a branch. The pre-commit hook
-doesn't, so run it yourself before you commit a change to a script.
+GitHub Actions runs the suite on every push to a branch, and again before each
+release. The pre-commit hook doesn't, so run it yourself before you commit a
+change to a script.
 
 ### Adding tests
 

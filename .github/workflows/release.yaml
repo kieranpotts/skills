@@ -1,8 +1,8 @@
 #
 # Release a version when its tag is pushed.
 #
-# Checks the tagged revision, fast-forwards `latest/release` to it, and creates
-# a GitHub release from the tag's message. See `docs/releasing.md`.
+# Checks and tests the tagged revision, fast-forwards `latest/release` to it,
+# and creates a GitHub release from the tag's message. See `docs/releasing.md`.
 #
 
 name: Release
@@ -35,9 +35,25 @@ jobs:
       - name: Run checks
         run: bash run/check
 
+  test:
+    name: Test the tagged revision
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # `run/test` uses uv to fetch pytest.
+      - name: Install uv
+        run: pipx install uv
+
+      - name: Run tests
+        run: bash run/test
+
   release:
     name: Fast-forward latest/release
-    needs: check
+    needs: [check, test]
     runs-on: ubuntu-latest
     timeout-minutes: 5
 

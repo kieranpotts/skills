@@ -88,7 +88,7 @@ the branch, using a [deploy key](./repository-settings.md#setting-up-the-release
 Pushing a `v<major>.<minor>.<patch>` tag triggers the release workflow. It does
 the following:
 
-1.  Runs `./run/check` against the tagged commit.
+1.  Runs `./run/check` and `./run/test` against the tagged commit.
 2.  Verifies that the tag is annotated and that its commit is on `latest/dev`.
 3.  Fast-forwards `latest/release` to the tagged commit.
 4.  Creates a GitHub release from the tag message.
