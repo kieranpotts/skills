@@ -22,5 +22,6 @@ Choose this mode if the agent can do the work without asking the user to
 resolve requirements or make decisions.
 
 Give each optional input a default. If a required input is missing or ambiguous,
-stop and report what's missing. If an action requires approval the agent lacks,
+stop and report what's missing. Don't make an exception for asking where to find
+an artifact or how to access it. If an action requires approval the agent lacks,
 stop before that action.

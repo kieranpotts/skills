@@ -13,7 +13,7 @@ This skill is interactive. The agent asks which project, files, or conventions
 to use if it can't work them out from your request and the project.
 
 <!-- For a non-interactive skill, explain when the agent stops and what it
-reports. Mention any exception for locating or accessing artifacts. -->
+reports. -->
 
 ## How to invoke
 

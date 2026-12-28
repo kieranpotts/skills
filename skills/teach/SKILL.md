@@ -59,6 +59,9 @@ Ask the user if a required input is missing or ambiguous.
     skill, look in the user's home directory instead. If the directory doesn't
     exist, create a new skill, unless the user asked for a revision.
 
+    NOTE: The `kieranpotts/skills` project has a different layout. It holds
+    the source of global skills, which aren't specific to any project.
+
 2.  If you're updating a skill, read its `SKILL.md`, its `README.md`, and
     every bundled file.
 
