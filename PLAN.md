@@ -30,26 +30,28 @@ minor defects fixed.
 
 ## Remaining work
 
-- [ ] Commit the finished work as atomic changes: retire `style`; add
-      `resolve-threads.sh` and update `resolve`; add `logchanges-range.sh` and
-      update `logchanges`; add the `teach` gate and the `CONTRIBUTING.md`
-      link; add `run/check` with its hook, workflow, and `AGENTS.md` line; fix
-      the skill-name references and typos; update `fix` and `test`.
-
-- [ ] Add `CHANGELOG.md` entries for the `logchanges` script, `run/check`, and
-      the `fix` and `test` edits. Only the `style` removal and the `resolve`
-      fix are recorded so far.
+In the suggested order. Work through one item at a time.
 
 - [ ] Test the success paths of `logchanges-range.sh` against fixture
       repositories: baseline lookup, the missing-tag and version-series
       refusals, trunk worktree creation, and the released-sections comparison
       in `check`. Only the usage errors and the dirty-tree refusal have been
-      run. Test `resolve-threads.sh` against a real pull request too.
+      run.
+
+  - Settle the test harness at the same time. This repository has none for
+    scripts, and the validator itself has no tests. The suggestion is a small
+    pytest suite along the lines of gitex's.
+  - Test `resolve-threads.sh` separately, when a suitable pull request is
+    available. It needs a real one.
+
+- [ ] Finish the gitex pipeline commands, in `gitex`, as a separate project.
+      See [Dependencies and risks](#dependencies-and-risks).
 
 - [ ] Item 4, in `pre-commit-hooks`, as a separate change:
 
-  - Extend `validate_commit_message.py` with the format checks listed in
+  - First, decide the character rule. See
     [item 4](#4-enforce-commits-format-in-hooks-not-just-in-prose).
+  - Extend `validate_commit_message.py` with the format checks listed there.
   - Bump its version and changelog, then update the pin in the repositories
     that use it, including this one (`v0.5.0`).
   - Add `no-commit-to-branch` with
@@ -65,24 +67,23 @@ minor defects fixed.
   - In `devtools` or `template`, turn the conventions from the deleted
     `style-markdown.md` into a markdownlint config. Most of them map straight
     onto existing rules: MD001, MD003, MD025, MD040, MD055, and MD056. Recover
-    the file with `git show HEAD:skills/style/references/style-markdown.md`
-    until the deletion is committed, and from `HEAD^` after that.
+    the file with
+    `git show bff5f01^:skills/style/references/style-markdown.md`.
   - Check that the chosen Markdown formatter never wraps inside a link, code
     span, or emphasis. Prettier's `proseWrap: always` wraps at any whitespace,
     including inside link text. If no formatter respects the rule, the rule
     needs a lint or a rethink.
 
+- [ ] A separate pass per store repository on the lifecycle skills, as
+      described under [Out of scope](#out-of-scope-the-lifecycle-skills-in-the-store-repositories).
+      Start with `rfc` as a pilot, then `specs`, `plans`, `design`, `audits`,
+      and `risks`.
+
 - [ ] Optional item 7 leftovers: Vale rules and a `cspell` setup for `proof`,
-      and a queue-query helper for `triage` if it runs often enough to justify
-      one.
+      and a queue-query helper for `triage`. Drop these unless a need arises.
 
-- [ ] A separate pass per store repository (`rfc`, `specs`, `plans`, then
-      `design`, `audits`, and `risks`) on the lifecycle skills, as described
-      under [Out of scope](#out-of-scope-the-lifecycle-skills-in-the-store-repositories).
-
-- [ ] Decide whether the bundled scripts need tests beyond ShellCheck, ideally
-      along the lines of gitex's pytest suite. This repository still has no
-      test harness for scripts, and the validator itself has no tests.
+- [ ] At release time, write the first release entry in `CHANGELOG.md`. The
+      file is only a placeholder today, and nothing has been tagged.
 
 ## The test
 
@@ -153,7 +154,8 @@ guarantee today.
 
 - Extend the hook to check:
 
-  - The description uses `[a-z0-9 ]` only and has no trailing period.
+  - The description has no trailing period, and uses only the permitted
+    characters (to be decided, see below).
   - Any flag is one of ` - BREAKING|INCOMPAT|WIP|TEMPORARY|EXPERIMENT`.
   - There is no scope parenthetical and no `!`.
   - The subject is at most 72 characters, with a warning above 50.
@@ -163,6 +165,24 @@ guarantee today.
 
   The hook's own `AGENTS.md` treats any change to it as breaking, so it needs
   a version bump and a changelog entry.
+
+- Decide the character rule before writing the hook. The `commit` skill allows
+  `[a-z0-9 ]` only, but existing practice is looser. Checked on 2026-12-28
+  against up to 100 recent non-merge subjects per repository, the character and
+  flag rules together would reject:
+
+  | Repository         | Would fail |
+  | ------------------ | ---------- |
+  | `skills`           | 44 of 100  |
+  | `gitex`            | 64 of 100  |
+  | `pre-commit-hooks` | 36 of 62   |
+  | `rfc`              | 37 of 100  |
+  | `standards`        | 94 of 100  |
+  | `template`         | 52 of 100  |
+
+  The suggestion is to allow common punctuation, such as backticks and hyphens,
+  and to enforce the length, flag, scope, and trailer rules. The `commit` skill
+  and TS-9 would then need to match.
 
 - Add the upstream `no-commit-to-branch` hook from `pre-commit/pre-commit-hooks`
   with `--pattern '^(.+/)?(test|ready|release)$'`. This protects humans and
