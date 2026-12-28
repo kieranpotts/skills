@@ -8,17 +8,17 @@ Describe when the skill should run, what it should produce, and when it should
 stop or ask for help. Depending on the capability of the model you're using, an
 example request and the result you expect can often be enough to get started.
 
-This only installs or revises skills compatible with the Agent Skills standard.
-It uses `.agents/skills/<skill-name>/` at the root of the project identified
-from the current working directory, unless you name another project that exists
-elsewhere on the local filesystem. Alternatively you can prompt to install
-the skill globally — it will be put in your home directory, at
+This skill only creates or revises skills compatible with the Agent Skills
+standard. It writes to `.agents/skills/<skill-name>/` at the root of the project
+containing the current working directory, unless you name another local project.
+Alternatively, ask for a global installation, and the skill will be written to
 `$HOME/.agents/skills/<skill-name>/`.
 
 ## Interactivity
 
-This workflow is interactive. The agent asks about missing requirements or
-anything ambiguous.
+This skill is interactive. The agent asks about missing or ambiguous
+requirements, and about conflicts or overlaps with your existing skills. It
+waits for your confirmation before installing a skill globally.
 
 ## How to invoke
 
@@ -36,10 +36,11 @@ anything ambiguous.
 
 The agent creates or updates a skill directory containing `SKILL.md` for agents
 and a `README.md` for humans. It includes any scripts, references, and assets
-an agent would need to follow the skill.
+an agent would need to follow the skill. It also updates any indexes or
+manifests in the project that list its skills.
 
-The agent walks through an example and a failure case, then runs the
-built-in validator against the new or updated skill. It reports the files it
+The agent may try out an example and a failure case. It then runs the bundled
+validator against the new or updated skill. It reports the files it
 changed, the checks it ran, and any warnings or skipped checks.
 
 > [!TIP]
@@ -50,7 +51,7 @@ changed, the checks it ran, and any warnings or skipped checks.
 
 A mid-tier model can adapt a well-defined checklist or make simple changes to
 an existing skill. Choose a stronger reasoning model when the agent needs to
-infer a workflow from examples or to reconcile competing requirements.
+infer a workflow from examples or reconcile competing requirements.
 
 ## Related skills
 

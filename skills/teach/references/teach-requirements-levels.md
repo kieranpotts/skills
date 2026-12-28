@@ -1,6 +1,6 @@
 # Requirement levels
 
-Use the following keywords to define requirements level. This is a subset of
+Use the following keywords to define requirement levels. This is a subset of
 the keywords defined in [IETF RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 Declare this convention near the start of the skill. Only the uppercase forms
 carry these meanings.
@@ -14,9 +14,9 @@ carry these meanings.
 | MAY, OPTIONAL       | Either choice is valid.                                             |
 
 Label each parameter `REQUIRED` or `OPTIONAL`. A required input can come from
-the environment — it does not necessarily need to be explicitly inputted into
-the conversation by the user. An optional input needs a default, which can be
-to omit a step or return the result in the conversation.
+the environment — the user does not need to state it in the conversation. An
+optional input needs a default, which can be to omit a step or return the result
+in the conversation.
 
 Give each rule and success criterion at least one keyword. Choose its strength
 by asking whether another approach could still produce a valid result.
@@ -27,5 +27,5 @@ A success criterion describes a result, eg. "The report MUST give a result for
 every file in scope." A step tells the agent what to do.
 
 For steps, use direct commands such as "Compare the report with the list of
-files." It is not necessary to use the requirements keywords in steps — all
-steps are mandatory unless explicitly described as otherwise.
+files." Steps do not need requirement keywords — all steps are mandatory unless
+described otherwise.

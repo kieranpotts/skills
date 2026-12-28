@@ -83,7 +83,8 @@ This guide covers a subset of the rules in
 - Enclose placeholders in angle brackets in code and square brackets in prose.
 
 - Use a hard line break only when it affects meaning, as in an address. End the
-  line with a backslash. Avoid trailing spaces, because formatters can strip them.
+  line with a backslash. Avoid trailing spaces, because formatters can strip
+  them.
 
 - Wrap prose at 80 characters. Keep links, code spans, and emphasized text on
   one line.

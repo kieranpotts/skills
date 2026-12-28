@@ -103,5 +103,5 @@ standards relevant to the task.
 
 - [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025/AGENTS.md)
 - [**TS-26: Technical Writing Style Guide**](https://kieranpotts.com/standards/026/AGENTS.md)
-- [**TS-28: Markdown**](https://kieranpotts.com/standards/027/AGENTS.md)
+- [**TS-27: Markdown**](https://kieranpotts.com/standards/027/AGENTS.md)
 - [**TS-9: Version Control**](https://kieranpotts.com/standards/009/AGENTS.md)

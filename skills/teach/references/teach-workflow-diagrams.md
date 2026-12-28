@@ -13,8 +13,8 @@ markers and Mermaid classes below to show who or what performs each step.
 Mark a workflow step as `interactive` only if that step _requires_ the user to
 take part, for example by answering questions or approving a change. Mark a step
 as `agentic` if the agent runs unattended and only asks for information it can't
-find in the conversation or environment. Use `scripted` for a classical,
-deterministic step.
+find in the conversation or environment. Mark a step as `scripted` if it is
+deterministic and runs without an agent.
 
 Add the following class definitions to the Mermaid flowchart. A dashed border
 shows where a person takes part in the workflow.

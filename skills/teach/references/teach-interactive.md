@@ -1,7 +1,7 @@
 # Interactivity
 
 Choose the mode for the skill you are writing: interactive or non-interactive.
-Define this in the preamble to the skill.
+Declare the mode in the preamble to the skill's `## Parameters` section.
 
 Walk through the parameters, steps, and edge cases. For each prompt, check
 that the preamble permits it. For each missing input, check that the agent

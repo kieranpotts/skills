@@ -22,7 +22,7 @@ people decide when and how to use the skill.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Ask the user if a required input is missing, or if any input is ambiguous.
+Ask the user if a required input is missing or ambiguous.
 
 - **Skill name (REQUIRED)** — The user MUST explicitly name the skill. If
   the name is unclear or missing, stop and ask for it.
@@ -56,14 +56,14 @@ Ask the user if a required input is missing, or if any input is ambiguous.
 ## Step-by-step instructions
 
 1.  Look for `.agents/skills/<skill-name>/` in the project root. For a global
-    skill, look in the user's home directory instead. If it doesn't exist,
-    you'll create a new skill from scratch, rather than update an existing one.
+    skill, look in the user's home directory instead. If the directory doesn't
+    exist, create a new skill, unless the user asked for a revision.
 
-2.  If you're updating a skill, read its `SKILL.md`, `README.md`, and every
-    file that's bundled with it.
+2.  If you're updating a skill, read its `SKILL.md`, its `README.md`, and
+    every bundled file.
 
 3.  If the existing skill doesn't follow the Agent Skills standard, stop
-    and explain why it is not compliant. See <https://agentskills.io/>.
+    and explain why it isn't compliant. See <https://agentskills.io/>.
 
 4.  Check whether other skills in the same project or home directory already
     cover the triggers and workflows of the skill you're creating or updating.
@@ -71,21 +71,21 @@ Ask the user if a required input is missing, or if any input is ambiguous.
     the user for clarification.
 
 5.  From the inputs, determine the scope of the skill. List the information an
-    agent would need to get started on following the skill's instructions.
-    Describe what the agent should produce and the tools it may use.
+    agent would need before it can follow the skill's instructions. Describe
+    what the agent should produce and which tools it may use.
 
-6.  Specify the scenarios in which the agent should stop what it's doing, and
-    when it should ask the user questions. [See here](./references/teach-interactive.md)
-    for guidelines on choosing the runtime mode of skills.
+6.  Specify when the agent should stop, and when it should ask the user
+    questions. Follow the
+    [interactivity guidelines](./references/teach-interactive.md) to choose
+    between interactive and non-interactive modes.
 
 7.  Use the [skill template](./assets/teach-template/skill-name/SKILL.template.md)
-    to write the `SKILL.md` file. For an existing skill, edit the file in place
+    to write the `SKILL.md` file. For an existing skill, edit the file in place,
     using the template as a reference point.
 
-8.  Write any references, assets, and scripts required by agents to follow the
-    skill's instructions and rules. Include cross-references to all bundled
-    resources from `SKILL.md`, including descriptions of when each resource
-    should be used and how.
+8.  Write any references, assets, and scripts that agents need to follow the
+    skill's instructions and rules. Link to every bundled resource from
+    `SKILL.md`, and explain when and how to use each one.
 
 9.  Use the [readme template](./assets/teach-template/skill-name/README.template.md)
     for the `README.md`. Save it alongside `SKILL.md`. Give examples of requests
@@ -99,21 +99,21 @@ Ask the user if a required input is missing, or if any input is ambiguous.
     sections. Remove sample files the skill doesn't need. Check workflow
     diagrams.
 
-11. Look elsewhere in the project for any readmes, manifests, or other indexes
-    in which the project's skills are listed. Update them accordingly.
+11. Look elsewhere in the project for readmes, manifests, or other indexes that
+    list the project's skills. Update them to match.
 
-12. Optionally, use a subagent, running in a scratchpad, to try the new or
+12. Optionally, use a subagent, running in a scratchpad, to try out the new or
     updated skill. Follow the instructions from start to finish with an example
-    request from the readme. Compare the result again each success criterion.
+    request from the readme. Compare the result against each success criterion.
     Try the example again with a required input missing or an operation that
     fails. Test each script you changed with safe examples that cover both
     success and failure.
 
 13. Run the validator to check the skill's structure and resource names. Set
     `author_dir` to the directory containing these instructions. Set `skill_dir`
-    to the directory of the skill you wrote or revised. Review any warnings.
-    Fix any errors. Run the validator again after each round of edits. Explain
-    any remaining warnings and errors, and what's causing them.
+    to the directory of the skill you wrote or revised. Review any warnings
+    and fix any errors. Run the validator again after each round of edits.
+    Explain the cause of any remaining warnings or errors.
 
     ```sh
     "$author_dir/scripts/teach-validate.sh" "$skill_dir"
@@ -165,16 +165,16 @@ Ask the user if a required input is missing, or if any input is ambiguous.
 
 ### Structure and wording
 
-- The rules in the [Markdown styleguide](./references/teach-markdown.md) MUST
-  be followed.
+- All Markdown files MUST follow the
+  [Markdown conventions](./references/teach-markdown.md).
 
-- The body of the `SKILL.md` file MUST open with a level 1 heading derived from
+- The body of `SKILL.md` MUST open with a level 1 heading derived from
   the skill name. Replace hyphens with spaces and use sentence case. Preserve
   acronyms and conventional spelling.
 
-- The H1 MUST be followed with one to three sentences of instruction.
+- The level 1 heading MUST be followed by one to three sentences of instruction.
 
-- Both the `SKILL.md` and `README.md` MUST follow their templates' level 2
+- Both `SKILL.md` and `README.md` MUST follow their templates' level 2
   headings and order. Omit unhelpful optional sections. Group long rule sets
   under level 3 headings.
 
@@ -191,7 +191,7 @@ Ask the user if a required input is missing, or if any input is ambiguous.
 
 - Define requirement keywords near the start. Each rule and success criterion
   MUST include at least one IETF RFC 2119 keyword. See
-  [requirement levels](./references/teach-requirements-levels.md)
+  [requirement levels](./references/teach-requirements-levels.md).
 
 - Each `## Edge cases` bullet MUST use "If …, then …" and include any further
   guidance. Surprising facts needed before acting MUST stay in `SKILL.md`.
@@ -200,8 +200,8 @@ Ask the user if a required input is missing, or if any input is ambiguous.
 - The readme MUST include `Interactivity`, `How to invoke`, `Outcomes`, and
   `Recommended models`.
 
-- Workflow diagrams in the readme MUST be rendered using Mermaid and MUST
-  follow [these conventions](./references/teach-workflow-diagrams.md).
+- Workflow diagrams in the readme MUST use Mermaid and MUST follow the
+  [workflow diagram conventions](./references/teach-workflow-diagrams.md).
 
 - Prose SHOULD wrap at 80 characters. Fold long YAML values with `>-`.
   Reserve bold in the skill body for parameter labels. Use one term per
@@ -209,8 +209,9 @@ Ask the user if a required input is missing, or if any input is ambiguous.
 
 ### Supporting resources
 
-- `SKILL.md` SHOULD fit within 500 lines, including front matter and blank lines.
-  Extract detailed background to `references/` and reusable templates to `assets/`.
+- `SKILL.md` SHOULD fit within 500 lines, including front matter and blank
+  lines. Extract detailed background to `references/` and reusable templates to
+  `assets/`.
 
 - `SKILL.md` MUST guide decisions requiring interpretation. You MUST bundle
   deterministic operations in `scripts/` and explain when and how to run
@@ -219,9 +220,9 @@ Ask the user if a required input is missing, or if any input is ambiguous.
 - Resources MUST follow the
   [naming conventions](./references/teach-collision-safety.md).
 
-- Link each resource or group entry point from `SKILL.md`. Link inline or
-  use the sections `## Assets` for static files and `## References` for
-  supporting material. Each entry MUST explain when to use the file.
+- Link each resource or group entry point from `SKILL.md`. Link inline, or
+  use the `## Assets` section for static files and the `## References` section
+  for supporting material. Each entry MUST explain when to use the file.
 
 - References in `## References` MUST be local. Summarize essential external
   guidance in the bundle.
@@ -243,8 +244,8 @@ to interpret the guide and explain each finding.
 
 ## Assets
 
-- [Skill template](./assets/teach-template/skill-name/) — Boilerplate for new
-  skills.
+- [Skill template](./assets/teach-template/skill-name/) — Adapt these
+  boilerplate files when creating a new skill.
 
 ## References
 
@@ -253,15 +254,14 @@ to interpret the guide and explain each finding.
   `references/`, or `scripts/`.
 
 - [Interactivity](./references/teach-interactive.md) — Follow these guidelines
-  when deciding whether a skill should aim to run unattended, or if the skill
-  is inherently interactive, for example requiring conversation or turn-taking
-  with the user.
+  when deciding whether a skill can run unattended or needs to be interactive,
+  for example because it requires conversation with the user.
 
-- [Markdown conventions](./references/teach-markdown.md) — Follow this
-  styleguide when writing or editing Markdown files.
+- [Markdown conventions](./references/teach-markdown.md) — Follow these
+  conventions when writing or editing Markdown files.
 
-- [Requirement levels](./references/teach-requirements-levels.md) — Covers rules
-  for using IETF RFC 2119 keywords in skills.
+- [Requirement levels](./references/teach-requirements-levels.md) — Read this
+  when choosing IETF RFC 2119 keywords for rules, criteria, and parameters.
 
-- [Workflow diagrams](./references/teach-workflow-diagrams.md) — Conventions for
-  Mermaid workflow diagrams in readmes.
+- [Workflow diagrams](./references/teach-workflow-diagrams.md) — Follow
+  these conventions when adding a Mermaid workflow diagram to a readme.

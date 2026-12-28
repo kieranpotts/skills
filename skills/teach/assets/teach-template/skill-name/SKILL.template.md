@@ -42,11 +42,11 @@ For a non-interactive skill, replace the preamble with the following:
 - **Scope (REQUIRED)** — Use the Markdown files the user names. For a
   directory, include all Markdown files in it and its subdirectories.
 
-- **Conventions (REQUIRED)** — Use the guide the user identifies, else find the
-  project's documented Markdown conventions in its contributor guidance.
+- **Conventions (REQUIRED)** — Use the guide the user identifies, otherwise find
+  the project's documented Markdown conventions in its contributor guidance.
 
-- **Output (OPTIONAL)** — Save the report where the user specifies, else in the
-  project's existing reports directory if one exists, else simply return your
+- **Output (OPTIONAL)** — Save the report where the user specifies, otherwise in
+  the project's existing reports directory. If there isn't one, return the
   report in the conversation.
 
 ## Success criteria
@@ -71,8 +71,8 @@ or both sections. -->
     checks when the guide covers headings.
 
 3.  Fill in the report template. Compare its entries with the file list.
-    Save it according to the output store's conventions and return its path,
-    or return the report directly if there is no store.
+    Save the report to the output location and return its path, or return the
+    report directly if there is no output location.
 
 ## Rules
 
@@ -107,12 +107,12 @@ include this entry in the report.
 
 <!-- This section is OPTIONAL. -->
 
-- [Report template](./assets/skill-name/template.md) — Use this layout when
+- [Report template](./assets/skill-name-asset.md) — Use this layout when
   writing the report.
 
 ## References
 
 <!-- This section is OPTIONAL. -->
 
-- [Heading checks](./references/skill-name-headings.md) — Read when reviewing
+- [Heading checks](./references/skill-name-reference.md) — Read when reviewing
   Markdown headings.
