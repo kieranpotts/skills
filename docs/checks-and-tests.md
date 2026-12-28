@@ -46,15 +46,29 @@ Any arguments are passed to pytest:
 The tests create throwaway Git repositories in the system's temporary directory.
 They don't read your Git configuration or touch your own repositories.
 
-The suite covers only the `logchanges` skill's
-[`logchanges-range.sh`](../skills/logchanges/scripts/logchanges-range.sh) so
-far. Neither the pre-commit hook nor GitHub Actions runs it, so run it yourself.
+The suite covers two scripts so far:
+
+- the `logchanges` skill's
+  [`logchanges-range.sh`](../skills/logchanges/scripts/logchanges-range.sh);
+  and
+- the `teach` skill's
+  [`teach-validate.sh`](../skills/teach/scripts/teach-validate.sh).
+
+Tests reported as `xfailed` record known defects. When you fix one, its test
+fails until you remove its `xfail` marker.
+
+Neither the pre-commit hook nor GitHub Actions runs the suite, so run it
+yourself.
 
 ### Adding tests
 
-Name the file after the script, as in `test/test_logchanges_range.py`. Use the
-fixtures in [`test/conftest.py`](../test/conftest.py) to create repositories:
+Name the file after the script, as in `test/test_logchanges_range.py`. For
+scripts that need a Git repository, use the fixtures in
+[`test/conftest.py`](../test/conftest.py):
 
 - `make_repo` creates a plain repository with a committed changelog.
 - `make_bare_layout` clones one into a bare-clone project, with worktrees beside
   `.bare`.
+
+For the validator, use the `skill` fixture in `test/test_teach_validate.py`. It
+creates a minimal valid skill. Break one thing, then assert which check fails.

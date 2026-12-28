@@ -39,9 +39,15 @@ In the suggested order. Work through one item at a time.
       undetected cherry-picks and other stopped operations, a lost final
       newline passing `check`, and an undocumented exit code.
 
-- [ ] Extend the tests to the other scripts: the `teach` validator, and
-      `resolve-threads.sh`, which needs a real pull request. Run `run/test` in
-      the `check.yaml` workflow.
+- [x] Add tests for the `teach` validator.
+
+- [x] Fix the three defects in `teach-validate.sh` that the suite exposed: a
+      `<!--` in a code span hiding the rest of the file, an `**Output**:` label
+      occasionally missed, and a YAML comment taken for the H1.
+
+- [ ] Run `run/test` in the `check.yaml` workflow.
+
+- [ ] Test `resolve-threads.sh`, which needs a real pull request.
 
 - [ ] Finish the gitex pipeline commands, in `gitex`, as a separate project.
       See [Dependencies and risks](#dependencies-and-risks).

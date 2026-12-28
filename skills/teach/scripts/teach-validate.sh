@@ -82,12 +82,34 @@ run_skills_ref() {
 }
 
 # A shorter fence inside an example cannot close the enclosing block.
-# Use the same parser for structure checks and language checks.
+# Use the same parser for structure checks and language checks. Skip the
+# front matter, where a YAML comment would look like a heading.
 scan_markdown() {
   awk -v mode="$2" '
+    # Find the first comment marker that is not quoted in a code span. A span
+    # closes at the next run of backticks of the same length as its opening run.
+    function comment_start(text,    pos, ticks, rest, offset) {
+      pos = 1
+      while (match(substr(text, pos), /`+|<!--/)) {
+        pos += RSTART - 1
+        if (substr(text, pos, 1) == "<") return pos
+        ticks = RLENGTH
+        pos += ticks
+        offset = pos
+        rest = substr(text, offset)
+        while (match(rest, /`+/)) {
+          offset += RSTART + RLENGTH - 1
+          if (RLENGTH == ticks) { pos = offset; break }
+          rest = substr(text, offset)
+        }
+      }
+      return 0
+    }
+    NR == 1 && $0 == "---" { in_front_matter = 1; next }
+    in_front_matter { if ($0 == "---") in_front_matter = 0; next }
     # Author notes must not supply missing sections or requirement levels.
     !width {
-      while (comment || (start = index($0, "<!--"))) {
+      while (comment || (start = comment_start($0))) {
         if (!comment) {
           prefix = substr($0, 1, start - 1)
           $0 = substr($0, start + 4)
@@ -186,9 +208,10 @@ run_repo_checks() {
   fi
 
   # Check all four fields even when skills-ref is unavailable.
-  local fm_field
+  local fm_field front
+  front="$(front_matter "${skill_md}")"
   for fm_field in name description license compatibility; do
-    if front_matter "${skill_md}" | grep -qE "^${fm_field}:[[:space:]]*[^[:space:]]"; then
+    if grep -qE "^${fm_field}:[[:space:]]*[^[:space:]]" <<<"${front}"; then
       printf "  [PASS] Front-matter declares '%s'\n" "${fm_field}" >&2
     else
       printf "  [FAIL] Front-matter is missing '%s'\n" "${fm_field}" >&2
@@ -250,8 +273,11 @@ run_repo_checks() {
   fi
 
   # There must be no separate output section — it is absorbed by the
-  # success criteria.
-  if strip_fences "${skill_md}" | grep -qE '^## +Output\b|^\*\*Output\*\*:'; then
+  # success criteria. Capture the prose first: `grep -q` exits at a match, and in
+  # a pipeline that would kill the writer, which pipefail reports as no match.
+  local prose
+  prose="$(strip_fences "${skill_md}")"
+  if grep -qE '^## +Output\b|^\*\*Output\*\*:' <<<"${prose}"; then
     printf "  [FAIL] Has an output section; fold it into '## Success criteria'\n" >&2
     failed=1
   else
