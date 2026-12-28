@@ -271,6 +271,7 @@ run_repo_checks() {
     failed=1
   fi
 
+  check_parameters "${skill_md}" || failed=1
   check_requirements "${skill_md}" || failed=1
 
   # Step-by-step instructions are all expected to be followed, so they
@@ -299,6 +300,49 @@ run_repo_checks() {
   check_fence_languages "${skill_md}" || failed=1
 
   return "${failed}"
+}
+
+# The first paragraph of '## Parameters' declares the interactivity mode, using
+# the wording in the skill template. More sentences may follow it. Each
+# parameter is labeled either REQUIRED or OPTIONAL, with no other qualifiers.
+check_parameters() {
+  if strip_fences "$1" | awk '
+    function finish_block() {
+      if (block == "") return
+      if (!preamble) {
+        preamble = 1
+        if (index(block " ", interactive " ") != 1 &&
+            index(block " ", unattended " ") != 1) {
+          print "  [FAIL] Parameters must open with a preamble from the skill template"
+          failed = 1
+        }
+      } else if (block ~ /^- / &&
+                 block !~ /^- \*\*[^*]+ \((REQUIRED|OPTIONAL)\)\*\* — [^ ]/) {
+        printf "  [FAIL] Parameter must look like \"- **Name (REQUIRED)** — …\": %.80s\n", block
+        failed = 1
+      }
+      block = ""
+    }
+    BEGIN {
+      lead = "Infer the inputs from the conversation, working directory, and environment. "
+      interactive = lead "Ask the user if a required input is missing or ambiguous."
+      unattended = lead "Do not prompt the user. If a required input is missing or ambiguous, stop and report what you need."
+    }
+    /^## +/ {
+      finish_block()
+      in_section = /^## +Parameters[[:space:]]*$/
+      next
+    }
+    !in_section { next }
+    /^[[:space:]]*$/ { finish_block(); next }
+    /^- / { finish_block() }
+    { sub(/^[[:space:]]+/, ""); block = (block == "" ? $0 : block " " $0) }
+    END { finish_block(); exit failed }
+  ' >&2; then
+    printf "  [PASS] Parameters use a template preamble and valid labels\n" >&2
+  else
+    return 1
+  fi
 }
 
 # Fold continuation lines into their bullet. A keyword in the following
@@ -337,10 +381,11 @@ check_requirements() {
   fi
 }
 
-# Use a language identifier even for plain text.
+# Use a language identifier even for plain text, for which the convention is
+# `plaintext` rather than `text`.
 check_fence_languages() {
   local file="$1"
-  local known=" sh bash zsh shell text plaintext md markdown mermaid json \
+  local known=" sh bash zsh shell plaintext md markdown mermaid json \
     yaml yml toml xml html css scss less js jsx ts tsx json5 python py rust \
     rs go java c cpp csharp cs ruby rb php kotlin kt swift sql graphql gql \
     diff patch dockerfile makefile ini adoc asciidoc "
