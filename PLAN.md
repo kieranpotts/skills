@@ -18,12 +18,8 @@ minor defects fixed.
   today. The flag syntax, character set, length limits, the ban on trailers,
   and the forbidden branches all go unchecked.
 
-- Two dependencies sit outside this repository:
-
-  - The gitex commands that replaced the deleted VCS skills are scaffolds that
-    refuse to run.
-  - The lifecycle skills in the sibling store repositories are probably the
-    biggest script candidates in the workspace.
+- The lifecycle skills in the sibling store repositories are probably the
+  biggest script candidates in the workspace. They sit outside this repository.
 
 - Two small fragments remain, in `proof` and `triage`. They belong in project
   tooling, not in a new script. See [minor fragments](#7-minor-fragments).
@@ -49,8 +45,8 @@ In the suggested order. Work through one item at a time.
 
 - [ ] Test `resolve-threads.sh`, which needs a real pull request.
 
-- [ ] Finish the gitex pipeline commands, in `gitex`, as a separate project.
-      See [Dependencies and risks](#dependencies-and-risks).
+- [x] Finish the gitex pipeline commands, in `gitex`, as a separate project:
+      `git temp`, `git epic`, `git integrate`, `git bump`, and `git release`.
 
 - [ ] Item 4, in `pre-commit-hooks`, as a separate change:
 
@@ -219,16 +215,6 @@ repository, but each skill could hand its procedural fragment to tooling.
   to justify it.
 
 ## Dependencies and risks
-
-- **The gitex replacements don't exist yet.** `cc033e2` deleted `branch`,
-  `merge`, `release`, and `version`. But per gitex's `TODO.md`, the
-  `git temp`, `git epic`, `git integrate`, `git bump`, and `git release`
-  scripts "handle `--help` and otherwise refuse to run", and the shared
-  `lib/pipeline.sh` hasn't been written. Until it is, nothing automates those
-  operations, and the skills are no longer installed either. Either make
-  `lib/pipeline.sh` and those five commands the next gitex priority, or
-  restore the deleted skills from `cc033e2^` to an unpublished local path as
-  a stopgap.
 
 - **Scripts add a maintenance surface this repository didn't have before.** The
   bundled scripts need ShellCheck at minimum, which `run/check` now runs, and
