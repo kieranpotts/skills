@@ -233,25 +233,3 @@ repository, but each skill could hand its procedural fragment to tooling.
 - **Scripts add a maintenance surface this repository didn't have before.** The
   bundled scripts need ShellCheck at minimum, which `run/check` now runs, and
   ideally fixture-based tests along the lines of gitex's pytest suite.
-
-## Out of scope: the lifecycle skills in the store repositories
-
-The question was about this repository, but the biggest script candidates in
-the workspace are probably the lifecycle skills in the sibling store
-repositories. These are about 3,000 lines across 17 skills in `rfc`, `specs`,
-and `plans` alone, before counting `design`, `audits`, and `risks`:
-
-- `accept-*`, `reject-*`, `supersede-*`
-- `release-spec`
-- `abandon-plan`, `complete-plan`
-- `propose-*`
-
-I read [`accept-rfc`](../../../rfc/default/.agents/skills/accept-rfc/SKILL.md)
-as a sample. It confirms that `Status` is `PROPOSED`, edits four header fields,
-swaps a PR label with `gh pr edit`, then commits and pushes. Its gates ("review
-has concluded", "contention is resolved") aren't things an agent can check:
-they're the human's decision, which a script would record. That fits the
-"script owns the flow, takes the judgment as an argument" pattern exactly.
-Something like `run/transition accept --decided-by <name>` would do it, in each
-store repository. Recommend a separate pass per store repository.
-`draft-*` and `complete-*` probably stay as skills, because they write prose.
