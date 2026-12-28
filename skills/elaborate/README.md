@@ -1,8 +1,10 @@
 # Elaborate
 
-The **`elaborate`** skill refines a proposed solution by interrogating the design
-documentation. The interactive session aims to settle the architectural design
-and mitigate its main risks.
+<!-- 📝 DRAFT -->
+
+The **`elaborate`** skill refines a proposed solution by interrogating the
+design documentation. The interactive session aims to settle the architectural
+design and mitigate its main risks.
 
 Provide a draft design in any text format and access to the code it would
 affect. Some models also accept images. The agent reads the draft, maps its open
@@ -39,7 +41,9 @@ The project is changed in the following ways.
 - The draft design is revised, with every open decision resolved or deferred
   with a stated reason.
 
-- Terms settled during the session are added to the project's glossary.
+- Terms settled during the session are added to the project's glossary. If the
+  project has no glossary or decision store, the agent creates one when it's
+  first needed.
 
 - The agent saves a record in the decision store for each decision that
   warrants one.

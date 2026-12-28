@@ -28,8 +28,8 @@ whether the reviewer was right to raise the issue.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase whose pull request is under
   review. If the current directory is in a Git worktree, use that worktree.
@@ -83,7 +83,9 @@ determine them, stop and report an error explaining what's missing.
 
     Ask the review host for all unresolved comment threads. For GitHub, set
     `skill_dir` to the directory containing these instructions and run the
-    bundled script. It prints one JSON object per open thread.
+    bundled script. It prints one JSON object per open thread. On failure it
+    exits 1, or 2 if you called it incorrectly. Correct a usage error and retry,
+    otherwise stop and report the script's message.
 
     ```sh
     "$skill_dir/scripts/resolve-threads.sh" list <number>
@@ -119,23 +121,28 @@ determine them, stop and report an error explaining what's missing.
     and passes after. For a missing-test finding, add the missing test.
     Otherwise, run the existing tests covering the touched code.
 
-6.  Reply to each thread before marking it resolved.
+6.  Commit and push the resolutions.
+
+    Commit the fixes with a message tying them to the review, eg.
+    `fix: address review comments on order validation`. Keep this work in its
+    own commit(s), separate from the commits under review, then push the branch.
+    If the push fails, stop and report it, leaving every thread open.
+
+7.  Reply to each thread, then mark it resolved.
 
     Leave a one-line reply stating what changed and where
-    (`Fixed in <sha> — validates amount at the boundary, returns 400`), then
-    mark the thread resolved. Where the host is GitHub, write the reply to a
-    file and use the bundled script:
+    (`Fixed in <sha> — validates amount at the boundary, returns 400`), citing
+    the pushed commit. Then mark the thread resolved. Where the host is GitHub,
+    write the reply to a file and use the bundled script:
 
     ```sh
     "$skill_dir/scripts/resolve-threads.sh" reply <thread-id> <body-file>
     "$skill_dir/scripts/resolve-threads.sh" resolve <thread-id>
     ```
 
-7.  Commit the resolutions.
-
-    Commit the fixes with a message tying them to the review, eg.
-    `fix: address review comments on order validation`. Keep this work in its
-    own commit(s), separate from the commits under review, then push the branch.
+    `reply` prints the new comment's URL, and `resolve` prints `true`. If either
+    fails, leave the thread open and report the script's message. Don't resolve
+    a thread whose reply failed.
 
 8.  Report the outcome.
 
@@ -197,7 +204,7 @@ determine them, stop and report an error explaining what's missing.
 
 - A resolution pass over three open comments:
 
-  ```text
+  ```plaintext
   Open comments on PR #482 (base abc123): 3
 
   [handlers/orders.ts:42]  validate amount > 0, return 400
@@ -211,13 +218,14 @@ determine them, stop and report an error explaining what's missing.
   [handlers/orders.ts:91]  inline single-use orderRepository
     → Inlined. Existing tests green. Replied + resolved.
 
-  Committed as `fix: address review comments on order validation` (def456).
+  Pushed before replying: `fix: address review comments on order validation`
+  (def456).
   3 of 3 open comments resolved.
   ```
 
 - A pass that cannot fully resolve:
 
-  ```text
+  ```plaintext
   Open comments on PR #482: 2
 
   [handlers/orders.ts:42]  validate amount > 0

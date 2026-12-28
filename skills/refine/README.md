@@ -1,5 +1,7 @@
 # Refine
 
+<!-- 📝 DRAFT -->
+
 The **`refine`** skill revises a requirements specification in response to
 feedback from acceptance tests or real-world use of the software.
 
@@ -74,8 +76,11 @@ flowchart LR
 
 ## Related skills
 
-- [**`validate`**](../validate/) — Runs the acceptance checks whose failures
-  supply this skill's triggers.
+- [**`validate`**](../validate/) — Reports gaps between the specification and
+  what users need, which this skill can then act on.
+
+- [**`test`**](../test/) — Runs the acceptance checks. The specification defects
+  it reports are triggers for this skill.
 
 - [**`specify`**](../specify/) — Writes specifications from scratch. Take that
   route for a net-new capability, which is out-of-scope here.

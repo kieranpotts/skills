@@ -1,5 +1,7 @@
 # Discover
 
+<!-- 📝 DRAFT -->
+
 The **`discover`** skill runs a discovery workshop with the customer to elicit
 product requirements.
 

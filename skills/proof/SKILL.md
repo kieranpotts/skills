@@ -2,12 +2,11 @@
 name: proof
 description: >-
   Proofread prose and make conservative edits for spelling, grammar, and
-  consistency. Use this skill when polishing documentation, a readme, release
-  notes, or any written content before it ships, or when the user says something
-  like "proofread this document" or "check this for spelling and grammar". Do
-  not use this skill to rewrite, restructure, or fact-check a document. This
-  skill is intended for small, localized edits to an already well-polished
-  document.
+  consistency. Use this skill when already well-polished documentation, a
+  readme, release notes, or other written content needs small, localized edits
+  before it ships, or when the user says something like "proofread this
+  document" or "check this for spelling and grammar". Do not use this skill to
+  rewrite, restructure, or fact-check a document.
 compatibility: >-
   requires Read, Edit, Glob, Bash (git status, git diff)
 license: CC0-1.0
@@ -37,8 +36,8 @@ meaning unchanged.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **Target codebase (OPTIONAL)** — Use the codebase to find changed prose files
   only if the user did not specify which files to proofread. If the current

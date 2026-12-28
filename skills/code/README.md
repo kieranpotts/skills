@@ -1,5 +1,7 @@
 # Code
 
+<!-- 📝 DRAFT -->
+
 The **`code`** skill implements one small step whose design is settled. It
 commits the code and tests together as a single reviewable diff.
 
@@ -15,11 +17,10 @@ for review.
 
 ## Interactivity
 
-The agent runs non-interactively, so it is suitable for
-away-from-keyboard and continuous integration workflows. The agent may ask only
-where to find an artifact or how to access it. It never asks about the
-substance of the work. If the step is ambiguous, too large, or still
-needs designing, the agent stops and reports rather than guessing.
+The agent runs non-interactively, so it is suitable for away-from-keyboard and
+continuous integration workflows. If the agent can't find the step or the
+codebase, or the step is ambiguous, too large, or still needs designing, it
+stops and reports what it needs.
 
 ## How to invoke
 
@@ -34,6 +35,9 @@ needs designing, the agent stops and reports rather than guessing.
 The target repository has one new commit on the checked-out branch, holding
 the implementation and tests for exactly one step of work. The relevant test
 suite passes. Nothing is pushed, and no review is opened.
+
+If the step needs a small preparatory refactor, or tests to pin down existing
+behavior, the agent commits those separately first.
 
 ## Recommended models
 
@@ -67,9 +71,8 @@ flowchart LR
 
 ## Related skills
 
-- [**`plan`**](../plan/) — Decomposes a requirements specification into a
-  pipeline of small changes. Each of those changes is one invocation of
-  this skill.
+- [**`plan`**](../plan/) — Decomposes an agreed design into a pipeline of small
+  changes. Each of those changes is one invocation of this skill.
 
 - [**`triage`**](../triage/) — An alternative upstream trigger, producing small
   scoped fixes rather than planned steps.

@@ -1,5 +1,7 @@
 # Fix
 
+<!-- 📝 DRAFT -->
+
 The **`fix`** skill repairs a problem with a known cause and verifies that the
 repair worked.
 
@@ -20,11 +22,9 @@ If the cause is still unknown, the agent stops and reports that.
 
 ## Interactivity
 
-The agent runs non-interactively, so it suits
-away-from-keyboard workflows such as CI-triggered repairs. The agent may
-prompt only to establish where an artifact lives or how to access it — never
-to settle what the task requires. If the requirements cannot be determined,
-it stops with an error.
+The agent runs non-interactively, so it suits away-from-keyboard workflows such
+as CI-triggered repairs. If it can't identify the breakage, its cause, or the
+codebase, it stops and reports what it needs.
 
 ## How to invoke
 

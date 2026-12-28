@@ -28,8 +28,8 @@ priority order. Leave the specification and code unchanged.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase of the system under validation.
   If the current directory is in a Git worktree, use that worktree. Otherwise,
@@ -65,7 +65,7 @@ determine them, stop and report an error explaining what's missing.
 
 ## Success criteria
 
-- The report MUST hold between five and ten findings, ordered by priority. A
+- The report MUST hold no more than ten findings, ordered by priority. A
   bounded list forces a judgment about what matters; an exhaustive wishlist
   defers that judgment to the reader.
 

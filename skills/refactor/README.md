@@ -1,5 +1,7 @@
 # Refactor
 
+<!-- 📝 DRAFT -->
+
 The **`refactor`** skill improves the design in small steps and uses system
 tests to check stability.
 
@@ -10,8 +12,9 @@ The agent works in a sequence of small moves — eg. rename one symbol, extract
 one function, inline one variable — each of which compiles, passes tests, and
 could be independently reverted. The outcome is restructured code with all
 externally observable behavior identical to what it was before, and green
-tests throughout. The agent leaves test files untouched because they provide
-the only evidence that behavior stayed the same.
+tests throughout. The agent leaves existing tests untouched because they provide
+the only evidence that behavior stayed the same. Where coverage is thin, it
+first adds tests that pin down the current behavior, in their own commits.
 
 The agent stops at a series of committed refactoring moves. Reviewing them,
 integrating the branch, and acting on anything the refactor surfaced — a bug,
@@ -43,9 +46,9 @@ rest.
 
 ## Outcomes
 
-The target repository has a series of new commits on the checked-out branch,
-one per refactoring move, with the tests green at every commit. Test files are
-unchanged.
+The target repository has a series of new commits on the checked-out branch, one
+per refactoring move, with the tests green at every commit. Any new tests are
+committed separately, before the first move. Existing tests are unchanged.
 
 The agent's report measures the improvement, eg. lines, branches, or imports,
 before and after.
@@ -89,5 +92,5 @@ flowchart LR
   boundaries, change a public interface, or alter the data model — changes
   this skill refuses to make.
 
-- [**`test`**](../test/) — Builds the safety net this skill depends on. Use it
-  first where coverage of the target code is thin.
+- [**`test`**](../test/) — Checks a completed change against its acceptance
+  criteria. Use it afterwards to confirm the system still meets them.

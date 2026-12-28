@@ -1,12 +1,14 @@
 # Resolve
 
+<!-- 📝 DRAFT -->
+
 The **`resolve`** skill addresses open review comments on a pull request and
 marks them as resolved.
 
-For each open thread, the agent implements the requested change, verifies it
-with a test, replies with what changed and where, and marks the thread
-resolved. The agent commits fixes separately from the changes under review and
-pushes the branch for another review.
+For each open thread, the agent implements the requested change and verifies it
+with a test. It commits the fixes separately from the changes under review and
+pushes the branch for another review. It then replies to each thread with what
+changed and where, and marks the thread resolved.
 
 It assumes the review has already been curated, such that every comment still
 open requires a resolution. Comments that need no action are assumed to have

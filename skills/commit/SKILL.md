@@ -27,8 +27,8 @@ commit message. Leave all files in the working tree untouched.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report what's missing.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **Target codebase (REQUIRED)** — The repository to commit in. If the current
   directory is in a Git worktree, use that worktree. Otherwise, identify the
@@ -105,7 +105,7 @@ determine them, stop and report what's missing.
 - Every message MUST follow this format, in which square brackets denote
   OPTIONAL parts.
 
-  ```text
+  ```plaintext
   <type>: <description>[ - <flag>]
 
   [<body>]
@@ -169,7 +169,7 @@ determine them, stop and report what's missing.
 
 ## Examples
 
-```text
+```plaintext
 behavior: add git uncommit
 fix: handle empty repository in git-amend
 quality: cache search results for 60 seconds
@@ -185,7 +185,7 @@ maintenance: add request logging - TEMPORARY
 maintenance: test new build tool version - EXPERIMENT
 ```
 
-```text
+```plaintext
 fix: prevent racing of requests
 
 Introduce a request id and a reference to the latest request.

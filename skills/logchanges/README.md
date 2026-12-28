@@ -1,4 +1,6 @@
-# Logchanges
+# Log Changes
+
+<!-- 📝 DRAFT -->
 
 The **`logchanges`** skill updates the "unreleased" section of a project's
 changelog to accurately reflect the headline user-facing changes since the last
@@ -72,7 +74,7 @@ flowchart LR
 
 ## Related skills
 
-- [**`commit`**](../commit/) — Use this skill to commits the changes made to
+- [**`commit`**](../commit/) — Use this skill to commit the changes made to
   the changelog.
 
 ## References

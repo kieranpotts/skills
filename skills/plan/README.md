@@ -1,5 +1,7 @@
 # Plan
 
+<!-- 📝 DRAFT -->
+
 The **`plan`** skill breaks delivery into small, stable increments. It turns an
 agreed design into an ordered checklist of steps that support iterative
 development and continuous integration.
@@ -13,11 +15,9 @@ it depends on. The agent writes the plan and stops, leaving the code untouched.
 
 ## Interactivity
 
-The agent runs non-interactively, so it suits unattended workflows. It never
-asks about the substance of the plan. If it can't determine the design or its
-acceptance criteria, it stops with an error. It may ask where to find the
-design, specification, or plan store only if the session context and
-environment don't identify the location.
+The agent runs non-interactively, so it suits unattended workflows. If it can't
+determine the design or its acceptance criteria, or can't find the design,
+specification, or plan store, it stops and reports what it needs.
 
 ## How to invoke
 

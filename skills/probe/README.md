@@ -1,5 +1,7 @@
 # Probe
 
+<!-- 📝 DRAFT -->
+
 The **`probe`** skill runs an interactive threat modeling workshop and records
 the security and privacy risks it surfaces.
 

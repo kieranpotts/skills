@@ -29,9 +29,8 @@ specify without guessing. Leave the software unchanged.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the requirements. Reject the PRD if it
-lacks the detail you need. You MAY ask only where to find the specification and
-how to file changes if you can't determine this yourself.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need. Reject the PRD if it lacks the detail you need.
 
 - **A PRD to transform (REQUIRED)** — Supplied as a file path, pasted text, or
   the output of an earlier step in this session. It is expected to be complete
@@ -41,9 +40,9 @@ how to file changes if you can't determine this yourself.
 - **The specification store (REQUIRED)** — Where the project keeps its
   requirements, and how to file into it. Check the conversation first, then the
   local environment (a convention file such as `AGENTS.md`, a workspace
-  manifest). If neither settles it, ask the user. The store may be a directory
-  inside the current repository, or a separate local repository. For a separate
-  repository with worktrees, use the specified worktree or fall back to
+  manifest). If neither settles it, stop and report that. The store may be a
+  directory inside the current repository, or a separate local repository. For a
+  separate repository with worktrees, use the specified worktree or fall back to
   `default`. For a plain repository, use the current branch. If the store does
   not exist on disk, stop and alert the user — do not clone it. Do not assume a
   filesystem path, a file name, or a document structure.
@@ -117,7 +116,7 @@ how to file changes if you can't determine this yourself.
 
     Work outward: what the session context already tells you, then the
     environment — a convention file at the project root, a workspace manifest.
-    If none of that settles it, ask the user.
+    If none of that settles it, stop and report that the store needs naming.
 
 4.  Learn the store's own workflow.
 
@@ -187,9 +186,8 @@ how to file changes if you can't determine this yourself.
   This skill runs across projects that keep requirements in different places,
   formats, and tools. A path, file name, template, or section structure that is
   right in one project is wrong in the next. If you cannot establish where
-  requirements belong — from context, from the environment, or by asking —
-  report what you could not resolve and stop, rather than inventing a
-  destination.
+  requirements belong from the context or the environment, report what you could
+  not resolve and stop, rather than inventing a destination.
 
 - You MUST defer the content rules and the filing mechanics to the store.
 
@@ -207,8 +205,7 @@ how to file changes if you can't determine this yourself.
 
   Drive the scaffold, author, and mark-ready phases through to the store's
   "awaiting review" state without pausing for input. Stop only to reject a
-  validation failure surfaced mid-run, or to ask where an artifact lives when
-  that cannot be discovered.
+  validation failure surfaced mid-run, or to report an artifact you cannot find.
 
 - You MUST specify the need the PRD states, not transcribe its words.
 
@@ -223,9 +220,8 @@ how to file changes if you can't determine this yourself.
 ## Edge cases
 
 - If the specification store cannot be discovered, ie. nothing in context or the
-  environment names one, then ask the user where requirements belong. If they
-  cannot say either, tell them the project has no home for requirements and
-  stop — do not write them into an arbitrary file.
+  environment names one, then stop and report that the project has no known home
+  for requirements. Do not write them into an arbitrary file.
 
 - If the task is a spike or research task, then the goal is to learn, not to
   ship a feature. Write the specification as a list of questions to answer, with

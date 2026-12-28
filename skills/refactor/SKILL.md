@@ -8,7 +8,7 @@ description: >-
   structure of this module", or "reduce the coupling here without changing
   behavior". Do not use this skill to fix a bug or to add a feature.
 compatibility: >-
-  requires Read, Edit, Glob, Grep, Bash (test runner, git)
+  requires Read, Write, Edit, Glob, Grep, Bash (test runner, git)
 license: CC0-1.0
 ---
 
@@ -27,8 +27,8 @@ throughout. Leave bug fixes, new features, and integration to others.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **Target codebase (REQUIRED)** — The project you plan to refactor. If the
   current directory is in a Git worktree, use that worktree. Otherwise,
@@ -55,8 +55,10 @@ determine them, stop and report an error explaining what's missing.
 - Every test that passed before the refactor MUST still pass when run with the
   project's own test command.
 
-- The test files MUST be absent from the diff. Editing the safety net to
-  accommodate the change destroys the only evidence that behavior held.
+- Refactoring commits MUST NOT touch test files. Editing the safety net to
+  accommodate the change destroys the only evidence that behavior held. New
+  characterization tests MUST be in their own commits, before the first
+  refactoring commit.
 
 - Each commit MUST contain exactly one change that a reviewer can check in
   minutes and revert independently.
@@ -194,7 +196,7 @@ determine them, stop and report an error explaining what's missing.
 
 - A small, named refactor in three moves:
 
-  ```text
+  ```plaintext
   Target quality: cohesion — OrderService does parsing, pricing, and
   persistence in one class.
 
@@ -214,7 +216,7 @@ determine them, stop and report an error explaining what's missing.
 
 - Recognizing a behavior change mid-refactor:
 
-  ```text
+  ```plaintext
   While extracting OrderParser, the original code accepted negative
   quantities silently and the extracted version throws. That is a bug fix,
   not a refactor. Reverted the throw, kept the extraction, and reported the

@@ -28,10 +28,8 @@ findings and leave the code and configuration unchanged.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing. You MAY ask
-only where to find an artifact or how to access it, and only if you can't
-determine this yourself.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase the change applies to. If the
   current directory is in a Git worktree, use that worktree. Otherwise,
@@ -49,12 +47,13 @@ determine this yourself.
 - **The artifact stores (REQUIRED)** — Where the specification, the decision
   records, and the project's standards live. Discover each rather than assuming
   it: check the session context first, then the local environment (a convention
-  file, a workspace manifest). If none settles it, ask the user. A store may be
-  a directory inside the target codebase, or a separate local repository. For a
-  separate repository with worktrees, use the specified worktree or fall back
-  to `default`. For a plain repository, use the current branch. If a store does
-  not exist on disk, stop and alert the user — do not clone it. Do not assume a
-  filesystem path, a file name, or a document structure.
+  file, a workspace manifest). If none settles it, stop and report what you
+  need. A store may be a directory inside the target codebase, or a separate
+  local repository. For a separate repository with worktrees, use the specified
+  worktree or fall back to `default`. For a plain repository, use the current
+  branch. If a store does not exist on disk, stop and alert the user — do not
+  clone it. Do not assume a filesystem path, a file name, or a document
+  structure.
 
 ## Success criteria
 
@@ -274,7 +273,7 @@ determine this yourself.
 
 - Labeled comments on a hypothetical diff:
 
-  ```text
+  ```plaintext
   [Blocking] handlers/orders.ts:42
     The new endpoint accepts an `amount` field but does not validate that
     it is positive. A negative amount would currently refund the customer.
@@ -295,7 +294,7 @@ determine this yourself.
 
 - A closing verdict block, organized by axis:
 
-  ```text
+  ```plaintext
   Request changes.
 
   ## Specification

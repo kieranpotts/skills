@@ -28,8 +28,8 @@ without copying their contents.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **The current session's context (REQUIRED)** — The work done, the decisions
   made, the durable artifacts already produced, and the state of the codebase.

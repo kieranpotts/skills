@@ -30,10 +30,8 @@ cause and the evidence, and leave the fix for later.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing. You MAY ask
-only where to find an artifact or how to access it, and only if you can't
-determine this yourself.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase in which the failure shows up.
   If the current directory is in a Git worktree, use that worktree. Otherwise,
@@ -292,9 +290,9 @@ determine this yourself.
 
 - If the bug only reproduces in production, then do not skip the loop. Capture a
   production artifact — HAR, request log, database snapshot — and replay it
-  locally. Where that is impossible, get explicit permission before adding
-  production instrumentation, and tag it the same way (`[DEBUG-...]`) so cleanup
-  stays deterministic.
+  locally. Where that is impossible, stop and report that you need permission
+  to add production instrumentation. If the user has already given it, tag the
+  instrumentation the same way (`[DEBUG-...]`) so cleanup stays deterministic.
 
 - If the user's reported symptom is not the real bug, ie. in step 2 the loop
   fails to reproduce the described symptom but reproduces something nearby, then
@@ -314,7 +312,7 @@ determine this yourself.
 
 - Hypothesis format:
 
-  ```text
+  ```plaintext
   1. Likely (~50%): The cache key omits the tenant ID, so tenant A's
      response is returned for tenant B. If true, hard-coding a tenant ID
      into the key in `cache.ts:42` will fix the symptom.

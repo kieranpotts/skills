@@ -1,7 +1,9 @@
 # Decide
 
-The **`decide`** skill frames a technical decision and writes it up as an RFC — a
-proposal meant to be argued with before the decision is settled.
+<!-- 📝 DRAFT -->
+
+The **`decide`** skill frames a technical decision and writes it up as an RFC —
+a proposal meant to be argued with before the decision is settled.
 
 It covers decisions about architecture, process, technology, and tooling, and
 any other technical decision that would be expensive to reverse. The agent

@@ -1,5 +1,7 @@
 # Audit
 
+<!-- 📝 DRAFT -->
+
 The **`audit`** skill evaluates the as-built architecture of a codebase for
 modularity, consistency, coupling, and the placement of its structural
 boundaries.

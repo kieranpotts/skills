@@ -1,5 +1,7 @@
 # Handoff
 
+<!-- 📝 DRAFT -->
+
 The **`handoff`** skill summarizes a session so the next one can pick up the
 work.
 
@@ -48,7 +50,7 @@ agent already holds, not open-ended analysis.
 ## Related skills
 
 - [**`reflect`**](../reflect/) — Companion skill that distills durable lessons
-from an agent session, while this skill persists task state for the next one.
+  from an agent session, while this skill persists task state for the next one.
 
 ## References
 

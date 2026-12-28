@@ -1,7 +1,9 @@
 # Test
 
-The **`test`** skill checks the evolving software for both functional correctness and
-runtime qualities.
+<!-- 📝 DRAFT -->
+
+The **`test`** skill checks the evolving software for both functional
+correctness and runtime qualities.
 
 The agent retrieves all acceptance criteria from the project's specification
 and runs the automated suite tier by tier. It manually checks criteria that
@@ -20,12 +22,9 @@ returns the report to the caller and leaves the working tree unchanged.
 
 ## Interactivity
 
-The agent runs non-interactively, so it suits
-away-from-keyboard workflows such as continuous integration. The one
-exception is locating artifacts: the agent may ask where the specification
-lives, or how to reach it, when the session context and the environment do not
-settle that between them. It never asks about the substance of the testing
-itself — if it cannot determine that, it stops with an error.
+The agent runs non-interactively, so it suits away-from-keyboard workflows such
+as continuous integration. If it can't find the specification or the change to
+test, it stops and reports what it needs.
 
 ## How to invoke
 

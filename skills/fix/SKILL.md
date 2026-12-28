@@ -30,10 +30,8 @@ hypothesis, stop and hand the problem back for systematic diagnosis.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing. You MAY ask
-only where to find an artifact or how to access it, and only if you can't
-determine this yourself.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase with the problem. If the
   current directory is in a Git worktree, use that worktree. Otherwise,

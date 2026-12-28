@@ -1,5 +1,7 @@
 # Spike
 
+<!-- 📝 DRAFT -->
+
 The **`spike`** skill writes throwaway code to answer one falsifiable design
 question, records the answer, and disposes of the code.
 
@@ -17,12 +19,9 @@ and re-implementing anything for production are left to the caller.
 
 ## Interactivity
 
-The agent runs non-interactively, so it suits
-away-from-keyboard workflows. It does not prompt for answers about the
-question or the experiment; where the question is not falsifiable, or the
-budget is unbounded, it stops and says so rather than guessing. It pauses only
-to ask where to file the answer if it can't determine that from the context or
-environment.
+The agent runs non-interactively, so it suits away-from-keyboard workflows. If
+the question is not falsifiable, or the agent can't work out where to file the
+answer, it stops and reports what it needs.
 
 ## How to invoke
 
@@ -30,7 +29,8 @@ environment.
 
 > Prototype this to answer the open question.
 
-> Time-box an experiment on whether the new SDK surfaces streaming errors mid-stream.
+> Time-box an experiment on whether the new SDK surfaces streaming errors
+> mid-stream.
 
 You can name the time-box up front ("spend half a day on…") to fix the budget.
 Otherwise the agent sets one proportionate to the question and states it

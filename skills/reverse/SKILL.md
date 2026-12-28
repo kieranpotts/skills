@@ -27,8 +27,8 @@ happens when someone uses the system.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase to reverse engineer. If the
   current directory is in a Git worktree, use that worktree. Otherwise,

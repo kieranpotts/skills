@@ -1,5 +1,7 @@
 # Commit
 
+<!-- 📝 DRAFT -->
+
 The **`commit`** skill records pending changes in a single Git commit,
 following the conventions defined in [TS-9: Version Control][TS-9].
 

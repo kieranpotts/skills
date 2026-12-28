@@ -29,8 +29,8 @@ the production software or incorporate any of the experiment into it.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase the question concerns. If the
   current directory is in a Git worktree, use that worktree. Otherwise,
@@ -66,7 +66,7 @@ worktree or fall back to `default`. For a plain repository, use the current
 branch. If a store does not exist on disk, stop and alert the user — do not
 clone it. You MUST NOT assume a filesystem path, a file name, or a document
 structure. If session context and local environment settle it, proceed; if not,
-stop and ask the user to name the store before writing any code.
+stop and report which store you need before writing any code.
 
 ## Success criteria
 
@@ -76,8 +76,8 @@ stop and ask the user to name the store before writing any code.
   integration.
 
 - The findings MUST be reproducible from the notes alone — the exact commands,
-  the inputs, the local environment, and the measured results — so that a reader can
-  re-run the experiment without the spike code in hand.
+  the inputs, the local environment, and the measured results — so that a reader
+  can re-run the experiment without the spike code in hand.
 
 - The write-up MUST give a verdict of yes, no, or inconclusive. A spike that
   reaches its time-box without an answer MUST still report what the budget
@@ -85,8 +85,8 @@ stop and ask the user to name the store before writing any code.
   spike.
 
 - The answer MUST be filed in the store that owns that class of question, using
-  that store's own form, and that store MUST trace to session context, to the
-  local environment, or to an answer from the user — never to an assumed path.
+  that store's own form, and that store MUST trace to session context or to
+  the local environment — never to an assumed path.
 
 - The spike code MUST be gone from every production path: deleted, or left in a
   clearly marked throwaway location carrying a readme naming the question, the
@@ -227,24 +227,25 @@ stop and ask the user to name the store before writing any code.
   the choice of whether to spend another time-box on the corrected question.
 
 - If the question genuinely requires a real production system, eg. measuring
-  behavior under real customer load, then get explicit permission first and
-  observe the project's production-safety rules. The throwaway discipline does
-  not extend to ignoring production guardrails.
+  behavior under real customer load, then stop and report the permission you
+  need, unless the user has already given it. With permission, observe the
+  project's production-safety rules. The throwaway discipline does not extend to
+  ignoring production guardrails.
 
 - If old spikes have accumulated in the throwaway location, then prune them.
   Their findings should already live in the stores that own them, and a spike
   whose findings were never filed is a gap to report, not a file to keep.
 
 - If the user asks for "just a quick proof of concept" with no time-box, then
-  push back, and propose a half-day or one-day box. An unbounded proof of
-  concept is the most common path to a production system built with no
+  set a half-day or one-day box and state it before starting. An unbounded proof
+  of concept is the most common path to a production system built with no
   specification, design, or plan behind it.
 
 ## Examples
 
 - A spike that returns a positive answer:
 
-  ```text
+  ```plaintext
   Question: Can the ImageMagick 7 API process our largest customer asset
   (~120MB TIFF) in under 30s on the current worker hardware, without
   exceeding 4GB RSS?
@@ -270,7 +271,7 @@ stop and ask the user to name the store before writing any code.
 
 - A spike that returns a negative answer:
 
-  ```text
+  ```plaintext
   Question: Does the candidate vector DB's Rust client support cancellable
   queries through tonic interceptors?
 

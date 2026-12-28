@@ -27,17 +27,15 @@ documentation apart from the report itself.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing. You MAY ask
-only where to find an artifact or how to access it, and only if you can't
-determine this yourself.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **A knowledge gap to close (REQUIRED)** — A topic or question blocked on
   knowledge you do not hold and cannot derive from the codebase — how a library
   behaves, what a protocol mandates, how others solved a comparable problem,
   what a regulation requires, whether an approach is still current.
 
-- **The decision the answer unblocks (RECOMMENDED)** — What becomes possible
+- **The decision the answer unblocks (OPTIONAL)** — What becomes possible
   once the question is answered. This sets the depth of the research and the
   point at which it stops. Where the user does not say, infer it from the
   session context and state the inference in the report.
@@ -56,7 +54,8 @@ determine this yourself.
   worktrees, use the specified worktree or fall back to `default`. For a plain
   repository, use the current branch. If the store is identified but does not
   exist on disk, stop and alert the user — do not clone it. Do not assume a
-  path or a file format. Where nothing settles it, ask.
+  path or a file format. Where nothing settles it, return the report in the
+  conversation.
 
 - **As-of date (OPTIONAL)** — The date the findings are photographed at. Default
   to today.
@@ -64,8 +63,9 @@ determine this yourself.
 ## Success criteria
 
 - One research report MUST exist in the resolved report store, following the
-  store's documented structure and naming conventions. If the store specifies
-  none, the report MUST follow the structure given under Examples.
+  store's documented structure and naming conventions. If there is no store, you
+  MUST return the full report in the conversation. If no structure is specified,
+  the report MUST follow the one given under Examples.
 
 - The report MUST open with a direct answer to the framed question, or with a
   statement of why no answer was reachable and what would settle it. A reader
@@ -117,7 +117,8 @@ determine this yourself.
     Seek a second independent source for anything load-bearing, and record the
     version or date each claim holds for.
 
-5.  Resolve the report store, then write the report there.
+5.  Resolve the report store, then write the report there. If there is no store,
+    return the report in the conversation.
 
     Lead with a direct answer to the framed question, then the supporting
     evidence, then the open questions. The reader should get the actionable

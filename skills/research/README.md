@@ -1,7 +1,9 @@
 # Research
 
-The **`research`** skill gathers external sources on a topic and produces a cited
-research report.
+<!-- 📝 DRAFT -->
+
+The **`research`** skill gathers external sources on a topic and produces a
+cited research report.
 
 The agent frames the topic as specific, answerable questions. It checks the
 project's documentation and memory first, then finds and retrieves
@@ -26,9 +28,8 @@ identify the research question. If the question is unclear, it stops with an
 error. This makes the skill suitable for unattended workflows, including
 continuous integration.
 
-The one exception is locating artifacts. The agent may ask where the report
-should be written, or how to reach a knowledge source, when the session
-context and the environment do not settle it.
+If the agent can't find somewhere to save the report, it returns the report in
+the conversation.
 
 ## How to invoke
 
@@ -41,15 +42,16 @@ context and the environment do not settle it.
 > What are the options for X?
 
 Name the decision the research unblocks, if you know it — the agent uses it to
-set the depth of the research and the point at which it stops. Naming a
-destination for the report, if the project has no convention for one, saves
-the agent from having to ask.
+set the depth of the research and the point at which it stops. Name a
+destination for the report if you want it saved and the project has no
+convention for one.
 
 ## Outcomes
 
-The skill writes one research report to the resolved report store. It opens
-with a direct answer, cites and dates its sources, and lists what it could not
-settle. Code, configuration, and project documentation are unchanged.
+The skill writes one research report to the resolved report store, or returns it
+in the conversation if there is none. It opens with a direct answer, cites and
+dates its sources, and lists what it could not settle. Code, configuration, and
+project documentation are unchanged.
 
 ## Recommended models
 

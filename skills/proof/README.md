@@ -1,5 +1,7 @@
 # Proof
 
+<!-- 📝 DRAFT -->
+
 The **`proof`** skill checks prose for spelling, grammar, and consistency and
 makes conservative edits.
 

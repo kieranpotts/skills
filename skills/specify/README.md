@@ -1,8 +1,10 @@
 # Specify
 
-The **`specify`** skill turns a business-oriented product requirements document (PRD),
-or similar informal artifact, into a formal software requirements specification
-written as testable acceptance criteria.
+<!-- 📝 DRAFT -->
+
+The **`specify`** skill turns a business-oriented product requirements document
+(PRD), or similar informal artifact, into a formal software requirements
+specification written as testable acceptance criteria.
 
 The agent validates the PRD first. If it's too vague or incomplete to support a
 specification, the agent rejects it and lists each gap. It never invents
@@ -20,11 +22,9 @@ This is acceptance test-driven development (ATDD) applied to agentic workflows.
 
 ## Interactivity
 
-The agent runs non-interactively, so it suits
-away-from-keyboard workflows. It never asks about the substance of the
-requirements: an inadequate PRD is rejected rather than negotiated. It may ask
-only where to find the project's requirements and how to file changes, and only
-when it can't determine this from the session context and environment.
+The agent runs non-interactively, so it suits away-from-keyboard workflows. An
+inadequate PRD is rejected rather than negotiated. If the agent can't find where
+the project keeps its requirements, it stops and reports what it needs.
 
 ## How to invoke
 

@@ -1,5 +1,7 @@
 # Diagnose
 
+<!-- 📝 DRAFT -->
+
 The **`diagnose`** skill finds the cause of unexpected behavior and runtime
 issues. Use it when something breaks, throws an exception, fails, or slows down
 and the cause isn't obvious from the code.
@@ -17,9 +19,9 @@ suggested remedy — plus a regression test left deliberately red.
 ## Interactivity
 
 The agent runs non-interactively, making it suitable for unattended workflows,
-including continuous integration. The agent may prompt only to establish where
-an artifact lives or how to reach it. If it cannot build a reliable feedback
-loop, it stops and reports what it needs.
+including continuous integration. If it can't identify the failure or the
+codebase, or can't build a reliable feedback loop, it stops and reports what it
+needs.
 
 ## How to invoke
 

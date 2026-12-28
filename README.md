@@ -95,9 +95,8 @@ Each skill runs in one of two modes.
 
 - Most skills run **non-interactively (🤖)**. The agent gathers the information
   it needs from its context and environment. If it can't determine what the
-  task requires, it stops with an error message. These skills are designed for
-  unattended use. Some skills make one exception. They may ask where an artifact
-  lives if they can't determine its location.
+  task requires, or can't find an artifact it needs, it stops and reports what's
+  missing. These skills are designed for unattended use.
 
 - A small number of skills are necessarily **interactive (🤖🧑)**. Their value
   is in discovery and decision-making through collaboration with the user.
@@ -279,11 +278,10 @@ A supervisor agent (🤖), a script (⚙️), a human (🧑), or a combination o
 three can orchestrate a workflow.
 
 Most workflow skills can run without human checkpoints. They run
-non-interactively (🤖), without asking about the substance of their tasks.
-Agents gather what they need from the context window and environment. The
-agents either complete their tasks autonomously, or they fail with a specific
-account of what input is missing. Some of them may still ask where an artifact
-lives, if neither the context nor the environment settles it.
+non-interactively (🤖), without asking any questions. Agents gather what they
+need from the context window and environment. The agents either complete their
+tasks autonomously, or they fail with a specific account of what input is
+missing.
 
 A few skills are interactive. The agent asks the user to make decisions as it
 explores the options. For example, the

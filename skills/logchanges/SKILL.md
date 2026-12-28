@@ -14,7 +14,7 @@ compatibility: >-
 license: CC0-1.0
 ---
 
-# Logchanges
+# Log Changes
 
 <!-- 📝 DRAFT -->
 
@@ -30,8 +30,8 @@ leave the changes uncommitted in the development trunk's worktree.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report what's missing.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **The current worktree (REQUIRED)** — If the current directory is in a Git
   worktree, use that worktree. Otherwise, identify the repository from the
@@ -87,10 +87,11 @@ determine them, stop and report what's missing.
     ```
 
     The script resolves the pipeline and the trunk's worktree, refuses unless
-    that worktree is clean, fetches, finds the release baseline, and checks
-    that the changelog and the pipeline agree. It exits 2 and prints a reason
-    on a refusal: stop and report that reason. Otherwise it prints a header of
-    `key=value` lines, a line holding `---`, and then the commits since the
+    that worktree is clean, fetches, finds the release baseline, and checks that
+    the changelog and the pipeline agree. It exits 2 and prints a reason on a
+    refusal: stop and report that reason. It exits 1 if you called it
+    incorrectly: correct the arguments and retry. Otherwise it prints a header
+    of `key=value` lines, a line holding `---`, and then the commits since the
     baseline, oldest first, merges excluded. The header holds:
 
     - `trunk_worktree`: the path to edit in, and to run every later command
@@ -209,18 +210,18 @@ determine them, stop and report what's missing.
 
 ## Edge cases
 
-- If the script refuses, ie. exits 2, then stop and report its message. It
-  covers a missing trunk, a refused `git worktree add`, a dirty trunk worktree,
-  a changelog whose latest release falls outside the pipeline's version series,
-  and a released version with no tag. Do not create the trunk, remove or prune
-  any worktree, or tag a release to get past a refusal.
+- If the script's `prepare` command refuses, ie. exits 2, then stop and report
+  its message. It covers a missing trunk, a refused `git worktree add`, a dirty
+  trunk worktree, a changelog whose latest release falls outside the pipeline's
+  version series, and a released version with no tag. Do not create the trunk,
+  remove or prune any worktree, or tag a release to get past a refusal.
 
 ## Examples
 
 - Commits since the baseline, in a changelog whose released sections group
   entries under Keep a Changelog headings:
 
-  ```text
+  ```plaintext
   step: extract csv writer
   step: add json writer
   behavior: add format option to export

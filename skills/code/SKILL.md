@@ -27,10 +27,8 @@ the next step.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing. You MAY ask
-only where to find an artifact or how to access it, and only if you can't
-determine this yourself.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase the step changes. If the
   current directory is in a Git worktree, use that worktree. Otherwise,
@@ -63,7 +61,8 @@ determine this yourself.
 ## Success criteria
 
 - An implementation and its tests MUST exist for exactly one step, committed
-  together as a single reviewable diff.
+  together as a single reviewable diff. Any preparatory refactor or
+  characterization tests MUST be in their own commits before it.
 
 - Each behavior added MUST have at least one test that fails when that behavior
   is removed. A test that passes either way cannot verify the new behavior.
@@ -81,7 +80,7 @@ determine this yourself.
 - The commit message MUST follow whatever format the project documents, or the
   format evident in its recent history where nothing is documented.
 
-- Work MUST stop at that commit. Pushing, opening a review, releasing, and
+- Work MUST stop at the step's commit. Pushing, opening a review, releasing, and
   starting the next step are the caller's, not yours.
 
 ## Step-by-step instructions
@@ -139,9 +138,9 @@ determine this yourself.
 
 7.  Commit.
 
-    One step is one commit, unless subdividing genuinely helps a reviewer. Use
-    the project's commit type vocabulary and format, and reference the
-    originating issue or plan where the project's convention calls for it.
+    Commit the step's code and tests together as one commit. Use the project's
+    commit type vocabulary and format, and reference the originating issue or
+    plan where the project's convention calls for it.
 
 ## Rules
 
@@ -167,7 +166,7 @@ determine this yourself.
 
 - You MUST slice vertically, not horizontally.
 
-  ```text
+  ```plaintext
   WRONG (horizontal):
   RED:   test1, test2, test3
   GREEN: impl1, impl2, impl3
@@ -221,8 +220,8 @@ determine this yourself.
   and obvious, the latter otherwise. Never bundle the two into one commit.
 
 - If the area you are touching has no tests at all, then add characterization
-  tests that pin down the current behavior before changing it. That is its own
-  step, and SHOULD be committed separately from the change.
+  tests that pin down the current behavior before changing it. Commit them
+  separately, before the step's own commit.
 
 - If the work is an explicit spike or prototype, then the goal is learning, not
   shipping. Skip the test-first discipline and the scope locking, but throw the
@@ -257,7 +256,7 @@ determine this yourself.
 - A scoped commit closing the step, in a project whose convention is
   Conventional-Commits-style types with an issue reference in the footer:
 
-  ```text
+  ```plaintext
   feat: validate idempotency-key header on POST /orders
 
   The handler now rejects requests without the header with a 400. The

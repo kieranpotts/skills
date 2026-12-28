@@ -31,10 +31,8 @@ attempting a fix.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing. You MAY ask
-only where to find an artifact or how to access it, and only if you can't
-determine this yourself.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase holding the change. If the
   current directory is in a Git worktree, use that worktree. Otherwise,
@@ -51,12 +49,13 @@ determine this yourself.
 - **The specification (REQUIRED)** — The full set of acceptance criteria the
   change is meant to satisfy. Discover where it lives rather than assuming:
   check the session context first, then the local environment (a convention
-  file, a workspace manifest, an existing directory), then ask. Its store may
-  be a directory inside the target codebase, or a separate local repository.
-  For a separate repository with worktrees, use the specified worktree or fall
-  back to `default`. For a plain repository, use the current branch. If the
-  store does not exist on disk, stop and alert the user — do not clone it. Do
-  not assume a filesystem path, a file name, or a document structure.
+  file, a workspace manifest, an existing directory). If neither settles it,
+  stop and report that. Its store may be a directory inside the target codebase,
+  or a separate local repository. For a separate repository with worktrees, use
+  the specified worktree or fall back to `default`. For a plain repository, use
+  the current branch. If the store does not exist on disk, stop and alert the
+  user — do not clone it. Do not assume a filesystem path, a file name, or a
+  document structure.
 
 - **Exploratory time-box (OPTIONAL)** — How long to spend probing off-script.
   Default to 15-30 minutes of work for a typical change, and longer where the
@@ -219,7 +218,7 @@ determine this yourself.
 
 - A compact verification report:
 
-  ```text
+  ```plaintext
   Change: POST /orders with idempotency (refs #482)
   Environment: CI runner, 4 vCPU, seeded fixture dataset, build 3f2a1c9
 
@@ -246,7 +245,7 @@ determine this yourself.
 
 - A failing AC handed back:
 
-  ```text
+  ```plaintext
   AC-3 (same key returns same order) — FAIL, implementation defect
 
   Evidence: orders.spec.ts:89 — the second POST returns 201 and a new order

@@ -81,7 +81,7 @@ Ask the user if a required input is missing or ambiguous.
 ## Step-by-step instructions
 
 1.  Write the decision statement. Use one sentence naming exactly what is being
-    decided, then list what is explicitly *out* of scope.
+    decided, then list what is explicitly _out_ of scope.
 
     Could a reasonable colleague disagree with that sentence? A goal like
     "improve our tooling" is too vague to debate. Make the choice specific, as
@@ -244,6 +244,6 @@ Ask the user if a required input is missing or ambiguous.
   reasoning is the durable part, and it is usually the part nobody wrote down.
 
 - If the record drifts into implementation detail, then move that material to a
-  design document or delivery plan. A proposal settles *what* and *why*; where
+  design document or delivery plan. A proposal settles _what_ and _why_; where
   the how starts to dominate, keep only the implementation detail a reviewer
   needs in order to judge the decision.

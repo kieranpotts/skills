@@ -218,7 +218,7 @@ time and wait for the answer before continuing.
 
 - A correction triggered by a failing acceptance criterion:
 
-  ```text
+  ```plaintext
   Trigger: AC-3 (same idempotency key returns same order) — FAIL in test;
            on inspection the specification mandates 200 OK, but the agreed
            contract with the SDK team is 200 OK plus a warning header.
@@ -249,7 +249,7 @@ time and wait for the answer before continuing.
 
 - An addition triggered by exploratory testing:
 
-  ```text
+  ```plaintext
   Trigger: Exploratory pass found that replaying an idempotency key 24h
            later behaves inconsistently — the TTL was never specified.
 
@@ -278,7 +278,7 @@ time and wait for the answer before continuing.
 
 - A threshold adjustment:
 
-  ```text
+  ```plaintext
   Trigger: NFR "p95 latency < 200ms" measured at 188ms in test; users
            still report slowness. UX research shows perceived slowness
            starts at 150ms for this interaction.

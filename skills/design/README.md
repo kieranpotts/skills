@@ -1,5 +1,7 @@
 # Design
 
+<!-- 📝 DRAFT -->
+
 The **`design`** skill explores architectural options and their trade-offs.
 
 The agent takes an approved software requirements specification, or a proposed
@@ -14,12 +16,9 @@ requirements, break the design into delivery steps, or change the software.
 
 ## Interactivity
 
-The agent runs non-interactively, so it suits
-away-from-keyboard workflows. It does not prompt for answers about the
-substance of the design; where the requirements are unclear or unapproved, it
-stops with an error instead of guessing. It may ask only where the
-specification and decision stores are, and only if the session context and
-project conventions don't identify them.
+The agent runs non-interactively, so it suits away-from-keyboard workflows. If
+the requirements are unclear or unapproved, or it can't find the specification
+or decision store, it stops and reports what it needs.
 
 ## How to invoke
 

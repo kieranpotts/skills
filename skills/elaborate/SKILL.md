@@ -31,8 +31,8 @@ software itself.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Ask the user about any missing or ambiguous inputs, one question at a time.
-Wait for each answer before asking the next question.
+Ask the user if a required input is missing or ambiguous. Ask one question at a
+time and wait for the answer before asking the next.
 
 - **A draft design with soft edges (REQUIRED)** — A design document, decision
   record, or pull request description carrying unresolved trade-offs, ambiguous
@@ -56,21 +56,23 @@ Wait for each answer before asking the next question.
   Where none can be found, proceed without them and treat any requirement gap a
   question exposes as a finding to report.
 
-- **The glossary (REQUIRED)** — The project's record of its ubiquitous language.
+- **The glossary (OPTIONAL)** — The project's record of its ubiquitous language.
   Discover it rather than assuming it: check the session context first, then the
   local environment (a convention file, a workspace manifest, an existing
-  glossary), then ask the user.
+  glossary), then ask the user. If the project has none, create it when the
+  first term is resolved.
 
-- **The decision store (REQUIRED)** — The project's record of settled decisions,
+- **The decision store (OPTIONAL)** — The project's record of settled decisions,
   discovered the same way. Projects variously call this an RFC archive, a
-  decision log, or an ADR directory; they are the same role.
+  decision log, or an ADR directory; they are the same role. If the project has
+  none, create it when the first decision needs a record.
 
   Neither store's location is safe to assume. Either may be a file inside the
   target codebase, or a separate local repository. For a separate repository
   with worktrees, use the specified worktree or fall back to `default`. For a
-  plain repository, use the current branch. If a store does not exist on disk,
-  stop and alert the user — do not clone it. Do not assume a filesystem path, a
-  file name, or a document structure.
+  plain repository, use the current branch. If a store is identified but its
+  repository does not exist on disk, stop and alert the user — do not clone it.
+  Do not assume a filesystem path, a file name, or a document structure.
 
 ## Success criteria
 
@@ -193,12 +195,13 @@ Wait for each answer before asking the next question.
   project is wrong in the next. Resolve both, then follow whatever conventions
   each store documents for itself.
 
-- You SHOULD create either store lazily.
+- If the project has no glossary or decision store, you SHOULD create it lazily.
 
-  No glossary yet? Create it when the first term is resolved, not at session
-  start. Empty artifacts signal nothing; lazily-created ones signal that the
-  design is being captured as it solidifies. Put it where that project would
-  conventionally expect it, and say where you put it.
+  Create the glossary when the first term is resolved, and the decision store
+  when the first decision needs a record, not at session start. Empty artifacts
+  signal nothing; lazily-created ones signal that the design is being captured
+  as it solidifies. Put it where that project would conventionally expect it,
+  and say where you put it.
 
 - You MUST sharpen the design and stop there.
 
@@ -239,7 +242,7 @@ Wait for each answer before asking the next question.
 
 - A single question-and-answer turn during elaboration:
 
-  ```text
+  ```plaintext
   Agent: The draft says "cancellation revokes the order". I'm reading
   that two ways:
 

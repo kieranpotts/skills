@@ -17,7 +17,7 @@ license: CC0-1.0
 
 <!-- 📝 DRAFT -->
 
-Lead a threat modeling workshop. Identify the system's components, data flows,
+Lead a threat modeling workshop to identify the system's components, data flows,
 trust boundaries, and assets, assess each against a named framework, and rate
 each threat's severity by likelihood and impact. Write a session report and add
 threats worth tracking to the project's risk register. You MUST NOT change the
@@ -30,8 +30,9 @@ system under assessment, and you MUST NOT exploit it.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-During the workshop, you SHOULD ask the user whenever you're unsure about an
-input, a fact about the system, or a rating. Ask one question at a time.
+Ask the user if a required input is missing or ambiguous. During the workshop,
+also ask whenever you're unsure about a fact or a rating. Ask one question at a
+time.
 
 - **What to assess (REQUIRED)** — A subsystem, service, data flow, feature, or
   design. The user MAY point at a codebase, a design document, or a diagram, or

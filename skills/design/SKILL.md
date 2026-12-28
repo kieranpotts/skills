@@ -18,9 +18,9 @@ license: CC0-1.0
 <!-- 📝 DRAFT -->
 
 Explore architectural options for a feature or a change in requirements.
-Evaluate each option against the nine design qualities and recommend one.
-Explain why its trade-offs suit this project. You MUST NOT change the
-software's code or configuration.
+Evaluate each option against the nine design qualities, recommend one, and
+explain why its trade-offs suit this project. You MUST NOT change the software's
+code or configuration.
 
 > [!IMPORTANT]
 > Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
@@ -29,8 +29,8 @@ software's code or configuration.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **An approved specification (REQUIRED)** — The functional acceptance criteria
   and non-functional requirements the design must satisfy, already reviewed and
@@ -50,14 +50,15 @@ local repository. For a separate repository with worktrees, use the specified
 worktree or fall back to `default`. For a plain repository, use the current
 branch. If a store does not exist on disk, stop and alert the user — do not
 clone it. You MUST NOT assume a filesystem path, a file name, or a document
-structure. If session context and local environment settle neither, stop and
-ask the user to name the store before going further.
+structure. If the session context and local environment don't identify a store,
+stop and report which one you need.
 
 ## Success criteria
 
-- Exactly one option per decision point MUST be recommended, naming both the
-  qualities it prioritizes and the qualities it sacrifices — "we pick X because
-  it optimizes for Y and Z, accepting weaker W".
+- Exactly one option per decision point MUST be recommended, except in a genuine
+  tie. The recommendation MUST name both the qualities it prioritizes and the
+  qualities it sacrifices — "we pick X because it optimizes for Y and Z,
+  accepting weaker W".
 
 - The constraints — functional acceptance criteria, non-functional requirements,
   the shape of the existing system, and the budget — MUST have been written down
@@ -84,8 +85,8 @@ ask the user to name the store before going further.
 
     Find the specification store and check how it marks requirements as
     approved and ready to build. If any relevant requirements are missing,
-    still in draft, or under review, stop. Explain that design work needs an
-    approved specification and ask the user to write or approve one first.
+    still in draft, or under review, stop. Report which requirements need
+    writing or approving before design work can start.
 
 2.  Gather the constraints.
 
@@ -163,11 +164,10 @@ ask the user to name the store before going further.
 
     Write a decision record into the project's decision store — context, options
     considered, decision, consequences — using whatever template and lifecycle
-    that store defines. For a small design, a paragraph in the change
-    description or a comment on the issue may suffice.
+    that store defines. Keep the record of a small design short.
 
-    Descriptive design documentation, which says what the architecture *is*, is
-    a different artifact from the record of *why*. Keep the rationale in the
+    Descriptive design documentation, which says what the architecture _is_, is
+    a different artifact from the record of _why_. Keep the rationale in the
     decision store and let the design documentation link to it, so there is one
     place to correct when the reasoning is revisited.
 
@@ -184,8 +184,8 @@ ask the user to name the store before going further.
   The specification is the design's contract. Until it is approved, its
   acceptance criteria can still change in review, and designing against a moving
   target wastes the work. This is the phase gate: if the specification is
-  missing, draft, or still under review, stop and send the user back to approve
-  or write one.
+  missing, draft, or still under review, stop and report that it needs writing
+  or approving.
 
 - You MUST discover artifact locations and conventions rather than assuming
   them.
@@ -214,8 +214,8 @@ ask the user to name the store before going further.
   X", restate it as which quality you are optimizing and why that quality
   matters here.
 
-- You MUST stop and clarify when the specification omits a non-functional
-  requirement the design turns on.
+- You MUST stop and report the gap when the specification omits a
+  non-functional requirement the design turns on.
 
   Requirements around scalability, durability, security, and compliance often
   dictate the technology stack, the database, and the deployment topology, and
@@ -247,8 +247,8 @@ ask the user to name the store before going further.
   constraint is real first: "we've always done it that way" is not a constraint.
 
 - If the goal is a prototype or spike, ie. the question is whether something is
-  feasible at all, then skip the formal evaluation. Write the prototype, then
-  come back and do the design for real, informed by the evidence it produced.
+  feasible at all, then stop and report the question that needs an experiment.
+  Design work can resume once there is evidence to inform it.
 
 - If a design choice is failing during implementation, then redo the design
   rather than patching around it. Sunk cost is not a quality.
@@ -261,7 +261,7 @@ ask the user to name the store before going further.
 
 - A compact decision capture:
 
-  ```text
+  ```plaintext
   Decision: use Postgres LISTEN/NOTIFY for job dispatch.
 
   Context:

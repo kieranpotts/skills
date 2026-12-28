@@ -34,9 +34,10 @@ lesson to the user and wait for their answer before saving anything.
   lessons: corrections, validated approaches, revealed preferences, and project
   decisions surfaced during the work.
 
-- **The agent's memory system, and how it is indexed (REQUIRED)** — Discover the
+- **The agent's memory system, and how it is indexed (OPTIONAL)** — Discover the
   store and its layout from the harness rather than assuming one. Memory MAY be
-  per-user, per-project, or both, and MAY keep an index file.
+  per-user, per-project, or both, and MAY keep an index file. If the harness has
+  no memory system, save only codebase conventions.
 
 - **The project's committed convention file (REQUIRED)** — The destination for
   codebase conventions, and a store to check against before proposing. Discover

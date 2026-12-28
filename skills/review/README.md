@@ -1,5 +1,7 @@
 # Review
 
+<!-- 📝 DRAFT -->
+
 The **`review`** skill audits a proposed code change against the specification
 it claims to satisfy and against the project's own standards.
 
@@ -20,11 +22,9 @@ The review closes with a single verdict: approve, request changes, or comment.
 
 ## Interactivity
 
-The agent runs non-interactively, so it suits
-away-from-keyboard workflows such as continuous integration. The agent may ask
-where to find the specification, decision records, or standards only if it
-can't locate them from the session context or environment. It never asks about
-the substance of the review.
+The agent runs non-interactively, so it suits away-from-keyboard workflows such
+as continuous integration. If it can't find the change, the specification, the
+decision records, or the standards, it stops and reports what it needs.
 
 ## How to invoke
 

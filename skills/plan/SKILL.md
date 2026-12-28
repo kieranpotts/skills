@@ -29,10 +29,8 @@ You MUST NOT change the software's code or configuration.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing. You MAY ask
-only where to find an artifact or how to access it, and only if you can't
-determine this yourself.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **An agreed design and its acceptance criteria (REQUIRED)** — The chosen
   option and the acceptance criteria it must deliver, for a change larger than
@@ -54,7 +52,7 @@ determine this yourself.
   the current branch. If a store does not exist on disk, stop and alert the
   user — do not clone it. You MUST NOT assume a filesystem path, a file name,
   or a document structure. If neither session context nor local environment
-  settles a store, ask the user to name it before going further.
+  settles a store, stop and report which one you need.
 
 ## Success criteria
 
@@ -226,7 +224,7 @@ determine this yourself.
 
 - A plan for "add an /orders POST endpoint with idempotency":
 
-  ```text
+  ```plaintext
   1. step: scaffold /orders route, stubbed 501 response, route test  [AFK]
      Pass: `curl -X POST /orders` returns 501; route test passes.
 

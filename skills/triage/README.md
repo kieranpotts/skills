@@ -1,5 +1,7 @@
 # Triage
 
+<!-- 📝 DRAFT -->
+
 The **`triage`** skill checks whether a reported bug or enhancement request is
 genuine, reproducible, and well specified. It then recommends how to classify
 the issue and what to do next.
@@ -55,8 +57,8 @@ changed.
 ## Recommended models
 
 A mid-tier model is sufficient for this task. A frontier model will help with
- the more ambiguous bug reports, where reproducing the fault means reasoning
- about unfamiliar code from a thin description.
+the more ambiguous bug reports, where reproducing the fault means reasoning
+about unfamiliar code from a thin description.
 
 ## Suggested workflows
 

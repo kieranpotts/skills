@@ -1,11 +1,13 @@
 # Validate
 
+<!-- 📝 DRAFT -->
+
 The **`validate`** skill asks, "Did we build the right thing?"
 
 The agent finds the original statement of need and walks through the software
 as a user pursuing that goal. It identifies gaps between what was _specified_
 and what the user actually wanted. The agent classifies each gap, cites
-evidence, and estimates the cost of addressing it. It reports the five to ten
+evidence, and estimates the cost of addressing it. It reports up to ten of the
 findings that matter most.
 
 This is evaluation only. The agent produces a prioritized report and an
@@ -19,10 +21,13 @@ themselves.
 
 ## Interactivity
 
-The agent runs non-interactively. It uses the context and environment to find
-the specification, the statement of need, and the running software. If any are
-missing, it stops with an error without prompting the user.
-It is therefore safe in away-from-keyboard and continuous integration workflows.
+The agent runs non-interactively, so it is safe in away-from-keyboard and
+continuous integration workflows. If it can't find the codebase or the
+specification, it stops and reports what it needs.
+
+If the original statement of need is missing, the agent reports that as its
+first finding and works from the specification's stated goals. If it can't run
+the software, it uses the next-best evidence and says so.
 
 ## How to invoke
 
@@ -35,7 +40,7 @@ It is therefore safe in away-from-keyboard and continuous integration workflows.
 ## Outcomes
 
 The skill writes a validation report to the resolved report store, or returns
-it to the caller where none resolves. It holds five to ten prioritized
+it to the caller where none resolves. It holds up to ten prioritized
 findings, and one verdict: MEETS THE NEED or GAPS FOUND. The specification and
 code are unchanged.
 

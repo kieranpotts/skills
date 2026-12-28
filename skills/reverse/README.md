@@ -1,5 +1,7 @@
 # Reverse
 
+<!-- 📝 DRAFT -->
+
 The **`reverse`** skill recovers the architecture of a legacy software system
 and documents it for the people who maintain it.
 

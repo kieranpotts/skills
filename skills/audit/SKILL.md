@@ -27,8 +27,8 @@ modes.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-You MUST NOT ask the user to clarify the task's requirements. If you can't
-determine them, stop and report an error explaining what's missing.
+Do not prompt the user. If a required input is missing or ambiguous, stop and
+report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase you will audit. If the current
   directory is in a Git worktree, use that worktree. Otherwise, identify the
@@ -90,9 +90,9 @@ determine them, stop and report an error explaining what's missing.
 6.  Check module depth. For each significant module, ask "if I removed this
     module, where would its complexity go?" If complexity would concentrate
     elsewhere in a worse arrangement, the module is deep (a good thing). If the
-    effect would be to merely redistribute the complexity, the module is shallow,
-    hiding a thin layer of behavior behind an interface wider than that behavior
-    justifies. Flag shallow modules as a code smell.
+    effect would be to merely redistribute the complexity, the module is
+    shallow, hiding a thin layer of behavior behind an interface wider than that
+    behavior justifies. Flag shallow modules as a code smell.
 
 7.  Enumerate the significant structural boundaries — between tiers, between
     modules, and at the edges where the system integrates with external services
@@ -134,9 +134,9 @@ determine them, stop and report an error explaining what's missing.
     the findings by it.
 
 10. Write the audit report, following the instructions and conventions defined
-    in the audit report store itself. Check first whether a blank audit report has
-    already been scaffolded for you to fill out, eg. a template. If not, compose
-    your audit report entirely from scratch.
+    in the audit report store itself. Check first whether a blank audit report
+    has already been scaffolded for you to fill out, eg. a template. If not,
+    compose your audit report entirely from scratch.
 
 ## Rules
 
@@ -154,11 +154,11 @@ determine them, stop and report an error explaining what's missing.
   observations are the deliverable. You MAY note a candidate fix or alternative
   design in passing, but designing the remedy belongs to a later exercise.
 
-- You SHOULD NOT report security or privacy weaknesses — injection points,
+- You MUST NOT report security or privacy weaknesses — injection points,
   broken auth boundaries, unsafe secrets handling. Trust boundaries, where
   data crosses from an untrusted actor, are likewise out-of-scope.
 
-- You SHOULD NOT report dynamic qualities observed at runtime, such as latency
+- You MUST NOT report dynamic qualities observed at runtime, such as latency
   and throughput. This audit is a review of _static_ code and data structures.
 
 - You MUST NOT flag style choices that are consistent across the codebase as

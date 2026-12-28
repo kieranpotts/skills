@@ -9,8 +9,8 @@ description: >-
   an agent". Do not use this skill to implement a fix or to write the
   specification the fix works from.
 compatibility: >-
-  requires Read, Glob, Grep, Edit, Bash (issue tracker CLI, project build and
-  test commands)
+  requires Read, Write, Edit, Glob, Grep, Bash (issue tracker CLI, project build
+  and test commands)
 license: CC0-1.0
 ---
 
@@ -48,14 +48,14 @@ posting comments, or closing an issue.
   project's convention file says about them, before mapping them onto the
   default model below.
 
-- **Where rejected ideas are recorded (REQUIRED for a `wontfix` outcome)** —
-  The project's durable record of what is deliberately out-of-scope. Discover
-  it as above. It may be a directory inside the current repository, or a
-  separate local repository. For a separate repository with worktrees, use the
-  specified worktree or fall back to `default`. For a plain repository, use the
-  current branch. If the record is identified but does not exist on disk, stop
-  and alert the user — do not clone it. Where a project has none, propose a
-  location rather than assuming one.
+- **Where rejected ideas are recorded (OPTIONAL)** — The project's durable
+  record of what is deliberately out-of-scope. It's needed only to close an
+  enhancement as `wontfix`. Discover it as above. It may be a directory inside
+  the current repository, or a separate local repository. For a separate
+  repository with worktrees, use the specified worktree or fall back to
+  `default`. For a plain repository, use the current branch. If the record is
+  identified but does not exist on disk, stop and alert the user — do not clone
+  it. Where a project has none, propose a location rather than assuming one.
 
 ## Success criteria
 
@@ -267,7 +267,8 @@ posting comments, or closing an issue.
   part follows the enhancement path. Cross-link the two issues.
 
 - If the maintainer overrides your recommendation, then trust them. Apply what
-  they asked for, even where your recommendation differed, and do not relitigate.
+  they asked for, even where your recommendation differed, and do not
+  relitigate.
 
 ## Examples
 
