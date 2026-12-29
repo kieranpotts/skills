@@ -8,7 +8,7 @@ design, via planning and coding, to refinement and validation of the product.
 The skills also cover peripheral activities such as business discovery and
 session reflection.
 
-You can compose these skills into all sorts of agentic workflows, and install
+You can compose these skills into all sorts of agentic workflows and install
 them globally for reuse across multiple repositories and projects. The skills
 are designed to be agnostic of technology stack or business domain. The skills
 are evaluated to produce predictable, consistent outcomes from any mainstream
@@ -21,7 +21,7 @@ installer transpiles the source files to GitHub Copilot instructions
 (`.github/instructions/*.instructions.md`) and Cursor rules
 (`.cursor/rules/*.mdc`). Other mainstream agent harnesses are supported via
 Vercel's [skills.sh installer](https://github.com/vercel-labs/skills). See the
-installation steps, below, for details.
+installation steps below for details.
 
 ## 🧩 Skills
 
@@ -70,11 +70,11 @@ Each skill in this collection has a **single responsibility** for one discrete
 task in the software development lifecycle. Each task is designed to be
 completed in a single step by one agent. Thus, you can use each skill as a
 **single-shot prompt** in a fresh agent session to complete exactly one
-narrowly-defined development task.
+narrowly defined development task.
 
-The skills are **loosely coupled** from one another. No skill in this collection
+The skills are **loosely coupled**. No skill in this collection
 refers to any other skill. No skill instructs an agent to delegate another skill
-to a subagent. Instead, each skill simply instructs one agent to fulfil one
+to a subagent. Instead, each skill simply instructs one agent to fulfill one
 task, write something to disk as the outcome, and then terminate its session.
 
 The next agent in a workflow, taught another skill, picks up from what was
@@ -161,11 +161,11 @@ running a build or tests, tagging a release, or fast-forwarding a branch. These
 parts of a development workflow are better automated through conventional
 scripting.
 
-The workflow shown in the previous diagram could almost fully run in the
+The workflow shown in the previous diagram could run almost entirely in the
 background through a **loop engineering** system, or you could have a supervisor
 agent orchestrate the whole thing. The workflow shown in the next diagram is
 more cautious. Here, a human (🧑) gates each step. Each agent (🤖) saves its
-output to disk, for approval before the next agent or script (⚙️) uses it. This
+output to disk for approval before the next agent or script (⚙️) uses it. This
 trades throughput for control, which suits high-risk changes or teams still
 building trust in their agentic workflows.
 
@@ -246,11 +246,11 @@ The interactive skills are intended to be invoked directly by humans, rather
 than be integrated into an automated delivery pipeline. Nonetheless, the
 interactive skills, which mostly sit upstream in the software development
 lifecycle, may be used as triggers for away-from-keyboard workflows. In the
-following example, the artifacts outputted from an agent invoking the
+following example, the artifacts produced by an agent invoking the
 [**`discover`**](./skills/discover/) skill serve as the input to subsequent
 agents that could, theoretically, be chained together in an automated way.
 Optionally, the [**`elaborate`**](./skills/elaborate/) skill could be used to
-interrogate a proposed design before passing it onto a planning agent to
+interrogate a proposed design before passing it on to a planning agent to
 [**`plan`**](./skills/plan/) the delivery.
 
 ```mermaid
@@ -282,11 +282,11 @@ flowchart LR
 The outcome of every skill invocation is something written to disk. These
 **artifacts** are the input and output contracts between single-responsibility
 agents in a workflow. For example, the [**`discover`**](./skills/discover/)
-skill outputs informal product requirements documents (PRDs) which become the
-input to the [**`specify`**](./skills/specify/). The output from the
-**`specify`** skill is more formal software requirements specifications (SRS),
-consisting of verifiable acceptance criteria. In turn, proposed changes the SRS
-are the input to the [**`design`**](./skills/design/), and so on.
+skill outputs informal product requirements documents (PRDs) that become the
+input to the [**`specify`**](./skills/specify/) skill. The **`specify`** skill
+produces more formal software requirements specifications (SRS), consisting of
+verifiable acceptance criteria. In turn, proposed changes to the SRS are the
+input to the [**`design`**](./skills/design/) skill, and so on.
 
 Thus, the skills read and write to stores of product ideas, software
 requirements, technical decisions, system designs, delivery plans, application
@@ -326,7 +326,7 @@ the same way. The version history lets you audit and roll back changes.
 > [!TIP]
 > The skills teach agents to find the relevant stores on the local filesystem.
 > It is RECOMMENDED to use an `AGENTS.md` file to instruct agents where to find
-> the artifacts it needs. Mainstream agent harnesses load `AGENTS.md` into
+> the artifacts they need. Mainstream agent harnesses load `AGENTS.md` into
 > context automatically. See the `AGENTS.md` file in my template repository for
 > an example:
 > <https://github.com/kieranpotts/template/blob/latest/dev/AGENTS.md>
@@ -366,8 +366,8 @@ npx skills add kieranpotts/skills -g
 npx skills add kieranpotts/skills --list
 ```
 
-The CLI installs the latest release, from the default `latest/release` branch.
-Re-run the `skills add` command periodically to pick up new releases.
+The CLI installs the latest release from the default `latest/release` branch.
+Rerun the `skills add` command periodically to pick up new releases.
 
 Every mainstream agent harness is supported
 — [see the list here](https://www.skills.sh/agent).
@@ -388,7 +388,7 @@ user's home directory by default.
 
 To use the custom installer, clone this repository anywhere on your machine,
 then execute `./run/install` from its root. A new clone checks out the latest
-release, on the `latest/release` branch. To get later releases, run `git pull`
+release on the `latest/release` branch. To get later releases, run `git pull`
 and then run the installer again.
 
 ```sh
@@ -477,13 +477,13 @@ them to your own projects.
 > Two things you might want to modify in the installed skill files are
 > Cursor's `alwaysApply` setting and Copilot's `applyTo` setting. These are set
 > to `true` and `"**"` respectively, which means the skills will always be
-> in-scope in those agent harnesses. You might want to tune these settings so
+> in scope in those agent harnesses. You might want to tune these settings so
 > the skills are brought into context only under specific conditions.
 
 With `--symlinks`, the installer places symbolic links in each harness's
 discovery paths. The links point to the built artifacts in this repository.
 
-This offers a useful "dev mode" when iterating and evaluating these skills.
+This offers a useful "dev mode" when iterating on and evaluating these skills.
 Changes made to the skills in this repository will be immediately detected by
 new agent sessions, providing you with fast feedback on the effectiveness of
 the changes. Check out the `latest/dev` branch first, because `latest/release`
