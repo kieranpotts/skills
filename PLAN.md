@@ -26,9 +26,6 @@ In the suggested order. Work through one item at a time.
 
 - [ ] Test `resolve-threads.sh`, which needs a real pull request.
 
-- [ ] Finish the follow-ons from enforcing the commit format. See
-      [item 4](#4-finish-aligning-the-commit-format).
-
 - [ ] The `template` follow-ons from retiring `style`:
 
   - Add a `run/format` placeholder beside `run/lint`, and a line in its
@@ -105,18 +102,6 @@ throughout and need no changes.
 
 Each one names the repository it touches, because changes to sibling
 repositories are separate units of work.
-
-### 4. Finish aligning the commit format
-
-Repositories: `devtools` and `standards`, as separate changes.
-
-- Turn off Claude Code's `Co-Authored-By` attribution in
-  `devtools/etc/claude/settings.json`. The hook rejects trailers, so it rejects
-  any commit that carries this one.
-
-- Update TS-9 to match the hook. It still says that commit messages MAY include
-  footers, and recommends `Closes:` and `Refs:`. It also doesn't list the
-  punctuation permitted in descriptions.
 
 ### 7. Minor fragments
 
