@@ -36,8 +36,8 @@
 
 ## Rules
 
-1. <Rule — a single declarative sentence.>
-2. <Rule — ...>
+1.  <Rule — a single declarative sentence.>
+2.  <Rule — ...>
 
 ## Examples
 

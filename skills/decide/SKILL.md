@@ -151,28 +151,28 @@ Ask the user if a required input is missing or ambiguous.
     a fait accompli into a genuine request for comments, and it gives reviewers
     something concrete to push against.
 
-10. Surface the open questions: what remains unresolved, and what is
-    deliberately deferred to a separate decision. Do not paper over unknowns —
-    an RFC that hides them gets ambushed in review, and the ambush costs more
-    than the admission would have.
+10.  Surface the open questions: what remains unresolved, and what is
+     deliberately deferred to a separate decision. Do not paper over unknowns —
+     an RFC that hides them gets ambushed in review, and the ambush costs more
+     than the admission would have.
 
-11. Write it up against the target store's own template. Resolve the store as
-    described under Parameters, read whatever it publishes about itself — its
-    template, convention file, or contributor documentation — and fill out the
-    sections it actually defines, including any metadata header and any
-    categorization it expects.
+11.  Write it up against the target store's own template. Resolve the store as
+     described under Parameters, read whatever it publishes about itself — its
+     template, convention file, or contributor documentation — and fill out the
+     sections it actually defines, including any metadata header and any
+     categorization it expects.
 
-    Where the store has no template, cover at minimum: summary, motivation,
-    impact, current state, proposed state, alternatives, trade-offs and risks,
-    open questions, and references. Where the store is not empty but
-    undocumented, match the shape of the records already in it.
+     Where the store has no template, cover at minimum: summary, motivation,
+     impact, current state, proposed state, alternatives, trade-offs and risks,
+     open questions, and references. Where the store is not empty but
+     undocumented, match the shape of the records already in it.
 
-    Write the proposed state in the present tense, describing the system as it
-    would be. Lead with the summary and keep it skimmable. Where a diagram
-    carries the argument better than prose, embed one.
+     Write the proposed state in the present tense, describing the system as it
+     would be. Lead with the summary and keep it skimmable. Where a diagram
+     carries the argument better than prose, embed one.
 
-12. Self-review against the rules and success criteria, report the record, and
-    stop.
+12.  Self-review against the rules and success criteria, report the record, and
+     stop.
 
 ## Rules
 

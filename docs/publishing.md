@@ -1,8 +1,8 @@
 # Publishing to skills.sh
 
 [skills.sh](https://www.skills.sh/) is a public directory and leaderboard for
-agent skills, backed by the [`vercel-labs/skills`](https://github.com/vercel-labs/skills)
-package.
+agent skills, backed by the
+[`vercel-labs/skills`](https://github.com/vercel-labs/skills) package.
 
 There is no submission form. A repository appears on the skills.sh leaderboard
 as soon as someone installs a skill from it using `npx skills add`, which sends

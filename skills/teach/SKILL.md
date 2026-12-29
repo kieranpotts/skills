@@ -82,45 +82,47 @@ Ask the user if a required input is missing or ambiguous.
     [interactivity guidelines](./references/teach-interactive.md) to choose
     between interactive and non-interactive modes.
 
-7.  Use the [skill template](./assets/teach-template/skill-name/SKILL.template.md)
-    to write the `SKILL.md` file. For an existing skill, edit the file in place,
+7.  Use the
+    [skill template](./assets/teach-template/skill-name/SKILL.template.md) to
+    write the `SKILL.md` file. For an existing skill, edit the file in place,
     using the template as a reference point.
 
 8.  Write any references, assets, and scripts that agents need to follow the
     skill's instructions and rules. Link to every bundled resource from
     `SKILL.md`, and explain when and how to use each one.
 
-9.  Use the [readme template](./assets/teach-template/skill-name/README.template.md)
-    for the `README.md`. Save it alongside `SKILL.md`. Give examples of requests
+9.  Use the
+    [readme template](./assets/teach-template/skill-name/README.template.md) for
+    the `README.md`. Save it alongside `SKILL.md`. Give examples of requests
     people can try to trigger the skill. Describe the questions the agent might
     ask. Explain what the agent will change. Recommend a type of model for the
     task.
 
-10. Tidy up. Replace the sample content in every file you adapted. Look for
-    `skill-name` in paths, links, and YAML front matter, and update it to the
-    actual skill name. Delete the template's notes for authors. Remove unused
-    sections. Remove sample files the skill doesn't need. Check workflow
-    diagrams.
+10.  Tidy up. Replace the sample content in every file you adapted. Look for
+     `skill-name` in paths, links, and YAML front matter, and update it to the
+     actual skill name. Delete the template's notes for authors. Remove unused
+     sections. Remove sample files the skill doesn't need. Check workflow
+     diagrams.
 
-11. Look elsewhere in the project for readmes, manifests, or other indexes that
-    list the project's skills. Update them to match.
+11.  Look elsewhere in the project for readmes, manifests, or other indexes that
+     list the project's skills. Update them to match.
 
-12. Optionally, use a subagent, running in a scratchpad, to try out the new or
-    updated skill. Follow the instructions from start to finish with an example
-    request from the readme. Compare the result against each success criterion.
-    Try the example again with a required input missing or an operation that
-    fails. Test each script you changed with safe examples that cover both
-    success and failure.
+12.  Optionally, use a subagent, running in a scratchpad, to try out the new or
+     updated skill. Follow the instructions from start to finish with an example
+     request from the readme. Compare the result against each success criterion.
+     Try the example again with a required input missing or an operation that
+     fails. Test each script you changed with safe examples that cover both
+     success and failure.
 
-13. Run the validator to check the skill's structure and resource names. Set
-    `author_dir` to the directory containing these instructions. Set `skill_dir`
-    to the directory of the skill you wrote or revised. Review any warnings
-    and fix any errors. Run the validator again after each round of edits.
-    Explain the cause of any remaining warnings or errors.
+13.  Run the validator to check the skill's structure and resource names. Set
+     `author_dir` to the directory containing these instructions. Set
+     `skill_dir` to the directory of the skill you wrote or revised. Review any
+     warnings and fix any errors. Run the validator again after each round of
+     edits. Explain the cause of any remaining warnings or errors.
 
-    ```sh
-    "$author_dir/scripts/teach-validate.sh" "$skill_dir"
-    ```
+     ```sh
+     "$author_dir/scripts/teach-validate.sh" "$skill_dir"
+     ```
 
 ## Rules
 

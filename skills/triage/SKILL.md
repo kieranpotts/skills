@@ -130,10 +130,10 @@ posting comments, or closing an issue.
     Where the target issue is not already settled, query the tracker for three
     buckets, oldest first:
 
-    1. Unlabeled — never triaged.
-    2. Awaiting triage — evaluation in progress.
-    3. Awaiting information, with new reporter activity — the reporter has
-       replied since the last triage notes, so the issue needs re-evaluation.
+    1.  Unlabeled — never triaged.
+    2.  Awaiting triage — evaluation in progress.
+    3.  Awaiting information, with new reporter activity — the reporter has
+        replied since the last triage notes, so the issue needs re-evaluation.
 
     Present counts and a one-line summary per issue, and let the maintainer pick
     which to work on next.

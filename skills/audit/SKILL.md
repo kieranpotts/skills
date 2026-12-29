@@ -133,10 +133,10 @@ report what you need.
     two into an overall priority using the store's own rating scheme, and order
     the findings by it.
 
-10. Write the audit report, following the instructions and conventions defined
-    in the audit report store itself. Check first whether a blank audit report
-    has already been scaffolded for you to fill out, eg. a template. If not,
-    compose your audit report entirely from scratch.
+10.  Write the audit report, following the instructions and conventions defined
+     in the audit report store itself. Check first whether a blank audit report
+     has already been scaffolded for you to fill out, eg. a template. If not,
+     compose your audit report entirely from scratch.
 
 ## Rules
 

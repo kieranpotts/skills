@@ -239,44 +239,44 @@ you can build the report as you go.
     countered already, or too trivial to track, stays in the report's assessment
     only. Record the promoted ones under risks raised.
 
-10. Agree on a mitigation strategy for each risk raised.
+10.  Agree on a mitigation strategy for each risk raised.
 
-    For each risk promoted to the register, ask: "What's the response — mitigate
-    (how?), or a reasoned decision to accept it?" Then ask for the residual risk
-    after that mitigation.
+     For each risk promoted to the register, ask: "What's the response —
+     mitigate (how?), or a reasoned decision to accept it?" Then ask for the
+     residual risk after that mitigation.
 
-    Capture enough rationale that a future reader understands why this response
-    was chosen. Detailed remediation steps belong in the relevant code
-    repository's issue tracker, so capture a link where one exists rather than
-    the worked-out fix.
+     Capture enough rationale that a future reader understands why this response
+     was chosen. Detailed remediation steps belong in the relevant code
+     repository's issue tracker, so capture a link where one exists rather than
+     the worked-out fix.
 
-11. Write the session report.
+11.  Write the session report.
 
-    Confirm with the user that the assessment is complete.
+     Confirm with the user that the assessment is complete.
 
-    First check whether a report has already been scaffolded for this scope —
-    a blank or placeholder-filled report matching this assessment, on the
-    current branch or in the store. Where one exists, write into it.
-    Creating a second report alongside a scaffolded one splits the record and
-    leaves an empty artifact behind.
+     First check whether a report has already been scaffolded for this scope —
+     a blank or placeholder-filled report matching this assessment, on the
+     current branch or in the store. Where one exists, write into it.
+     Creating a second report alongside a scaffolded one splits the record and
+     leaves an empty artifact behind.
 
-    Otherwise, write the report where and how the store expects it, following
-    its own template, naming, and placement conventions. Where it documents
-    none, match the structure of the reports already in it. Where the store is
-    empty and offers no template, use the bundled fallback template and say in
-    the report that you did.
+     Otherwise, write the report where and how the store expects it, following
+     its own template, naming, and placement conventions. Where it documents
+     none, match the structure of the reports already in it. Where the store is
+     empty and offers no template, use the bundled fallback template and say in
+     the report that you did.
 
-12. Update the living register.
+12.  Update the living register.
 
-    For each risk raised, add an entry to the store's register, using whatever
-    fields it actually defines. Continue its existing reference numbering,
-    neither restarting it nor colliding with existing references.
-    Record the status, the likelihood, impact, and severity, the mitigation, the
-    residual risk, and the review date, mapped onto the fields the register
-    provides. Keep it ordered however the store orders it.
+     For each risk raised, add an entry to the store's register, using whatever
+     fields it actually defines. Continue its existing reference numbering,
+     neither restarting it nor colliding with existing references. Record the
+     status, the likelihood, impact, and severity, the mitigation, the residual
+     risk, and the review date, mapped onto the fields the register provides.
+     Keep it ordered however the store orders it.
 
-    Then report both artifacts — where the report was written, and which
-    register entries were added — and stop.
+     Then report both artifacts — where the report was written, and which
+     register entries were added — and stop.
 
 ## Rules
 

@@ -19,20 +19,24 @@ Describe the main risks the session uncovered and the extent of the exposure.
 
 ## Business context
 
-Why does the system exist, and what business value does it provide? What are the critical business functions? Who are the key stakeholders?
+Why does the system exist, and what business value does it provide? What are the
+critical business functions? Who are the key stakeholders?
 
-What is the business impact of a security or privacy failure – financial, reputational, regulatory, operational?
+What is the business impact of a security or privacy failure – financial,
+reputational, regulatory, operational?
 
 ## Technical scope
 
 Which system are you assessing? Define its boundaries and list the components
 in scope. What have you explicitly excluded?
 
-What is the technology stack? What are the deployment environments and the integration points with other (out-of-scope) systems?
+What is the technology stack? What are the deployment environments and the
+integration points with other (out-of-scope) systems?
 
 ## Decomposition
 
-How does the system work? Include or link to architecture diagrams, data-flow diagrams, and other models used in the session.
+How does the system work? Include or link to architecture diagrams, data-flow
+diagrams, and other models used in the session.
 
 ### Key components
 
@@ -71,7 +75,9 @@ Where trust changes, eg. internet to DMZ, DMZ to internal network.
 
 ## Threat assessment
 
-Assess each component, data flow, and asset against the chosen framework(s). Rate each threat by likelihood and impact to yield a severity, using a consistent scoring scheme.
+Assess each component, data flow, and asset against the chosen framework(s).
+Rate each threat by likelihood and impact to yield a severity, using a
+consistent scoring scheme.
 
 | Ref | Component / Flow               | Description                                                                  | Type                   | Countermeasures                                          | Likelihood | Impact   | Severity |
 | --- | ------------------------------ | ---------------------------------------------------------------------------- | ---------------------- | -------------------------------------------------------- | ---------- | -------- | -------- |
@@ -90,11 +96,15 @@ register references here. The register tracks their status.
 - `TA3`: Card number (PAN) leaked to application logs.
 - `TA4`: Long-lived payment gateway API key.
 
-(`TA2` was assessed but not promoted. The server-side total recomputation already reduces it to Medium, with no residual exposure worth tracking.)
+(`TA2` was assessed but not promoted. The server-side total recomputation
+already reduces it to Medium, with no residual exposure worth tracking.)
 
 ## Mitigation strategies
 
-For each risk raised, capture the agreed mitigation strategy, or the reason for accepting the risk with no mitigation. Record enough rationale that a future reader understands _why_ this response was chosen. Detailed step-by-step remediation belongs in the code repository's own issue tracker — link to it.
+For each risk raised, capture the agreed mitigation strategy, or the reason for
+accepting the risk with no mitigation. Record enough rationale that a future
+reader understands _why_ this response was chosen. Detailed step-by-step
+remediation belongs in the code repository's own issue tracker — link to it.
 
 ## Follow-ups
 

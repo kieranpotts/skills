@@ -86,35 +86,35 @@ report what you need.
     reliably tells you whether the bug is present. Try the following methods in
     roughly this order and use the first one that fits.
 
-    1. Failing test at whatever seam reaches the bug — unit, integration, e2e.
+    1.  Failing test at whatever seam reaches the bug — unit, integration, e2e.
 
-    2. Curl / HTTP script against a running dev server.
+    2.  Curl / HTTP script against a running dev server.
 
-    3. CLI invocation with a fixture input, diffing stdout against a known-good
-       snapshot.
+    3.  CLI invocation with a fixture input, diffing stdout against a known-good
+        snapshot.
 
-    4. Headless browser script (Playwright / Puppeteer) — drives the UI, asserts
-       on DOM, console, or network.
+    4.  Headless browser script (Playwright / Puppeteer) — drives the UI,
+        asserts on DOM, console, or network.
 
-    5. Replay of a captured trace. Save a real request, payload, or event log to
-       disk, then replay it through the code path in isolation.
+    5.  Replay of a captured trace. Save a real request, payload, or event log
+        to disk, then replay it through the code path in isolation.
 
-    6. Throwaway harness. A minimal subset of the system (one service, mocked
-       deps) that exercises the bug's code path in a single function call.
+    6.  Throwaway harness. A minimal subset of the system (one service, mocked
+        deps) that exercises the bug's code path in a single function call.
 
-    7. Property or fuzz loop, where the bug is "sometimes wrong output". Run
-       1000 random inputs and look for the failure mode.
+    7.  Property or fuzz loop, where the bug is "sometimes wrong output". Run
+        1000 random inputs and look for the failure mode.
 
-    8. Bisection harness, where the bug appeared between two known states
-       (commit, dataset, version). Automate "boot at state X, check, repeat" so
-       `git bisect run` can drive it.
+    8.  Bisection harness, where the bug appeared between two known states
+        (commit, dataset, version). Automate "boot at state X, check, repeat" so
+        `git bisect run` can drive it.
 
-    9. Differential loop. Run one input through two versions or two configs and
-       diff the outputs.
+    9.  Differential loop. Run one input through two versions or two configs and
+        diff the outputs.
 
-    10. Bash script with human input. Use this only as a last resort when
-        someone must click. Guide them through the action with a structured
-        script and feed the captured output back into the automated loop.
+    10.  Bash script with human input. Use this only as a last resort when
+         someone must click. Guide them through the action with a structured
+         script and feed the captured output back into the automated loop.
 
     Then iterate on the loop itself. Make it fast (cache setup, skip
     unrelated init, narrow the test scope), sharp (assert on the specific

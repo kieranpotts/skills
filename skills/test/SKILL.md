@@ -105,11 +105,11 @@ report what you need.
     `run/test`, run it, because it defines the project's tiers. Otherwise run
     the tiers in this order:
 
-    1. Smoke tests.
-    2. Unit tests.
-    3. Integration tests.
-    4. System / end-to-end tests.
-    5. Acceptance tests.
+    1.  Smoke tests.
+    2.  Unit tests.
+    3.  Integration tests.
+    4.  System / end-to-end tests.
+    5.  Acceptance tests.
 
     Investigate a failure before continuing to the next tier. A
     higher-level failure usually masks lower-level ones, and a lower-level

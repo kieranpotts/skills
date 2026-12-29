@@ -198,11 +198,11 @@ report what you need.
     Group the write-up by axis, Specification and Standards, and keep each
     comment specific enough to act on.
 
-10. Close with one verdict.
+10.  Close with one verdict.
 
-    Approve where nothing blocks; Request changes where at least one Blocking
-    finding stands; Comment where the feedback is offered but the decision
-    belongs to another reviewer.
+     Approve where nothing blocks; Request changes where at least one Blocking
+     finding stands; Comment where the feedback is offered but the decision
+     belongs to another reviewer.
 
 ## Rules
 

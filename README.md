@@ -36,8 +36,8 @@ inside the code repository or a separate repository.
 The following template repositories serve as reference implementations of the
 stores. I designed and tested the skills against these templates.
 
-- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs) —
-  Captures what the system does, in business terms.
+- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs)
+  — Captures what the system does, in business terms.
 
 - [**💬 Requests for Comments (RFC)**](https://github.com/kieranpotts/rfc) —
   Records how significant technical decisions were made, and why.
@@ -67,13 +67,13 @@ changes.
 > [`AGENTS.md`](https://github.com/kieranpotts/template/blob/latest/dev/AGENTS.md)
 > file in my template repository for an example.
 
-The source files conform to the [Agent Skills](https://agentskills.io/)
-standard — natively compatible with Claude Code, Pi, and other agents. The
+The source files conform to the [Agent Skills](https://agentskills.io/) standard
+— natively compatible with Claude Code, Pi, and other agents. The
 [built-in installer](./run/install) transpiles the source files to GitHub
-Copilot instructions (`.github/instructions/*.instructions.md`) and Cursor
-rules (`.cursor/rules/*.mdc`). All other mainstream agent harnesses are supported
-via Vercel's [skills.sh installer](https://github.com/vercel-labs/skills). See
-the installation steps below for details.
+Copilot instructions (`.github/instructions/*.instructions.md`) and Cursor rules
+(`.cursor/rules/*.mdc`). All other mainstream agent harnesses are supported via
+Vercel's [skills.sh installer](https://github.com/vercel-labs/skills). See the
+installation steps below for details.
 
 ## 🧩 Skills
 
@@ -284,11 +284,11 @@ tasks autonomously, or they fail with a specific account of what input is
 missing.
 
 A few skills are interactive. The agent asks the user to make decisions as it
-explores the options. For example, the
-[**`discover`**](./skills/discover/) skill asks questions to elicit product
-requirements, while the [**`elaborate`**](./skills/elaborate/) skill
-interrogates a proposed architectural design. These interactive skills (🤖🧑) are
-intended to be invoked directly by humans.
+explores the options. For example, the [**`discover`**](./skills/discover/)
+skill asks questions to elicit product requirements, while the
+[**`elaborate`**](./skills/elaborate/) skill interrogates a proposed
+architectural design. These interactive skills (🤖🧑) are intended to be invoked
+directly by humans.
 
 Interactive skills are not meant to be used away-from-keyboard, and therefore
 they can't be incorporated into highly automated specs-to-code workflows
@@ -427,15 +427,15 @@ For Copilot and Cursor, the source files are transpiled to instructions
 (`.github/instructions/*.instructions.md`) and rules (`.cursor/rules/*.mdc`)
 respectively.
 
-The `--agents` flag installs the skills into `.agents/skills/` — a vendor-neutral
-location that a growing number of harnesses auto-discover (as of May 2026, the
-list includes Pi, Copilot, Cursor, OpenCode, OpenAI Codex, and Gemini CLI, but
-not Claude Code). The skills are installed in their native
+The `--agents` flag installs the skills into `.agents/skills/` — a
+vendor-neutral location that a growing number of harnesses auto-discover (as of
+May 2026, the list includes Pi, Copilot, Cursor, OpenCode, OpenAI Codex, and
+Gemini CLI, but not Claude Code). The skills are installed in their native
 [Agent Skills](https://agentskills.io/) format — no transpilation from the
 source files. It is RECOMMENDED to use `--agents` on its own for a single
 harness-agnostic install, but combine this with other flags to target other
-harnesses that you know you will be using, to ensure consistent behavior
-across all your agents.
+harnesses that you know you will be using, to ensure consistent behavior across
+all your agents.
 
 By default, the custom installer will place the skills in a subdirectory of
 your home directory. But not all agent harnesses auto-detect skills installed

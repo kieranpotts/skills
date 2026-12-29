@@ -24,8 +24,9 @@ settings.
     - Write access to whichever sections are defined in `settings.yml`, eg.
       **Issues** (for labels, milestones), **Environments**, **Pages**,
       **Actions**, **Actions variables**, **Repository hooks**, **Secrets**,
-      **Dependabot secrets**, **Codespaces secrets**, **Repository custom properties**,
-      **Secret scanning alerts**. Grant only what the file actually uses.
+      **Dependabot secrets**, **Codespaces secrets**,
+      **Repository custom properties**, **Secret scanning alerts**. Grant only
+      what the file actually uses.
 
 2.  Add the token as a repository secret named `ADMIN_TOKEN`.
 

@@ -108,14 +108,16 @@ check the uncertain parts against the deployed system.
 - The [C4 diagram review checklist](https://c4model.com/diagrams/checklist)
   covers scope, notation, and the meaning and direction of relationships.
 
-- In [Feature Location in Source Code](https://onlinelibrary.wiley.com/doi/10.1002/smr.567),
-  Dit et al. survey techniques for finding the code behind a behavior,
-  including comparing traces with and without the feature.
+- In
+  [Feature Location in Source Code](https://onlinelibrary.wiley.com/doi/10.1002/smr.567),
+  Dit et al. survey techniques for finding the code behind a behavior, including
+  comparing traces with and without the feature.
 
 - Ducasse and Pollet classify bottom-up, top-down, and hybrid approaches in
   [Software Architecture Reconstruction](https://www.researchgate.net/publication/44961315_Software_Architecture_Reconstruction_A_Process-Oriented_Taxonomy).
 
-- In [Database Reverse Engineering](https://staff.info.unamur.be/dbm/Documents/Publications-LIBD/DB-Encyclopedia/db-encyclopedia-DB-reverse-engineering-2007.pdf),
+- In
+  [Database Reverse Engineering](https://staff.info.unamur.be/dbm/Documents/Publications-LIBD/DB-Encyclopedia/db-encyclopedia-DB-reverse-engineering-2007.pdf),
   Hainaut et al. explain how application code reveals relationships and
   constraints that database schemas leave implicit.
 
@@ -124,15 +126,17 @@ check the uncertain parts against the deployed system.
   explain how to combine evidence from different sources and build up
   architectural views from implementation details.
 
-- Kruchten's [4+1 view model](https://ics.uci.edu/~michele/Teaching/INF117-S08/Krutchten%204%2B1View%20SWArch.pdf)
+- Kruchten's
+  [4+1 view model](https://ics.uci.edu/~michele/Teaching/INF117-S08/Krutchten%204%2B1View%20SWArch.pdf)
   uses scenarios to illustrate and check the connections between views.
 
-- In [Software Reflexion Models](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf),
+- In
+  [Software Reflexion Models](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf),
   Murphy, Notkin, and Sullivan describe how to compare expected dependencies
   with those found in code.
 
-- [TS-3](https://kieranpotts.com/standards/003/AGENTS.md) describes the views used in
-  the [design docs template](https://github.com/kieranpotts/design).
+- [TS-3](https://kieranpotts.com/standards/003/AGENTS.md) describes the views
+  used in the [design docs template](https://github.com/kieranpotts/design).
 
 - The [Symphony](https://ir.cwi.nl/pub/4070) method starts with the reader's
   questions and works out which views to recover and how to derive them from

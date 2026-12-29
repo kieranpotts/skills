@@ -81,10 +81,11 @@ flowchart LR
 
 - [TS-9: Version Control][TS-9] — The technical standard this skill encodes.
 
-- [Validate commit messages action](https://github.com/kieranpotts/actions/tree/dev/validate-commit-messages) —
-  The GitHub action that validates commit messages against these conventions.
+- [Validate commit messages action](https://github.com/kieranpotts/actions/tree/dev/validate-commit-messages)
+  — The GitHub action that validates commit messages against these conventions.
 
-- [Pre-commit hooks][hooks] — Validate commit messages against the same conventions, locally.
+- [Pre-commit hooks][hooks] — Validate commit messages against the same
+  conventions, locally.
 
 [TS-9]: https://kieranpotts.com/standards/009/AGENTS.md
 [hooks]: https://github.com/kieranpotts/pre-commit-hooks

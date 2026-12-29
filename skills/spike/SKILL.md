@@ -105,8 +105,8 @@ stop and report which store you need before writing any code.
 
     - ❌ "See if Postgres works for this." (Not a question.)
 
-    - ✅ "Can Postgres LISTEN/NOTIFY sustain 5000 dispatches/sec at p95 < 50ms on
-      c7g.large?"
+    - ✅ "Can Postgres LISTEN/NOTIFY sustain 5000 dispatches/sec at p95 < 50ms
+      on c7g.large?"
 
     - ❌ "Try out the new SDK." (No question.)
 

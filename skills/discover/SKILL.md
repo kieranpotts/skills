@@ -160,13 +160,13 @@ shape the question that follows.
     stall on an unanswered question — capture it and move on. A session ends
     when no new rules emerge, not when every question is resolved.
 
-10. Produce the PRD.
+10.  Produce the PRD.
 
-    Confirm with the user that no further rules need to be elicited, then fill
-    out the bundled template and write the result to the resolved store,
-    following whatever conventions that store documents for itself.
+     Confirm with the user that no further rules need to be elicited, then fill
+     out the bundled template and write the result to the resolved store,
+     following whatever conventions that store documents for itself.
 
-    Report the PRD as this skill's output and stop.
+     Report the PRD as this skill's output and stop.
 
 ## Rules
 
@@ -231,6 +231,6 @@ shape the question that follows.
 
 ## Assets
 
-- [Product requirements template](./assets/discover/product-requirements.template.md) —
-  The PRD template to fill out in the final step, giving the section order and
+- [Product requirements template](./assets/discover/product-requirements.template.md)
+  — The PRD template to fill out in the final step, giving the section order and
   the shape of each entry.

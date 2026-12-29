@@ -1,8 +1,6 @@
 # Code
 
-<!-- 📝 DRAFT -->
-
-The **`code`** skill implements one small step whose design is settled. It
+The **`code`** skill implements one small increment toward a wider design. It
 commits the code and tests together as a single reviewable diff.
 
 The agent sets up a fast test feedback loop, then works red →

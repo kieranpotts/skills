@@ -14,7 +14,8 @@ To make a release, tag a commit on `latest/dev` and push the tag. The
 
 You cannot commit, push, or merge to `latest/release` directly. A GitHub ruleset
 blocks everyone, including administrators. Only the release workflow can update
-the branch, using a [deploy key](./repository-settings.md#setting-up-the-release-deploy-key).
+the branch, using a
+[deploy key](./repository-settings.md#setting-up-the-release-deploy-key).
 
 ## Steps
 

@@ -6,9 +6,10 @@ The **`logchanges`** skill updates the "unreleased" section of a project's
 changelog to accurately reflect the headline user-facing changes since the last
 release point, following the conventions defined in [TS-10: Releasing][TS-10].
 
-The changelog format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
-The agent writes entries for end users. It edits only the changelog and leaves
-the changes uncommitted for a separate commit step.
+The changelog format is loosely based on
+[Keep a Changelog](https://keepachangelog.com/). The agent writes entries for
+end users. It edits only the changelog and leaves the changes uncommitted for a
+separate commit step.
 
 The edits always land on the delivery pipeline's development trunk, eg.
 `latest/dev`. A bundled script finds the trunk's worktree. Where no worktree
@@ -81,7 +82,8 @@ flowchart LR
 
 - [TS-10: Releasing][TS-10] — The technical standard this skill encodes.
 
-- [TS-9: Version Control][TS-9] — The commit conventions and delivery pipelines the skill reads.
+- [TS-9: Version Control][TS-9] — The commit conventions and delivery pipelines
+  the skill reads.
 
 [TS-9]: https://kieranpotts.com/standards/009/AGENTS.md
 [TS-10]: https://kieranpotts.com/standards/010/AGENTS.md
