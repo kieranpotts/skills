@@ -65,10 +65,6 @@ None.
 
 Ask for a review.
 
-## Outcomes
-
-A report.
-
 ## Recommended models
 
 Any.
@@ -497,7 +493,7 @@ class TestReadme:
         skill.assert_fails("Missing sibling README.md")
 
     @pytest.mark.parametrize(
-        "name", ["Interactivity", "How to invoke", "Outcomes", "Recommended models"]
+        "name", ["Interactivity", "How to invoke", "Recommended models"]
     )
     def test_required_section(self, skill, name):
         skill.edit(f"## {name}\n", "", "README.md")
