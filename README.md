@@ -200,7 +200,7 @@ cannot be fully handled by agents or scripts.
 (blue, dashed border) · 🧑 human (green, dashed border) · ⚙️ script (grey).
 
 ```mermaid
-flowchart LR
+flowchart TB
   specify["🤖<br/>specify"]:::agentic
   design["🤖<br/>design"]:::agentic
   plan["🤖<br/>plan"]:::agentic
@@ -241,7 +241,7 @@ reviewer's feedback. This trades throughput for control, which suits high-risk
 changes or teams still building trust in agentic workflows.
 
 ```mermaid
-flowchart LR
+flowchart TB
   specify["🤖<br/>specify"]:::agentic
   design["🤖<br/>design"]:::agentic
   plan["🤖<br/>plan"]:::agentic
