@@ -8,23 +8,37 @@ fixed procedures.
 
 This file records only the work that remains. The rest has been done in this
 repository: `style` retired, `logchanges` and `resolve` given bundled scripts,
-the skill-or-script gate added to `teach`, `run/check` added, and the
-minor defects fixed. The rules in `commit` are now enforced by the
-`validate-commit-message` hook (v0.6.0) and the matching CI action.
+`run/check` added, and the minor defects fixed. The rules in `commit` are now
+enforced by the `validate-commit-message` hook and the matching CI action.
 
 ## Summary
 
-- The lifecycle skills in the sibling store repositories are probably the
-  biggest script candidates in the workspace. They sit outside this repository.
+- One script test and the first release remain in this repository.
 
-- Two small fragments remain, in `proof` and `triage`. They belong in project
-  tooling, not in a new script. See [minor fragments](#7-minor-fragments).
+- The rest belongs to sibling repositories. It doesn't block the release.
+
+- The lifecycle skills in the sibling store repositories are probably the
+  biggest script candidates in the workspace.
 
 ## Remaining work
 
 In the suggested order. Work through one item at a time.
 
-- [ ] Test `resolve-threads.sh`, which needs a real pull request.
+### In this repository
+
+- [ ] Finish testing `resolve-threads.sh`. Listing, replying, resolving, and
+      the failure cases pass against a real pull request. Only the `isOutdated`
+      flag is still to check.
+
+- [ ] Make the first release, `v0.0.0`. Skills marked `DRAFT` can ship in it.
+      Write its entry in `CHANGELOG.md`, which is only a placeholder today,
+      then follow [the release steps](docs/releasing.md).
+
+- [ ] Move the items below to their own repositories, then delete this file.
+      First check that the skill-or-script rules in `teach` still cover
+      [the test](#the-test).
+
+### In sibling repositories
 
 - [ ] The `template` follow-ons from retiring `style`:
 
@@ -40,15 +54,21 @@ In the suggested order. Work through one item at a time.
     including inside link text. If no formatter respects the rule, the rule
     needs a lint or a rethink.
 
-- [ ] A separate pass per store repository on the lifecycle skills. Start
-      with `rfc` as a pilot, then `specs`, `plans`, `design`, `audits`, and
-      `risks`.
+- [ ] A pilot on the lifecycle skills in `rfc`. None of the six store
+      repositories has ever had a pull request, so these skills have
+      apparently never been run end to end there.
 
-- [ ] Optional item 7 leftovers: Vale rules and a `cspell` setup for `proof`,
-      and a queue-query helper for `triage`. Drop these unless a need arises.
+  - Take one RFC through the existing skills in a scratch copy before
+    scripting anything.
+  - Then script the Git, label, merge, and numbering steps. `complete-rfc` and
+    `reject-rfc` share most of them. Keep the readiness and approval checks in
+    the skills.
+  - Fix the step order in `propose-rfc`. It marks the pull request ready before
+    it pushes `Status: PROPOSED`, so a failed push leaves reviewers with a
+    document that still says `DRAFT`.
 
-- [ ] At release time, write the first release entry in `CHANGELOG.md`. The
-      file is only a placeholder today, and nothing has been tagged.
+- [ ] After the pilot, decide whether to do the same in `specs`, `plans`,
+      `design`, `audits`, and `risks`.
 
 ## The test
 
@@ -87,34 +107,3 @@ be a script:
 - The same plumbing appears word for word in several skills. `cc033e2` removed
   four copies of the `.bare` layout checks.
 - A command appears in a skill that nobody has run.
-
-## Findings by skill
-
-Only skills with outstanding work appear here. The others require judgment
-throughout and need no changes.
-
-| Skill     | Verdict                          | Reason                                                                                                       |
-| --------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `triage`  | Keep; optional query helper      | Interactive and judgment-led. Only the step-2 queue query is mechanical.                                     |
-| `proof`   | Keep; optional prose-lint rules  | Copy editing is judgment. The "flag semicolons and chatbot residue" rules are regex lints.                   |
-
-## Recommendations
-
-Each one names the repository it touches, because changes to sibling
-repositories are separate units of work.
-
-### 7. Minor fragments
-
-Optional, and low priority. These don't justify new scripts in this
-repository, but each skill could hand its procedural fragment to tooling.
-
-- `proof`: the "flag, don't fix" rules for semicolons, misused colons, and
-  chatbot residue are regex matches. A Vale style could report them
-  deterministically, and `cspell` with the `dictionary` repository could
-  report spelling candidates. The agent keeps the corrections, which need
-  judgment.
-
-- `triage`: the step-2 queue query, especially "awaiting information, with new
-  reporter activity since the last triage note", is a complex but deterministic
-  tracker query. A bundled helper would help only if triage runs often enough
-  to justify it.
