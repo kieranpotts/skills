@@ -13,7 +13,7 @@ enforced by the `validate-commit-message` hook and the matching CI action.
 
 ## Summary
 
-- One script test and the first release remain in this repository.
+- Only the first release remains in this repository.
 
 - The rest belongs to sibling repositories. It doesn't block the release.
 
@@ -26,17 +26,16 @@ In the suggested order. Work through one item at a time.
 
 ### In this repository
 
-- [ ] Finish testing `resolve-threads.sh`. Listing, replying, resolving, and
-      the failure cases pass against a real pull request. Only the `isOutdated`
-      flag is still to check.
+- [x] Test `resolve-threads.sh` against a real pull request. Pagination beyond
+      100 threads is untested.
 
 - [ ] Make the first release, `v0.0.0`. Skills marked `DRAFT` can ship in it.
-      Write its entry in `CHANGELOG.md`, which is only a placeholder today,
-      then follow [the release steps](docs/releasing.md).
+      The entry in `CHANGELOG.md` is drafted. Review it, then follow
+      [the release steps](docs/releasing.md).
 
 - [ ] Move the items below to their own repositories, then delete this file.
-      First check that the skill-or-script rules in `teach` still cover
-      [the test](#the-test).
+      First decide whether to keep [the test](#the-test) anywhere. The `teach`
+      skill doesn't include it.
 
 ### In sibling repositories
 
