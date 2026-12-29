@@ -69,14 +69,17 @@ reply)
   [ $# -eq 2 ] || usage
   [ -f "$2" ] || die "body file not found: $2"
   # shellcheck disable=SC2016
-  gh api graphql -F threadId="$1" -F body=@"$2" -f query='
+  url=$(gh api graphql -F threadId="$1" -F body=@"$2" -f query='
     mutation($threadId:ID!, $body:String!) {
       addPullRequestReviewThreadReply(
         input:{pullRequestReviewThreadId:$threadId, body:$body}) {
         comment { url }
       }
-    }' --jq '.data.addPullRequestReviewThreadReply.comment.url' ||
+    }' --jq '.data.addPullRequestReviewThreadReply.comment.url // empty') ||
     die "could not reply to thread $1"
+  # GitHub accepts a blank body without an error, but posts no reply.
+  [ -n "$url" ] || die "no reply was posted to thread $1; is $2 blank?"
+  printf '%s\n' "$url"
   ;;
 resolve)
   [ $# -eq 1 ] || usage
