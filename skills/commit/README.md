@@ -9,7 +9,8 @@ The agent commits the staged changes, or everything (including untracked files)
 in the working tree if nothing is yet staged. It writes the commit message from
 the changeset, read alongside the session's conversation and the repository's
 recent history, in the format `<type>: <description>[ - <flag>]`. The message
-describes only what the commit contains.
+describes only what the commit contains. If you mention a related issue, or
+someone you paired with, the agent records them in footers.
 
 The skill works in any Git repository. The agent stops before committing if
 `HEAD` is detached, if a merge, rebase, cherry-pick, or revert is in progress,
@@ -35,6 +36,8 @@ until you push it, so you can still review it with `git show` and undo it with
 > Commit the staged changes.
 
 > Commit this — it's temporary debug logging.
+
+> Commit this. It closes #123, and I paired with Alice <alice@example.com>.
 
 ## Outcomes
 

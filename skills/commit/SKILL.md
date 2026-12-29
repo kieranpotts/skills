@@ -109,6 +109,8 @@ report what you need.
   <type>: <description>[ - <flag>]
 
   [<body>]
+
+  [<footers>]
   ```
 
 - The `<type>` MUST be one of the following, chosen for the semantics of the
@@ -151,9 +153,17 @@ report what you need.
 - The body is OPTIONAL. If included, it SHOULD explain _why_ the change was
   made, not _what_ changed, in plain-text sentences wrapped at 72 characters.
 
+- The footers, also known as trailers, are OPTIONAL. If included, they MUST be a
+  single block at the end of the message, after a blank line, with one
+  `<key>: <value>` pair per line.
+
+- You SHOULD add a footer where the context establishes that it applies, eg.
+  `Closes: #123` for an issue that the changeset resolves, `Refs: #123` for a
+  related issue, or `Co-Authored-By: Name <email>` for someone who paired on the
+  change. You MUST NOT guess issue numbers, names, or email addresses.
+
 - The message MUST NOT carry Conventional Commits artifacts — no scope
-  parenthetical (`behavior(parser): …`), no `!` breaking marker — and MUST NOT
-  carry footers or trailers, eg. `Closes: #123` or `Co-Authored-By: …`.
+  parenthetical (`behavior(parser): …`) and no `!` breaking marker.
 
 ## Edge cases
 
@@ -197,4 +207,7 @@ Dismiss incoming responses other than from latest request.
 
 Remove timeouts which were previously used to mitigate the racing
 issue but which are now obsolete.
+
+Closes: #123
+Co-Authored-By: Alice <alice@example.com>
 ```
