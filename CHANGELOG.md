@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.0] - 2026-12-29
+
 <!-- 📝 DRAFT -->
 
 This is the first release. Every skill except `teach` is still marked as a
