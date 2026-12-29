@@ -6,12 +6,13 @@
 # install the skills.
 #
 
-.PHONY: check test help
+.PHONY: check test format help
 
 help:
 	@echo "Available targets:"
 	@echo "  check  - Check that the skills collection is consistent"
 	@echo "  test   - Test the scripts bundled with the skills"
+	@echo "  format - Format the Markdown files"
 	@echo "  help   - Show this help message"
 
 check:
@@ -19,3 +20,6 @@ check:
 
 test:
 	./run/test
+
+format:
+	./run/format

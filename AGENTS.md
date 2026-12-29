@@ -82,6 +82,9 @@ including blank lines — and MUST pass the validator checks described below.
 - **`pre-commit run --all-files`** for linting commit messages. First run
   `pipx install pre-commit && pre-commit install`.
 
+- **`make format`** — Format the Markdown files, in place. To format only some
+  files, run `./run/format <file>...` directly.
+
 ## Rules
 
 - MUST NOT commit, merge, or push to `latest/release`. MUST base all work on
