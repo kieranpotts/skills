@@ -9,14 +9,10 @@ fixed procedures.
 This file records only the work that remains. The rest has been done in this
 repository: `style` retired, `logchanges` and `resolve` given bundled scripts,
 the skill-or-script gate added to `teach`, `run/check` added, and the
-minor defects fixed.
+minor defects fixed. The rules in `commit` are now enforced by the
+`validate-commit-message` hook (v0.6.0) and the matching CI action.
 
 ## Summary
-
-- Keep **`commit`** as a skill, but move its mechanical rules into hooks that
-  enforce them. The commit-message hook checks only `<type>: <lowercase>`
-  today. The flag syntax, character set, length limits, the ban on trailers,
-  and the forbidden branches all go unchecked.
 
 - The lifecycle skills in the sibling store repositories are probably the
   biggest script candidates in the workspace. They sit outside this repository.
@@ -28,38 +24,10 @@ minor defects fixed.
 
 In the suggested order. Work through one item at a time.
 
-- [x] Test `logchanges-range.sh` against fixture repositories, and settle the
-      test harness: a pytest suite in `test/`, run with `run/test`.
-
-- [x] Fix the three defects in `logchanges-range.sh` that the suite exposed:
-      undetected cherry-picks and other stopped operations, a lost final
-      newline passing `check`, and an undocumented exit code.
-
-- [x] Add tests for the `teach` validator.
-
-- [x] Fix the three defects in `teach-validate.sh` that the suite exposed: a
-      `<!--` in a code span hiding the rest of the file, an `**Output**:` label
-      occasionally missed, and a YAML comment taken for the H1.
-
-- [x] Run `run/test` in the `check.yaml` workflow.
-
 - [ ] Test `resolve-threads.sh`, which needs a real pull request.
 
-- [x] Finish the gitex pipeline commands, in `gitex`, as a separate project:
-      `git temp`, `git epic`, `git integrate`, `git bump`, and `git release`.
-
-- [ ] Item 4, in `pre-commit-hooks`, as a separate change:
-
-  - First, decide the character rule. See
-    [item 4](#4-enforce-commits-format-in-hooks-not-just-in-prose).
-  - Extend `validate_commit_message.py` with the format checks listed there.
-  - Bump its version and changelog, then update the pin in the repositories
-    that use it, including this one (`v0.5.0`).
-  - Add `no-commit-to-branch` with
-    `--pattern '^(.+/)?(test|ready|release)$'`, after checking that no
-    repository's branch names clash with it.
-  - Turn off Claude Code's `Co-Authored-By` attribution wherever the
-    no-trailers check applies.
+- [ ] Finish the follow-ons from enforcing the commit format. See
+      [item 4](#4-finish-aligning-the-commit-format).
 
 - [ ] The `template` follow-ons from retiring `style`:
 
@@ -75,10 +43,9 @@ In the suggested order. Work through one item at a time.
     including inside link text. If no formatter respects the rule, the rule
     needs a lint or a rethink.
 
-- [ ] A separate pass per store repository on the lifecycle skills, as
-      described under [Out of scope](#out-of-scope-the-lifecycle-skills-in-the-store-repositories).
-      Start with `rfc` as a pilot, then `specs`, `plans`, `design`, `audits`,
-      and `risks`.
+- [ ] A separate pass per store repository on the lifecycle skills. Start
+      with `rfc` as a pilot, then `specs`, `plans`, `design`, `audits`, and
+      `risks`.
 
 - [ ] Optional item 7 leftovers: Vale rules and a `cspell` setup for `proof`,
       and a queue-query helper for `triage`. Drop these unless a need arises.
@@ -131,7 +98,6 @@ throughout and need no changes.
 
 | Skill     | Verdict                          | Reason                                                                                                       |
 | --------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `commit`  | Keep; enforce the rules in hooks | Typing and describing a changeset is judgment. The format rules are a lint spec that the hook half-enforces. |
 | `triage`  | Keep; optional query helper      | Interactive and judgment-led. Only the step-2 queue query is mechanical.                                     |
 | `proof`   | Keep; optional prose-lint rules  | Copy editing is judgment. The "flag semicolons and chatbot residue" rules are regex lints.                   |
 
@@ -140,63 +106,17 @@ throughout and need no changes.
 Each one names the repository it touches, because changes to sibling
 repositories are separate units of work.
 
-### 4. Enforce `commit`'s format in hooks, not just in prose
+### 4. Finish aligning the commit format
 
-Repository: `pre-commit-hooks`, as a separate change, plus a config change
-here and in `template`.
+Repositories: `devtools` and `standards`, as separate changes.
 
-`commit` stays a skill: choosing the type and writing the description and body
-from the diff and the conversation is judgment. But its rules are a precise
-lint spec, and
-[`validate_commit_message.py`](../../../pre-commit-hooks/default/hooks/validate_commit_message.py)
-checks only the type prefix and a lowercase first character. The skill's
-success criterion says the hook "accepted" the message, but that's a weak
-guarantee today.
+- Turn off Claude Code's `Co-Authored-By` attribution in
+  `devtools/etc/claude/settings.json`. The hook rejects trailers, so it rejects
+  any commit that carries this one.
 
-- Extend the hook to check:
-
-  - The description has no trailing period, and uses only the permitted
-    characters (to be decided, see below).
-  - Any flag is one of ` - BREAKING|INCOMPAT|WIP|TEMPORARY|EXPERIMENT`.
-  - There is no scope parenthetical and no `!`.
-  - The subject is at most 72 characters, with a warning above 50.
-  - A blank line separates the subject from the body.
-  - There are no trailers. Use `git interpret-trailers --parse` rather than a
-    regex.
-
-  The hook's own `AGENTS.md` treats any change to it as breaking, so it needs
-  a version bump and a changelog entry.
-
-- Decide the character rule before writing the hook. The `commit` skill allows
-  `[a-z0-9 ]` only, but existing practice is looser. Checked on 2026-12-28
-  against up to 100 recent non-merge subjects per repository, the character and
-  flag rules together would reject:
-
-  | Repository         | Would fail |
-  | ------------------ | ---------- |
-  | `skills`           | 44 of 100  |
-  | `gitex`            | 64 of 100  |
-  | `pre-commit-hooks` | 36 of 62   |
-  | `rfc`              | 37 of 100  |
-  | `standards`        | 94 of 100  |
-  | `template`         | 52 of 100  |
-
-  The suggestion is to allow common punctuation, such as backticks and hyphens,
-  and to enforce the length, flag, scope, and trailer rules. The `commit` skill
-  and TS-9 would then need to match.
-
-- Add the upstream `no-commit-to-branch` hook from `pre-commit/pre-commit-hooks`
-  with `--pattern '^(.+/)?(test|ready|release)$'`. This protects humans and
-  every agent, not just agents running the `commit` skill. Check that its
-  default `main`/`master` protection doesn't clash with any repository's
-  branch names.
-
-- Keep the rules in the skill: the agent needs the format to write a message.
-  The hook verifies that the message follows those rules.
-
-Watch for this interaction: Claude Code adds a `Co-Authored-By` trailer by
-default. A hook that rejects trailers will reject those commits unless
-attribution is turned off in Claude Code's settings.
+- Update TS-9 to match the hook. It still says that commit messages MAY include
+  footers, and recommends `Closes:` and `Refs:`. It also doesn't list the
+  punctuation permitted in descriptions.
 
 ### 7. Minor fragments
 
@@ -213,9 +133,3 @@ repository, but each skill could hand its procedural fragment to tooling.
   reporter activity since the last triage note", is a complex but deterministic
   tracker query. A bundled helper would help only if triage runs often enough
   to justify it.
-
-## Dependencies and risks
-
-- **Scripts add a maintenance surface this repository didn't have before.** The
-  bundled scripts need ShellCheck at minimum, which `run/check` now runs, and
-  ideally fixture-based tests along the lines of gitex's pytest suite.
