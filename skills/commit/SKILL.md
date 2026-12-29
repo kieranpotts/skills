@@ -138,9 +138,13 @@ report what you need.
   | `TEMPORARY`  | A commit that will certainly be reverted, eg. debug logging.                                                                                   |
   | `EXPERIMENT` | A trial that may be kept or reverted, depending on its outcome, eg. a new library.                                                             |
 
-- The `<description>` MUST use lowercase ASCII letters, digits, and spaces
-  only, MUST be in the imperative mood — "add", not "added" or "adds" — and
-  MUST NOT end with a period.
+- The `<description>` MUST start with a lowercase ASCII letter or a digit, and
+  MUST use only lowercase ASCII letters, digits, spaces, and this punctuation:
+  `` ` ' " - . , : ; / ( ) # + * _ & % = < > @ ``. Lowercase applies to names
+  and acronyms too, eg. `readme`, `api`.
+
+- The `<description>` MUST be in the imperative mood — "add", not "added" or
+  "adds" — and MUST NOT end with a period.
 
 - The subject line SHOULD NOT exceed 50 characters, and MUST NOT exceed 72.
 
