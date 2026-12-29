@@ -3,9 +3,10 @@
 <!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
 
 **A collection of agent skills** — also known as rules or instructions —
-covering the whole software development lifecycle, from specification and design
-to planning and coding. The skills also cover peripheral activities such as
-business discovery and session reflection.
+covering the whole software development lifecycle, from specification and
+design, via planning and coding, to refinement and validation of the product.
+The skills also cover peripheral activities such as business discovery and
+session reflection.
 
 You can compose these skills into all sorts of agentic workflows, and install
 them globally for reuse across multiple repositories and projects. The skills
@@ -13,14 +14,17 @@ are designed to be agnostic of technology stack or business domain. The goal is
 predictable, consistent outcomes from any mainstream coding agent.
 
 The source files conform to the [Agent Skills](https://agentskills.io/)
-standard, which is natively compatible with Claude Code, Pi, and numerous other
-agent harnesses. A built-in installer transpiles the source files to GitHub
-Copilot instructions (`.github/instructions/*.instructions.md`) and Cursor rules
-(`.cursor/rules/*.mdc`). All other mainstream agent harnesses are supported via
+standard, which is natively compatible with Claude Code, Codex, OpenCode, Pi,
+and [numerous other agent harnesses](https://agentskills.io/clients). A built-in
+installer transpiles the source files to GitHub Copilot instructions
+(`.github/instructions/*.instructions.md`) and Cursor rules
+(`.cursor/rules/*.mdc`). Other mainstream agent harnesses are supported via
 Vercel's [skills.sh installer](https://github.com/vercel-labs/skills). See the
 installation steps, below, for details.
 
 ## 🧩 Skills
+
+The following skills are included in this collection.
 
 | Skill                                    | Description                                                                                            | Mode |
 |------------------------------------------|--------------------------------------------------------------------------------------------------------|------|
@@ -284,10 +288,11 @@ flowchart LR
 
 The loose coupling and composability of the skills requires projects to be
 configured with the necessary external stores where agents read and write. For
-example, many skills instruct agents to read from and write to stores of
-software requirements, technical decisions, system designs, delivery plans, and
-so on. The skills expect these stores to exist on the local filesystem. Each
-agent saves its work in a store so the next agent can use it as context.
+example, many skills instruct agents to read from and write to stores of product
+ideas, software requirements, technical decisions, system designs, delivery
+plans, and so on. The skills expect these stores to exist on the local
+filesystem. Each agent saves its work in a store so the next agent can use it as
+context.
 
 > [!TIP]
 > An `AGENTS.md` file is a great place to record where each store lives.
@@ -303,6 +308,9 @@ inside the code repository or a separate repository.
 
 The following template repositories serve as reference implementations of the
 stores. I designed and tested the skills against these templates.
+
+- [**💡 Product Ideas**](https://github.com/kieranpotts/ideas) — Records what to
+  build next, and why, as product requirements documents (PRDs).
 
 - [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs)
   — Captures what the system does, in business terms.
@@ -322,11 +330,11 @@ stores. I designed and tested the skills against these templates.
 - [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) — Records the
   inherent security and privacy risks the system carries.
 
-These templates keep every store under version control. That means requirements,
-decisions, designs, audits, risks, plans, and code all coexist in the same
-system. You can branch, commit, review, and merge every artifact an agent reads
-or writes in the same way. The version history lets you audit and roll back
-changes.
+These templates keep every store under version control. That means ideas,
+requirements, decisions, designs, audits, risks, plans, and code all coexist in
+the same system. You can branch, commit, review, and merge every artifact an
+agent reads or writes in the same way. The version history lets you audit and
+roll back changes.
 
 ## 📦 Installation
 
