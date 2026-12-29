@@ -29,7 +29,7 @@ In the suggested order. Work through one item at a time.
 - [x] Test `resolve-threads.sh` against a real pull request. Pagination beyond
       100 threads is untested.
 
-- [ ] Make the first release, `v0.0.0`. Skills marked `DRAFT` can ship in it.
+- [x] Make the first release, `v0.0.0`. Skills marked `DRAFT` can ship in it.
       The entry in `CHANGELOG.md` is drafted. Review it, then follow
       [the release steps](docs/releasing.md).
 
@@ -52,57 +52,3 @@ In the suggested order. Work through one item at a time.
     span, or emphasis. Prettier's `proseWrap: always` wraps at any whitespace,
     including inside link text. If no formatter respects the rule, the rule
     needs a lint or a rethink.
-
-- [ ] A pilot on the lifecycle skills in `rfc`. None of the six store
-      repositories has ever had a pull request, so these skills have
-      apparently never been run end to end there.
-
-  - Take one RFC through the existing skills in a scratch copy before
-    scripting anything.
-  - Then script the Git, label, merge, and numbering steps. `complete-rfc` and
-    `reject-rfc` share most of them. Keep the readiness and approval checks in
-    the skills.
-  - Fix the step order in `propose-rfc`. It marks the pull request ready before
-    it pushes `Status: PROPOSED`, so a failed push leaves reviewers with a
-    document that still says `DRAFT`.
-
-- [ ] After the pilot, decide whether to do the same in `specs`, `plans`,
-      `design`, `audits`, and `risks`.
-
-## The test
-
-A task belongs in a script when all three of these hold.
-
-1.  Its inputs are machine-readable: refs, files, config, API responses. They
-    are not prose intent, conversation, or what some code means.
-
-2.  Each set of inputs has one correct output that a machine can verify.
-
-3.  The script can handle every failure by explaining why it stopped and
-    exiting with a nonzero status. No judgment is needed to choose a response.
-
-A task belongs in a skill when any step needs interpretation. That means
-reading intent from prose or conversation, choosing among valid options,
-writing for an audience, or judging what code means.
-
-Most real tasks are mixed. For those, put the deterministic part in a script
-and have the skill run it, so the agent spends tokens only on judgment. Which
-side owns the flow depends on the main output:
-
-- If the main output is a judgment artifact, such as changelog prose or a code
-  fix, the agent owns the flow and calls the script for facts. This is the
-  pattern for `logchanges` and `resolve`.
-
-- If the main output is a state change, such as a tag, a merge, or a version
-  bump, the script owns the flow and takes the judgment as an argument.
-  `git integrate -m <description>` already works this way.
-
-These warning signs in a `SKILL.md` suggest that some or all of a skill should
-be a script:
-
-- The readme recommends a small, fast model because the work is mechanical.
-- Steps quote exact commands, and the agent's only freedom is to stop.
-- Every success criterion is a shell check.
-- The same plumbing appears word for word in several skills. `cc033e2` removed
-  four copies of the `.bare` layout checks.
-- A command appears in a skill that nobody has run.
