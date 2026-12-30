@@ -14,7 +14,7 @@ by priority.
 
 **🤖 Non-interactive** — If the agent can't run the software, it uses evidence
 such as screenshots, telemetry, or acceptance tests and flags the missing
-walkthrough in its report.
+walkthrough in its report. It stops if it can't find where to save the report.
 
 ## How to invoke
 

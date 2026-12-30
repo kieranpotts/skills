@@ -7,7 +7,8 @@ The agent examines the evidence to determine whether the requirement itself
 needs to change. It traces the effects of a proposed revision on the design,
 delivery plan, code, and tests.
 
-The agent updates the specification and records the reason for each change.
+The agent updates the specification and records the reason for each change. It
+leaves its changes uncommitted.
 
 ## Interactivity
 

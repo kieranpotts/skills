@@ -75,8 +75,9 @@ Ask the user if a required input is missing or ambiguous.
   boilerplate behind. Where the store publishes no template, the minimum section
   set MUST be covered and your report MUST name the shape used.
 
-- No lifecycle action MUST have been taken and no application code changed: no
-  branch cut, no pull request opened, no label applied, no merge.
+- No lifecycle action MUST have been taken and no application code changed:
+  nothing committed, no branch cut, no pull request opened, no label applied, no
+  merge.
 
 ## Step-by-step instructions
 
@@ -197,11 +198,11 @@ Ask the user if a required input is missing or ambiguous.
   inevitable, is worse than listing no alternatives at all. It signals the
   decision was made before the RFC was written.
 
-- You MUST write the record and stop there.
+- You MUST write the record and stop there. You MUST NOT commit it.
 
-  Cutting a branch, opening a pull request, applying a label, and merging belong
-  to the store's own workflow, which owns how a decision travels from proposed
-  to accepted.
+  Leave the record uncommitted in the store. Committing it, cutting a branch,
+  opening a pull request, applying a label, and merging belong to the store's
+  own workflow, which owns how a decision travels from proposed to accepted.
 
 - You MUST NOT decide on the user's behalf.
 

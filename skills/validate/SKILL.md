@@ -58,10 +58,9 @@ report what you need.
   standing one up, so the user's journey can be walked in practice. Default to
   the completed, tested increments in the target codebase.
 
-- **Report store (OPTIONAL)** — Where the validation report is persisted, if it
-  is to outlive this session. Resolve it the same way as the specification's
-  store. Where nothing settles it, return the report to the caller instead of
-  writing it anywhere.
+- **Report store (REQUIRED)** — Where the validation report is persisted.
+  Resolve it the same way as the specification's store. Resolve the store before
+  you start. If nothing settles it, stop and report that.
 
 ## Success criteria
 
@@ -84,12 +83,11 @@ report what you need.
 - The report MUST state one of two verdicts explicitly, MEETS THE NEED or
   GAPS FOUND. An implied verdict does not count.
 
-- If you locate a report store, you MUST write the report there using its
-  documented conventions. Otherwise, you MUST return the full report to the
-  caller.
+- The report MUST be written to the report store, using its documented
+  conventions.
 
 - The working tree MUST be unchanged when the task ends, beyond the validation
-  report itself where a report store resolved: no specification edits, no code
+  report itself: no specification edits, no code
   edits, no commits, branches, issues, or pull requests.
 
 ## Step-by-step instructions
@@ -152,9 +150,9 @@ report what you need.
 
 6.  Deliver the report and the verdict, then stop.
 
-    Resolve the report store; if one resolves, write the report there, following
-    whatever conventions it documents for itself. Otherwise return the report
-    in full. Acting on the report belongs to whoever revises the specification.
+    Write the report in the report store, following whatever conventions it
+    documents for itself. Acting on the report belongs to whoever revises the
+    specification.
 
 ## Rules
 

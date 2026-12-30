@@ -46,16 +46,16 @@ report what you need.
   context first, then from the local environment. Do not assume a filesystem
   path or a document structure.
 
-- **The report store (OPTIONAL)** — Where the report is persisted. Resolve it
+- **The report store (REQUIRED)** — Where the report is persisted. Resolve it
   from the last prompt, then from more recent session context, then from the
   local environment — a convention file, a workspace manifest, an existing
   directory of research notes. The store may be a directory inside the current
   repository, or a separate local repository. For a separate repository with
   worktrees, use the specified worktree or fall back to `default`. For a plain
   repository, use the current branch. If the store is identified but does not
-  exist on disk, stop and alert the user — do not clone it. Do not assume a
-  path or a file format. Where nothing settles it, return the report in the
-  conversation.
+  exist on disk, stop and alert the user — do not clone it. Do not assume a path
+  or a file format. Resolve the store before you start. If nothing settles it,
+  stop and report that.
 
 - **As-of date (OPTIONAL)** — The date the findings are photographed at. Default
   to today.
@@ -63,9 +63,8 @@ report what you need.
 ## Success criteria
 
 - One research report MUST exist in the resolved report store, following the
-  store's documented structure and naming conventions. If there is no store, you
-  MUST return the full report in the conversation. If no structure is specified,
-  the report MUST follow the one given under Examples.
+  store's documented structure and naming conventions. If the store specifies no
+  structure, the report MUST follow the one given under Examples.
 
 - The report MUST open with a direct answer to the framed question, or with a
   statement of why no answer was reachable and what would settle it. A reader
@@ -117,8 +116,7 @@ report what you need.
     Seek a second independent source for anything load-bearing, and record the
     version or date each claim holds for.
 
-5.  Resolve the report store, then write the report there. If there is no store,
-    return the report in the conversation.
+5.  Write the report in the report store.
 
     Lead with a direct answer to the framed question, then the supporting
     evidence, then the open questions. The reader should get the actionable
@@ -170,6 +168,11 @@ report what you need.
   Editing code, configuration, or project documentation, and filing the findings
   into a design document or decision record, are separate steps the caller
   initiates. Suggest the destination; do not write to it.
+
+- You MUST NOT commit the report.
+
+  Leave it uncommitted in the report store, for the caller to
+  review and commit.
 
 ## Edge cases
 

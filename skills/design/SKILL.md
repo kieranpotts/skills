@@ -239,6 +239,11 @@ stop and report which one you need.
   implementation. Where two designs satisfy the same criteria, the one with
   deeper modules wins on simplicity, habitability, and changeability at once.
 
+- You MUST NOT commit the decision record.
+
+  Leave it uncommitted in the decision store, for the caller to review and
+  commit.
+
 ## Edge cases
 
 - If the design is forced by an existing constraint, eg. a regulation names the

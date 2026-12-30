@@ -201,6 +201,10 @@ report what you need.
   on scarce human time is visible up front and the plan can be re-ordered to
   cluster or front-load those steps.
 
+- You MUST NOT commit the plan.
+
+  Leave it uncommitted in the plan store, for the caller to review and commit.
+
 ## Edge cases
 
 - If the work is genuinely a single step, then say so explicitly and direct the

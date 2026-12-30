@@ -215,6 +215,11 @@ stop and report which store you need before writing any code.
   A spike that rules an option out has done its job just as well as one that
   confirms an option.
 
+- You MUST NOT commit the findings or the spike code.
+
+  Leave the findings uncommitted in the store that owns the question. Leave any
+  spike code you keep uncommitted in its throwaway location.
+
 ## Edge cases
 
 - If the prototype "almost works" and the user wants to keep it, then resist.

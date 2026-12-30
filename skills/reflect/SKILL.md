@@ -177,7 +177,7 @@ lesson to the user and wait for their answer before saving anything.
   to memory.
 
   Memory is agent-private; the convention file is team-visible. Anything other
-  contributors need to see has to be committed to the repository.
+  contributors need to see belongs in the repository.
 
 - You MUST redact aggressively. Strip API keys, tokens, real names,
   internal-only URLs, and anything else that would embarrass if leaked.
@@ -194,6 +194,11 @@ lesson to the user and wait for their answer before saving anything.
 
 - Entry descriptions SHOULD be specific enough that a future agent can judge
   relevance from the description alone, without opening the entry.
+
+- You MUST NOT commit the saved lessons.
+
+  Leave your edits uncommitted, for the user to review and commit. This applies
+  to the convention file, and to the memory store if it's under version control.
 
 ## Edge cases
 

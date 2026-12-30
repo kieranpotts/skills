@@ -8,13 +8,13 @@ measure runtime qualities such as performance. It also explores scenarios the
 acceptance criteria may have missed.
 
 The agent writes a verification report with evidence for each criterion and an
-overall verdict.
+overall verdict. It leaves the report uncommitted.
 
 ## Interactivity
 
 **🤖 Non-interactive** — The agent stops if it can't find the acceptance
-criteria. If it can't check a particular criterion, it marks it as blocked and
-explains why.
+criteria or the place to save its report. If it can't check a particular
+criterion, it marks it as blocked and explains why.
 
 ## How to invoke
 

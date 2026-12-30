@@ -44,7 +44,7 @@ report what you need.
   reproduction steps the user has provided. For performance work, a numerical
   baseline and a threshold stand in for the symptom.
 
-- **Handover store (OPTIONAL)** — Where the diagnosis is recorded for whoever
+- **Handover store (REQUIRED)** — Where the diagnosis is recorded for whoever
   performs the repair. Discover it from the last prompt, then from more recent
   session context, then from the local environment — a convention file, a
   workspace manifest. The store may be a directory inside the target codebase,
@@ -52,7 +52,8 @@ report what you need.
   the specified worktree or fall back to `default`. For a plain repository, use
   the current branch. If the store is identified but does not exist on disk,
   stop and alert the user — do not clone it. Do not assume a filesystem path.
-  If there is no store, return the handover in your final response.
+  Resolve the store before you start. If nothing settles it, stop and report
+  that.
 
 ## Success criteria
 
@@ -271,6 +272,11 @@ report what you need.
   should have proven it has already been turned green. The sole exception is a
   temporary experimental change made under step 4, which MUST be reverted before
   the handover.
+
+- You MUST NOT commit the failing test or the handover.
+
+  Leave both uncommitted, the test in the target codebase and the handover in
+  its store, for the caller to review and commit.
 
 ## Edge cases
 

@@ -7,6 +7,7 @@ and when it should stop or ask for help. The agent turns that guidance into
 instructions it can follow in future sessions.
 
 The agent writes or updates the skill and its readme, then validates the skill.
+It leaves its changes uncommitted.
 
 ## Interactivity
 

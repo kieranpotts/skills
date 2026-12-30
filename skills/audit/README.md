@@ -8,7 +8,7 @@ The agent examines the implementation without consulting design documents,
 decision records, or risk registers. It ranks structural findings by impact
 and effort and cites the relevant files and lines.
 
-The agent writes a single architectural audit report.
+The agent writes a single architectural audit report and leaves it uncommitted.
 
 ## Interactivity
 

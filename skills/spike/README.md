@@ -7,7 +7,7 @@ throwaway code to gather that evidence within a time limit. It keeps the
 experiment separate from production code.
 
 The agent records the findings and its conclusion, then deletes or isolates the
-experimental code.
+experimental code. It leaves its changes uncommitted.
 
 ## Interactivity
 

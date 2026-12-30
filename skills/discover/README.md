@@ -6,7 +6,8 @@ The agent interviews the customer about the business problem, who it affects,
 and what a successful outcome would look like. Together they agree on the scope
 of the product and identify questions that still need answers.
 
-The agent writes a product requirements document (PRD).
+The agent writes a product requirements document (PRD) and leaves it
+uncommitted.
 
 ## Interactivity
 

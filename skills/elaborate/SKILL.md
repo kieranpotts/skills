@@ -213,6 +213,11 @@ time and wait for the answer before asking the next.
 
   The user sees questions one at a time, not your scratchpad.
 
+- You MUST NOT commit your edits.
+
+  Leave the changes to the draft, the glossary, and the decision store
+  uncommitted, for the user to review and commit.
+
 ## Edge cases
 
 - If the user is away from the keyboard, then do not push ahead silently. Pause,

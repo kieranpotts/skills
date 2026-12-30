@@ -7,14 +7,15 @@ The agent examines the changes in commit order, checking whether the
 implementation satisfies the acceptance criteria and follows the project's
 conventions. It points to the relevant lines of code for each finding.
 
-The agent reports its findings, rates their severity, and gives an overall
-verdict.
+The agent posts its findings to the open pull request, with a severity for each
+and an overall verdict. If no pull request is open, it reports them in the
+conversation.
 
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't identify the change, specification,
-or applicable standards, it stops and reports what's missing. It leaves the
-working tree unchanged.
+or applicable standards, it stops and reports what's missing. It posts
+the review without asking you to confirm, and leaves the working tree unchanged.
 
 ## How to invoke
 
@@ -35,9 +36,12 @@ against the acceptance criteria, and spot overlooked edge cases.
 
 ## Suggested workflows
 
-Run this after automated checks pass. If changes are needed, make sure the
-requests you want implemented are open threads on the pull request before
-running **`resolve`**.
+Run this after automated checks pass. The agent opens a thread on the pull
+request for each change it suggests, including optional ones. Close the threads
+you don't want implemented before running **`resolve`**.
+
+The agent gives its verdict as a comment. Formal approval of the pull request is
+left to you.
 
 ```mermaid
 flowchart LR

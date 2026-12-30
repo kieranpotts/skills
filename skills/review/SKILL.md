@@ -2,12 +2,12 @@
 name: review
 description: >-
   Audit a proposed code change against the specification it claims to satisfy
-  and the project's own standards, classifying every finding by severity and
-  closing with a verdict. Use this skill when reviewing a pull request, auditing
-  a peer's branch, or self-reviewing a diff before opening a PR, or when the
-  user says something like "review this PR", "review my changes before I push",
-  or "check this diff against the spec and our conventions". Do not use this
-  skill to apply the fixes it recommends.
+  and the project's own standards, and post the findings, with a severity for
+  each and an overall verdict, to the open pull request. Use this skill when
+  reviewing a pull request, auditing a peer's branch, or self-reviewing a diff
+  before opening a PR, or when the user says something like "review this PR",
+  "review my changes before I push", or "check this diff against the spec and
+  our conventions". Do not use this skill to apply the fixes it recommends.
 compatibility: >-
   requires Read, Glob, Grep, Bash (git diff, review host CLI)
 license: CC0-1.0
@@ -18,8 +18,9 @@ license: CC0-1.0
 <!-- 📝 DRAFT -->
 
 Review a code change for correctness, design, clarity, test coverage, security,
-and completeness. Classify each finding as blocking or non-blocking. Report the
-findings and leave the code and configuration unchanged.
+and completeness. Classify each finding as blocking or non-blocking. Post the
+findings to the open pull request and leave the code and configuration
+unchanged.
 
 > [!IMPORTANT]
 > Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
@@ -55,6 +56,12 @@ report what you need.
   clone it. Do not assume a filesystem path, a file name, or a document
   structure.
 
+- **The pull request (OPTIONAL)** — Where to post the findings. Use the one the
+  user named, otherwise look on the review host for an open pull request from
+  the branch under review. Discover the host from the remote the branch pushes
+  to, and the host CLI or API available in the workspace. If no pull request is
+  open, return the findings in your final response. Do not open one.
+
 ## Success criteria
 
 - Every finding MUST name a file and line, describe the issue, and suggest a
@@ -75,6 +82,10 @@ report what you need.
   clean one.
 
 - The review MUST close with one verdict: Approve, Request changes, or Comment.
+
+- If a pull request is open for the change, the findings MUST be posted to it as
+  one review, and your final response MUST give the verdict and the review's
+  URL. Otherwise, your final response MUST hold the findings in full.
 
 - The working tree MUST be left exactly as found: no file edited, no commit, no
   push, no review thread resolved.
@@ -204,6 +215,44 @@ report what you need.
      finding stands; Comment where the feedback is offered but the decision
      belongs to another reviewer.
 
+11.  Post the review to the open pull request.
+
+     Submit everything as one review, divided as follows.
+
+     - Inline comments — one for each Blocking, Suggestion, and Nit finding,
+       anchored to its line and opening with its severity label. Each opens a
+       thread that can be discussed and resolved on its own.
+
+     - The review body — a short disclaimer, eg. `> *AI-generated review.*`,
+       then the verdict and the write-up by axis. Refer to the inline findings
+       briefly. Give in full any Praise, and any finding on a line outside the
+       diff, because the host can't anchor it.
+
+     Where the host is GitHub, submit the review with one request.
+
+     ```sh
+     gh api "repos/{owner}/{repo}/pulls/<number>/reviews" \
+       --input - --jq .html_url <<'EOF'
+     {
+       "commit_id": "<full SHA of the commit you reviewed>",
+       "event": "COMMENT",
+       "body": "<review body>",
+       "comments": [
+         {
+           "path": "handlers/orders.ts",
+           "line": 42,
+           "side": "RIGHT",
+           "body": "[Blocking] <finding>"
+         }
+       ]
+     }
+     EOF
+     ```
+
+     Leave `{owner}` and `{repo}` as they are, because `gh` fills them in. Use
+     `"side": "LEFT"` and the old line number to comment on a deleted line. The
+     command prints the review's URL.
+
 ## Rules
 
 - You MUST discover artifact locations and conventions rather than assume them.
@@ -218,6 +267,12 @@ report what you need.
   Fixing the code, restructuring it, or re-running the system is downstream work
   for someone else. A reviewer who starts editing forfeits the independence that
   makes the review worth having.
+
+- You MUST state the verdict in the review body, and MUST NOT submit it as a
+  formal approval or a formal request for changes.
+
+  A formal approval can satisfy a merge gate that is meant for a person. GitHub
+  also rejects both from the pull request's own author.
 
 - You SHOULD approve at "good enough" rather than hold out for perfect.
 
@@ -246,6 +301,12 @@ report what you need.
   hides intermediate states and drive-by edits.
 
 ## Edge cases
+
+- If the review can't be posted, then report the host's error and give the
+  findings in full in your final response. GitHub rejects the whole review if a
+  comment's line is outside the diff, or if the reviewed commit hasn't been
+  pushed. Move a misplaced comment into the review body and retry once. Do not
+  push the branch to get past the error.
 
 - If the reviewer is the author, then self-review still applies. Run the full
   procedure over your own diff as though it were a stranger's, before anyone

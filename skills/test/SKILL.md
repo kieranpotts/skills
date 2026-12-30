@@ -61,10 +61,9 @@ report what you need.
   Default to 15-30 minutes of work for a typical change, and longer where the
   change touches a high-risk area.
 
-- **Report store (OPTIONAL)** — Where the verification report is persisted, if
-  it is to outlive this session. Resolve it the same way as the specification's
-  store. Where nothing settles it, return the report to the caller instead of
-  writing it anywhere.
+- **Report store (REQUIRED)** — Where the verification report is persisted.
+  Resolve it the same way as the specification's store. Resolve the store before
+  you start. If nothing settles it, stop and report that.
 
 ## Success criteria
 
@@ -73,9 +72,8 @@ report what you need.
   evidence a reviewer can re-examine without repeating the work: a test name and
   line, a measured number, a log excerpt, a screenshot.
 
-- If you locate a report store, you MUST write the report there using its
-  documented conventions. Otherwise, you MUST return the full report to the
-  caller.
+- The report MUST be written to the report store, using its documented
+  conventions.
 
 - The report MUST classify each FAIL as an implementation defect or a
   specification defect so the caller knows where to address it.
@@ -90,7 +88,7 @@ report what you need.
 - The working tree MUST hold no edit made by this task to production source,
   test code, or the specification. Verification that alters its subject cannot
   say whether the thing verified is the thing that ships. The one exception is
-  the verification report itself, written to a resolved report store.
+  the verification report itself, written to the report store.
 
 ## Step-by-step instructions
 
@@ -140,9 +138,9 @@ report what you need.
 6.  Assemble the report and state the verdict.
 
     Map each AC to its status and evidence, note the environment, classify every
-    FAIL, and close with the verdict. Resolve the report store; if one resolves,
-    write the report there, following whatever conventions it documents for
-    itself. Otherwise return the report in full. Stop there — do not act on it.
+    FAIL, and close with the verdict. Write the report in the report store,
+    following whatever conventions it documents for itself. Stop there — do not
+    act on it.
 
 ## Rules
 
@@ -188,6 +186,11 @@ report what you need.
 
 - You SHOULD report the volume of evidence proportionally: a pointer per AC in
   the summary, with the raw output kept available rather than pasted in full.
+
+- You MUST NOT commit the verification report.
+
+  Leave it uncommitted in the report store, for the caller to
+  review and commit.
 
 ## Edge cases
 

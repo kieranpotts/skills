@@ -261,14 +261,21 @@ flowchart LR
 
 ### Artifacts
 
-The outcome of every skill invocation is something written to disk. These
-**artifacts** are the input and output contracts between single-responsibility
-agents in a workflow. For example, the [**`discover`**](./skills/discover/)
-skill outputs an informal product requirements document (PRDs) that becomes the
-input to the [**`specify`**](./skills/specify/) skill. The **`specify`** skill
-turns a PRD into a more formal software requirements specification (SRS),
-consisting of verifiable acceptance criteria. In turn, the SRS becomes input
-to the [**`design`**](./skills/design/) skill, and so on.
+The outcome of every skill invocation is always written to disk, rather than
+left in the agent's conversation output. The "disk" may be the local filesystem
+or a remote service, such as an issue tracker or a code review system. The
+[**`review`**](./skills/review/) skill, for one, posts its findings to the open
+pull request. The one exception is a review of changes that have no open pull
+request yet, which the agent returns in the conversation.
+
+These **artifacts**
+are the input and output contracts between single-responsibility agents in a
+workflow. For example, the [**`discover`**](./skills/discover/) skill outputs an
+informal product requirements document (PRDs) that becomes the input to the
+[**`specify`**](./skills/specify/) skill. The **`specify`** skill turns a PRD
+into a more formal software requirements specification (SRS), consisting of
+verifiable acceptance criteria. In turn, the SRS becomes input to the
+[**`design`**](./skills/design/) skill, and so on.
 
 The skills instruct agents to read and write to stores of product ideas,
 software requirements, technical decisions, system designs, delivery plans,
@@ -518,7 +525,7 @@ leaves skills installed by other tools, including the skills.sh CLI, intact.
 
 Copyright © 2026-present Kieran Potts, [CC0 license](./LICENSE.txt)
 
-[kieranpotts-audits]: https://github.com/kieranpotts/design
+[kieranpotts-audits]: https://github.com/kieranpotts/audits
 [kieranpotts-design]: https://github.com/kieranpotts/design
 [kieranpotts-ideas]: https://github.com/kieranpotts/ideas
 [kieranpotts-plans]: https://github.com/kieranpotts/plans

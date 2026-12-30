@@ -219,6 +219,10 @@ shape the question that follows.
 - The tone SHOULD be rigorous and direct. Cover things properly, but do not pad.
   Show reasoning, not just conclusions.
 
+- You MUST NOT commit the PRD.
+
+  Leave it uncommitted in the store, for the user to review and commit.
+
 ## Edge cases
 
 - If the user answers as themselves rather than as the customer, then ask

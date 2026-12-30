@@ -142,6 +142,9 @@ Ask the user if a required input is missing or ambiguous.
 
 - You MAY draw on similar skills for domain knowledge and language.
 
+- You MUST NOT commit the new or revised skill. Leave your changes uncommitted,
+  for the user to review and commit.
+
 ### Naming
 
 - New skill names MUST use lowercase kebab-case and SHOULD start with a verb.

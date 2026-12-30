@@ -7,7 +7,8 @@ The agent identifies the decisions that will shape the architecture. For each
 decision, it weighs the trade-offs between the options and recommends one
 unless the options are tied.
 
-The agent writes a decision record explaining its recommendations.
+The agent writes a decision record explaining its recommendations and leaves it
+uncommitted.
 
 ## Interactivity
 

@@ -57,7 +57,8 @@ time and wait for the answer before continuing.
 - **Where the rationale is filed (OPTIONAL)** — A commit body, a pull request
   description, or a refinement log the store keeps for itself. Follow the
   store's own convention where it has one; otherwise present the rationale
-  alongside the edit.
+  alongside the edit. Where the convention is a commit body or a pull request
+  description, draft that text in your report for the user to file.
 
 ## Success criteria
 
@@ -69,8 +70,8 @@ time and wait for the answer before continuing.
   exactly what changed. For an addition, the "before" MUST
   state plainly that nothing was specified.
 
-- A rationale MUST be filed with the edit, naming the trigger, the type of
-  change, and the evidence — why, not just what, so a future reader can
+- A rationale MUST be filed or drafted with the edit, naming the trigger, the
+  type of change, and the evidence — why, not just what, so a future reader can
   reconstruct the decision without re-litigating it.
 
 - Every acceptance criterion you revise MUST be testable, even if it wasn't
@@ -131,7 +132,8 @@ time and wait for the answer before continuing.
 
 5.  Record the rationale: why the previous version was wrong, what evidence
     convinced you, and what ruled out the alternative readings. File it wherever
-    the store keeps such records.
+    the store keeps such records, or draft it in your report if it belongs in a
+    commit body or a pull request description.
 
 6.  Trace the downstream impact before declaring the refinement done. Refining a
     specification is rarely free. Ask which design decisions assumed the old
@@ -191,6 +193,11 @@ time and wait for the answer before continuing.
 
   Net-new capability that was never part of the original ask is a new
   specification, not a refinement. Capture it separately.
+
+- You MUST NOT commit the refinement.
+
+  Leave the edits uncommitted in the specification store, for the user to review
+  and commit.
 
 ## Edge cases
 

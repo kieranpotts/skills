@@ -8,7 +8,7 @@ decisions that would help it work with you again. It asks you which lessons to
 keep.
 
 The agent saves approved lessons in its memory or in the project's guidelines
-for contributors.
+for contributors. It leaves its changes uncommitted.
 
 ## Interactivity
 

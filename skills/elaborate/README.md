@@ -7,7 +7,7 @@ about the reasoning behind key decisions. Together you work through
 contradictions, clarify terminology, and decide which questions can wait.
 
 The agent revises the draft and updates the project's glossary and decision
-records as needed.
+records as needed. It leaves its changes uncommitted.
 
 ## Interactivity
 

@@ -8,13 +8,14 @@ sources to fill the gaps. It distinguishes what the sources establish from what
 it infers.
 
 The agent writes a research report with citations and lists any unanswered
-questions.
+questions. It leaves the report uncommitted.
 
 ## Interactivity
 
-**🤖 Non-interactive** — If the question is unclear, the agent stops and reports
-what's missing. If it can't reach external sources, it reports what local
-evidence supports and what remains unverified.
+**🤖 Non-interactive** — If the question is unclear, or the agent can't find
+where to save the report, it stops and reports what's missing. If it can't reach
+external sources, it reports what local evidence supports and what remains
+unverified.
 
 ## How to invoke
 
@@ -28,8 +29,7 @@ evidence supports and what remains unverified.
 
 Name the decision the research unblocks, if you know it — the agent uses it to
 set the depth of the research and the point at which it stops. Name a
-destination for the report if you want it saved and the project has no
-convention for one.
+destination for the report if the project has no convention for one.
 
 ## Recommended models
 

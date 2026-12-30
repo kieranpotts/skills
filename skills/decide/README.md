@@ -8,7 +8,7 @@ affects. It challenges your assumptions by presenting alternative ways to
 achieve the same goal.
 
 The agent writes a Request for Comments (RFC) or an Architecture Decision
-Record (ADR).
+Record (ADR) and leaves it uncommitted.
 
 ## Interactivity
 

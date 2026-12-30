@@ -7,7 +7,8 @@ The agent identifies the smallest end-to-end change that delivers value. It
 orders the remaining work to resolve uncertainties early and defines how to
 tell when each step is complete.
 
-The agent writes a delivery plan as an ordered checklist.
+The agent writes a delivery plan as an ordered checklist and leaves it
+uncommitted.
 
 ## Interactivity
 

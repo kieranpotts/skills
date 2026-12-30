@@ -7,13 +7,15 @@ The agent reproduces the problem before proposing possible causes. It then
 tests each explanation against the evidence until it can show what went wrong
 and why.
 
-The agent documents the cause and suggests a fix. It leaves a failing
-regression test where possible. Otherwise, it explains how to verify the fix.
+The agent documents the cause and suggests a fix. It leaves a failing regression
+test where possible. Otherwise, it explains how to verify the fix. It leaves its
+changes uncommitted.
 
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't establish a reliable way to
-reproduce and check the failure, it stops and explains what's missing.
+reproduce and check the failure, it stops and explains what's missing. It also
+stops if it can't find where the project records diagnoses.
 
 ## How to invoke
 

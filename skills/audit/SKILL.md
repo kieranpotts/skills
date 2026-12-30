@@ -164,3 +164,6 @@ report what you need.
 - You MUST NOT flag style choices that are consistent across the codebase as
   smells merely because the style is unconventional. Stay within the codebase's
   idioms. Report structural problems, not your preferences.
+
+- You MUST NOT commit the audit report. Leave it uncommitted in the audit
+  reports store, for the caller to review and commit.
