@@ -193,6 +193,11 @@ class ClaudeCode:
 
     skills_dir = ".claude/skills"
 
+    # Don't let Claude Code credit itself in commits, so that every footer comes
+    # from the skill.
+    settings_file = ".claude/settings.json"
+    settings = {"attribution": {"commit": "", "pr": ""}}
+
     def __init__(self, config):
         self.options = config.option
         program = shutil.which("claude")
@@ -302,6 +307,9 @@ class Trial:
         self.installed = install_skill(
             config, self.skill, version, self.home / harness.skills_dir / self.skill
         )
+        settings_file = self.home / harness.settings_file
+        settings_file.parent.mkdir(parents=True, exist_ok=True)
+        settings_file.write_text(json.dumps(harness.settings))
         (self.home / ".gitconfig").write_text(
             "[user]\n\tname = Dev\n\temail = dev@example.com\n"
         )
