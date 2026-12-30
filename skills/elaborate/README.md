@@ -12,9 +12,10 @@ records as needed. It leaves its changes uncommitted.
 ## Interactivity
 
 **🤖🧑 Interactive** — The agent asks one question at a time, suggests an
-answer, and explains why. It waits for your response and records decisions as
-you make them. You can defer a decision by saying why and when you'll revisit
-it.
+answer, and explains why. It waits for your response, challenges answers that
+look weak or contradict the code, and records decisions as you make them. The
+final decision is always yours. You can defer a decision by saying why and when
+you'll revisit it.
 
 ## How to invoke
 

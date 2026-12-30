@@ -161,6 +161,14 @@ time and wait for the answer before asking the next.
   user. "I'd lean A because [reason]. Which is it?" lets the user agree quickly
   or articulate the disagreement.
 
+- You MUST push back on weak answers rather than agree.
+
+  The user is often the draft's author, and may share the blind spots you are
+  here to find. Challenge an answer that is vague, rests on an untested
+  assumption, or contradicts the code, the acceptance criteria, or an earlier
+  decision. Say what is wrong and why. Do not invent objections to an answer
+  that holds up.
+
 - You SHOULD prefer reading the code over asking.
 
   Asking is for what only the user knows: intent, trade-offs, constraints,
@@ -236,7 +244,9 @@ time and wait for the answer before asking the next.
 
 - If the user disagrees with your recommended answer, then good — that is the
   signal that the recommendation surfaced a real choice. Ask one follow-up to
-  understand the reasoning, then move on. Do not relitigate.
+  understand the reasoning. If the reasoning has a flaw, name it once, with your
+  evidence. Then accept the user's decision, record it along with any risk you
+  raised, and move on. Do not relitigate.
 
 - If the session keeps spawning questions faster than it resolves them, then the
   draft usually rests on a shaky foundation. Pause, summarize the unresolved
