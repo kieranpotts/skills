@@ -5,7 +5,10 @@ collection.
 
 - [Matt Pocock's skills](https://github.com/mattpocock/skills) and
   [Owain Lewis's blueprint](https://github.com/owainlewis/blueprint/) were
-  early inspirations for the goals and structure of this repository.
+  early inspirations for the goals and structure of this repository. My own
+  **`diagnose`**, **`elaborate`**, **`handoff`**, and **`triage`** skills were
+  based on Pocock's `diagnose`, `grill-me`, `handoff`, and `triage` skills
+  respectively.
 
 - The [skills.sh leaderboard](https://www.skills.sh/), maintained by Vercel, was
   helpful in identifying which skills were feasible and worth creating. The

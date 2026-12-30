@@ -66,15 +66,15 @@ flowchart LR
 
 ## Related skills
 
-- [**`research`**](../research/) — Establishes the external facts a decision
-  turns on, so they can be recorded as verified rather than assumed.
+- [**`research`**](../research/) — Use this skill to establish external facts
+  that could help to inform a technical decision.
 
-- [**`spike`**](../spike/) — Answers "will this actually work?" with throwaway
-  code, settling assumptions that would otherwise land in the open questions.
+- [**`spike`**](../spike/) — Use this skill to answer the question, "Will this
+  actually work?" The skill develops throwaway code to settle assumptions made
+  in a technical decision, that would otherwise remain open questions.
 
-- [**`design`**](../design/) — Supplies architectural trade-off analysis, whose
-  conclusions this skill carries into the alternatives section.
+- [**`design`**](../design/) — Use this skill to develop architectural diagrams
+  and other artifacts that record a proposed solution.
 
-- [**`elaborate`**](../elaborate/) — Interrogates a proposed design and surfaces
-  the decisions embedded in it. Where one is too large to settle in that
-  interview, it lands here.
+- [**`elaborate`**](../elaborate/) — Use this skill to interrogate a proposed
+  design and surfaces the decisions embedded in it.

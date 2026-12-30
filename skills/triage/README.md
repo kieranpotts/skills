@@ -15,33 +15,6 @@ _decide_ before anyone assigns the issue to a person or an agent. The
 agent stops at classification. It writes neither the fix nor the specification
 for it.
 
-## Interactivity
-
-**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
-the agent may block to prompt you for clarification on anything it is unsure
-about. This makes the skill unsuitable for using in unattended workflows.
-<!--
-This interactive skill requires a maintainer's participation.
-
-The agent pauses for a human decision at the point of classification, and
-prompts for anything it cannot discover on its own: which issue to work on,
-which tracker the project uses, what its label vocabulary is, and where the
-project records ideas it has rejected. -->
-
-## How to invoke
-
-> Triage this issue.
-
-> Work the incoming issue queue.
-
-> Prep this issue for an agent.
-
-Name the issue in the prompt — a URL, or an ID like `#42` — to skip the
-queue-selection step. Name the target state ("this one's a wontfix") to
-steer the recommendation, though the agent will still say so if it disagrees.
-
-<!-- ## Outcomes
-
 Once the maintainer confirms, the target issue is changed in the following
 ways.
 
@@ -54,7 +27,25 @@ ways.
   record of rejected ideas.
 
 No other issue is changed, except any split out of the target. No code is
-changed. -->
+changed.
+
+## Interactivity
+
+**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
+the agent may block to prompt you for clarification on anything it is unsure
+about. This makes the skill unsuitable for using in unattended workflows.
+
+## How to invoke
+
+> Triage this issue.
+
+> Work the incoming issue queue.
+
+> Prep this issue for an agent.
+
+Name the issue in the prompt — a URL, or an ID like `#42` — to skip the
+queue-selection step. Name the target state ("this one's a wontfix") to
+steer the recommendation, though the agent will still say so if it disagrees.
 
 ## Recommended models
 
@@ -85,10 +76,4 @@ flowchart LR
 
 ## Related skills
 
-- [**`code`**](../code/) — Picks up the agent brief this skill produces, and
-  drives the build loop from it.
-
-## References
-
-- This skill is adapted from Matt Pocock's `triage` skill. See
-  <https://github.com/mattpocock/skills/blob/main/skills/engineering/triage/SKILL.md>.
+- [**`code`**](../code/) — Use this skill to pick up triaged work.

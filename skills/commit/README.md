@@ -62,8 +62,9 @@ flowchart LR
 
 ## Related skills
 
-- [**`logchanges`**](../logchanges/) — Summarizes the headline changes in the
-  commits since the last release.
+- [**`logchanges`**](../logchanges/) — User this skill to summarize the headline
+  changes in the commits since the last release. Capture in a CHANGELOG file
+  at the root of the target project.
 
 ## References
 

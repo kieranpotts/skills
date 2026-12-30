@@ -59,10 +59,11 @@ flowchart LR
 
 ## Related skills
 
-- [**`plan`**](../plan/) — Decomposes an agreed design into a pipeline of small
-  changes. Each of those steps in the delivery plan is intended to become input
-  to a single invocation of the **`code`** skill.
+- [**`plan`**](../plan/) — Use this skill to decompose an agreed design into a
+  pipeline of small changes. Each of those steps in the delivery plan is
+  intended to become input to a single invocation of the **`code`** skill.
 
-- [**`triage`**](../triage/) — An alternative upstream trigger, which produces
-  small scoped fixes rather than planned steps, each of which can be used as
-  input to single invocations of the **`code`** skill.
+- [**`triage`**](../triage/) — This skill can be an alternative upstream trigger
+  for **`code`** tasks. It produces small scoped fixes rather than planned
+  delivery steps. Those fixes cna be used as input to single invocations of
+  the **`code`** skill.

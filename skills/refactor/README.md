@@ -23,6 +23,13 @@ You should only use this skill on an existing codebase that has comprehensive
 test coverage, especially at the system level. Refactoring, especially by
 agents, is not recommended on codebases with poor coverage.
 
+The target repository has a series of new commits on the checked-out branch, one
+per refactoring move, with the tests green at every commit. Any new tests are
+committed separately, before the first move. Existing tests are unchanged.
+
+The agent's report measures the improvement, eg. lines, branches, or imports,
+before and after.
+
 ## Interactivity
 
 **🤖 Non-interactive** — This skill instructs the agent to complete the task on
@@ -30,12 +37,6 @@ its own. If it can't complete the task, rather than blocking by prompting you
 for clarification on anything it is unsure about, the agent is instead
 instructed to stop and return an error message. This makes the skill suitable
 for using in unattended workflows.
-<!--
-The agent runs non-interactively, so it suits
-away-from-keyboard workflows, including continuous integration. The agent
-does not prompt for answers to its questions. Where it cannot determine the
-target code, the target quality, or the safety net, it stops with an error
-message rather than guessing. -->
 
 ## How to invoke
 
@@ -48,15 +49,6 @@ message rather than guessing. -->
 Name the quality you want improved. The agent improves one quality per session,
 so asking for several at once will get you the first one and a plan for the
 rest.
-
-<!-- ## Outcomes
-
-The target repository has a series of new commits on the checked-out branch, one
-per refactoring move, with the tests green at every commit. Any new tests are
-committed separately, before the first move. Existing tests are unchanged.
-
-The agent's report measures the improvement, eg. lines, branches, or imports,
-before and after. -->
 
 ## Recommended models
 
@@ -90,12 +82,12 @@ flowchart LR
 
 ## Related skills
 
-- [**`audit`**](../audit/) — Surfaces the structural drift that this skill
-  then acts on. Run it first to decide which quality is worth improving.
+- [**`audit`**](../audit/) — Use this skill to surface structural drift, which
+  the **`refactor`** skill subsequently acts on.
 
-- [**`design`**](../design/) — Takes over when a move would redraw module
-  boundaries, change a public interface, or alter the data model — changes
-  this skill refuses to make.
+- [**`design`**](../design/) — Use this skill to redraw module boundaries,
+  change public interfaces, or alter a data model — or other architecturally
+  significant changes that are outside the scope of a refactor.
 
-- [**`test`**](../test/) — Checks a completed change against its acceptance
-  criteria. Use it afterwards to confirm the system still meets them.
+- [**`test`**](../test/) — Use this skill to check a completed change against
+  its acceptance criteria.

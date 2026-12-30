@@ -18,6 +18,11 @@ The skill fixes neither, and does not release the change.
 If the agent finds a report store, it saves the report there. Otherwise, it
 returns the report to the caller and leaves the working tree unchanged.
 
+The skill writes a verification report to the resolved report store, or
+returns it to the caller where none resolves. It maps every acceptance
+criterion to PASS, FAIL, BLOCKED, or N/A, with evidence, and ends with one
+verdict. Source code, tests, and the specification are unchanged.
+
 ## Interactivity
 
 **🤖 Non-interactive** — This skill instructs the agent to complete the task on
@@ -25,10 +30,6 @@ its own. If it can't complete the task, rather than blocking by prompting you
 for clarification on anything it is unsure about, the agent is instead
 instructed to stop and return an error message. This makes the skill suitable
 for using in unattended workflows.
-<!--
-The agent runs non-interactively, so it suits away-from-keyboard workflows such
-as continuous integration. If it can't find the specification or the change to
-test, it stops and reports what it needs. -->
 
 ## How to invoke
 
@@ -41,13 +42,6 @@ test, it stops and reports what it needs. -->
 Mention a time-box ("give it an hour of exploratory testing") to adjust how
 long the off-script pass runs. The default is 15-30 minutes of work for a
 typical change, longer for high-risk areas.
-
-<!-- ## Outcomes
-
-The skill writes a verification report to the resolved report store, or
-returns it to the caller where none resolves. It maps every acceptance
-criterion to PASS, FAIL, BLOCKED, or N/A, with evidence, and ends with one
-verdict. Source code, tests, and the specification are unchanged. -->
 
 ## Recommended models
 
@@ -86,8 +80,8 @@ flowchart LR
 
 ## Related skills
 
-- [**`validate`**](../validate/) — Asks whether the specification this skill
-  verifies against was the right specification in the first place.
+- [**`validate`**](../validate/) — Use this skill to ask whether a specification
+  is the right one — does it _actually_ fulfil users' needs?
 
-- [**`diagnose`**](../diagnose/) — Takes on the implementation defects this
-  skill reports but deliberately leaves unfixed.
+- [**`diagnose`**](../diagnose/) — Use this skill to find solutions to reported
+  defects.

@@ -14,6 +14,17 @@ spike code.
 The agent stops at the answer. Resuming the design, revising the specification,
 and re-implementing anything for production are left to the caller.
 
+The skill leaves behind the following.
+
+- The answer to the spike's question, filed in whichever store owns that class
+  of question, with reproducible findings and a verdict of yes, no, or
+  inconclusive.
+
+- No spike code on any production path. It is deleted, or quarantined in a
+  clearly-marked throwaway location with a readme.
+
+The production codebase is unchanged.
+
 ## Interactivity
 
 **🤖 Non-interactive** — This skill instructs the agent to complete the task on
@@ -21,10 +32,6 @@ its own. If it can't complete the task, rather than blocking by prompting you
 for clarification on anything it is unsure about, the agent is instead
 instructed to stop and return an error message. This makes the skill suitable
 for using in unattended workflows.
-<!--
-The agent runs non-interactively, so it suits away-from-keyboard workflows. If
-the question is not falsifiable, or the agent can't work out where to file the
-answer, it stops and reports what it needs. -->
 
 ## How to invoke
 
@@ -38,19 +45,6 @@ answer, it stops and reports what it needs. -->
 You can name the time-box up front ("spend half a day on…") to fix the budget.
 Otherwise the agent sets one proportionate to the question and states it
 before starting.
-
-<!-- ## Outcomes
-
-The skill leaves behind the following.
-
-- The answer to the spike's question, filed in whichever store owns that class
-  of question, with reproducible findings and a verdict of yes, no, or
-  inconclusive.
-
-- No spike code on any production path. It is deleted, or quarantined in a
-  clearly-marked throwaway location with a readme.
-
-The production codebase is unchanged. -->
 
 ## Recommended models
 
@@ -86,9 +80,10 @@ flowchart LR
 
 ## Related skills
 
-- [**`design`**](../design/) — Companion skill that poses the questions a
-  spike answers with throwaway code, and that consumes the answer once the
-  spike has filed it.
+- [**`design`**](../design/) — Use this skill to take the findings from a
+  technical spike and incorporate them into the design docs, for subsequent
+  implementation.
 
-- [**`decide`**](../decide/) — Records an architecturally significant decision.
-  A spike's finding is often the evidence such a decision rests on.
+- [**`decide`**](../decide/) — Use this skill to record architecturally
+  significant decisions, including those that rest on the findings from a
+  technical spike.

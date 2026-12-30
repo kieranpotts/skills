@@ -14,6 +14,12 @@ The agent writes the document outside the project tree, by default in the
 operating system's temporary directory. The document is disposable and should
 never be committed. The agent reports its absolute path and stops there.
 
+The skill writes one handoff document outside the project tree, in the OS temp
+directory by default. Durable artifacts are referenced, not copied. No file in
+the project is changed.
+
+The agent's report gives the document's absolute path.
+
 ## Interactivity
 
 **🤖 Non-interactive** — This skill instructs the agent to complete the task on
@@ -21,10 +27,6 @@ its own. If it can't complete the task, rather than blocking by prompting you
 for clarification on anything it is unsure about, the agent is instead
 instructed to stop and return an error message. This makes the skill suitable
 for using in unattended workflows.
-<!--
-The agent runs non-interactively. It never blocks for user input, so it is safe
-in away-from-keyboard and unattended workflows. If it cannot determine what it
-needs, it stops with an error rather than asking. -->
 
 ## How to invoke
 
@@ -37,14 +39,6 @@ needs, it stops with an error rather than asking. -->
 An optional argument scopes the handoff to what the next session will work on,
 eg. "hand off — next session continues with the API integration". Without one,
 the handoff covers the full state of the current work.
-
-<!-- ## Outcomes
-
-The skill writes one handoff document outside the project tree, in the OS temp
-directory by default. Durable artifacts are referenced, not copied. No file in
-the project is changed.
-
-The agent's report gives the document's absolute path. -->
 
 ## Recommended models
 
@@ -77,10 +71,5 @@ flowchart LR
 
 ## Related skills
 
-- [**`reflect`**](../reflect/) — Companion skill that distills durable lessons
-  from an agent session, while this skill persists task state for the next one.
-
-## References
-
-- This skill is adapted from Matt Pocock's `handoff` skill. See
-  <https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md>.
+- [**`reflect`**](../reflect/) — This is a companion skill that distills durable
+  lessons from an agent session.

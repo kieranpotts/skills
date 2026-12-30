@@ -12,6 +12,10 @@ time-consuming work. Every step gets an observable pass/fail signal, a mode tag
 saying whether it needs a human, and a note of any flag, fixture, or migration
 it depends on. The agent writes the plan and stops, leaving the code untouched.
 
+The skill writes one delivery plan to the project's plan store: a numbered
+checklist of small steps, each with a pass/fail signal, a mode tag, and any
+dependencies. The software itself is unchanged.
+
 ## Interactivity
 
 **🤖 Non-interactive** — This skill instructs the agent to complete the task on
@@ -19,10 +23,6 @@ its own. If it can't complete the task, rather than blocking by prompting you
 for clarification on anything it is unsure about, the agent is instead
 instructed to stop and return an error message. This makes the skill suitable
 for using in unattended workflows.
-<!--
-The agent runs non-interactively, so it suits unattended workflows. If it can't
-determine the design or its acceptance criteria, or can't find the design,
-specification, or plan store, it stops and reports what it needs. -->
 
 ## How to invoke
 
@@ -31,12 +31,6 @@ specification, or plan store, it stops and reports what it needs. -->
 > Plan the implementation.
 
 > How should we sequence this work?
-<!--
-## Outcomes
-
-The skill writes one delivery plan to the project's plan store: a numbered
-checklist of small steps, each with a pass/fail signal, a mode tag, and any
-dependencies. The software itself is unchanged. -->
 
 ## Recommended models
 
@@ -71,8 +65,9 @@ flowchart LR
 
 ## Related skills
 
-- [**`design`**](../design/) — Supplies the agreed architectural option and its
-  trade-offs, which this skill decomposes into delivery steps.
+- [**`design`**](../design/) — Use this skill to supply the agreed architectural
+  design, which the **`plan`** skill subsequently decomposes into delivery
+  increments.
 
-- [**`code`**](../code/) — Picks up each step this plan produces, one at a time,
-  and implements it.
+- [**`code`**](../code/) — Use this skill to implement a single step in a
+  delivery [**`plan`**](../plan/).

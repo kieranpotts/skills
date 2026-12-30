@@ -17,6 +17,12 @@ is reported for the author rather than done.
 
 The agent stops at the edits. It does not stage or commit anything.
 
+The target files are edited in place, with word-level prose fixes only. The
+edits are left unstaged.
+
+The agent's report says which files changed, which were left unchanged, and
+which were skipped, and lists every item flagged for the author to resolve.
+
 ## Interactivity
 
 **🤖 Non-interactive** — This skill instructs the agent to complete the task on
@@ -24,11 +30,6 @@ its own. If it can't complete the task, rather than blocking by prompting you
 for clarification on anything it is unsure about, the agent is instead
 instructed to stop and return an error message. This makes the skill suitable
 for using in unattended workflows.
-<!--
-The agent runs non-interactively. It never blocks for user input, so it suits
-away-from-keyboard workflows such as a pre-release pass or a CI job. Where it
-cannot work out what to proofread — no files named and a clean working tree — it
-stops with an error rather than asking. -->
 
 ## How to invoke
 
@@ -40,14 +41,6 @@ stops with an error rather than asking. -->
 
 Name a file, a glob, or a directory to set the target. With no target named,
 the skill proofreads the prose files changed in the working tree.
-
-<!-- ## Outcomes
-
-The target files are edited in place, with word-level prose fixes only. The
-edits are left unstaged.
-
-The agent's report says which files changed, which were left unchanged, and
-which were skipped, and lists every item flagged for the author to resolve. -->
 
 ## Recommended models
 
@@ -79,3 +72,11 @@ flowchart LR
   classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
   classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
+
+## Related skills
+
+- [**`logchanges`**](../logchanges/) — You could use the **`proof`** skill to
+  proofread new CHANGELOG entries, produced by the **`logchanges`** skill.
+
+- [**`commit`**](../commit/) — Use this skill to commit the proofreading edits
+  once you've reviewed them.

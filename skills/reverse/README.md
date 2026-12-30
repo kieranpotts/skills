@@ -14,6 +14,20 @@ different views of the system agree. A trace can confirm what
 happened in one run. The code may reveal other paths, including what happens
 when an operation fails halfway through.
 
+The agent creates or updates architectural artifacts in the design
+documentation store, following its conventions. These can include a system
+context diagram, a map of components to source modules, a data model, a
+deployment diagram, and sequences showing how the parts interact.
+
+The artifacts link back to the evidence. Readers can tell which behavior the
+agent observed, which it inferred from the code, and which parts of the
+deployment it could verify.
+
+The agent's report opens with the scope and revision examined. It links to
+the artifacts and lists the checks performed, gaps in coverage, and open
+questions. The documentation changes are left uncommitted. The software is
+unchanged.
+
 ## Interactivity
 
 **🤖 Non-interactive** — This skill instructs the agent to complete the task on
@@ -21,10 +35,6 @@ its own. If it can't complete the task, rather than blocking by prompting you
 for clarification on anything it is unsure about, the agent is instead
 instructed to stop and return an error message. This makes the skill suitable
 for using in unattended workflows.
-<!--
-This skill runs non-interactively, so it suits away-from-keyboard workflows.
-If the agent cannot identify the codebase or the design documentation store,
-it stops with an error explaining what's missing. -->
 
 ## How to invoke
 
@@ -39,22 +49,6 @@ By default, the agent examines the current worktree and writes an overview
 for a new maintainer. Name a subsystem, workflow, or question to narrow the
 scope. From outside a worktree, give the path to the local codebase. You can
 also name the directory or local repository where the design docs live.
-
-<!-- ## Outcomes
-
-The agent creates or updates architectural artifacts in the design
-documentation store, following its conventions. These can include a system
-context diagram, a map of components to source modules, a data model, a
-deployment diagram, and sequences showing how the parts interact.
-
-The artifacts link back to the evidence. Readers can tell which behavior the
-agent observed, which it inferred from the code, and which parts of the
-deployment it could verify.
-
-The agent's report opens with the scope and revision examined. It links to
-the artifacts and lists the checks performed, gaps in coverage, and open
-questions. The documentation changes are left uncommitted. The software is
-unchanged. -->
 
 ## Examples
 
@@ -120,47 +114,20 @@ flowchart LR
 
 ## Related skills
 
-- [**`audit`**](../audit/) — Evaluates the structural quality of the
-  implementation independently of the design docs.
+- [**`audit`**](../audit/) — Use this skill to evaluate the structural quality
+  of an implementation, independently of the system's design docs.
 
-- [**`design`**](../design/) — Explores options for changing the architecture
-  once you understand what exists today.
+- [**`design`**](../design/) — Use this skill to explores options for changing
+  the architecture, once you've understood — through reverse engineering — what
+  exists today.
 
 ## References
 
-- The [C4 diagram review checklist](https://c4model.com/diagrams/checklist)
-  covers scope, notation, and the meaning and direction of relationships.
+- [kieranpotts/design][kieranpotts-design]: Design template repository.
 
-- In
-  [Feature Location in Source Code](https://onlinelibrary.wiley.com/doi/10.1002/smr.567),
-  Dit et al. survey techniques for finding the code behind a behavior, including
-  comparing traces with and without the feature.
+- [TS-3][TS-3] describes the architectural views used in the design template
+  repository.
 
-- Ducasse and Pollet classify bottom-up, top-down, and hybrid approaches in
-  [Software Architecture Reconstruction](https://www.researchgate.net/publication/44961315_Software_Architecture_Reconstruction_A_Process-Oriented_Taxonomy).
+[kieranpotts-design][https://github.com/kieranpotts/design]
 
-- In
-  [Database Reverse Engineering](https://staff.info.unamur.be/dbm/Documents/Publications-LIBD/DB-Encyclopedia/db-encyclopedia-DB-reverse-engineering-2007.pdf),
-  Hainaut et al. explain how application code reveals relationships and
-  constraints that database schemas leave implicit.
-
-- The Software Engineering Institute's
-  [Architecture Reconstruction Guidelines](https://www.sei.cmu.edu/library/architecture-reconstruction-guidelines-third-edition/)
-  explain how to combine evidence from different sources and build up
-  architectural views from implementation details.
-
-- Kruchten's
-  [4+1 view model](https://ics.uci.edu/~michele/Teaching/INF117-S08/Krutchten%204%2B1View%20SWArch.pdf)
-  uses scenarios to illustrate and check the connections between views.
-
-- In
-  [Software Reflexion Models](https://www.cs.ubc.ca/~murphy/papers/rm/reflexion_model_fse95.pdf),
-  Murphy, Notkin, and Sullivan describe how to compare expected dependencies
-  with those found in code.
-
-- [TS-3](https://kieranpotts.com/standards/003/AGENTS.md) describes the views
-  used in the [design docs template](https://github.com/kieranpotts/design).
-
-- The [Symphony](https://ir.cwi.nl/pub/4070) method starts with the reader's
-  questions and works out which views to recover and how to derive them from
-  the available evidence.
+[TS-3]: [https://kieranpotts.com/standards/003/AGENTS.md]

@@ -15,16 +15,25 @@ instructed not to change the assessed system, and threat identification never
 includes actively exploiting it. The agent stops once the report and the
 register entries are written — it does not commit, branch, or file issues.
 
+The risk store is changed in the following ways.
+
+- It has one new, dated session report, covering the system decomposition, the
+  threat assessment, the risks raised, and their mitigations.
+
+- Each risk raised is added to the living risk register, with a unique
+  reference, a mitigation or accept decision, a residual risk, and a review
+  date.
+
+Nothing is committed: the changes are left uncommitted in the risk store. The
+assessed system is unchanged.
+
 ## Interactivity
 
 **🤖🧑 Interactive** — This skill triggers an interactive agent session in which
-the agent may block to prompt you for clarification on anything it is unsure
-about. This makes the skill unsuitable for using in unattended workflows.
-<!--
-This interactive skill requires your participation throughout the session. The
-agent acts as the security analyst facilitating the session, asking one question
-at a time. The user answers as the business, technical, and security
-stakeholders. -->
+your participation is required throughout the session. The agent acts as a
+security analyst, asking you one question at a time, and blocking before
+proceeding. You answer the question as the business, technical, and security
+stakeholders.
 
 ## How to invoke
 
@@ -41,20 +50,6 @@ stakeholders. -->
 You can name the framework up front ("do a LINDDUN session on…") to skip that
 question. Otherwise the agent asks, defaulting to STRIDE, and adds LINDDUN
 where personal data is in scope.
-
-<!-- ## Outcomes
-
-The risk store is changed in the following ways.
-
-- It has one new, dated session report, covering the system decomposition, the
-  threat assessment, the risks raised, and their mitigations.
-
-- Each risk raised is added to the living risk register, with a unique
-  reference, a mitigation or accept decision, a residual risk, and a review
-  date.
-
-Nothing is committed: the changes are left uncommitted in the risk store. The
-assessed system is unchanged. -->
 
 ## Recommended models
 
@@ -89,19 +84,20 @@ flowchart LR
 
 ## Related skills
 
-- [**`design`**](../design/) — Records changes to a system's architecture. A
-  significant design change is a natural trigger for a fresh threat modeling
-  session.
+- [**`design`**](../design/) — Use this skill to record changes to a system's
+  architecture. Significant design changes are a natural trigger for a fresh
+  **`probe`** session.
 
-- [**`audit`**](../audit/) — Companion skill that inspects a system's
-  structural integrity, where this one inspects its exposure to attack.
+- [**`audit`**](../audit/) — This is a companion skill that inspects a system's
+  structural integrity.
 
 ## References
 
 - [TS-54: Threat Modeling][TS-54] is the technical standard that underpins
   this skill.
 
-- [kieranpotts/risks](https://github.com/kieranpotts/risks) is a reference for
-  a risk register maintained in Markdown files under version control.
+- [kieranpotts/risks][kieranpotts-risks] is a reference for a risk register
+  maintained in Markdown files under version control.
 
 [TS-54]: https://kieranpotts.com/standards/054/AGENTS.md
+[kieranpotts-risks]: https://github.com/kieranpotts/risks

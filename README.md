@@ -272,16 +272,17 @@ to the [**`design`**](./skills/design/) skill, and so on.
 
 The skills instruct agents to read and write to stores of product ideas,
 software requirements, technical decisions, system designs, delivery plans,
-application source code, and so on. The skills expect these stores to exist on
-the local filesystem. Although none of the skills are hardwired to a particular
-implementation of the required stores, the following template repository serve
-as reference implementations.
+application source code, and so on. Although none of the skills are hardwired
+to a particular implementation of the required stores, the following template
+repository serve as reference implementations.
 
-Crucially, all of these repositories keep the artifacts under version control.
-That means ideas, requirements, decisions, designs, audits, risks, plans, and
-code all coexist in the same system. You can branch, commit, review, and merge
-every artifact an agent reads or writes in the same way. And the version history
-lets you audit and roll back changes in the normal way.
+Crucially, all of these repositories keep artifacts under version control on
+the local filesystem. This means that product ideas, requirement specifications,
+architectural design, decision records, code audits, risk registers, and
+milestones and release plans all coexist on the same system as the code and
+configuration of the software under development. So an agent can read, write,
+branch, commit, review, and merge every artifact in essentially the same way.
+And the auditing and roll-back are built-in to the version control substrate.
 
 - [**💡 Product Ideas**](https://github.com/kieranpotts/ideas) — Records what to
   build next, and why, as product requirements documents (PRDs).

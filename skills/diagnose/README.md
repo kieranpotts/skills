@@ -14,6 +14,15 @@ remedy. The outcome is a handover — the symptom, the repro command, the ranked
 hypotheses with one confirmed and the rest eliminated, the causal chain, and a
 suggested remedy — plus a regression test left deliberately red.
 
+The skill leaves behind the following.
+
+- A handover in the resolved store, carrying the symptom, the repro command,
+  the ranked hypotheses, the confirmed causal chain, and a suggested remedy.
+
+- A regression test in the working tree, left deliberately failing.
+
+No remedy is applied, and all debug instrumentation is removed.
+
 ## Interactivity
 
 **🤖 Non-interactive** — This skill instructs the agent to complete the task on
@@ -21,11 +30,6 @@ its own. If it can't complete the task, rather than blocking by prompting you
 for clarification on anything it is unsure about, the agent is instead
 instructed to stop and return an error message. This makes the skill suitable
 for using in unattended workflows.
-<!--
-The agent runs non-interactively, making it suitable for unattended workflows,
-including continuous integration. If it can't identify the failure or the
-codebase, or can't build a reliable feedback loop, it stops and reports what it
-needs. -->
 
 ## How to invoke
 
@@ -36,17 +40,6 @@ needs. -->
 > Something is broken / throwing / failing — find out why.
 
 > This got slower — find out why.
-<!--
-## Outcomes
-
-The skill leaves behind the following.
-
-- A handover in the resolved store, carrying the symptom, the repro command,
-  the ranked hypotheses, the confirmed causal chain, and a suggested remedy.
-
-- A regression test in the working tree, left deliberately failing.
-
-No remedy is applied, and all debug instrumentation is removed. -->
 
 ## Recommended models
 
@@ -81,14 +74,8 @@ flowchart LR
 
 ## Related skills
 
-- [**`triage`**](../triage/) — Establishes that a reported bug is real and
-  reproducible before anyone spends time on it. Run it first, and hand its
-  reproduction to this skill.
+- [**`triage`**](../triage/) — Use this skill to establish whether or not a
+  reported bug is real and reproducible, before anyone spends time on it.
 
-- [**`fix`**](../fix/) — Applies the remedy once this skill has confirmed the
-  cause, and turns the red regression test green.
-
-## References
-
-- [Matt Pocock's `diagnose` skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnose/SKILL.md)
-  was the original source for this skill.
+- [**`fix`**](../fix/) — Use this skill to apply a remedy, once the
+  **`diagnose`** step has confirmed the cause.

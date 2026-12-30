@@ -15,28 +15,6 @@ Nothing is written until the user approves it.
 The skill captures _working-style_ continuity, ie. how to collaborate well with
 this user on this project. It does not record where a task got to.
 
-## Interactivity
-
-**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
-the agent may block to prompt you for clarification on anything it is unsure
-about. This makes the skill unsuitable for using in unattended workflows.
-<!--
-This skill is interactive. The agent proposes each candidate lesson individually
-— a summary, the proposed type and destination, and a draft of the entry — and
-waits for your approval before saving it. It may also prompt to
-establish where memory and the project's convention file live. It is therefore
-not suitable for unattended or CI use. -->
-
-## How to invoke
-
-> Reflect on this session.
-
-> What should you remember from this?
-
-> Save the lessons from our work today.
-
-<!-- ## Outcomes
-
 The skill persists the lessons the user approved, and no others.
 
 - Working-style and project-context lessons go to the agent's memory store,
@@ -46,7 +24,21 @@ The skill persists the lessons the user approved, and no others.
   file, eg. `AGENTS.md`.
 
 The agent's report gives the number of candidates proposed and persisted, and
-the paths of new and updated entries. -->
+the paths of new and updated entries.
+
+## Interactivity
+
+**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
+the agent may block to prompt you for clarification on anything it is unsure
+about. This makes the skill unsuitable for using in unattended workflows.
+
+## How to invoke
+
+> Reflect on this session.
+
+> What should you remember from this?
+
+> Save the lessons from our work today.
 
 ## Recommended models
 
@@ -88,6 +80,6 @@ and an empty result is the correct outcome.
 
 ## Related skills
 
-- [**`handoff`**](../handoff/) — Companion skill for persisting task state
-  between discrete agent sessions. Where **`reflect`** records what was learned,
-  **`handoff`** records where the work got to.
+- [**`handoff`**](../handoff/) — This is a companion skill for persisting task
+  state between discrete agent sessions. Where **`reflect`** records what was
+  learnt from a session, **`handoff`** records where the work got to.

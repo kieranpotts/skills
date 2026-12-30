@@ -18,6 +18,12 @@ fitness function to iterate toward, giving a deterministic signal of how close
 an implementation is to the desired outcome, rather than relying on judgment.
 This is acceptance test-driven development (ATDD) applied to agentic workflows.
 
+The skill files a software requirements specification in the project's store,
+following that store's own procedure, and leaves it awaiting review.
+
+The agent's closing message links whatever the store produced, and says that
+design can't begin until the user approves the specification.
+
 ## Interactivity
 
 **🤖 Non-interactive** — This skill instructs the agent to complete the task on
@@ -25,10 +31,6 @@ its own. If it can't complete the task, rather than blocking by prompting you
 for clarification on anything it is unsure about, the agent is instead
 instructed to stop and return an error message. This makes the skill suitable
 for using in unattended workflows.
-<!--
-The agent runs non-interactively, so it suits away-from-keyboard workflows. An
-inadequate PRD is rejected rather than negotiated. If the agent can't find where
-the project keeps its requirements, it stops and reports what it needs. -->
 
 ## How to invoke
 
@@ -37,14 +39,6 @@ the project keeps its requirements, it stops and reports what it needs. -->
 > Turn this into a spec.
 
 > Prepare these as software requirements.
-<!--
-## Outcomes
-
-The skill files a software requirements specification in the project's store,
-following that store's own procedure, and leaves it awaiting review.
-
-The agent's closing message links whatever the store produced, and says that
-design can't begin until the user approves the specification. -->
 
 ## Recommended models
 
@@ -77,14 +71,13 @@ flowchart LR
 
 ## Related skills
 
-- [**`discover`**](../discover/) — Gathers the requirements and produces the
-  PRD that this skill transforms into acceptance criteria. See
-  [kieranpotts/ideas](https://github.com/kieranpotts/ideas) for a reference
-  store of PRDs.
+- [**`discover`**](../discover/) — Use this skill to gather product requirements
+  into a PRD, which the **`specify`** skill subsequently transforms into formal
+  acceptance criteria.
 
-- [**`design`**](../design/) — Runs after approval, designing an implementation
-  against the acceptance criteria this skill produces.
+- [**`design`**](../design/) — Use this skill after a specification is approved.
+  It takes the specification and generates design documentation that realizes
+  the new requirements.
 
-- [**`test`**](../test/) — Validates progress against the acceptance criteria,
-  letting agents use deterministic tools rather than judgment to decide whether
-  work is done.
+- [**`test`**](../test/) — Use this skill to validate progress against the
+  acceptance criteria.

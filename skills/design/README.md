@@ -13,17 +13,15 @@ The agent records one recommendation per decision and explains its reasoning in
 the project's existing decision store. The agent stops there. It doesn't write
 requirements, break the design into delivery steps, or change the software.
 
+The agent writes a decision record to disk.
+
 ## Interactivity
 
 **🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
-<!--
-The agent runs non-interactively, so it suits away-from-keyboard workflows. If
-the requirements are unclear or unapproved, or it can't find the specification
-or decision store, it stops and reports what it needs. -->
+its own. If it can't complete the task, for example if the requirements are
+unclear or ambiguous, rather than blocking by prompting you for clarification,
+the agent is instead instructed to stop and return an error message. This makes
+the skill suitable for using in unattended workflows.
 
 ## How to invoke
 
@@ -32,12 +30,6 @@ or decision store, it stops and reports what it needs. -->
 > What are the options for building this?
 
 > Work out the architecture for this change.
-<!--
-## Outcomes
-
-The skill writes a decision record to the project's decision store,
-recommending one option per decision point, with the alternatives considered
-and the reasons each lost. The software itself is unchanged. -->
 
 ## Recommended models
 
@@ -78,14 +70,14 @@ flowchart LR
 
 ## Related skills
 
-- [**`specify`**](../specify/) — Supplies the approved requirements that this
-  skill proposes a solution to. Design is gated on its output.
+- [**`specify`**](../specify/) — Use this skill to supply the approved
+  requirements that become the input to the **`design`** step.
 
-- [**`plan`**](../plan/) — Decomposes the resulting design into incremental
-  delivery steps, picking up where this skill stops.
+- [**`plan`**](../plan/) — Use this skill to subsequently decompose the final
+  design into incremental delivery steps.
 
-- [**`elaborate`**](../elaborate/) — Stress-tests a draft design — its ambiguous
-  terms and unstated assumptions — before it is decomposed.
+- [**`elaborate`**](../elaborate/) — Use this skill to stress-test a draft
+  design, before proceeding with its implementation.
 
-- [**`spike`**](../spike/) — Answers feasibility questions the design turns on,
-  feeding evidence back into the evaluation.
+- [**`spike`**](../spike/) — Use this skill to answer feasibility questions in
+  a proposed design.

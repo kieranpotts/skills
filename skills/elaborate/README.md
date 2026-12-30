@@ -18,27 +18,6 @@ The agent writes only to the glossary, the project's decision store, and the
 draft itself. It does not touch application code, and it stops short of
 decomposing the design into implementation increments.
 
-## Interactivity
-
-**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
-the agent may block to prompt you for clarification on anything it is unsure
-about. This makes the skill unsuitable for using in unattended workflows.
-<!--
-This skill is interactive. It interviews the user one question at a time and
-waits for each answer before continuing, so it is not suitable for unattended
-or away-from-keyboard runs. The agent also prompts for anything it cannot
-discover on its own, such as where the glossary and decision store live. -->
-
-## How to invoke
-
-> Interrogate this design.
-
-> Grill me on this draft.
-
-> Stress-test this design before we build it.
-<!--
-## Outcomes
-
 The project is changed in the following ways.
 
 - The draft design is revised, with every open decision resolved or deferred
@@ -51,7 +30,22 @@ The project is changed in the following ways.
 - The agent saves a record in the decision store for each decision that
   warrants one.
 
-Application code, configuration, and tests are unchanged. -->
+Application code, configuration, and tests are unchanged.
+
+## Interactivity
+
+**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
+the agent interviews you, one question at a time, and waits for the answer to
+each before continuing. This makes the skill unsuitable for using in unattended
+workflows.
+
+## How to invoke
+
+> Interrogate this design.
+
+> Grill me on this draft.
+
+> Stress-test this design before we build it.
 
 ## Recommended models
 
@@ -86,20 +80,10 @@ flowchart LR
 
 ## Related skills
 
-- [**`design`**](../design/) — Produces the draft architectural change that
-  this skill interrogates.
+- [**`design`**](../design/) — Use this skill to prepare the architectural
+  design artifacts that the **`elaborate`** skill subsequently interrogates.
 
-- [**`plan`**](../plan/) — Decomposes the sharpened design into implementation
-  increments once elaboration is done.
+- [**`plan`**](../plan/) — Use this skill to decompose a sharpened design into
+  implementation increments, once elaboration is done.
 
-- [**`decide`**](../decide/) — Writes up a single decision in full, where
-  elaboration surfaces one too large to settle in the interview.
-
-## References
-
-- [Matt Pocock's `grill-me` skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md)
-  is the inspiration for this one.
-
-- The name of this skill is taken from the elaboration phase in the
-  [Unified Process](https://www.amazon.co.uk/dp/0201571692). The goal of this
-  phase is to establish and validate a proposed system architecture.
+- [**`decide`**](../decide/) — Use this skill to write up a technical decision.

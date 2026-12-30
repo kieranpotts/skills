@@ -18,6 +18,11 @@ Note the distinction from verification: checking the code against its acceptance
 criteria is a different job. Validation questions the acceptance criteria
 themselves.
 
+The skill writes a validation report to the resolved report store, or returns
+it to the caller where none resolves. It holds up to ten prioritized
+findings, and one verdict: MEETS THE NEED or GAPS FOUND. The specification and
+code are unchanged.
+
 ## Interactivity
 
 **🤖 Non-interactive** — This skill instructs the agent to complete the task on
@@ -25,14 +30,6 @@ its own. If it can't complete the task, rather than blocking by prompting you
 for clarification on anything it is unsure about, the agent is instead
 instructed to stop and return an error message. This makes the skill suitable
 for using in unattended workflows.
-<!--
-The agent runs non-interactively, so it is safe in away-from-keyboard and
-continuous integration workflows. If it can't find the codebase or the
-specification, it stops and reports what it needs.
-
-If the original statement of need is missing, the agent reports that as its
-first finding and works from the specification's stated goals. If it can't run
-the software, it uses the next-best evidence and says so. -->
 
 ## How to invoke
 
@@ -41,13 +38,6 @@ the software, it uses the next-best evidence and says so. -->
 > Does the software fulfill its goals?
 
 > What gaps can you find in the requirements specification?
-
-<!-- ## Outcomes
-
-The skill writes a validation report to the resolved report store, or returns
-it to the caller where none resolves. It holds up to ten prioritized
-findings, and one verdict: MEETS THE NEED or GAPS FOUND. The specification and
-code are unchanged. -->
 
 ## Recommended models
 
@@ -85,11 +75,11 @@ flowchart LR
 
 ## Related skills
 
-- [**`refine`**](../refine/) — Acts on the specification gaps this skill
-  surfaces, turning suggested directions into revised requirements.
+- [**`refine`**](../refine/) — Use this skill to act on the specification gaps
+  that the **`validate`** skill surfaces.
 
-- [**`audit`**](../audit/) — Checks the architectural integrity of the evolving
-  system, where this skill checks its fitness for the user's need.
+- [**`audit`**](../audit/) — Use this skill to check the architectural integrity
+  of an evolving system.
 
-- [**`test`**](../test/) — Verifies the system against its specification, where
-  this skill questions whether that specification was right.
+- [**`test`**](../test/) — Use this skill to verify a system against its
+  specification.

@@ -12,12 +12,18 @@ code and configuration unchanged.
 Findings are specific and actionable, each carrying a severity (blocking,
 suggestion, nit, praise) and organized along two axes:
 
-- **Specification.** Does the change faithfully implement the issue and its
+- **Specification** — Does the change faithfully implement the issue and its
   acceptance criteria?
 
-- **Standards.** Does it conform to the project's documented conventions?
+- **Standards** — Does it conform to the project's documented conventions?
 
 The review closes with a single verdict: approve, request changes, or comment.
+
+The skill reports its findings, split between Specification and Standards,
+each with a file and line, a severity, and a suggested direction. The review
+closes with one verdict: Approve, Request changes, or Comment.
+
+The working tree is left as found, and no review thread is resolved.
 
 ## Interactivity
 
@@ -26,10 +32,6 @@ its own. If it can't complete the task, rather than blocking by prompting you
 for clarification on anything it is unsure about, the agent is instead
 instructed to stop and return an error message. This makes the skill suitable
 for using in unattended workflows.
-<!--
-The agent runs non-interactively, so it suits away-from-keyboard workflows such
-as continuous integration. If it can't find the change, the specification, the
-decision records, or the standards, it stops and reports what it needs. -->
 
 ## How to invoke
 
@@ -42,14 +44,6 @@ decision records, or the standards, it stops and reports what it needs. -->
 Name the comparison base if it is not obvious — for example, "review this branch
 against `latest/release/2.1`" — otherwise the agent pins one itself and states
 which it used.
-<!--
-## Outcomes
-
-The skill reports its findings, split between Specification and Standards,
-each with a file and line, a severity, and a suggested direction. The review
-closes with one verdict: Approve, Request changes, or Comment.
-
-The working tree is left as found, and no review thread is resolved. -->
 
 ## Recommended models
 
@@ -84,9 +78,9 @@ flowchart LR
 
 ## Related skills
 
-- [**`resolve`**](../resolve/) — Actions the open comments this skill leaves
-  behind. Review reports and stops; resolve does the fixing.
+- [**`resolve`**](../resolve/) — Use this skill to action the open comments that
+  the **`review`** skill leaves behind on an open PR.
 
-- [**`audit`**](../audit/) — A wider, design-level companion to this skill's
-  change-level pass. Reach for audit when the question is about the system
-  rather than the diff.
+- [**`audit`**](../audit/) — This is a wider, design-level companion to the
+  **`review`** skill's change-level pass. Reach for audit when the question is
+  about the whole system design rather than a diff.

@@ -16,14 +16,13 @@ write acceptance criteria, propose a design, or touch code.
 Use this skill when the product requirements are unclear or you need help
 writing the PRD.
 
+The agent writes a PRD to disk.
+
 ## Interactivity
 
 **🤖🧑 Interactive** — This skill triggers an interactive agent session in which
-the agent may block to prompt you for clarification on anything it is unsure
-about. This makes the skill unsuitable for using in unattended workflows.
-<!--
-This skill is interactive. The agent interviews you, asking one question at a
-time and waiting for each answer, so it is not suited to unattended or CI use. -->
+the agent interviews you, asking one question at a time and waiting for each
+answer. This makes the skill unsuitable for using in unattended workflows.
 
 ## How to invoke
 
@@ -38,11 +37,6 @@ time and waiting for each answer, so it is not suited to unattended or CI use. -
 You can seed the session by pointing the agent at an existing draft — a file
 path, a URL, or pasted text — and it will ask whether to refine that draft in
 place or to build a fresh PRD from it.
-
-<!-- ## Outcomes
-
-The skill writes one product requirements document (PRD) to the resolved
-store. Code, configuration, and tests are unchanged. -->
 
 ## Recommended models
 
@@ -77,22 +71,25 @@ flowchart LR
 
 ## Related skills
 
-- [**`specify`**](../specify/) — Turns the PRD's rules and examples into
-  testable acceptance criteria. This skill deliberately stops short of that.
+- [**`specify`**](../specify/) — Use this skill to turn the PRD's rules and
+  examples into testable acceptance criteria.
 
 ## References
 
-- [kieranpotts/ideas](https://github.com/kieranpotts/ideas) is a reference for
-  how to store the PRDs that this skill writes, and manage them through review
-  to a decision.
+- [kieranpotts/ideas][kieranpotts-ideas] is a reference
+  repository for how to store and manage the PRDs that this skill writes.
 
-- [Example Mapping](https://cucumber.io/blog/bdd/example-mapping-introduction/)
-  (Matt Wynne, 2015) — The core technique — rules, examples, and questions,
-  captured in a discovery session.
+- [Example Mapping][example-mapping] (Matt Wynne, 2015) — The core technique —
+  rules, examples, and questions, captured in a discovery session.
 
-- [Specification by Example](https://gojko.net/books/specification-by-example/)
-  (Gojko Adzic) — The broader philosophy — refine requirements through concrete
-  cases, not abstract prose.
+- [Specification by Example][specification-by-example] (Gojko Adzic) — The
+  broader philosophy — to refine requirements through concrete cases, not
+  abstract prose.
 
-- [Impact Mapping](https://www.impactmapping.org/) (Gojko Adzic) — Source of
-  the goal/actor/impact framing used in the outcome section.
+- [Impact Mapping][impact-mapping] (Gojko Adzic) — Source of the
+  goal/actor/impact framing used in the outcome section.
+
+[kieranpotts-ideas]: https://github.com/kieranpotts/ideas
+[example-mapping]: https://cucumber.io/blog/bdd/example-mapping-introduction/
+[specification-by-example]: https://gojko.net/books/specification-by-example/
+[impact-mapping]: https://www.impactmapping.org/

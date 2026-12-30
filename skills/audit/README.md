@@ -63,8 +63,8 @@ from running them "continuously".
 
 ## Related skills
 
-- [**`refactor`**](../refactor/) — Pass a specific finding from the audit
-  report to a coding agent as the context for a refactor.
+- [**`refactor`**](../refactor/) — Use this skill to pass a specific finding
+  from the audit report to a coding agent as the context for a refactor.
 
 - [**`probe`**](../probe/) — The **`audit`** skill is scoped to the static
   structure of code and data. The **`probe`** skill is a companion that
