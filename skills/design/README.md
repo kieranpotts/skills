@@ -76,3 +76,20 @@ flowchart LR
 
 - [**`spike`**](../spike/) — Use this skill to answer feasibility questions in
   a proposed design.
+
+## References
+
+- [**📋 Software Requirements Specification (SRS)**][kieranpotts-specs]
+  — A reference repository for how to manage the approved requirements that
+  guide the design.
+
+- [**💬 Requests for Comments (RFC)**][kieranpotts-rfc] — A reference repository
+  for how to record the options, trade-offs, and recommendations that this skill
+  produces.
+
+- [**📐 Design Docs**][kieranpotts-design] — A reference repository for how to
+  document the resulting architecture and link it to the decision records.
+
+[kieranpotts-specs]: https://github.com/kieranpotts/specs
+[kieranpotts-rfc]: https://github.com/kieranpotts/rfc
+[kieranpotts-design]: https://github.com/kieranpotts/design

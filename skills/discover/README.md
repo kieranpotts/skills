@@ -65,17 +65,17 @@ flowchart LR
 
 ## References
 
-- [kieranpotts/ideas][kieranpotts-ideas] is a reference
-  repository for how to store and manage the PRDs that this skill writes.
+- [**💡 Product Ideas**][kieranpotts-ideas] — A reference repository for how to
+  store and manage the PRDs that this skill writes.
 
-- [Example Mapping][example-mapping] (Matt Wynne, 2015) — The core technique —
-  rules, examples, and questions, captured in a discovery session.
+- [**Example Mapping**][example-mapping] (Matt Wynne, 2015) — The core technique
+  — rules, examples, and questions, captured in a discovery session.
 
-- [Specification by Example][specification-by-example] (Gojko Adzic) — The
+- [**Specification by Example**][specification-by-example] (Gojko Adzic) — The
   broader philosophy — to refine requirements through concrete cases, not
   abstract prose.
 
-- [Impact Mapping][impact-mapping] (Gojko Adzic) — Source of the
+- [**Impact Mapping**][impact-mapping] (Gojko Adzic) — Source of the
   goal/actor/impact framing used in the outcome section.
 
 [kieranpotts-ideas]: https://github.com/kieranpotts/ideas

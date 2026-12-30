@@ -67,3 +67,15 @@ flowchart LR
 - [**`audit`**](../audit/) — This is a wider, design-level companion to the
   **`review`** skill's change-level pass. Reach for audit when the question is
   about the whole system design rather than a diff.
+
+## References
+
+- [**📋 Software Requirements Specification (SRS)**][kieranpotts-specs]
+  — A reference repository for how to document the acceptance criteria used
+  to review the change.
+
+- [**💬 Requests for Comments (RFC)**][kieranpotts-rfc] — A reference repository
+  for how to record the design decisions that inform the review.
+
+[kieranpotts-specs]: https://github.com/kieranpotts/specs
+[kieranpotts-rfc]: https://github.com/kieranpotts/rfc

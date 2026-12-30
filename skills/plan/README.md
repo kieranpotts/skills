@@ -60,3 +60,23 @@ flowchart LR
 
 - [**`code`**](../code/) — Use this skill to implement a single step in a
   delivery [**`plan`**](../plan/).
+
+## References
+
+- [**📐 Design Docs**][kieranpotts-design] — A reference repository for how to
+  document the architecture that the delivery plan builds on.
+
+- [**📋 Software Requirements Specification (SRS)**][kieranpotts-specs]
+  — A reference repository for how to manage the acceptance criteria that define
+  when each step is complete.
+
+- [**💬 Requests for Comments (RFC)**][kieranpotts-rfc] — A reference repository
+  for how to record the technical decisions behind the agreed design.
+
+- [**🗺️ Delivery Plans**][kieranpotts-plans] — A reference repository for how to
+  store and manage the delivery plans that this skill writes.
+
+[kieranpotts-design]: https://github.com/kieranpotts/design
+[kieranpotts-specs]: https://github.com/kieranpotts/specs
+[kieranpotts-rfc]: https://github.com/kieranpotts/rfc
+[kieranpotts-plans]: https://github.com/kieranpotts/plans

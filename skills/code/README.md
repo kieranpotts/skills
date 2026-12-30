@@ -60,3 +60,10 @@ flowchart LR
 
 - [**`triage`**](../triage/) — Use an agent-ready issue brief as input when it
   describes one well-defined change.
+
+## References
+
+- [**🗺️ Delivery Plans**][kieranpotts-plans] — A reference repository for how to
+  organize the delivery steps that this skill implements one at a time.
+
+[kieranpotts-plans]: https://github.com/kieranpotts/plans

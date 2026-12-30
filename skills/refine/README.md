@@ -72,3 +72,19 @@ flowchart LR
 
 - [**`refactor`**](../refactor/) — Improve the structure of existing code while
   preserving its behavior.
+
+## References
+
+- [**📋 Software Requirements Specification (SRS)**][kieranpotts-specs]
+  — A reference repository for how to manage the requirements and acceptance
+  criteria that this skill revises.
+
+- [**💬 Requests for Comments (RFC)**][kieranpotts-rfc] — A reference repository
+  for how to trace decisions that relied on a requirement before it changed.
+
+- [**🗺️ Delivery Plans**][kieranpotts-plans] — A reference repository for how to
+  identify delivery steps affected by a revised requirement.
+
+[kieranpotts-specs]: https://github.com/kieranpotts/specs
+[kieranpotts-rfc]: https://github.com/kieranpotts/rfc
+[kieranpotts-plans]: https://github.com/kieranpotts/plans

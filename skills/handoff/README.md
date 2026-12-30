@@ -60,3 +60,27 @@ flowchart LR
 
 - [**`reflect`**](../reflect/) — This is a companion skill that distills durable
   lessons from an agent session.
+
+## References
+
+- [**💡 Product Ideas**][kieranpotts-ideas] — A reference repository for how to
+  store the product requirements that a handoff can point to.
+
+- [**📋 Software Requirements Specification (SRS)**][kieranpotts-specs]
+  — A reference repository for how to organize the specifications that a handoff
+  can link to.
+
+- [**📐 Design Docs**][kieranpotts-design] — A reference repository for how to
+  maintain the architectural views relevant to the next session.
+
+- [**💬 Requests for Comments (RFC)**][kieranpotts-rfc] — A reference repository
+  for how to preserve the reasoning behind decisions referenced in a handoff.
+
+- [**🗺️ Delivery Plans**][kieranpotts-plans] — A reference repository for how to
+  organize the completed and outstanding steps that a handoff identifies.
+
+[kieranpotts-ideas]: https://github.com/kieranpotts/ideas
+[kieranpotts-specs]: https://github.com/kieranpotts/specs
+[kieranpotts-design]: https://github.com/kieranpotts/design
+[kieranpotts-rfc]: https://github.com/kieranpotts/rfc
+[kieranpotts-plans]: https://github.com/kieranpotts/plans

@@ -102,11 +102,12 @@ flowchart LR
 
 ## References
 
-- [kieranpotts/design][kieranpotts-design]: Design template repository.
+- [**📐 Design Docs**][kieranpotts-design] — A reference repository for how to
+  organize the architectural views that this skill reconstructs from the
+  implementation.
 
-- [TS-3][TS-3] describes the architectural views used in the design template
-  repository.
+- [**TS-3: Design Docs**][TS-3] describes the architectural views used in the
+  design template repository.
 
 [kieranpotts-design]: https://github.com/kieranpotts/design
-
 [TS-3]: https://kieranpotts.com/standards/003/AGENTS.md

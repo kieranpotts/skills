@@ -75,11 +75,15 @@ flowchart LR
 
 ## References
 
-- [TS-54: Threat Modeling][TS-54] is the technical standard that underpins
+- [**📐 Design Docs**][kieranpotts-design] — A reference repository for how to
+  document the system and data flows that participants examine.
+
+- [**⚠️ Risk Register**][kieranpotts-risks] — A reference repository for how to
+  store workshop reports and track the risks identified during each session.
+
+- [**TS-54: Threat Modeling**][TS-54] — The technical standard that underpins
   this skill.
 
-- [kieranpotts/risks][kieranpotts-risks] is a reference for a risk register
-  maintained in Markdown files under version control.
-
-[TS-54]: https://kieranpotts.com/standards/054/AGENTS.md
+[kieranpotts-design]: https://github.com/kieranpotts/design
 [kieranpotts-risks]: https://github.com/kieranpotts/risks
+[TS-54]: https://kieranpotts.com/standards/054/AGENTS.md

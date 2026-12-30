@@ -72,3 +72,14 @@ flowchart LR
 
 - [**`elaborate`**](../elaborate/) — Use this skill to interrogate a proposed
   design and surface the decisions embedded in it.
+
+## References
+
+- [**💬 Requests for Comments (RFC)**][kieranpotts-rfc] — A reference repository
+  for how to propose, discuss, and record technical decisions.
+
+- [**📐 Design Docs**][kieranpotts-design] — A reference repository for how to
+  document the architecture that a proposed change would affect.
+
+[kieranpotts-rfc]: https://github.com/kieranpotts/rfc
+[kieranpotts-design]: https://github.com/kieranpotts/design

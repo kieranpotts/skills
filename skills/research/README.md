@@ -74,3 +74,11 @@ flowchart LR
 
 - [**`decide`**](../decide/) — Use this skill to record technical decisions,
   which the **`research`** skill may have helped to unblock.
+
+## References
+
+- [**💬 Requests for Comments (RFC)**][kieranpotts-rfc] — A reference repository
+  for how to preserve earlier technical decisions that the agent checks before
+  consulting external sources.
+
+[kieranpotts-rfc]: https://github.com/kieranpotts/rfc

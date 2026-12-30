@@ -68,3 +68,15 @@ flowchart LR
 
 - [**`test`**](../test/) — Use this skill to verify a system against its
   specification.
+
+## References
+
+- [**💡 Product Ideas**][kieranpotts-ideas] — A reference repository for how to
+  preserve the original user need in a product requirements document (PRD).
+
+- [**📋 Software Requirements Specification (SRS)**][kieranpotts-specs] — A
+  reference repository for how to manage the requirements that this skill
+  compares with the original need.
+
+[kieranpotts-ideas]: https://github.com/kieranpotts/ideas
+[kieranpotts-specs]: https://github.com/kieranpotts/specs

@@ -69,3 +69,19 @@ flowchart LR
 - [**`decide`**](../decide/) — Use this skill to record architecturally
   significant decisions, including those that rest on the findings from a
   technical spike.
+
+## References
+
+- [**💬 Requests for Comments (RFC)**][kieranpotts-rfc] — A reference repository
+  for how to record findings that inform an architectural decision.
+
+- [**📋 Software Requirements Specification (SRS)**][kieranpotts-specs]
+  — A reference repository for how to capture findings that clarify a
+  requirement.
+
+- [**📐 Design Docs**][kieranpotts-design] — A reference repository for how to
+  document what the experiment reveals about the structure of the system.
+
+[kieranpotts-rfc]: https://github.com/kieranpotts/rfc
+[kieranpotts-specs]: https://github.com/kieranpotts/specs
+[kieranpotts-design]: https://github.com/kieranpotts/design

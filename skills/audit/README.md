@@ -70,3 +70,11 @@ from running them "continuously".
 - [**`validate`**](../validate/) — The **`audit`** skill asks whether the
   _design_ of a system should evolve. The **`validate`** skill asks whether
   the _specification_ of a system should evolve.
+
+## References
+
+- [**🔍 Architecture Audits**][kieranpotts-audits] — A reference repository for
+  how to file and organize the architectural audit reports that this skill
+  writes.
+
+[kieranpotts-audits]: https://github.com/kieranpotts/audits

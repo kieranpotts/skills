@@ -64,3 +64,19 @@ flowchart LR
   implementation increments, once elaboration is done.
 
 - [**`decide`**](../decide/) — Use this skill to write up a technical decision.
+
+## References
+
+- [**📐 Design Docs**][kieranpotts-design] — A reference repository for how to
+  organize the architectural views that this skill helps clarify.
+
+- [**📋 Software Requirements Specification (SRS)**][kieranpotts-specs]
+  — A reference repository for how to record the acceptance criteria that the
+  draft design must satisfy.
+
+- [**💬 Requests for Comments (RFC)**][kieranpotts-rfc] — A reference repository
+  for how to record significant decisions made during the interview.
+
+[kieranpotts-design]: https://github.com/kieranpotts/design
+[kieranpotts-specs]: https://github.com/kieranpotts/specs
+[kieranpotts-rfc]: https://github.com/kieranpotts/rfc

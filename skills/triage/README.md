@@ -63,3 +63,10 @@ flowchart LR
 
 - [**`code`**](../code/) — Implement one well-defined change from an agent-ready
   brief.
+
+## References
+
+- [**💡 Product Ideas**][kieranpotts-ideas] — A reference repository for how to
+  record rejected feature requests and the reasons for turning them down.
+
+[kieranpotts-ideas]: https://github.com/kieranpotts/ideas

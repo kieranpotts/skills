@@ -68,3 +68,11 @@ flowchart LR
   is the right one — does it _actually_ fulfill users' needs?
 
 - [**`diagnose`**](../diagnose/) — Find the cause of an unexplained failure.
+
+## References
+
+- [**📋 Software Requirements Specification (SRS)**][kieranpotts-specs] — A
+  reference repository for how to manage the acceptance criteria that this
+  skill verifies.
+
+[kieranpotts-specs]: https://github.com/kieranpotts/specs

@@ -65,3 +65,16 @@ flowchart LR
 
 - [**`test`**](../test/) — Use this skill to validate progress against the
   acceptance criteria.
+
+## References
+
+- [**💡 Product Ideas**][kieranpotts-ideas] — A reference repository for how to
+  store the product requirements documents (PRDs) that this skill takes as
+  input.
+
+- [**📋 Software Requirements Specification (SRS)**][kieranpotts-specs] — A
+  reference repository for how to store, review, and approve the specifications
+  that this skill writes.
+
+[kieranpotts-ideas]: https://github.com/kieranpotts/ideas
+[kieranpotts-specs]: https://github.com/kieranpotts/specs

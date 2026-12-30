@@ -284,26 +284,26 @@ configuration of the software under development. So an agent can read, write,
 branch, commit, review, and merge every artifact in essentially the same way.
 And the auditing and roll-back are built-in to the version control substrate.
 
-- [**💡 Product Ideas**](https://github.com/kieranpotts/ideas) — Records what to
-  build next, and why, as product requirements documents (PRDs).
+- [**💡 Product Ideas**][kieranpotts-ideas] — Records what to build next, and
+  why, as product requirements documents (PRDs).
 
-- [**📋 Software Requirements Specification (SRS)**](https://github.com/kieranpotts/specs)
-  — Captures what the system does, in business terms.
+- [**📋 Software Requirements Specification (SRS)**][kieranpotts-specs] —
+  Captures what the system does, in business terms.
 
-- [**💬 Requests for Comments (RFC)**](https://github.com/kieranpotts/rfc) —
-  Records how significant technical decisions were made, and why.
+- [**💬 Requests for Comments (RFC)**][kieranpotts-rfc] — Records how
+  significant technical decisions were made, and why.
 
-- [**📐 Design Docs**](https://github.com/kieranpotts/design) — Documents what
-  the system looks like in production.
+- [**📐 Design Docs**][kieranpotts-design] — Documents what the system looks
+  like in production.
 
-- [**🔍 Architecture Audits**](https://github.com/kieranpotts/audits) — Logs
-  historical evaluations of the as-built system's structural integrity.
+- [**🔍 Architecture Audits**][kieranpotts-audits] — Logs historical evaluations
+  of the as-built system's structural integrity.
 
-- [**🗺️ Delivery Plans**](https://github.com/kieranpotts/plans) — Tracks when,
-  and in what order, the work gets done.
+- [**🗺️ Delivery Plans**][kieranpotts-plans] — Tracks when, and in what order,
+  the work gets done.
 
-- [**⚠️ Risk Register**](https://github.com/kieranpotts/risks) — Records the
-  inherent security and privacy risks the system carries.
+- [**⚠️ Risk Register**][kieranpotts-risks] — Records the inherent security and
+  privacy risks the system carries.
 
 > [!TIP]
 > The skills teach agents to find the relevant stores on the local filesystem.
@@ -517,3 +517,11 @@ leaves skills installed by other tools, including the skills.sh CLI, intact.
 -----
 
 Copyright © 2026-present Kieran Potts, [CC0 license](./LICENSE.txt)
+
+[kieranpotts-audits]: https://github.com/kieranpotts/design
+[kieranpotts-design]: https://github.com/kieranpotts/design
+[kieranpotts-ideas]: https://github.com/kieranpotts/ideas
+[kieranpotts-plans]: https://github.com/kieranpotts/plans
+[kieranpotts-rfc]: https://github.com/kieranpotts/rfc
+[kieranpotts-risks]: https://github.com/kieranpotts/risks
+[kieranpotts-specs]: https://github.com/kieranpotts/specs

@@ -57,6 +57,6 @@ flowchart LR
 
 ## References
 
-- [TS-9: Version Control][TS-9] — The technical standard this skill encodes.
+- [**TS-9: Version Control**][TS-9] — The technical standard this skill encodes.
 
 [TS-9]: https://kieranpotts.com/standards/009/AGENTS.md
