@@ -20,8 +20,8 @@ skill still improves on what the model does unaided.
 
 ### What makes these skills testable
 
-- Every `SKILL.md` has a "Success criteria" section. Together they hold more
-  than 200 "MUST" and "MUST NOT" statements, and a deterministic script can
+- Every `SKILL.md` has a "Success criteria" section. These sections contain
+  more than 200 "MUST" and "MUST NOT" statements, and a deterministic script can
   check many of them.
 
 - Most skills write their results to disk or to Git, so a check can inspect the
@@ -38,14 +38,14 @@ Those are harder to test.
 - **Skills usually help, but not always.** SkillsBench (Li et al., 2026) ran 87
   tasks on 18 combinations of model and harness. Skills raised the average pass
   rate from 33.9% to 50.5%. The gain ranged from 4.1 to 25.7 percentage points
-  depending on the combination, and some tasks actually got worse.
+  depending on the combination, and pass rates fell on some tasks.
 
 - **Reviewing a skill's text doesn't predict its effect.** Kevin et al. (2026)
   compared static scores with live results for 62 skills and found almost no
   correlation.
 
 - **Results go out of date.** Osmani reports that one unchanged skill
-  description triggered in 6 of 6 runs on one version of Claude Code, and in 1
+  description triggered in 6 of 6 runs on one version of Claude Code and in 1
   of 12 on a later one.
 
 ### What other collections do
@@ -54,7 +54,7 @@ Those are harder to test.
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | [Matt Pocock][pocock-writing-for-agents]               | No automated evals. CI checks frontmatter only.                                                  |
 | [Addy Osmani][osmani-agent-skills-evals]               | Free text checks in CI. Live runs on demand, graded by a model.                                  |
-| [Superpowers][superpowers-evals]                       | A separate project that drives nine agent CLIs, with a simulated user. Live runs stay out of CI. |
+| [Superpowers][superpowers-evals]                       | A separate project that drives nine agent CLIs with a simulated user. Live runs stay out of CI.  |
 | [Anthropic's `skill-creator`][anthropic-skill-creator] | Runs each prompt with and without the skill, or against its previous version. A person reviews.  |
 
 Pocock's documentation is explicit: "There is no automated eval. You check by
@@ -63,8 +63,8 @@ seen in a real session, and his scope rules turn away hypothetical improvements.
 Each skill's documentation has an "it's working if…" list of signs to look for.
 He also built an eval tool, Evalite, but has since archived it.
 
-Pocock's evaluation method relies on using the skills at-keyboard daily, and on
-many users of his skills reporting bugs.
+Pocock's evaluation method relies on his own daily, hands-on use of the skills
+and on bug reports from many other users.
 
 ## Decision
 
@@ -78,9 +78,9 @@ Each case has a prompt, a throwaway workspace, and a set of checks. The runner
 starts the harness's own command-line program without a user present, waits for
 it to finish, and then checks what it left behind.
 
-- **Compare two versions.** Each case runs with the skill, and again with a
+- **Compare two versions.** Each case runs with the skill and again with a
   baseline. When I edit a skill, the baseline is its last committed version.
-  When I add a skill, or question whether one is still needed, the baseline is
+  When I add a skill or question whether one is still needed, the baseline is
   no skill at all.
 
 - **Check with code first.** For example, a `commit` case asserts that there is
@@ -90,24 +90,24 @@ it to finish, and then checks what it left behind.
 
 - **Plant known faults.** For skills that need judgment, the workspace contains
   faults I put there, such as bugs for `review` and typos for `proof`. Code can
-  then count how many the agent found, and how much it wrongly changed or
+  then count how many the agent found and how much it wrongly changed or
   reported.
 
-- **Use a model as judge only for the rest.** The judge answers one yes-or-no
+- **Use a model as a judge only for the rest.** The judge answers one yes-or-no
   question at a time, quotes its evidence, and may answer "unknown". Before I
   rely on a judge, I will compare its answers with my own on about 20 outputs.
 
 - **Repeat.** Each case runs three times by default. A "MUST" passes only if it
-  holds every time. Three passes are weak evidence, because a skill that fails
+  holds every time. Three passes are weak evidence because a skill that fails
   half the time will pass all three runs one time in eight. I will use ten runs
-  to settle a close result, or to support a public claim.
+  to settle a close result or to support a public claim.
 
 - **Test triggering separately.** Most cases name the skill in the prompt, so
   they measure how well the agent follows it. A separate set of prompts, run
   with all 27 skills installed, measures whether the right skill loads. It
   includes near misses between similar skills, such as `diagnose` and `fix`.
 
-New cases come from failures I have seen, or from a "MUST" in the skill. I will
+New cases come from failures I have seen or from a "MUST" in the skill. I will
 not write cases for hypothetical problems.
 
 ### Where it lives
@@ -130,13 +130,13 @@ number of passes. Transcripts go in `tmp/`, which Git ignores.
 
 ### Which models and harnesses
 
-I will start with Claude Code running a Claude model, and Pi running a model
+I will start with Claude Code running a Claude model and Pi running a model
 from another vendor. Each skill runs on the class of model its readme
 recommends.
 
 ### Isolation
 
-My own skills are installed globally, as links to this repository's build
+My own skills are installed globally as links to this repository's build
 directory. An eval that used my home directory would load them in the baseline
 too, and the comparison would be meaningless. So each run gets an empty home
 directory containing only the skills under test.
@@ -146,7 +146,7 @@ enough. The workspace's devcontainer isn't a safe place to run them either. It
 mounts every repository with write access, along with my SSH keys. Each run will
 use [Bubblewrap][bubblewrap] to hide everything
 but its own directories and the system's programs. The only credential inside
-will be a model API key with a spending limit. Network access stays on, because
+will be a model API key with a spending limit. Network access stays on because
 the harness needs it to reach the model.
 
 ### Order of work
@@ -155,10 +155,10 @@ the harness needs it to reach the model.
     detect a bad skill, I will delete a rule from a copy of the skill and
     confirm that a check fails.
 
-2.  **`proof` and `review`.** Add planted faults, and the judge.
+2.  **`proof` and `review`.** Add planted faults and the judge.
 
 3.  **Decide whether to continue.** I will go on only if the evals have found a
-    failure I didn't know about, or changed my mind about an edit. Otherwise I
+    failure I didn't know about or changed my mind about an edit. Otherwise I
     will stop there and record why.
 
 4.  **Triggering,** for all 27 skills.
@@ -167,7 +167,7 @@ the harness needs it to reach the model.
     Skills that use GitHub get a fake `gh` command that records its calls.
 
 6.  **Interactive skills.** A second model plays the user, working from a brief
-    that holds facts the agent has to ask for. This comes last, because a
+    that holds facts the agent has to ask for. This comes last because a
     simulated user adds its own errors.
 
 ### Out of scope
@@ -178,7 +178,7 @@ builds.
 
 ## Consequences
 
-I can show that an edit helped before I commit it, and find skills that no
+I can show that an edit helped before I commit it and can find skills that no
 longer earn their place. I can also recheck the collection when a new model
 comes out.
 
@@ -187,16 +187,17 @@ tests already use, so the project gains no new framework.
 
 There are costs.
 
-- **Every run costs money.** Three cases, run three times against a baseline, is
-  18 agent sessions for one skill on one model. The runner will enforce a time
-  limit on each session, and report what the suite cost.
+- **Every run costs money.** Running three cases three times each with both
+  the skill and the baseline takes 18 agent sessions for one skill on one model.
+  The runner will enforce a time limit on each session and report what
+  the suite cost.
 
 - **I have to maintain the runner.** Harness flags and output formats change.
   Superpowers shows how far this can grow, with more than 250 TypeScript source
   files in its eval project.
 
 - **Results are noisy.** Small differences between versions will often be
-  chance.
+  due to chance.
 
 - **Nothing forces me to run the evals.** With no CI gate, a regression can
   ship. I accept this because live runs in CI would be slow, expensive, and
@@ -230,11 +231,11 @@ I haven't built a prototype. The pilot needs to test these assumptions.
 
 ## Alternatives
 
-**Promptfoo.** This is the closest alternative, and the replacement that OpenAI
+**Promptfoo.** This is the closest alternative and the replacement that OpenAI
 recommends for its own Evals platform. It is open source, has a results viewer,
 can check whether a skill was used, and supports Claude, Codex, and OpenCode
 through their SDKs. But I found no built-in support for Pi, which would need a
-custom script. My cases also depend on specially prepared Git repositories, and
+custom script. My cases also depend on specially prepared Git repositories and
 on checks that inspect them, so I would still write most of the code myself. It
 would add Node and several SDKs to a project that uses Bash and Python.
 
@@ -242,19 +243,20 @@ would add Node and several SDKs to a project that uses Bash and Python.
 without a plugin, in isolation, and reports the difference. It would need the
 least code. But it tests Claude Code only, and it doesn't support custom code as
 a check, so it can't directly assert that a repository has exactly one new
-commit. It also needs a newer version of Claude Code than I have installed, and
-packaging the collection as a plugin.
+commit. I'd also need to install a newer version of Claude Code and package the
+collection as a plugin.
 
 **OpenAI's evals tools.** The hosted Evals platform suggested in issue #1 shut
 down on 2026-11-30. The open-source `openai/evals` repository still exists, but
 it is designed to benchmark models and makes no mention of skills or coding
 agents. OpenAI's article on testing skills is still useful, and its advice to
-check results with code before using a model as judge is part of this decision.
+check results with code before using a model as a judge is part of this
+decision.
 
 **Microsoft's Chat Customizations Evaluations extension.** It uses GitHub
 Copilot to review a skill's text for contradictions and ambiguity. That may help
 while writing, and I can use it without a decision record. But it doesn't show
-what an agent does with the skill. For live runs it hands over to Waza, a
+what an agent does with the skill. For live runs, it hands over to Waza, a
 separate Microsoft tool that runs skills through the Copilot SDK. Waza's
 documentation doesn't mention Claude Code or Pi.
 
