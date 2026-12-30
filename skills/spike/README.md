@@ -1,9 +1,6 @@
 # Spike
 
-<!-- 📝 DRAFT -->
-
-The **`spike`** skill writes throwaway code to answer one falsifiable design
-question, records the answer, and disposes of the code.
+Use the **`spike`** skill to write throwaway code to answer a design question.
 
 Before writing any code, the agent frames one question about feasibility,
 performance, API ergonomics, or integration risk. It defines the evidence
@@ -19,9 +16,15 @@ and re-implementing anything for production are left to the caller.
 
 ## Interactivity
 
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
+<!--
 The agent runs non-interactively, so it suits away-from-keyboard workflows. If
 the question is not falsifiable, or the agent can't work out where to file the
-answer, it stops and reports what it needs.
+answer, it stops and reports what it needs. -->
 
 ## How to invoke
 
@@ -36,7 +39,7 @@ You can name the time-box up front ("spend half a day on…") to fix the budget.
 Otherwise the agent sets one proportionate to the question and states it
 before starting.
 
-## Outcomes
+<!-- ## Outcomes
 
 The skill leaves behind the following.
 
@@ -47,7 +50,7 @@ The skill leaves behind the following.
 - No spike code on any production path. It is deleted, or quarantined in a
   clearly-marked throwaway location with a readme.
 
-The production codebase is unchanged.
+The production codebase is unchanged. -->
 
 ## Recommended models
 

@@ -1,10 +1,9 @@
 # Elaborate
 
-<!-- 📝 DRAFT -->
-
-The **`elaborate`** skill refines a proposed solution by interrogating the
-design documentation. The interactive session aims to settle the architectural
-design and mitigate its main risks.
+Use the **`elaborate`** skill to refine a proposed solution by interrogating its
+design documentation. This triggers an interactive agent session that aims to
+settle an architectural design and mitigate the main risks in a proposed
+solution.
 
 Provide a draft design in any text format and access to the code it would
 affect. Some models also accept images. The agent reads the draft, maps its open
@@ -21,10 +20,14 @@ decomposing the design into implementation increments.
 
 ## Interactivity
 
+**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
+the agent may block to prompt you for clarification on anything it is unsure
+about. This makes the skill unsuitable for using in unattended workflows.
+<!--
 This skill is interactive. It interviews the user one question at a time and
 waits for each answer before continuing, so it is not suitable for unattended
 or away-from-keyboard runs. The agent also prompts for anything it cannot
-discover on its own, such as where the glossary and decision store live.
+discover on its own, such as where the glossary and decision store live. -->
 
 ## How to invoke
 
@@ -33,7 +36,7 @@ discover on its own, such as where the glossary and decision store live.
 > Grill me on this draft.
 
 > Stress-test this design before we build it.
-
+<!--
 ## Outcomes
 
 The project is changed in the following ways.
@@ -48,7 +51,7 @@ The project is changed in the following ways.
 - The agent saves a record in the decision store for each decision that
   warrants one.
 
-Application code, configuration, and tests are unchanged.
+Application code, configuration, and tests are unchanged. -->
 
 ## Recommended models
 

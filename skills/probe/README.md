@@ -1,9 +1,7 @@
 # Probe
 
-<!-- 📝 DRAFT -->
-
-The **`probe`** skill runs an interactive threat modeling workshop and records
-the security and privacy risks it surfaces.
+Use the **`probe`** skill to run an interactive threat modeling workshop. Record
+the security and privacy risks surfaced during the session.
 
 The agent guides participants through the system's components, data flows,
 trust boundaries, and assets. They assess each part against one or more threat
@@ -19,10 +17,14 @@ register entries are written — it does not commit, branch, or file issues.
 
 ## Interactivity
 
+**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
+the agent may block to prompt you for clarification on anything it is unsure
+about. This makes the skill unsuitable for using in unattended workflows.
+<!--
 This interactive skill requires your participation throughout the session. The
 agent acts as the security analyst facilitating the session, asking one question
 at a time. The user answers as the business, technical, and security
-stakeholders.
+stakeholders. -->
 
 ## How to invoke
 
@@ -40,7 +42,7 @@ You can name the framework up front ("do a LINDDUN session on…") to skip that
 question. Otherwise the agent asks, defaulting to STRIDE, and adds LINDDUN
 where personal data is in scope.
 
-## Outcomes
+<!-- ## Outcomes
 
 The risk store is changed in the following ways.
 
@@ -52,7 +54,7 @@ The risk store is changed in the following ways.
   date.
 
 Nothing is committed: the changes are left uncommitted in the risk store. The
-assessed system is unchanged.
+assessed system is unchanged. -->
 
 ## Recommended models
 

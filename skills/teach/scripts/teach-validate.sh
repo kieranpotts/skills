@@ -536,11 +536,11 @@ check_bundled_resources() {
 }
 
 # The human-facing README.md carries a fixed set of sections, in a fixed
-# order. 'Interactivity', 'How to invoke', 'Outcomes', and 'Recommended
-# models' are required — every skill has an interactivity mode, an invocation,
-# an outcome, and a model class. 'Examples', 'Suggested workflows', 'Related
-# skills', and 'References' are contingent on the skill, so they are optional,
-# but must sit in their canonical positions when present.
+# order. 'Interactivity', 'How to invoke', and 'Recommended models' are
+# required — every skill has an interactivity mode, an invocation, and a model
+# class. 'Examples', 'Suggested workflows', 'Related skills', and 'References'
+# are contingent on the skill, so they are optional, but must sit in their
+# canonical positions when present.
 check_readme_sections() {
   local readme="$1"
   local failed=0
@@ -549,7 +549,6 @@ check_readme_sections() {
   canonical="$(printf '%s\n' \
     'Interactivity' \
     'How to invoke' \
-    'Outcomes' \
     'Examples' \
     'Recommended models' \
     'Suggested workflows' \
@@ -558,7 +557,7 @@ check_readme_sections() {
 
   found="$(section_names "${readme}")"
 
-  for section in 'Interactivity' 'How to invoke' 'Outcomes' 'Recommended models'; do
+  for section in 'Interactivity' 'How to invoke' 'Recommended models'; do
     if grep -qxF "${section}" <<<"${found}"; then
       printf "  [PASS] README.md has '## %s'\n" "${section}" >&2
     else

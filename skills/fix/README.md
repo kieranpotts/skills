@@ -1,9 +1,7 @@
 # Fix
 
-<!-- 📝 DRAFT -->
-
-The **`fix`** skill repairs a problem with a known cause and verifies that the
-repair worked.
+Use the **`fix`** skill to repair a problem in the code or configuration of a
+software system.
 
 The cause may have been named by a tool — a failing build, compile, lint, or
 type-check — or by a completed investigation that reproduced a bug and handed
@@ -22,9 +20,15 @@ If the cause is still unknown, the agent stops and reports that.
 
 ## Interactivity
 
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
+<!--
 The agent runs non-interactively, so it suits away-from-keyboard workflows such
 as CI-triggered repairs. If it can't identify the breakage, its cause, or the
-codebase, it stops and reports what it needs.
+codebase, it stops and reports what it needs. -->
 
 ## How to invoke
 
@@ -37,13 +41,13 @@ codebase, it stops and reports what it needs.
 > Implement the fix for this known bug.
 
 > Audit the API package for anything broken and fix it.
-
+<!--
 ## Outcomes
 
 The target repository holds the minimal repair, and nothing else. The check
 that failed now passes, as do the project's other checks. The change is
 recorded following the project's own commit convention, restating the cause
-where it came from a diagnosis.
+where it came from a diagnosis. -->
 
 ## Recommended models
 

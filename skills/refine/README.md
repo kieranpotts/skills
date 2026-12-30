@@ -1,8 +1,6 @@
 # Refine
 
-<!-- 📝 DRAFT -->
-
-The **`refine`** skill revises a requirements specification in response to
+Use the **`refine`** skill o revise a requirements specification in response to
 feedback from acceptance tests or real-world use of the software.
 
 The agent edits only the _specification_ and leaves the code unchanged. It names
@@ -17,10 +15,14 @@ fix. A new capability needs its own specification.
 
 ## Interactivity
 
+**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
+the agent may block to prompt you for clarification on anything it is unsure
+about. This makes the skill unsuitable for using in unattended workflows.
+<!--
 This skill is interactive. The agent may prompt for the trigger, the evidence
 behind it, where the specification lives, and where rationale should be filed
 — asking one question at a time. It is not suited to unattended runs, because
-a refinement without a human-supplied trigger is guesswork.
+a refinement without a human-supplied trigger is guesswork. -->
 
 ## How to invoke
 
@@ -33,14 +35,14 @@ a refinement without a human-supplied trigger is guesswork.
 Name the failing criterion, the measurement, or the stakeholder report in the
 same breath, and the agent has less to ask for.
 
-## Outcomes
+<!-- ## Outcomes
 
 The skill edits the requirements artifacts in the resolved store, and files a
 rationale with each edit. Further gaps noticed along the way are recorded as
 follow-up items. Application code and tests are unchanged.
 
 The agent presents each edit as before and after, with a list of the
-downstream design decisions, delivery steps, code, and tests it affects.
+downstream design decisions, delivery steps, code, and tests it affects. -->
 
 ## Recommended models
 

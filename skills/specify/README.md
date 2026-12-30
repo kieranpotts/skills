@@ -1,10 +1,8 @@
 # Specify
 
-<!-- 📝 DRAFT -->
-
-The **`specify`** skill turns a business-oriented product requirements document
-(PRD), or similar informal artifact, into a formal software requirements
-specification written as testable acceptance criteria.
+Use the **`specify`** skill to turn a business-oriented product requirements
+document (PRD), or similar informal artifact, into a formal software
+requirements specification (SRS) written as testable acceptance criteria.
 
 The agent validates the PRD first. If it's too vague or incomplete to support a
 specification, the agent rejects it and lists each gap. It never invents
@@ -22,9 +20,15 @@ This is acceptance test-driven development (ATDD) applied to agentic workflows.
 
 ## Interactivity
 
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
+<!--
 The agent runs non-interactively, so it suits away-from-keyboard workflows. An
 inadequate PRD is rejected rather than negotiated. If the agent can't find where
-the project keeps its requirements, it stops and reports what it needs.
+the project keeps its requirements, it stops and reports what it needs. -->
 
 ## How to invoke
 
@@ -33,14 +37,14 @@ the project keeps its requirements, it stops and reports what it needs.
 > Turn this into a spec.
 
 > Prepare these as software requirements.
-
+<!--
 ## Outcomes
 
 The skill files a software requirements specification in the project's store,
 following that store's own procedure, and leaves it awaiting review.
 
 The agent's closing message links whatever the store produced, and says that
-design can't begin until the user approves the specification.
+design can't begin until the user approves the specification. -->
 
 ## Recommended models
 
@@ -74,7 +78,9 @@ flowchart LR
 ## Related skills
 
 - [**`discover`**](../discover/) — Gathers the requirements and produces the
-  PRD that this skill transforms into acceptance criteria.
+  PRD that this skill transforms into acceptance criteria. See
+  [kieranpotts/ideas](https://github.com/kieranpotts/ideas) for a reference
+  store of PRDs.
 
 - [**`design`**](../design/) — Runs after approval, designing an implementation
   against the acceptance criteria this skill produces.

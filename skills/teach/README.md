@@ -14,11 +14,19 @@ containing the current working directory, unless you name another local project.
 Alternatively, ask for a global installation, and the skill will be written to
 `$HOME/.agents/skills/<skill-name>/`.
 
+> [!TIP]
+> Install `skills-ref` with `pipx install skills-ref` to include the canonical
+> Agent Skills checks.
+
 ## Interactivity
 
+**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
+the agent may block to prompt you for clarification on anything it is unsure
+about. This makes the skill unsuitable for using in unattended workflows.
+<!--
 This skill is interactive. The agent asks about missing or ambiguous
 requirements, and about conflicts or overlaps with your existing skills. It
-waits for your confirmation before installing a skill globally.
+waits for your confirmation before installing a skill globally. -->
 
 ## How to invoke
 
@@ -32,7 +40,7 @@ waits for your confirmation before installing a skill globally.
 > Review the deploy skill. Update its instructions, readme, and examples
 > in place so they all explain what happens if a health check fails.
 
-## Outcomes
+<!-- ## Outcomes
 
 The agent creates or updates a skill directory containing `SKILL.md` for agents
 and a `README.md` for humans. It includes any scripts, references, and assets
@@ -41,11 +49,7 @@ manifests in the project that list its skills.
 
 The agent may try out an example and a failure case. It then runs the bundled
 validator against the new or updated skill. It reports the files it
-changed, the checks it ran, and any warnings or skipped checks.
-
-> [!TIP]
-> Install `skills-ref` with `pipx install skills-ref` to include the canonical
-> Agent Skills checks.
+changed, the checks it ran, and any warnings or skipped checks. -->
 
 ## Recommended models
 

@@ -1,8 +1,7 @@
 # Design
 
-<!-- 📝 DRAFT -->
-
-The **`design`** skill explores architectural options and their trade-offs.
+Use the **`design`** skill to explore architectural options and their
+trade-offs.
 
 The agent takes an approved software requirements specification, or a proposed
 set of changes to one, and enumerates design options for each architecturally
@@ -16,9 +15,15 @@ requirements, break the design into delivery steps, or change the software.
 
 ## Interactivity
 
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
+<!--
 The agent runs non-interactively, so it suits away-from-keyboard workflows. If
 the requirements are unclear or unapproved, or it can't find the specification
-or decision store, it stops and reports what it needs.
+or decision store, it stops and reports what it needs. -->
 
 ## How to invoke
 
@@ -27,12 +32,12 @@ or decision store, it stops and reports what it needs.
 > What are the options for building this?
 
 > Work out the architecture for this change.
-
+<!--
 ## Outcomes
 
 The skill writes a decision record to the project's decision store,
 recommending one option per decision point, with the alternatives considered
-and the reasons each lost. The software itself is unchanged.
+and the reasons each lost. The software itself is unchanged. -->
 
 ## Recommended models
 

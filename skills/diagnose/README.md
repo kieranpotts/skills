@@ -1,10 +1,8 @@
 # Diagnose
 
-<!-- 📝 DRAFT -->
-
-The **`diagnose`** skill finds the cause of unexpected behavior and runtime
-issues. Use it when something breaks, throws an exception, fails, or slows down
-and the cause isn't obvious from the code.
+Use the **`diagnose`** skill to find the cause of unexpected behavior and
+runtime issues. Use it when something breaks, throws an exception, fails, or
+slows down — and the cause isn't immediately obvious from the code or logs.
 
 The agent follows a fixed sequence — build a feedback loop →
 reproduce → hypothesize → instrument → converge on one cause → capture a failing
@@ -18,10 +16,16 @@ suggested remedy — plus a regression test left deliberately red.
 
 ## Interactivity
 
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
+<!--
 The agent runs non-interactively, making it suitable for unattended workflows,
 including continuous integration. If it can't identify the failure or the
 codebase, or can't build a reliable feedback loop, it stops and reports what it
-needs.
+needs. -->
 
 ## How to invoke
 
@@ -32,7 +36,7 @@ needs.
 > Something is broken / throwing / failing — find out why.
 
 > This got slower — find out why.
-
+<!--
 ## Outcomes
 
 The skill leaves behind the following.
@@ -42,7 +46,7 @@ The skill leaves behind the following.
 
 - A regression test in the working tree, left deliberately failing.
 
-No remedy is applied, and all debug instrumentation is removed.
+No remedy is applied, and all debug instrumentation is removed. -->
 
 ## Recommended models
 

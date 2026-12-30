@@ -1,10 +1,9 @@
 # Plan
 
-<!-- 📝 DRAFT -->
-
-The **`plan`** skill breaks delivery into small, stable increments. It turns an
-agreed design into an ordered checklist of steps that support iterative
-development and continuous integration.
+Use the **`plan`** skill to break delivery if requirements into small, stable
+increments of development work. The agent turns a design into an ordered
+sequence of development tasks, supporting incremental development and continuous
+integration.
 
 The agent finds the smallest end-to-end first step, splits the rest
 of the work into steps that can each be merged, tested, and reverted on their
@@ -15,9 +14,15 @@ it depends on. The agent writes the plan and stops, leaving the code untouched.
 
 ## Interactivity
 
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
+<!--
 The agent runs non-interactively, so it suits unattended workflows. If it can't
 determine the design or its acceptance criteria, or can't find the design,
-specification, or plan store, it stops and reports what it needs.
+specification, or plan store, it stops and reports what it needs. -->
 
 ## How to invoke
 
@@ -26,12 +31,12 @@ specification, or plan store, it stops and reports what it needs.
 > Plan the implementation.
 
 > How should we sequence this work?
-
+<!--
 ## Outcomes
 
 The skill writes one delivery plan to the project's plan store: a numbered
 checklist of small steps, each with a pass/fail signal, a mode tag, and any
-dependencies. The software itself is unchanged.
+dependencies. The software itself is unchanged. -->
 
 ## Recommended models
 

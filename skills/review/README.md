@@ -1,9 +1,8 @@
 # Review
 
-<!-- 📝 DRAFT -->
-
-The **`review`** skill audits a proposed code change against the specification
-it claims to satisfy and against the project's own standards.
+Use the **`review`** skill to audit a proposed code change against the
+requirement it claims to satisfy, and also against the project's own technical
+standards.
 
 The agent pins the diff to an explicit comparison base and analyzes it
 statically in commit order. It checks correctness, design, clarity, test
@@ -22,9 +21,15 @@ The review closes with a single verdict: approve, request changes, or comment.
 
 ## Interactivity
 
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
+<!--
 The agent runs non-interactively, so it suits away-from-keyboard workflows such
 as continuous integration. If it can't find the change, the specification, the
-decision records, or the standards, it stops and reports what it needs.
+decision records, or the standards, it stops and reports what it needs. -->
 
 ## How to invoke
 
@@ -37,14 +42,14 @@ decision records, or the standards, it stops and reports what it needs.
 Name the comparison base if it is not obvious — for example, "review this branch
 against `latest/release/2.1`" — otherwise the agent pins one itself and states
 which it used.
-
+<!--
 ## Outcomes
 
 The skill reports its findings, split between Specification and Standards,
 each with a file and line, a severity, and a suggested direction. The review
 closes with one verdict: Approve, Request changes, or Comment.
 
-The working tree is left as found, and no review thread is resolved.
+The working tree is left as found, and no review thread is resolved. -->
 
 ## Recommended models
 

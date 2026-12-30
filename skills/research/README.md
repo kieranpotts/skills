@@ -1,9 +1,7 @@
 # Research
 
-<!-- 📝 DRAFT -->
-
-The **`research`** skill gathers external sources on a topic and produces a
-cited research report.
+Use the **`research`** skill to gather external sources on a topic, and produce
+a cited research report.
 
 The agent frames the topic as specific, answerable questions. It checks the
 project's documentation and memory first, then finds and retrieves
@@ -23,13 +21,16 @@ names where they should go and leaves that step to the caller.
 
 ## Interactivity
 
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
+<!--
 The agent runs non-interactively, using only its inputs and the workspace to
 identify the research question. If the question is unclear, it stops with an
 error. This makes the skill suitable for unattended workflows, including
-continuous integration.
-
-If the agent can't find somewhere to save the report, it returns the report in
-the conversation.
+continuous integration. -->
 
 ## How to invoke
 
@@ -46,12 +47,12 @@ set the depth of the research and the point at which it stops. Name a
 destination for the report if you want it saved and the project has no
 convention for one.
 
-## Outcomes
+<!-- ## Outcomes
 
 The skill writes one research report to the resolved report store, or returns it
 in the conversation if there is none. It opens with a direct answer, cites and
 dates its sources, and lists what it could not settle. Code, configuration, and
-project documentation are unchanged.
+project documentation are unchanged. -->
 
 ## Recommended models
 

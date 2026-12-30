@@ -1,24 +1,21 @@
 # Code
 
-The **`code`** skill implements one small increment toward a wider design. It
-commits the code and tests together as a single reviewable diff.
+Use the **`code`** skill to implement one small increment in a delivery plan.
+Code and tests are written together.
 
-The agent sets up a fast test feedback loop, then works red →
-green → refactor in single cycles — one test, one implementation, repeat —
-writing unit tests and, where appropriate, integration tests alongside the code.
-It reviews its own diff against the quoted step before committing, and stops at
-the commit: it does not push, open a review, or start the next step.
+The agent is instructed to set up a fast feedback loop driven by tests. It works
+in short red-green-refactor cycles, writing unit tests and, where appropriate,
+integration and systems tests ahead of writing the corresponding code.
 
-It is RECOMMENDED to run this repeatedly, in small increments, toward a larger
-feature, refactor, or performance goal. Each pass yields one small, clean diff
-for review.
+Nothing is committed. All the changes are left "dirty" in the working tree.
 
 ## Interactivity
 
-The agent runs non-interactively, so it is suitable for away-from-keyboard and
-continuous integration workflows. If the agent can't find the step or the
-codebase, or the step is ambiguous, too large, or still needs designing, it
-stops and reports what it needs.
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, for example if the requirements are
+ambiguous, rather than blocking by prompting you for clarification, the agent
+is instead instructed to stop and return an error message. This makes the skill
+suitable for using in unattended workflows.
 
 ## How to invoke
 
@@ -28,35 +25,28 @@ stops and reports what it needs.
 
 > Build this change, test-first.
 
-## Outcomes
-
-The target repository has one new commit on the checked-out branch, holding
-the implementation and tests for exactly one step of work. The relevant test
-suite passes. Nothing is pushed, and no review is opened.
-
-If the step needs a small preparatory refactor, or tests to pin down existing
-behavior, the agent commits those separately first.
-
 ## Recommended models
 
 A mid-tier coding model is sufficient. The design decisions have already been
-made upstream, so this task is disciplined execution — test-first cycles, style
-matching, scope policing — rather than open-ended reasoning.
+made upstream, so this task is more about code generation than open-ended
+reasoning.
 
 ## Suggested workflows
 
-Run this once per planned step. Running it against work that has not been
-decomposed is the main anti-pattern: the skill will stop rather than design
-the step for you.
+The input to the **`code`** is intended to be one small step in a delivery plan
+toward a pre-approved design. Alternatively, the **`code`** skill can be used
+to implemented fixes for previously triaged issues.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
+  design["🤖<br/>design"]:::agentic
   plan["🤖<br/>plan"]:::agentic
   triage["🤖🧑<br/>triage"]:::interactive
   code["🤖<br/>code"]:::agentic
 
   %% Main workflow sequence.
+  design ==> plan
   plan ==> code
   triage ==> code
 
@@ -70,7 +60,9 @@ flowchart LR
 ## Related skills
 
 - [**`plan`**](../plan/) — Decomposes an agreed design into a pipeline of small
-  changes. Each of those changes is one invocation of this skill.
+  changes. Each of those steps in the delivery plan is intended to become input
+  to a single invocation of the **`code`** skill.
 
-- [**`triage`**](../triage/) — An alternative upstream trigger, producing small
-  scoped fixes rather than planned steps.
+- [**`triage`**](../triage/) — An alternative upstream trigger, which produces
+  small scoped fixes rather than planned steps, each of which can be used as
+  input to single invocations of the **`code`** skill.

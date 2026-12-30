@@ -1,9 +1,7 @@
 # Reverse
 
-<!-- 📝 DRAFT -->
-
-The **`reverse`** skill recovers the architecture of a legacy software system
-and documents it for the people who maintain it.
+Use the **`reverse`** skill to reverse engineer a legacy software system, and
+document it for the people who maintain it.
 
 The agent works in both directions. It checks the claims in the existing
 documentation against the implementation. It also examines the code, build
@@ -18,9 +16,15 @@ when an operation fails halfway through.
 
 ## Interactivity
 
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
+<!--
 This skill runs non-interactively, so it suits away-from-keyboard workflows.
 If the agent cannot identify the codebase or the design documentation store,
-it stops with an error explaining what's missing.
+it stops with an error explaining what's missing. -->
 
 ## How to invoke
 
@@ -36,7 +40,7 @@ for a new maintainer. Name a subsystem, workflow, or question to narrow the
 scope. From outside a worktree, give the path to the local codebase. You can
 also name the directory or local repository where the design docs live.
 
-## Outcomes
+<!-- ## Outcomes
 
 The agent creates or updates architectural artifacts in the design
 documentation store, following its conventions. These can include a system
@@ -50,7 +54,7 @@ deployment it could verify.
 The agent's report opens with the scope and revision examined. It links to
 the artifacts and lists the checks performed, gaps in coverage, and open
 questions. The documentation changes are left uncommitted. The software is
-unchanged.
+unchanged. -->
 
 ## Examples
 

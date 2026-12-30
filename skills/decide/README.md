@@ -1,26 +1,26 @@
 # Decide
 
-<!-- 📝 DRAFT -->
+Use the **`decide`** skill to frame a technical decision and writes it up as a
+Request for Comments (RFC) or Architecture Decision Record (ADR).
 
-The **`decide`** skill frames a technical decision and writes it up as an RFC —
-a proposal meant to be argued with before the decision is settled.
+This skill teaches the agent to interview you about the proposed technical
+change, the motivation for it, the stakeholders involved in the decision, and
+the alternative options considered.
 
-It covers decisions about architecture, process, technology, and tooling, and
-any other technical decision that would be expensive to reverse. The agent
-states the decision in one sentence a reviewer could challenge, then weighs at
-least two genuine alternatives plus doing nothing, separates verified facts
-from assumptions, and states both the downsides of its recommendation and the
-conditions that would overturn it.
+The agent reviews your decision and presents you with at least two alternatives
+for your consideration.
 
-The output is a decision record written against the target store's own template.
-The skill stops at authoring: it does not cut branches, open pull requests,
-apply labels, or merge anything.
+The output is a decision record, saved to disk.
+
+The skill may be used to cover decisions about architecture, process,
+technology, and tooling. It is recommended to use this skill for any technical
+decision that would be expensive to reverse later.
 
 ## Interactivity
 
-This skill is interactive. The agent interviews you about motivation,
-constraints, options, and stakeholders. It asks where the decision store is if
-it can't find it in the session context or environment.
+**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
+the agent prompts you with questions about the motivation, constraints, options,
+and stakeholders.
 
 ## How to invoke
 
@@ -32,20 +32,10 @@ it can't find it in the session context or environment.
 
 > Help me make the case for replacing the audit log.
 
-## Outcomes
-
-The skill writes one decision record to the resolved store, following that
-store's own template. It weighs at least two alternatives plus doing nothing,
-and makes a recommendation.
-
-No branch is cut, no pull request is opened, and no label is applied.
-
 ## Recommended models
 
 A frontier reasoning model, ideally with extended thinking enabled. The task is
-open-ended analysis: it needs judgment about which alternatives are genuine,
-which trade-offs dominate, and where a claim is being asserted rather than
-established.
+open-ended analysis.
 
 ## Related skills
 

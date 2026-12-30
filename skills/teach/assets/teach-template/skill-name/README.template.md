@@ -5,30 +5,27 @@ content — replace it, but keep the headings. Remove all authoring comments.
 Save the file as `README.md`. -->
 
 Use this skill to check Markdown files against your project's writing guide.
-The agent reports violations and leaves the files unchanged.
+Outcomes: the agent reports violations and leaves the files unchanged.
 
 ## Interactivity
 
-This skill is interactive. The agent asks which project, files, or conventions
-to use if it can't work them out from your request and the project.
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
 
-<!-- For a non-interactive skill, explain when the agent stops and what it
-reports. -->
+<!-- OR: -->
+
+**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
+the agent may block to prompt you for clarification on anything it is unsure
+about. This makes the skill unsuitable for using in unattended workflows.
 
 ## How to invoke
 
 > Review README.md and CONTRIBUTING.md against our Markdown conventions.
 
 > Review the Markdown files under docs/ and save the report in reports/.
-
-## Outcomes
-
-You get a result for each file, with a suggested fix for each violation. If
-the agent can't read a file, it marks the file as unchecked and explains why.
-
-The agent saves the report in the directory you specify and gives you its
-path. If you omit the destination, it uses your project's existing reports
-directory or returns the report in the conversation.
 
 ## Examples
 

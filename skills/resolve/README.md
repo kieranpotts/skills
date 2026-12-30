@@ -1,9 +1,7 @@
 # Resolve
 
-<!-- 📝 DRAFT -->
-
-The **`resolve`** skill addresses open review comments on a pull request and
-marks them as resolved.
+Use the **`resolve`** skill to address open review comments on a pull request,
+and mark them as resolved when done.
 
 For each open thread, the agent implements the requested change and verifies it
 with a test. It commits the fixes separately from the changes under review and
@@ -20,10 +18,16 @@ otherwise advance the pull request.
 
 ## Interactivity
 
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
+<!--
 The agent runs non-interactively. It never blocks for user input, so it is
 suitable for away-from-keyboard and CI workflows. Where it cannot determine the
 pull request, the review host, or the base commit, it stops with an error
-instead of asking.
+instead of asking. -->
 
 ## How to invoke
 
@@ -32,7 +36,7 @@ instead of asking.
 > Address the feedback on this PR.
 
 > Resolve the open review threads on #482.
-
+<!--
 ## Outcomes
 
 The target pull request is changed in the following ways.
@@ -43,7 +47,7 @@ The target pull request is changed in the following ways.
 - Each addressed thread gets a reply naming what changed and where, and is
   marked resolved.
 
-The pull request is left open, in review.
+The pull request is left open, in review. -->
 
 ## Recommended models
 

@@ -1,15 +1,11 @@
 # Log Changes
 
-<!-- 📝 DRAFT -->
-
-The **`logchanges`** skill updates the "unreleased" section of a project's
+Use the **`logchanges`** skill to update the "unreleased" section of a project's
 changelog to accurately reflect the headline user-facing changes since the last
-release point, following the conventions defined in [TS-10: Releasing][TS-10].
+release point.
 
-The changelog format is loosely based on
-[Keep a Changelog](https://keepachangelog.com/). The agent writes entries for
-end users. It edits only the changelog and leaves the changes uncommitted for a
-separate commit step.
+The agent follows the conventions defined in [TS-10: Releasing][TS-10]. The
+changelog format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 The edits always land on the delivery pipeline's development trunk, eg.
 `latest/dev`. A bundled script finds the trunk's worktree. Where no worktree
@@ -20,10 +16,16 @@ changes.
 
 ## Interactivity
 
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
+<!--
 The agent runs non-interactively. If it can't complete the task from the
 initial prompt, it stops and reports what's missing without asking questions.
 This makes the skill suitable for unattended workflows and automated delivery
-pipelines.
+pipelines. -->
 
 ## How to invoke
 
@@ -31,7 +33,7 @@ pipelines.
 
 > Bring the changelog up to date.
 
-## Outcomes
+<!-- ## Outcomes
 
 The target repository is changed in the following ways.
 
@@ -43,7 +45,7 @@ The target repository is changed in the following ways.
 
 The first line of the report reads `updated` or `no changes` so an orchestrator
 can read the result. The second line gives the trunk's worktree path. The
-report then lists the entries added, revised, merged, or removed.
+report then lists the entries added, revised, merged, or removed. -->
 
 ## Recommended models
 

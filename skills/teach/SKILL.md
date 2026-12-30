@@ -46,7 +46,7 @@ Ask the user if a required input is missing or ambiguous.
 
 - `SKILL.md` MUST explain where, when, and how to use each bundled resource.
 
-- The readme's examples, interactivity, and outcomes MUST match `SKILL.md`.
+- The readme's examples and interactivity MUST match `SKILL.md`.
 
 - The skill MUST pass the bundled validator.
 
@@ -202,7 +202,7 @@ Ask the user if a required input is missing or ambiguous.
   guidance. Surprising facts needed before acting MUST stay in `SKILL.md`.
   `## Examples` MAY pair representative inputs with expected outputs.
 
-- The readme MUST include `Interactivity`, `How to invoke`, `Outcomes`, and
+- The readme MUST include `Interactivity`, `How to invoke`, and
   `Recommended models`.
 
 - Workflow diagrams in the readme MUST use Mermaid and MUST follow the

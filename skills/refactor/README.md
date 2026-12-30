@@ -1,9 +1,8 @@
 # Refactor
 
-<!-- 📝 DRAFT -->
-
-The **`refactor`** skill improves the design in small steps and uses system
-tests to check stability.
+Use the **`refactor`** skill to improve the design of a system in small steps.
+Use system tests to check stability of end-to-end behaviors while the internal
+changes are being made.
 
 The agent restructures code without changing observable behavior. It focuses on
 one named quality — eg. readability, cohesion, coupling, naming, decomposition.
@@ -26,11 +25,17 @@ agents, is not recommended on codebases with poor coverage.
 
 ## Interactivity
 
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
+<!--
 The agent runs non-interactively, so it suits
 away-from-keyboard workflows, including continuous integration. The agent
 does not prompt for answers to its questions. Where it cannot determine the
 target code, the target quality, or the safety net, it stops with an error
-message rather than guessing.
+message rather than guessing. -->
 
 ## How to invoke
 
@@ -44,14 +49,14 @@ Name the quality you want improved. The agent improves one quality per session,
 so asking for several at once will get you the first one and a plan for the
 rest.
 
-## Outcomes
+<!-- ## Outcomes
 
 The target repository has a series of new commits on the checked-out branch, one
 per refactoring move, with the tests green at every commit. Any new tests are
 committed separately, before the first move. Existing tests are unchanged.
 
 The agent's report measures the improvement, eg. lines, branches, or imports,
-before and after.
+before and after. -->
 
 ## Recommended models
 

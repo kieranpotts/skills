@@ -1,8 +1,7 @@
 # Validate
 
-<!-- 📝 DRAFT -->
-
-The **`validate`** skill asks, "Did we build the right thing?"
+Use the **`validate`** skill to ask the question: "Did we build the right
+thing?"
 
 The agent finds the original statement of need and walks through the software
 as a user pursuing that goal. It identifies gaps between what was _specified_
@@ -21,13 +20,19 @@ themselves.
 
 ## Interactivity
 
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
+<!--
 The agent runs non-interactively, so it is safe in away-from-keyboard and
 continuous integration workflows. If it can't find the codebase or the
 specification, it stops and reports what it needs.
 
 If the original statement of need is missing, the agent reports that as its
 first finding and works from the specification's stated goals. If it can't run
-the software, it uses the next-best evidence and says so.
+the software, it uses the next-best evidence and says so. -->
 
 ## How to invoke
 
@@ -37,12 +42,12 @@ the software, it uses the next-best evidence and says so.
 
 > What gaps can you find in the requirements specification?
 
-## Outcomes
+<!-- ## Outcomes
 
 The skill writes a validation report to the resolved report store, or returns
 it to the caller where none resolves. It holds up to ten prioritized
 findings, and one verdict: MEETS THE NEED or GAPS FOUND. The specification and
-code are unchanged.
+code are unchanged. -->
 
 ## Recommended models
 

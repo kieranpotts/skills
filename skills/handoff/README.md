@@ -1,9 +1,7 @@
 # Handoff
 
-<!-- 📝 DRAFT -->
-
-The **`handoff`** skill summarizes a session so the next one can pick up the
-work.
+Use the **`handoff`** skill to summarize an agent session, so the next agent can
+pick up the remaining tasks.
 
 The agent writes one temporary handoff document covering completed work,
 outstanding items, the state of the codebase, suggested next steps, and
@@ -18,9 +16,15 @@ never be committed. The agent reports its absolute path and stops there.
 
 ## Interactivity
 
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
+<!--
 The agent runs non-interactively. It never blocks for user input, so it is safe
 in away-from-keyboard and unattended workflows. If it cannot determine what it
-needs, it stops with an error rather than asking.
+needs, it stops with an error rather than asking. -->
 
 ## How to invoke
 
@@ -34,13 +38,13 @@ An optional argument scopes the handoff to what the next session will work on,
 eg. "hand off — next session continues with the API integration". Without one,
 the handoff covers the full state of the current work.
 
-## Outcomes
+<!-- ## Outcomes
 
 The skill writes one handoff document outside the project tree, in the OS temp
 directory by default. Durable artifacts are referenced, not copied. No file in
 the project is changed.
 
-The agent's report gives the document's absolute path.
+The agent's report gives the document's absolute path. -->
 
 ## Recommended models
 

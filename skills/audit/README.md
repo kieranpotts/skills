@@ -1,26 +1,23 @@
 # Audit
 
-The **`audit`** skill evaluates the as-built architecture of a codebase for
-modularity, consistency, coupling, and the placement of its structural
+Use the **`audit`** skill to evaluate the as-built architecture of a codebase
+for modularity, consistency, coupling, and the placement of structural
 boundaries.
 
-The agent evaluates the code without consulting the documented architecture or
-previous design trade-offs. This helps it assess the architecture independently
-and suggest useful improvements.
+The agent is instructed to evaluate the code without consulting design
+documentation, architectural decision records, etc. The purpose is to have the
+agent independently assess the as-is design of a system, and to suggest
+improvements, without being influenced by past decisions and trade-offs.
 
-The report may include some noise because the agent can revisit design
-trade-offs you've already settled.
-
-The agent leaves the code unchanged. It writes one architectural audit report
-to a store it locates using the supplied context or, failing that, the local
-environment.
+The agent writes a single architectural audit report.
 
 ## Interactivity
 
-The agent runs non-interactively. If it can't complete the task from the
-initial prompt, it stops and returns an error message without asking questions.
-This makes the skill suitable for unattended workflows and automated delivery
-pipelines.
+**🤖 Non-interactive** — This skill instructs the agent to complete the task on
+its own. If it can't complete the task, rather than blocking by prompting you
+for clarification on anything it is unsure about, the agent is instead
+instructed to stop and return an error message. This makes the skill suitable
+for using in unattended workflows.
 
 ## How to invoke
 
@@ -30,32 +27,17 @@ pipelines.
 
 > Is the design still sound?
 
-The agent audits the worktree in the current working directory, at its
-checked-out revision. Run from outside a worktree, you may name the target
-codebase by its path on disk; the agent will not clone a repository for you.
-Either way, you may pin the audit to a particular commit.
-
-## Outcomes
-
-The skill writes one architectural audit report to the resolved audit store.
-Each finding cites specific files and lines, and findings are ordered by
-priority.
-
-The audited codebase is left unchanged — no commits, branches, issues, or pull
-requests.
-
 ## Recommended models
 
 A premium frontier reasoning model with a high reasoning setting is best suited
-to this open-ended analysis.
+to open-ended analysis like this.
 
 ## Suggested workflows
 
 An architecture audit may be scheduled to run periodically, or be triggered by
-a big changeset landing on the main trunk. Alternatively, it may be configured
-as a preflight step in a release workflow. Wherever in a workflow architectural
-audits are done, they will precede refactoring steps that act upon the findings
-of the audit.
+a big changeset landing on the main trunk, or be configured as a preflight step
+in a release workflow. Wherever in a workflow architectural audits are done,
+they will precede refactoring steps that act upon the findings of the audit.
 
 ```mermaid
 flowchart LR
@@ -75,21 +57,20 @@ flowchart LR
   classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
-It is NOT RECOMMENDED to run an audit against every commit, especially in
-continuous integration workflows. Architectural audits are computationally
-expensive, and there is little value to be gained from running them
-"continuously".
+It is not recommended to run an audit against every commit. Architectural
+audits are computationally expensive, and there is little value to be gained
+from running them "continuously".
 
 ## Related skills
 
-- [**`refactor`**](../refactor/) — Pass the audit report to a coding agent as
-  the context for a refactor.
+- [**`refactor`**](../refactor/) — Pass a specific finding from the audit
+  report to a coding agent as the context for a refactor.
 
 - [**`probe`**](../probe/) — The **`audit`** skill is scoped to the static
   structure of code and data. The **`probe`** skill is a companion that
-  instructs agents to look specifically at the security and privacy implications
-  of the as-built design.
+  instructs agents to look specifically at the security and privacy
+  implications of a system's design.
 
 - [**`validate`**](../validate/) — The **`audit`** skill asks whether the
-  _design_ of the system should evolve. The **`validate`** skill asks whether
-  the _specification_ of the system should evolve.
+  _design_ of a system should evolve. The **`validate`** skill asks whether
+  the _specification_ of a system should evolve.

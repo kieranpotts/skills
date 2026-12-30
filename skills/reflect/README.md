@@ -1,9 +1,7 @@
 # Reflect
 
-<!-- 📝 DRAFT -->
-
-The **`reflect`** skill identifies lasting lessons from an agent session and
-saves them for future sessions.
+Use the **`reflect`** skill to identify lessons from an agent session. Capture
+those learnings for future agent sessions.
 
 The agent scans the conversation for four signals — corrections, quietly
 accepted non-obvious choices, revealed preferences, and project decisions that
@@ -19,11 +17,15 @@ this user on this project. It does not record where a task got to.
 
 ## Interactivity
 
+**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
+the agent may block to prompt you for clarification on anything it is unsure
+about. This makes the skill unsuitable for using in unattended workflows.
+<!--
 This skill is interactive. The agent proposes each candidate lesson individually
 — a summary, the proposed type and destination, and a draft of the entry — and
 waits for your approval before saving it. It may also prompt to
 establish where memory and the project's convention file live. It is therefore
-not suitable for unattended or CI use.
+not suitable for unattended or CI use. -->
 
 ## How to invoke
 
@@ -33,7 +35,7 @@ not suitable for unattended or CI use.
 
 > Save the lessons from our work today.
 
-## Outcomes
+<!-- ## Outcomes
 
 The skill persists the lessons the user approved, and no others.
 
@@ -44,7 +46,7 @@ The skill persists the lessons the user approved, and no others.
   file, eg. `AGENTS.md`.
 
 The agent's report gives the number of candidates proposed and persisted, and
-the paths of new and updated entries.
+the paths of new and updated entries. -->
 
 ## Recommended models
 
