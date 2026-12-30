@@ -11,9 +11,10 @@ The agent updates the specification and records the reason for each change.
 
 ## Interactivity
 
-**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
-the agent may block to prompt you for clarification on anything it is unsure
-about. This makes the skill unsuitable for using in unattended workflows.
+**🤖🧑 Interactive** — If the feedback or evidence is unclear, the agent asks
+one question at a time and waits for each answer. If stakeholders disagree about
+the requirement, it records both positions and leaves the decision to the
+project's usual process.
 
 ## How to invoke
 
@@ -23,8 +24,8 @@ about. This makes the skill unsuitable for using in unattended workflows.
 
 > Update the specification to match what we learned.
 
-Name the failing criterion, the measurement, or the stakeholder report in the
-same breath, and the agent has less to ask for.
+Include the failing criterion, measurement, or stakeholder report that
+prompted the change.
 
 ## Recommended models
 
@@ -35,21 +36,21 @@ downstream impact is wide.
 
 ## Suggested workflows
 
-Run this after acceptance testing or a round of real use has produced concrete
-feedback, and before any implementation work responds to it. Do not run it to
-tidy a specification speculatively — with no trigger and no evidence, there is
-nothing to refine against.
+Use findings from acceptance testing or validation to correct the specification.
+Review the impact on the design, code, and tests before implementing changes.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
   validate["🤖<br/>validate"]:::agentic
   refine["🤖🧑<br/>refine"]:::interactive
-  specify["🤖<br/>specify"]:::agentic
+  test["🤖<br/>test"]:::agentic
+  impact["🧑<br/>Review downstream changes"]:::anthropic
 
   %% Main workflow sequence.
-  validate ==> refine
-  refine ==> specify
+  validate == unmet need ==> refine
+  test == specification defect ==> refine
+  refine ==> impact
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
@@ -64,14 +65,10 @@ flowchart LR
   documented specification and what users _actually_ need. The outcome of this
   analysis is what the **`refine`** skill can subsequently act on.
 
-- [**`test`**](../test/) — Use this skill to run acceptance checks against the
-  specification. Any specification defects surface by this step can be triggers
-  for a **`refine`** step.
+- [**`test`**](../test/) — Run acceptance checks. A failure can reveal an error
+  in the specification itself.
 
-- [**`specify`**](../specify/) — Use this skills to write or update
-  specifications from scratch. Use this route to define new-new capabilities.
+- [**`specify`**](../specify/) — Write a specification for a new capability.
 
-- [**`refactor`**](../refactor/) — Refactoring is the structural analogue to
-  refinement. Refactoring improves the shape of code without changing behavior.
-  Refinement improves the shape of requirements without changing the fundamental
-  human need the underpin them.
+- [**`refactor`**](../refactor/) — Improve the structure of existing code while
+  preserving its behavior.

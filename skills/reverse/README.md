@@ -12,11 +12,9 @@ it couldn't verify.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — If the agent can't tell where to write the
+documentation, it stops and reports what's missing. It flags gaps in the
+evidence for a maintainer to review.
 
 ## How to invoke
 
@@ -99,9 +97,8 @@ flowchart LR
 - [**`audit`**](../audit/) — Use this skill to evaluate the structural quality
   of an implementation, independently of the system's design docs.
 
-- [**`design`**](../design/) — Use this skill to explores options for changing
-  the architecture, once you've understood — through reverse engineering — what
-  exists today.
+- [**`design`**](../design/) — Compare options for changing the architecture
+  once you understand the existing system.
 
 ## References
 
@@ -110,6 +107,6 @@ flowchart LR
 - [TS-3][TS-3] describes the architectural views used in the design template
   repository.
 
-[kieranpotts-design][https://github.com/kieranpotts/design]
+[kieranpotts-design]: https://github.com/kieranpotts/design
 
-[TS-3]: [https://kieranpotts.com/standards/003/AGENTS.md]
+[TS-3]: https://kieranpotts.com/standards/003/AGENTS.md

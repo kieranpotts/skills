@@ -11,11 +11,9 @@ experimental code.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — If the agent can't identify a single testable question,
+it stops and explains why. When time runs out, it reports the result, even if
+it's inconclusive.
 
 ## How to invoke
 

@@ -12,11 +12,9 @@ verdict.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — If the agent can't identify the change, specification,
+or applicable standards, it stops and reports what's missing. It leaves the
+working tree unchanged.
 
 ## How to invoke
 
@@ -32,27 +30,27 @@ which it used.
 
 ## Recommended models
 
-A frontier reasoning model is best suited to this task. Judging whether an
-implementation genuinely satisfies an acceptance criterion, and spotting the
-edge case nobody wrote down, is open-ended analysis rather than a mechanical
-transformation.
+Choose a strong reasoning model that can trace a change across files, check it
+against the acceptance criteria, and spot overlooked edge cases.
 
 ## Suggested workflows
 
-Run this skill once the automated checks are green. Style, formatting, and
-lint findings are cheaper to catch mechanically, and this skill is explicitly
-told not to spend its attention there.
+Run this after automated checks pass. If changes are needed, make sure the
+requests you want implemented are open threads on the pull request before
+running **`resolve`**.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
   test["⚙️<br/>run tests"]:::scripted
   review["🤖<br/>review"]:::agentic
+  curate["🧑<br/>Select PR threads to address"]:::anthropic
   resolve["🤖<br/>resolve"]:::agentic
 
   %% Main workflow sequence.
   test ==> review
-  review ==> resolve
+  review -- changes requested --> curate
+  curate ==> resolve
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
@@ -63,8 +61,8 @@ flowchart LR
 
 ## Related skills
 
-- [**`resolve`**](../resolve/) — Use this skill to action the open comments that
-  the **`review`** skill leaves behind on an open PR.
+- [**`resolve`**](../resolve/) — Address open PR threads after you've decided
+  which recommendations to act on.
 
 - [**`audit`**](../audit/) — This is a wider, design-level companion to the
   **`review`** skill's change-level pass. Reach for audit when the question is

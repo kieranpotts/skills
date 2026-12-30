@@ -12,11 +12,9 @@ overall verdict.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — The agent stops if it can't find the acceptance
+criteria. If it can't check a particular criterion, it marks it as blocked and
+explains why.
 
 ## How to invoke
 
@@ -32,18 +30,15 @@ typical change, longer for high-risk areas.
 
 ## Recommended models
 
-A mid-tier model is sufficient for running the suite and mapping criteria to
-evidence, which is largely mechanical. Escalate to a frontier reasoning model
-where the non-functional criteria carry real weight, or where the exploratory
-pass matters — probing for what the specification failed to anticipate rewards
-stronger reasoning.
+A mid-tier model can run the suite and match results to acceptance criteria.
+Choose a stronger reasoning model for exploratory testing or interpreting
+performance measurements.
 
 ## Suggested workflows
 
-Run this after a change has cleared review, before it is integrated, and again
-over the release candidate before a release. Running it on a change that has
-not yet been reviewed wastes the run: static defects surface in review far
-more cheaply.
+Run acceptance tests on a reviewed build before integration and again on the
+release candidate. Investigate implementation failures and revisit any criteria
+that turn out to be wrong.
 
 ```mermaid
 flowchart LR
@@ -52,11 +47,13 @@ flowchart LR
   test["🤖<br/>test"]:::agentic
   integrate["⚙️<br/>integrate"]:::scripted
   diagnose["🤖<br/>diagnose"]:::agentic
+  refine["🤖🧑<br/>refine"]:::interactive
 
   %% Main workflow sequence.
   build ==> test
-  test ==> integrate
-  test <-.-> diagnose
+  test == passed ==> integrate
+  test -- unexplained failure --> diagnose
+  test -- specification defect --> refine
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
@@ -68,7 +65,6 @@ flowchart LR
 ## Related skills
 
 - [**`validate`**](../validate/) — Use this skill to ask whether a specification
-  is the right one — does it _actually_ fulfil users' needs?
+  is the right one — does it _actually_ fulfill users' needs?
 
-- [**`diagnose`**](../diagnose/) — Use this skill to find solutions to reported
-  defects.
+- [**`diagnose`**](../diagnose/) — Find the cause of an unexplained failure.

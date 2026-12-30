@@ -10,11 +10,8 @@ The agent edits the files in place and reports any questions for the author.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — The agent leaves ambiguous passages unchanged and lists
+questions in its report. It doesn't wait for answers or commit the edits.
 
 ## How to invoke
 
@@ -29,9 +26,9 @@ the skill proofreads the prose files changed in the working tree.
 
 ## Recommended models
 
-A small, fast model is sufficient. The work is bounded, mechanical, and
-governed by an explicit list of allowed and forbidden edits, so it does not
-warrant a frontier reasoning model.
+A small, fast model works well for routine corrections. Choose a stronger
+language model for technical prose where a small wording change could alter the
+meaning.
 
 ## Suggested workflows
 

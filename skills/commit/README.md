@@ -10,11 +10,9 @@ version control conventions.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — The agent commits without asking you to confirm the
+file list. It stops if the branch prohibits commits, `HEAD` is detached, or a
+Git operation such as a rebase is in progress.
 
 ## How to invoke
 
@@ -32,21 +30,18 @@ A small, fast model is sufficient.
 
 ## Suggested workflows
 
-The skill will typically be applied after an operation that leaves dirty working
-changes in a repository. Commonly, the [**`commit`**](../commit/) operation will
-follow the generation of [**`code`**](../code/). But this skill may be used to
-commit all sorts of artifacts, not limited to code changes.
+Use this after making changes you want to record together. For example, review
+the edits to the changelog and stage just that file before committing it.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  code["🤖<br/>code"]:::agentic
+  inspect["🧑<br/>Review and stage edits"]:::anthropic
   commit["🤖<br/>commit"]:::agentic
   logchanges["🤖<br/>logchanges"]:::agentic
 
   %% Main workflow sequence.
-  code ==> commit
-  commit ==> logchanges
+  logchanges ==> inspect ==> commit
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
@@ -57,9 +52,8 @@ flowchart LR
 
 ## Related skills
 
-- [**`logchanges`**](../logchanges/) — User this skill to summarize the headline
-  changes in the commits since the last release. Capture in a CHANGELOG file
-  at the root of the target project.
+- [**`logchanges`**](../logchanges/) — Update the changelog with user-facing
+  changes since the last release. The agent leaves the edits uncommitted.
 
 ## References
 

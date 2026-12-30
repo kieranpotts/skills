@@ -11,11 +11,9 @@ its path.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — The agent uses the current conversation. If there's no
+substantive work to hand over and you haven't named a topic, it says so and
+skips the file.
 
 ## How to invoke
 

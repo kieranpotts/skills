@@ -11,11 +11,9 @@ The agent writes a delivery plan as an ordered checklist.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — If the agent can't establish the agreed design,
+acceptance criteria, or project conventions, it stops and reports what's
+missing.
 
 ## How to invoke
 
@@ -27,10 +25,8 @@ for using in unattended workflows.
 
 ## Recommended models
 
-A frontier reasoning model, ideally with extended thinking, is best suited
-to this task. Judging which steps carry real risk, and finding the thinnest
-slice that still proves something end-to-end, is open-ended reasoning about
-a whole system rather than a mechanical transformation.
+Choose a strong reasoning model that can identify dependencies, weigh risks, and
+find the smallest end-to-end change that delivers value.
 
 ## Suggested workflows
 

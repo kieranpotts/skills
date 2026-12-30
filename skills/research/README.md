@@ -12,11 +12,9 @@ questions.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — If the question is unclear, the agent stops and reports
+what's missing. If it can't reach external sources, it reports what local
+evidence supports and what remains unverified.
 
 ## How to invoke
 
@@ -35,10 +33,9 @@ convention for one.
 
 ## Recommended models
 
-A frontier reasoning model with strong long-context handling. The task calls
-for judging source quality, reconciling sources that disagree, and holding a
-lot of retrieved material in context while synthesizing it — none of which a
-small model does reliably.
+A mid-tier model can handle a focused lookup. Choose a strong reasoning model
+with a large context window to reconcile conflicting sources or compare many
+alternatives.
 
 ## Suggested workflows
 

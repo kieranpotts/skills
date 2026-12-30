@@ -4,17 +4,16 @@ Use the **`design`** skill to explore architectural options for meeting a set
 of software requirements.
 
 The agent identifies the decisions that will shape the architecture. For each
-decision, it weighs the trade-offs between the options and recommends one.
+decision, it weighs the trade-offs between the options and recommends one
+unless the options are tied.
 
 The agent writes a decision record explaining its recommendations.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, for example if the requirements are
-unclear or ambiguous, rather than blocking by prompting you for clarification,
-the agent is instead instructed to stop and return an error message. This makes
-the skill suitable for using in unattended workflows.
+**🤖 Non-interactive** — The agent stops if the specification lacks approval or
+a key constraint is unclear. If two options tie, it presents both and leaves the
+choice to you.
 
 ## How to invoke
 
@@ -26,29 +25,32 @@ the skill suitable for using in unattended workflows.
 
 ## Recommended models
 
-A frontier reasoning model, ideally with extended thinking enabled. The task
-is open-ended comparative analysis — enumerating alternatives that are not
-given, and weighing qualities against one another — which smaller models tend
-to collapse into a single confident recommendation.
+Choose a strong reasoning model that can generate alternatives and weigh them
+against competing requirements such as performance and maintainability.
 
 ## Suggested workflows
 
-Run this once the specification is approved and before any delivery planning.
-It is not a per-commit activity: reach for it when a change carries decisions
-that would be expensive to reverse.
+Once the specification is approved, compare design options. Use a spike to
+settle feasibility questions or an interview to clarify a draft. Plan delivery
+once you've agreed on the design.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
   specify["🤖<br/>specify"]:::agentic
+  approve["🧑<br/>Approve specification"]:::anthropic
   design["🤖<br/>design"]:::agentic
   plan["🤖<br/>plan"]:::agentic
   spike["🤖<br/>spike"]:::agentic
   elaborate["🤖🧑<br/>elaborate"]:::interactive
 
   %% Main workflow sequence.
-  specify ==> design
-  design ==> plan
+  specify ==> approve ==> design
+  design == agreed ==> plan
+  design -- feasibility question --> spike
+  spike -- evidence --> design
+  design -- open decisions --> elaborate
+  elaborate -- agreed design --> plan
 
   %% Callouts to helpers.
   design <-.-> spike

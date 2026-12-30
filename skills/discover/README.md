@@ -10,9 +10,9 @@ The agent writes a product requirements document (PRD).
 
 ## Interactivity
 
-**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
-the agent interviews you, asking one question at a time and waiting for each
-answer. This makes the skill unsuitable for using in unattended workflows.
+**🤖🧑 Interactive** — The agent asks one question at a time and waits for your
+answer. For each rule, it asks for an example and a counterexample. It checks
+that you've covered all the rules before writing the PRD.
 
 ## How to invoke
 
@@ -30,27 +30,26 @@ place or to build a fresh PRD from it.
 
 ## Recommended models
 
-A frontier model with strong conversational reasoning. The value here is in the
-follow-up questions: noticing a vague answer, spotting a contradiction between
-two rules, and pushing for the counterexample that pins a boundary down.
-Smaller models tend to accept the first answer and move on.
+Choose a model with strong conversational reasoning. It needs to spot
+contradictions and ask follow-up questions that turn vague rules into concrete
+examples.
 
 ## Suggested workflows
 
-Run this before any specification work, and re-run it when a feature's
-requirements turn out to be less settled than assumed. It is not a
-per-change step — a PRD covers a capability, not a commit.
+Start with discovery, then turn the PRD into a specification. Review and approve
+the specification before starting design work.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
   discover["🤖🧑<br/>discover"]:::interactive
   specify["🤖<br/>specify"]:::agentic
+  approve["🧑<br/>Approve specification"]:::anthropic
   design["🤖<br/>design"]:::agentic
 
   %% Main workflow sequence.
   discover ==> specify
-  specify ==> design
+  specify ==> approve ==> design
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px

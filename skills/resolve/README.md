@@ -3,19 +3,17 @@
 Use the **`resolve`** skill to address outstanding review comments on a pull
 request.
 
-The agent assumes each open thread calls for a change. It makes and verifies
-the requested changes, then explains any comments it couldn't address.
+The agent treats every open request as work to do. It makes and verifies
+the changes, then explains why it left any threads open.
 
 The agent pushes new commits, replies to the threads it addressed, and marks
 them as resolved. The pull request stays open for review.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — The agent acts on open threads without asking which
+changes you want. If two requests conflict, it leaves both threads open and
+reports the conflict.
 
 ## How to invoke
 
@@ -27,27 +25,28 @@ for using in unattended workflows.
 
 ## Recommended models
 
-A mid-tier coding model is sufficient for this task, since each comment names
-the change it wants. Escalate to a frontier model where the review comments are
-ambiguous, or where the fixes interact with each other.
+A mid-tier coding model works well for independent fixes. Choose a stronger
+coding model when changes interact. Clarify ambiguous comments before running
+the skill.
 
 ## Suggested workflows
 
-Run this after a review has been left and curated, and before the change goes
-back for re-review or integration. Do not run it against a review that has not
-been curated: the skill implements everything left open, so an un-triaged
-review will be implemented in full.
+Leave open only the requests you want implemented. Review the changes again
+after the agent pushes them and before you integrate them.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
   review["🤖<br/>review"]:::agentic
+  curate["🧑<br/>Select PR threads to address"]:::anthropic
   resolve["🤖<br/>resolve"]:::agentic
   integrate["⚙️<br/>integrate"]:::scripted
 
   %% Main workflow sequence.
-  review ==> resolve
-  resolve ==> integrate
+  review -- changes requested --> curate
+  curate ==> resolve
+  resolve ==> review
+  review == approved ==> integrate
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
@@ -58,5 +57,5 @@ flowchart LR
 
 ## Related skills
 
-- [**`review`**](../review/) — Use this skill to leave comments on a PR, which
-  the **`resolve`** skill subsequently acts on.
+- [**`review`**](../review/) — Check the revised change against the
+  specification and project standards.

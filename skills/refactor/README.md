@@ -11,11 +11,9 @@ The agent commits each change separately and reports how the design improved.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — If the agent can't identify the target code or the
+quality to improve, it stops and reports what's missing. If it uncovers a bug,
+it stops and reports it separately.
 
 ## How to invoke
 
@@ -25,9 +23,8 @@ for using in unattended workflows.
 
 > Reduce the coupling here without changing behavior.
 
-Name the quality you want improved. The agent improves one quality per session,
-so asking for several at once will get you the first one and a plan for the
-rest.
+Name one quality to improve. If a legacy module has several problems, the
+agent can outline a sequence of follow-up refactors for the others.
 
 ## Recommended models
 
@@ -50,7 +47,7 @@ flowchart LR
 
   %% Main workflow sequence.
   integrate ==> audit
-  audit ==> refactor
+  audit == selected finding ==> refactor
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
@@ -65,8 +62,8 @@ flowchart LR
   the **`refactor`** skill subsequently acts on.
 
 - [**`design`**](../design/) — Use this skill to redraw module boundaries,
-  change public interfaces, or alter a data model — or other architecturally
-  significant changes that are outside the scope of a refactor.
+  change public interfaces, or alter a data model. These
+  changes fall outside the scope of a refactor.
 
 - [**`test`**](../test/) — Use this skill to check a completed change against
   its acceptance criteria.

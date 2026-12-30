@@ -11,11 +11,9 @@ The agent commits the verified fix.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — If the evidence doesn't establish the cause or the
+diagnosis no longer matches the code, the agent stops and reports what needs
+investigating.
 
 ## How to invoke
 
@@ -39,9 +37,8 @@ against the code.
 
 ## Suggested workflows
 
-Best run as soon as a gate goes red, on its own branch and in its own commit.
-It is not a code-review or refactoring pass — running it to tidy code that is
-not broken is an anti-pattern.
+If a failing check identifies the cause, use **`fix`** directly. Otherwise,
+investigate the failure with **`diagnose`** first.
 
 ```mermaid
 flowchart LR
@@ -51,8 +48,9 @@ flowchart LR
   fix["🤖<br/>fix"]:::agentic
 
   %% Main workflow sequence.
-  build -- fail --> diagnose
-  diagnose ==> fix
+  build == known cause ==> fix
+  build -- unexplained failure --> diagnose
+  diagnose == cause confirmed ==> fix
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px

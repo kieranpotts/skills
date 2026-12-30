@@ -12,9 +12,9 @@ for contributors.
 
 ## Interactivity
 
-**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
-the agent may block to prompt you for clarification on anything it is unsure
-about. This makes the skill unsuitable for using in unattended workflows.
+**🤖🧑 Interactive** — The agent shows you one proposed lesson at a time,
+including the wording and where it would be saved. It waits for your decision on
+each one and saves only the lessons you approve.
 
 ## How to invoke
 

@@ -4,20 +4,16 @@ Use the **`audit`** skill to evaluate the as-built architecture of a codebase
 for modularity, consistency, coupling, and the placement of structural
 boundaries.
 
-The agent is instructed to evaluate the code without consulting design
-documentation, architectural decision records, etc. The purpose is to have the
-agent independently assess the as-is design of a system, and to suggest
-improvements, without being influenced by past decisions and trade-offs.
+The agent examines the implementation without consulting design documents,
+decision records, or risk registers. It ranks structural findings by impact
+and effort and cites the relevant files and lines.
 
 The agent writes a single architectural audit report.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — If the agent can't identify the codebase or locate the
+directory or repository for audit reports, it stops and reports what's missing.
 
 ## How to invoke
 
@@ -29,8 +25,8 @@ for using in unattended workflows.
 
 ## Recommended models
 
-A premium frontier reasoning model with a high reasoning setting is best suited
-to open-ended analysis like this.
+Choose a strong reasoning model with enough context to trace dependencies across
+modules and compare the impact and cost of proposed changes.
 
 ## Suggested workflows
 
@@ -48,7 +44,7 @@ flowchart LR
 
   %% Main workflow sequence.
   integrate ==> audit
-  audit ==> refactor
+  audit == selected finding ==> refactor
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px

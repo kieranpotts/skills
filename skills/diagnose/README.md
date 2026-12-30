@@ -7,16 +7,13 @@ The agent reproduces the problem before proposing possible causes. It then
 tests each explanation against the evidence until it can show what went wrong
 and why.
 
-The agent documents the cause and a suggested fix, and leaves a failing
-regression test that reproduces the problem.
+The agent documents the cause and suggests a fix. It leaves a failing
+regression test where possible. Otherwise, it explains how to verify the fix.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — If the agent can't establish a reliable way to
+reproduce and check the failure, it stops and explains what's missing.
 
 ## How to invoke
 
@@ -30,16 +27,13 @@ for using in unattended workflows.
 
 ## Recommended models
 
-A frontier reasoning or extended-thinking model. Ranking competing hypotheses
-and reasoning about what evidence would falsify each of them is open-ended
-analysis, and a weaker model tends to anchor on the first plausible cause.
+Choose a strong reasoning model that can rank competing explanations and design
+tests to rule them out.
 
 ## Suggested workflows
 
-Best run once a bug report has been confirmed as real and reproducible, and
-before any repair is attempted. It is deliberately slow work, so it is not
-something to run on every commit — reach for it when the cause resists a
-reading of the code.
+Use this for a reported failure whose cause is unclear. Once the agent has
+established the cause, pass the diagnosis to **`fix`**.
 
 ```mermaid
 flowchart LR
@@ -49,8 +43,8 @@ flowchart LR
   fix["🤖<br/>fix"]:::agentic
 
   %% Main workflow sequence.
-  triage ==> diagnose
-  diagnose ==> fix
+  triage == unexplained failure ==> diagnose
+  diagnose == cause confirmed ==> fix
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px

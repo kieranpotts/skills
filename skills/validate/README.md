@@ -12,11 +12,9 @@ by priority.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — If the agent can't run the software, it uses evidence
+such as screenshots, telemetry, or acceptance tests and flags the missing
+walkthrough in its report.
 
 ## How to invoke
 
@@ -28,27 +26,27 @@ for using in unattended workflows.
 
 ## Recommended models
 
-A premium frontier reasoning model. The task is open-ended judgment — inferring
-unstated user needs, weighing impact against change cost, and resisting the
-pull toward manufacturing findings — none of which a small model does reliably.
+Choose a strong reasoning model that can relate observed behavior to the user's
+original goal and distinguish unmet needs from requests for new features.
 
 ## Suggested workflows
 
-Run this once a body of work is complete and demonstrable, not on every commit.
-Validation needs working software to walk through, and its output is an input
-to the next round of requirements refinement.
+Once you've tested the software against the specification, check whether it
+meets the original need. Use any gaps you find to guide the next revision of the
+requirements.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  audit["🤖<br/>audit"]:::agentic
+  test["🤖<br/>test"]:::agentic
   validate["🤖<br/>validate"]:::agentic
-  deploy["⚙️<br/>deploy"]:::scripted
+  inspect["🧑<br/>Review findings"]:::anthropic
   refine["🤖🧑<br/>refine"]:::interactive
 
   %% Main workflow sequence.
-  audit ==> validate
-  validate ==> deploy
+  test ==> validate
+  validate == gaps found ==> inspect
+  inspect -- requirement needs revision --> refine
 
   %% Feedback loop.
   validate --> refine

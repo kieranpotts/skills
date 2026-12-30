@@ -11,10 +11,10 @@ records as needed.
 
 ## Interactivity
 
-**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
-the agent interviews you, one question at a time, and waits for the answer to
-each before continuing. This makes the skill unsuitable for using in unattended
-workflows.
+**🤖🧑 Interactive** — The agent asks one question at a time, suggests an
+answer, and explains why. It waits for your response and records decisions as
+you make them. You can defer a decision by saying why and when you'll revisit
+it.
 
 ## How to invoke
 

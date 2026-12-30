@@ -12,11 +12,10 @@ project's risk register.
 
 ## Interactivity
 
-**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
-your participation is required throughout the session. The agent acts as a
-security analyst, asking you one question at a time, and blocking before
-proceeding. You answer the question as the business, technical, and security
-stakeholders.
+**🤖🧑 Interactive** — The agent asks one question at a time and waits for your
+answer. You agree on the scope, rate each threat, and decide which risks to
+track and how to handle them. The agent asks you to confirm the assessment
+is complete before writing the report.
 
 ## How to invoke
 
@@ -36,27 +35,27 @@ where personal data is in scope.
 
 ## Recommended models
 
-A premium frontier reasoning model. The task is open-ended adversarial analysis
-conducted live with a human, and it depends on the model spotting threats the
-participant has not thought of and pushing back on optimistic ratings.
+Choose a strong reasoning model that can follow a discussion across several
+trust boundaries, identify overlooked threats, and challenge optimistic risk
+ratings.
 
 ## Suggested workflows
 
-Best run against a design that is settled enough to decompose, and re-run when
-the architecture, the data handled, or the trust boundaries change materially.
-Running it on every commit is an anti-pattern: the register fills with noise
-and stops reflecting real risk.
+Run a workshop once the design is detailed enough to trace data flows. Revisit
+the design if a mitigation requires a change, and repeat the assessment when
+trust boundaries or the data handled change.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
   design["🤖<br/>design"]:::agentic
   probe["🤖🧑<br/>probe"]:::interactive
-  audit["🤖<br/>audit"]:::agentic
+  reviewRisks["🧑<br/>Review tracked risks"]:::anthropic
 
   %% Main workflow sequence.
   design ==> probe
-  design ==> audit
+  probe ==> reviewRisks
+  reviewRisks -- design change needed --> design
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px

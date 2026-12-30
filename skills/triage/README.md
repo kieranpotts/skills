@@ -7,14 +7,15 @@ For a bug report, the agent tries to reproduce the problem. For a feature
 request, it checks whether the proposed behavior is clear. It then recommends
 how to classify the issue.
 
-With the maintainer's approval, the agent labels the issue and posts a comment
-explaining the decision.
+Depending on the decision, the agent may label the issue, post a brief,
+request more information, or close the issue with an explanation.
 
 ## Interactivity
 
-**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
-the agent may block to prompt you for clarification on anything it is unsure
-about. This makes the skill unsuitable for using in unattended workflows.
+**🤖🧑 Interactive** — If you don't name an issue, the agent summarizes the
+queue and lets you choose one. It recommends a category and state, then waits
+for the maintainer's approval before changing labels, posting comments, or
+closing the issue.
 
 ## How to invoke
 
@@ -36,17 +37,20 @@ about unfamiliar code from a thin description.
 
 ## Suggested workflows
 
-Run this on incoming issues, in batches, rather than on every filing as it
-arrives. Triage is cheapest when the maintainer is already in the queue.
+Work through the queue one issue at a time. Pass a well-defined, agent-ready
+change to **`code`** or investigate a reproducible bug with **`diagnose`** if
+the cause is unclear.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
   triage["🤖🧑<br/>triage"]:::interactive
   code["🤖<br/>code"]:::agentic
+  diagnose["🤖<br/>diagnose"]:::agentic
 
   %% Main workflow sequence.
-  triage ==> code
+  triage == agent-ready step ==> code
+  triage -- unexplained bug --> diagnose
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
@@ -57,4 +61,5 @@ flowchart LR
 
 ## Related skills
 
-- [**`code`**](../code/) — Use this skill to pick up triaged work.
+- [**`code`**](../code/) — Implement one well-defined change from an agent-ready
+  brief.

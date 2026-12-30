@@ -1,6 +1,6 @@
 # Code
 
-Use the **`code`** skill to implement one small step in a delivery plan.
+Use the **`code`** skill to implement one small, already designed change.
 
 The agent writes a failing test for the next behavior, adds just enough code to
 make the test pass, and refactors the code. It repeats this cycle until the
@@ -10,31 +10,27 @@ The agent commits the implementation and its tests together.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, for example if the requirements are
-ambiguous, rather than blocking by prompting you for clarification, the agent
-is instead instructed to stop and return an error message. This makes the skill
-suitable for using in unattended workflows.
+**🤖 Non-interactive** — If the step is ambiguous or too large for a single
+reviewable change, the agent stops and explains what needs clarifying or
+splitting.
 
 ## How to invoke
 
 > Implement step 3 of the plan.
 
-> Code this up.
+> Implement the change described in the brief for issue #42.
 
 > Build this change, test-first.
 
 ## Recommended models
 
-A mid-tier coding model is sufficient. The design decisions have already been
-made upstream, so this task is more about code generation than open-ended
-reasoning.
+A mid-tier coding model works well for a clearly scoped step. Choose a stronger
+coding model if isolating the behavior for testing is difficult.
 
 ## Suggested workflows
 
-The input to the **`code`** is intended to be one small step in a delivery plan
-toward a pre-approved design. Alternatively, the **`code`** skill can be used
-to implemented fixes for previously triaged issues.
+Implement one step of an agreed plan at a time. A triaged issue can also supply
+the step if the design is settled and the change fits in one reviewable diff.
 
 ```mermaid
 flowchart LR
@@ -47,7 +43,7 @@ flowchart LR
   %% Main workflow sequence.
   design ==> plan
   plan ==> code
-  triage ==> code
+  triage == agent-ready step ==> code
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
@@ -62,7 +58,5 @@ flowchart LR
   pipeline of small changes. Each of those steps in the delivery plan is
   intended to become input to a single invocation of the **`code`** skill.
 
-- [**`triage`**](../triage/) — This skill can be an alternative upstream trigger
-  for **`code`** tasks. It produces small scoped fixes rather than planned
-  delivery steps. Those fixes cna be used as input to single invocations of
-  the **`code`** skill.
+- [**`triage`**](../triage/) — Use an agent-ready issue brief as input when it
+  describes one well-defined change.

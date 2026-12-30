@@ -12,9 +12,9 @@ Record (ADR).
 
 ## Interactivity
 
-**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
-the agent prompts you with questions about the motivation, constraints, options,
-and stakeholders.
+**🤖🧑 Interactive** — The agent asks about any missing details, such as who the
+decision affects, which constraints matter, and where to file the record. It
+leaves approval to the project's decision process.
 
 ## How to invoke
 
@@ -28,8 +28,8 @@ and stakeholders.
 
 ## Recommended models
 
-A frontier reasoning model, ideally with extended thinking enabled. The task is
-open-ended analysis.
+Choose a strong reasoning model that can compare competing options, challenge
+assumptions, and explain what would change its recommendation.
 
 ## Suggested workflows
 
@@ -67,8 +67,8 @@ flowchart LR
   actually work?" The skill develops throwaway code to settle assumptions made
   in a technical decision, that would otherwise remain open questions.
 
-- [**`design`**](../design/) — Use this skill to develop architectural diagrams
-  and other artifacts that record a proposed solution.
+- [**`design`**](../design/) — Compare architectural options against an approved
+  specification and record the reasoning behind the recommendation.
 
 - [**`elaborate`**](../elaborate/) — Use this skill to interrogate a proposed
-  design and surfaces the decisions embedded in it.
+  design and surface the decisions embedded in it.

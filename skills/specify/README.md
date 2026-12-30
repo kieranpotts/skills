@@ -11,11 +11,9 @@ The agent writes a software requirements specification (SRS) for your review.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — The agent reports gaps in the product requirements
+document (PRD) and stops if it lacks essential details. Otherwise, it prepares
+the specification for review and leaves approval to you.
 
 ## How to invoke
 
@@ -33,19 +31,20 @@ gap in the PRD is substantive enough to reject on.
 
 ## Suggested workflows
 
-Run this after requirements have been gathered and written up, and before any
-design or implementation work begins. It is not a per-commit or per-PR skill.
+Run this after gathering product requirements. Have the specification reviewed
+and approved before starting design work.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
   discover["🤖🧑<br/>discover"]:::interactive
   specify["🤖<br/>specify"]:::agentic
+  approve["🧑<br/>Approve specification"]:::anthropic
   design["🤖<br/>design"]:::agentic
 
   %% Main workflow sequence.
   discover ==> specify
-  specify ==> design
+  specify ==> approve ==> design
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px

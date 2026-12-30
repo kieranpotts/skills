@@ -10,18 +10,18 @@ The agent writes or updates the skill and its readme, then validates the skill.
 
 ## Interactivity
 
-**🤖🧑 Interactive** — This skill triggers an interactive agent session in which
-the agent may block to prompt you for clarification on anything it is unsure
-about. This makes the skill unsuitable for using in unattended workflows.
+**🤖🧑 Interactive** — Name the skill explicitly. The agent asks for any missing
+details about the workflow or when to use it. If an existing skill overlaps
+significantly, it asks you to clarify the scope before proceeding.
 
 ## How to invoke
 
-> Create a skill that reviews Markdown files against our writing guide.
-> Ask which files to check if the request leaves that unclear. Report
-> violations and leave the files unchanged.
+> Create a `check-prose` skill that reviews Markdown files against our writing
+> guide. Ask which files to check if the request leaves that unclear.
+> Report violations and leave the files unchanged.
 
-> Turn the release checklist we just used into an unattended skill. Draft
-> release notes from the changes and stop before publishing.
+> Turn the release checklist we just used into an unattended `draft-notes`
+> skill. Draft release notes from the changes and stop before publishing.
 
 > Review the deploy skill. Update its instructions, readme, and examples
 > in place so they all explain what happens if a health check fails.

@@ -12,11 +12,8 @@ the edits uncommitted.
 
 ## Interactivity
 
-**🤖 Non-interactive** — This skill instructs the agent to complete the task on
-its own. If it can't complete the task, rather than blocking by prompting you
-for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
-for using in unattended workflows.
+**🤖 Non-interactive** — The agent stops and explains why if the development
+worktree has pending changes or the changelog disagrees with the release tags.
 
 ## How to invoke
 
@@ -26,8 +23,8 @@ for using in unattended workflows.
 
 ## Recommended models
 
-A mid-range model is RECOMMENDED. Small models can struggle to identify which
-changes merit a changelog entry.
+A mid-tier model usually works well for distinguishing changes users will notice
+from internal maintenance.
 
 ## Suggested workflows
 
