@@ -57,6 +57,31 @@ A mid-tier model can adapt a well-defined checklist or make simple changes to
 an existing skill. Choose a stronger reasoning model when the agent needs to
 infer a workflow from examples or reconcile competing requirements.
 
+## Suggested workflows
+
+If **`reflect`** identifies a task you expect to repeat, use **`teach`** to
+capture the steps in a skill. Try the skill in a fresh session and refine the
+instructions if the result differs from what you expected.
+
+```mermaid
+flowchart LR
+  %% Node labels and classes.
+  reflect["🤖🧑<br/>reflect"]:::interactive
+  teach["🤖🧑<br/>teach"]:::interactive
+  trial["🧑<br/>Try the skill"]:::anthropic
+
+  %% Main workflow sequence.
+  reflect == repeatable task ==> teach
+  teach ==> trial
+  trial -- unexpected result --> teach
+
+  %% Class definitions.
+  classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
+```
+
 ## Related skills
 
 - [**`reflect`**](../reflect/) helps identify lessons from an agent session. If

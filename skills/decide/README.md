@@ -37,6 +37,33 @@ and stakeholders.
 A frontier reasoning model, ideally with extended thinking enabled. The task is
 open-ended analysis.
 
+## Suggested workflows
+
+When a design raises a question that would be expensive to revisit, use
+**`decide`** to draft an RFC. Ask the stakeholders to review the recommendation
+before you plan the work.
+
+```mermaid
+flowchart LR
+  %% Node labels and classes.
+  design["🤖<br/>design"]:::agentic
+  decide["🤖🧑<br/>decide"]:::interactive
+  reviewRFC["🧑<br/>Review RFC"]:::anthropic
+  plan["🤖<br/>plan"]:::agentic
+
+  %% Main workflow sequence.
+  design ==> decide
+  decide ==> reviewRFC
+  reviewRFC == accepted ==> plan
+  reviewRFC -- revisions requested --> decide
+
+  %% Class definitions.
+  classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
+```
+
 ## Related skills
 
 - [**`research`**](../research/) — Establishes the external facts a decision

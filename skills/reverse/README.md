@@ -99,6 +99,25 @@ migration. For a large system, start with an overview, then follow up with
 focused runs on the workflows you expect to change. Ask a maintainer to
 check the uncertain parts against the deployed system.
 
+```mermaid
+flowchart LR
+  %% Node labels and classes.
+  reverse["🤖<br/>reverse"]:::agentic
+  verify["🧑<br/>Check against deployment"]:::anthropic
+  design["🤖<br/>design"]:::agentic
+
+  %% Main workflow sequence.
+  reverse ==> verify
+  verify -- needs a closer look --> reverse
+  verify == ready to plan a migration ==> design
+
+  %% Class definitions.
+  classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
+```
+
 ## Related skills
 
 - [**`audit`**](../audit/) — Evaluates the structural quality of the

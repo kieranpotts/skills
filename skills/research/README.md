@@ -61,6 +61,31 @@ for judging source quality, reconciling sources that disagree, and holding a
 lot of retrieved material in context while synthesizing it — none of which a
 small model does reliably.
 
+## Suggested workflows
+
+Before choosing a library, use **`research`** to check which versions support
+your runtime. If the documentation leaves a compatibility question open, run a
+spike. Use the evidence to compare the options in a decision record.
+
+```mermaid
+flowchart LR
+  %% Node labels and classes.
+  research["🤖<br/>research"]:::agentic
+  spike["🤖<br/>spike"]:::agentic
+  decide["🤖🧑<br/>decide"]:::interactive
+
+  %% Main workflow sequence.
+  research == answer found ==> decide
+  research -- test needed --> spike
+  spike ==> decide
+
+  %% Class definitions.
+  classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
+```
+
 ## Related skills
 
 - [**`spike`**](../spike/) — Answers a question with throwaway code, where

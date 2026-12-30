@@ -54,3 +54,28 @@ which were skipped, and lists every item flagged for the author to resolve. -->
 A small, fast model is sufficient. The work is bounded, mechanical, and
 governed by an explicit list of allowed and forbidden edits, so it does not
 warrant a frontier reasoning model.
+
+## Suggested workflows
+
+Once your draft is ready, run **`proof`** on the changed files. Review the edits
+and resolve any questions the agent flagged before you commit.
+
+```mermaid
+flowchart LR
+  %% Node labels and classes.
+  draft["🧑<br/>Write draft"]:::anthropic
+  proof["🤖<br/>proof"]:::agentic
+  inspect["🧑<br/>Review edits"]:::anthropic
+  commit["🤖<br/>commit"]:::agentic
+
+  %% Main workflow sequence.
+  draft ==> proof
+  proof ==> inspect
+  inspect ==> commit
+
+  %% Class definitions.
+  classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
+  classDef scripted fill:#e2e3e5,stroke:#4b5157,color:#383d41,stroke-width:1px
+  classDef interactive fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px,stroke-dasharray:6 3
+  classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
+```
