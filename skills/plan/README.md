@@ -1,20 +1,13 @@
 # Plan
 
-Use the **`plan`** skill to break delivery if requirements into small, stable
-increments of development work. The agent turns a design into an ordered
-sequence of development tasks, supporting incremental development and continuous
-integration.
+Use the **`plan`** skill to break an agreed design into small, independently
+deliverable steps.
 
-The agent finds the smallest end-to-end first step, splits the rest
-of the work into steps that can each be merged, tested, and reverted on their
-own, and orders them so the team resolves unknowns before starting
-time-consuming work. Every step gets an observable pass/fail signal, a mode tag
-saying whether it needs a human, and a note of any flag, fixture, or migration
-it depends on. The agent writes the plan and stops, leaving the code untouched.
+The agent identifies the smallest end-to-end change that delivers value. It
+orders the remaining work to resolve uncertainties early and defines how to
+tell when each step is complete.
 
-The skill writes one delivery plan to the project's plan store: a numbered
-checklist of small steps, each with a pass/fail signal, a mode tag, and any
-dependencies. The software itself is unchanged.
+The agent writes a delivery plan as an ordered checklist.
 
 ## Interactivity
 

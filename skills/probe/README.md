@@ -1,31 +1,14 @@
 # Probe
 
-Use the **`probe`** skill to run an interactive threat modeling workshop. Record
-the security and privacy risks surfaced during the session.
+Use the **`probe`** skill to run a threat modeling workshop for a system or a
+proposed design.
 
-The agent guides participants through the system's components, data flows,
-trust boundaries, and assets. They assess each part against one or more threat
-modeling frameworks such as STRIDE, LINDDUN, or the OWASP Top 10. The agent
-rates each threat by likelihood and impact, then combines the ratings to rank
-threats by severity. The agent adds threats with residual exposure worth
-tracking to the project's risk register. The rest stay in the session report.
+The agent guides participants through the system, paying particular attention
+to how data crosses trust boundaries. Together they assess security and privacy
+threats and consider how to reduce the risks.
 
-The skill is discovery and record-keeping only. The agent is explicitly
-instructed not to change the assessed system, and threat identification never
-includes actively exploiting it. The agent stops once the report and the
-register entries are written — it does not commit, branch, or file issues.
-
-The risk store is changed in the following ways.
-
-- It has one new, dated session report, covering the system decomposition, the
-  threat assessment, the risks raised, and their mitigations.
-
-- Each risk raised is added to the living risk register, with a unique
-  reference, a mitigation or accept decision, a residual risk, and a review
-  date.
-
-Nothing is committed: the changes are left uncommitted in the risk store. The
-assessed system is unchanged.
+The agent writes a workshop report and adds risks that need tracking to the
+project's risk register.
 
 ## Interactivity
 

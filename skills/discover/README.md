@@ -1,22 +1,12 @@
 # Discover
 
-Use the **`discover`** skill to run a discovery workshop with the customer.
-The purpose is to elicit high-level product requirements, and to record them.
+Use the **`discover`** skill to run a discovery workshop with a customer.
 
-The agent runs an interview that turns a vague business need
-into a clear product requirements document (PRD) covering the outcome,
-stakeholders, scope, business rules with examples and counterexamples,
-non-functional requirements, assumptions, and open questions. It acts as a
-business analyst, and the user answers as the customer — either directly, or
-by relaying what real customers have said.
+The agent interviews the customer about the business problem, who it affects,
+and what a successful outcome would look like. Together they agree on the scope
+of the product and identify questions that still need answers.
 
-The agent uses business language throughout and stops at the PRD. It does not
-write acceptance criteria, propose a design, or touch code.
-
-Use this skill when the product requirements are unclear or you need help
-writing the PRD.
-
-The agent writes a PRD to disk.
+The agent writes a product requirements document (PRD).
 
 ## Interactivity
 

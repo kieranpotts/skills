@@ -1,29 +1,13 @@
 # Spike
 
-Use the **`spike`** skill to write throwaway code to answer a design question.
+Use the **`spike`** skill to answer a design question with a short experiment.
 
-Before writing any code, the agent frames one question about feasibility,
-performance, API ergonomics, or integration risk. It defines the evidence
-needed to answer the question and sets a time limit. It then takes the
-shortest path to that evidence, skipping the tests, error handling, auth,
-configuration, and abstraction that production code carries, and keeps the
-experiment isolated from the production paths. The agent files the findings in
-the project store for that type of question, then deletes or quarantines the
-spike code.
+The agent defines what evidence would settle the question, then writes
+throwaway code to gather that evidence within a time limit. It keeps the
+experiment separate from production code.
 
-The agent stops at the answer. Resuming the design, revising the specification,
-and re-implementing anything for production are left to the caller.
-
-The skill leaves behind the following.
-
-- The answer to the spike's question, filed in whichever store owns that class
-  of question, with reproducible findings and a verdict of yes, no, or
-  inconclusive.
-
-- No spike code on any production path. It is deleted, or quarantined in a
-  clearly-marked throwaway location with a readme.
-
-The production codebase is unchanged.
+The agent records the findings and its conclusion, then deletes or isolates the
+experimental code.
 
 ## Interactivity
 

@@ -2,16 +2,11 @@
 
 Use the **`commit`** skill to record changes in a single Git commit.
 
-If there are staged changes, the agent commits only those. Otherwise it commits
-everything, including untracked files, in the working tree. It then reads the
-changeset and determines an appropriate commit message. Following the
-[TS-9: Version Control][TS-9] conventions, the agent writes a commit message
-in the form `<type>: <description>[ - <flag>]`, optionally with additional
-body and footers.
+If you've staged changes, the agent commits only those. Otherwise, it stages
+all changes in the working tree, including untracked files.
 
-The agent stops if: `HEAD` is detached; a merge, rebase, cherry-pick, or
-revert is in progress; or if the checked-out branch is a `test`, `ready`, or
-`release` trunk — which should not be committed to directly.
+The agent creates a single commit with a message that follows the project's
+version control conventions.
 
 ## Interactivity
 

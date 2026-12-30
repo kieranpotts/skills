@@ -1,31 +1,12 @@
 # Teach
 
-Use the **`teach`** skill to teach an agent a new workflow or improve how it
-follows an existing one. The agent writes or revises the instructions in a
-`SKILL.md` file that future agent sessions can reuse.
+Use the **`teach`** skill to create or revise a reusable agent skill.
 
-Describe when the skill should run, what it should produce, and when it should
-stop or ask for help. Depending on the capability of the model you're using, an
-example request and the result you expect can often be enough to get started.
+You describe when the agent should follow the workflow, what it should produce,
+and when it should stop or ask for help. The agent turns that guidance into
+instructions it can follow in future sessions.
 
-This skill only creates or revises skills compatible with the Agent Skills
-standard. It writes to `.agents/skills/<skill-name>/` at the root of the project
-containing the current working directory, unless you name another local project.
-Alternatively, ask for a global installation, and the skill will be written to
-`$HOME/.agents/skills/<skill-name>/`.
-
-> [!TIP]
-> Install `skills-ref` with `pipx install skills-ref` to include the canonical
-> Agent Skills checks.
-
-The agent creates or updates a skill directory containing `SKILL.md` for agents
-and a `README.md` for humans. It includes any scripts, references, and assets
-an agent would need to follow the skill. It also updates any indexes or
-manifests in the project that list its skills.
-
-The agent may try out an example and a failure case. It then runs the bundled
-validator against the new or updated skill. It reports the files it
-changed, the checks it ran, and any warnings or skipped checks.
+The agent writes or updates the skill and its readme, then validates the skill.
 
 ## Interactivity
 

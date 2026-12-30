@@ -1,34 +1,13 @@
 # Refactor
 
-Use the **`refactor`** skill to improve the design of a system in small steps.
-Use system tests to check stability of end-to-end behaviors while the internal
-changes are being made.
+Use the **`refactor`** skill to improve the internal design of a system while
+preserving its observable behavior.
 
-The agent restructures code without changing observable behavior. It focuses on
-one named quality — eg. readability, cohesion, coupling, naming, decomposition.
+The agent focuses on one goal, such as making the code easier to read or
+reducing coupling between modules. It makes small, reversible changes and runs
+the tests after each change to check that the system still behaves as before.
 
-The agent works in a sequence of small moves — eg. rename one symbol, extract
-one function, inline one variable — each of which compiles, passes tests, and
-could be independently reverted. The outcome is restructured code with all
-externally observable behavior identical to what it was before, and green
-tests throughout. The agent leaves existing tests untouched because they provide
-the only evidence that behavior stayed the same. Where coverage is thin, it
-first adds tests that pin down the current behavior, in their own commits.
-
-The agent stops at a series of committed refactoring moves. Reviewing them,
-integrating the branch, and acting on anything the refactor surfaced — a bug,
-a needed design change — are left to the caller.
-
-You should only use this skill on an existing codebase that has comprehensive
-test coverage, especially at the system level. Refactoring, especially by
-agents, is not recommended on codebases with poor coverage.
-
-The target repository has a series of new commits on the checked-out branch, one
-per refactoring move, with the tests green at every commit. Any new tests are
-committed separately, before the first move. Existing tests are unchanged.
-
-The agent's report measures the improvement, eg. lines, branches, or imports,
-before and after.
+The agent commits each change separately and reports how the design improved.
 
 ## Interactivity
 

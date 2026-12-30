@@ -1,29 +1,14 @@
 # Review
 
-Use the **`review`** skill to audit a proposed code change against the
-requirement it claims to satisfy, and also against the project's own technical
-standards.
+Use the **`review`** skill to assess a proposed code change against its
+specification and the project's technical standards.
 
-The agent pins the diff to an explicit comparison base and analyzes it
-statically in commit order. It checks correctness, design, clarity, test
-coverage, security, and completeness. It reports its findings and leaves the
-code and configuration unchanged.
+The agent examines the changes in commit order, checking whether the
+implementation satisfies the acceptance criteria and follows the project's
+conventions. It points to the relevant lines of code for each finding.
 
-Findings are specific and actionable, each carrying a severity (blocking,
-suggestion, nit, praise) and organized along two axes:
-
-- **Specification** — Does the change faithfully implement the issue and its
-  acceptance criteria?
-
-- **Standards** — Does it conform to the project's documented conventions?
-
-The review closes with a single verdict: approve, request changes, or comment.
-
-The skill reports its findings, split between Specification and Standards,
-each with a file and line, a severity, and a suggested direction. The review
-closes with one verdict: Approve, Request changes, or Comment.
-
-The working tree is left as found, and no review thread is resolved.
+The agent reports its findings, rates their severity, and gives an overall
+verdict.
 
 ## Interactivity
 

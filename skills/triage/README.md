@@ -1,33 +1,14 @@
 # Triage
 
-Use the **`triage`** skill to checks whether a reported bug is reproducible, or
-a feature request well specified. The agent will recommend how best to classify
-the issue.
+Use the **`triage`** skill to assess a bug report or feature request before
+assigning it for work.
 
-The agent takes a single issue from the project's tracker, reads the whole
-thread, explores the code it touches, and tries to reproduce any reported bug.
-It then proposes a category label and a state label, drawn from the vocabulary
-the project actually uses, and — once the maintainer agrees — posts the
-accompanying comment and applies the labels.
+For a bug report, the agent tries to reproduce the problem. For a feature
+request, it checks whether the proposed behavior is clear. It then recommends
+how to classify the issue.
 
-The agent's role is to _recommend_ a classification. The maintainer must
-_decide_ before anyone assigns the issue to a person or an agent. The
-agent stops at classification. It writes neither the fix nor the specification
-for it.
-
-Once the maintainer confirms, the target issue is changed in the following
-ways.
-
-- It carries exactly one category label and one state label.
-
-- It has a new comment, marked as AI-generated: an agent brief, triage notes,
-  or a closing explanation.
-
-- If it's closed as out-of-scope, its rationale is added to the project's
-  record of rejected ideas.
-
-No other issue is changed, except any split out of the target. No code is
-changed.
+With the maintainer's approval, the agent labels the issue and posts a comment
+explaining the decision.
 
 ## Interactivity
 

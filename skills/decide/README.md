@@ -1,20 +1,14 @@
 # Decide
 
-Use the **`decide`** skill to frame a technical decision and writes it up as a
-Request for Comments (RFC) or Architecture Decision Record (ADR).
+Use the **`decide`** skill to weigh the alternatives before making a technical
+decision that would be expensive to reverse.
 
-This skill teaches the agent to interview you about the proposed technical
-change, the motivation for it, the stakeholders involved in the decision, and
-the alternative options considered.
+The agent interviews you about the proposed change, why you need it, and who it
+affects. It challenges your assumptions by presenting alternative ways to
+achieve the same goal.
 
-The agent reviews your decision and presents you with at least two alternatives
-for your consideration.
-
-The output is a decision record, saved to disk.
-
-The skill may be used to cover decisions about architecture, process,
-technology, and tooling. It is recommended to use this skill for any technical
-decision that would be expensive to reverse later.
+The agent writes a Request for Comments (RFC) or an Architecture Decision
+Record (ADR).
 
 ## Interactivity
 

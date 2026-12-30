@@ -1,36 +1,13 @@
 # Elaborate
 
-Use the **`elaborate`** skill to refine a proposed solution by interrogating its
-design documentation. This triggers an interactive agent session that aims to
-settle an architectural design and mitigate the main risks in a proposed
-solution.
+Use the **`elaborate`** skill to refine a draft software design.
 
-Provide a draft design in any text format and access to the code it would
-affect. Some models also accept images. The agent reads the draft, maps its open
-decisions in dependency order, then interviews the user one question at a time
-on the rationale behind each choice. Every question carries a recommended
-answer, so the user can agree quickly or articulate a disagreement. Along the
-way the agent pins down fuzzy terms in the project's glossary, probes assertions
-with concrete scenarios, and surfaces contradictions between the stated design
-and what the code actually does.
+The agent compares the proposed design with the existing code and asks you
+about the reasoning behind key decisions. Together you work through
+contradictions, clarify terminology, and decide which questions can wait.
 
-The agent writes only to the glossary, the project's decision store, and the
-draft itself. It does not touch application code, and it stops short of
-decomposing the design into implementation increments.
-
-The project is changed in the following ways.
-
-- The draft design is revised, with every open decision resolved or deferred
-  with a stated reason.
-
-- Terms settled during the session are added to the project's glossary. If the
-  project has no glossary or decision store, the agent creates one when it's
-  first needed.
-
-- The agent saves a record in the decision store for each decision that
-  warrants one.
-
-Application code, configuration, and tests are unchanged.
+The agent revises the draft and updates the project's glossary and decision
+records as needed.
 
 ## Interactivity
 

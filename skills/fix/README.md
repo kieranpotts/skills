@@ -1,27 +1,13 @@
 # Fix
 
-Use the **`fix`** skill to repair a problem in the code or configuration of a
-software system.
+Use the **`fix`** skill to repair a problem in code or configuration once the
+cause is known.
 
-The cause may have been named by a tool — a failing build, compile, lint, or
-type-check — or by a completed investigation that reproduced a bug and handed
-over a confirmed cause. In either case, the agent already knows what caused the
-problem.
+The agent uses the findings of an investigation or the output of a failing
+check to identify the smallest change that addresses the cause. It verifies the
+repair and checks for regressions.
 
-The skill tells the agent to read the failing tool's output literally rather
-than guessing at it, prefer automated fixes where they exist, make the minimal
-change at the established location, and then verify in both directions: the
-check passes after the change, and a handed-over regression test goes red again
-when the change is reverted. Suppressions are allowed but must name the rule
-and state why it does not apply. Refactors, renames, and feature work are kept
-out of the diff.
-
-If the cause is still unknown, the agent stops and reports that.
-
-The target repository holds the minimal repair, and nothing else. The check
-that failed now passes, as do the project's other checks. The change is
-recorded following the project's own commit convention, restating the cause
-where it came from a diagnosis.
+The agent commits the verified fix.
 
 ## Interactivity
 

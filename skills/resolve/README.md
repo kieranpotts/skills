@@ -1,30 +1,13 @@
 # Resolve
 
-Use the **`resolve`** skill to address open review comments on a pull request,
-and mark them as resolved when done.
+Use the **`resolve`** skill to address outstanding review comments on a pull
+request.
 
-For each open thread, the agent implements the requested change and verifies it
-with a test. It commits the fixes separately from the changes under review and
-pushes the branch for another review. It then replies to each thread with what
-changed and where, and marks the thread resolved.
+The agent assumes each open thread calls for a change. It makes and verifies
+the requested changes, then explains any comments it couldn't address.
 
-It assumes the review has already been curated, such that every comment still
-open requires a resolution. Comments that need no action are assumed to have
-been resolved already by the author.
-
-If the agent cannot address a comment, it leaves the thread open and explains
-why in its report. The skill stops at that point — it does not merge, close, or
-otherwise advance the pull request.
-
-The target pull request is changed in the following ways.
-
-- Each open review comment is addressed in new commits, separate from those
-  under review, and the branch is pushed.
-
-- Each addressed thread gets a reply naming what changed and where, and is
-  marked resolved.
-
-The pull request is left open, in review.
+The agent pushes new commits, replies to the threads it addressed, and marks
+them as resolved. The pull request stays open for review.
 
 ## Interactivity
 

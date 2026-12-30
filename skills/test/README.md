@@ -1,27 +1,14 @@
 # Test
 
-Use the **`test`** skill to check the evolving software for both functional
-correctness and runtime qualities.
+Use the **`test`** skill to verify that the software meets its acceptance
+criteria.
 
-The agent retrieves all acceptance criteria from the project's specification
-and runs the automated suite tier by tier. It manually checks criteria that
-can't be automated, captures evidence, and measures every non-functional
-requirement against its stated threshold. It then runs exploratory tests within
-a set time limit.
+The agent uses automated and manual tests to check functional behavior and
+measure runtime qualities such as performance. It also explores scenarios the
+acceptance criteria may have missed.
 
-The output is a verification report mapping every acceptance criterion to a
-status — PASS, FAIL, BLOCKED, or N/A — with a pointer to evidence, a record
-of the environment the checks ran in, and one explicit verdict. Failures are
-classified as implementation defects or specification defects and handed back.
-The skill fixes neither, and does not release the change.
-
-If the agent finds a report store, it saves the report there. Otherwise, it
-returns the report to the caller and leaves the working tree unchanged.
-
-The skill writes a verification report to the resolved report store, or
-returns it to the caller where none resolves. It maps every acceptance
-criterion to PASS, FAIL, BLOCKED, or N/A, with evidence, and ends with one
-verdict. Source code, tests, and the specification are unchanged.
+The agent writes a verification report with evidence for each criterion and an
+overall verdict.
 
 ## Interactivity
 

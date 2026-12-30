@@ -1,30 +1,14 @@
 # Reflect
 
-Use the **`reflect`** skill to identify lessons from an agent session. Capture
-those learnings for future agent sessions.
+Use the **`reflect`** skill to capture lessons from an agent session for future
+work.
 
-The agent scans the conversation for four signals — corrections, quietly
-accepted non-obvious choices, revealed preferences, and project decisions that
-are not in version control. It discards anything evident from the code,
-standard best practices, and one-off details. Each surviving candidate is
-classified by type, which decides where it goes —
-agent-private memory for working-style and project context, the project's
-committed convention file for codebase rules other contributors need to see.
-Nothing is written until the user approves it.
+The agent reviews the conversation for corrections, preferences, and project
+decisions that would help it work with you again. It asks you which lessons to
+keep.
 
-The skill captures _working-style_ continuity, ie. how to collaborate well with
-this user on this project. It does not record where a task got to.
-
-The skill persists the lessons the user approved, and no others.
-
-- Working-style and project-context lessons go to the agent's memory store,
-  linked from its index.
-
-- Codebase rules that other contributors need go to the project's convention
-  file, eg. `AGENTS.md`.
-
-The agent's report gives the number of candidates proposed and persisted, and
-the paths of new and updated entries.
+The agent saves approved lessons in its memory or in the project's guidelines
+for contributors.
 
 ## Interactivity
 

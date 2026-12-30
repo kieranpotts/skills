@@ -1,19 +1,12 @@
 # Design
 
-Use the **`design`** skill to explore architectural options and their
-trade-offs.
+Use the **`design`** skill to explore architectural options for meeting a set
+of software requirements.
 
-The agent takes an approved software requirements specification, or a proposed
-set of changes to one, and enumerates design options for each architecturally
-significant decision needed to realize a solution. Each option is evaluated
-against nine qualities: completeness, correctness, performance, reliability,
-experience, habitability, cohesiveness, changeability, and simplicity.
+The agent identifies the decisions that will shape the architecture. For each
+decision, it weighs the trade-offs between the options and recommends one.
 
-The agent records one recommendation per decision and explains its reasoning in
-the project's existing decision store. The agent stops there. It doesn't write
-requirements, break the design into delivery steps, or change the software.
-
-The agent writes a decision record to disk.
+The agent writes a decision record explaining its recommendations.
 
 ## Interactivity
 

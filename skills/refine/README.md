@@ -1,24 +1,13 @@
 # Refine
 
-Use the **`refine`** skill o revise a requirements specification in response to
-feedback from acceptance tests or real-world use of the software.
+Use the **`refine`** skill to revise a requirements specification in response
+to acceptance testing or real-world use.
 
-The agent edits only the _specification_ and leaves the code unchanged. It names
-the trigger and the evidence behind it, resolves where the requirements actually
-live, classifies the change (correction, addition, removal, reclassification,
-threshold adjustment), drafts the edit in the store's own conventions as a
-before-and-after, files the rationale, and traces the downstream impact on
-design, plans, code, and tests.
+The agent examines the evidence to determine whether the requirement itself
+needs to change. It traces the effects of a proposed revision on the design,
+delivery plan, code, and tests.
 
-If the code fails to meet a correct specification, the task calls for a defect
-fix. A new capability needs its own specification.
-
-The skill edits the requirements artifacts in the resolved store, and files a
-rationale with each edit. Further gaps noticed along the way are recorded as
-follow-up items. Application code and tests are unchanged.
-
-The agent presents each edit as before and after, with a list of the
-downstream design decisions, delivery steps, code, and tests it affects.
+The agent updates the specification and records the reason for each change.
 
 ## Interactivity
 

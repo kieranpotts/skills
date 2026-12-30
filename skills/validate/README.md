@@ -1,27 +1,14 @@
 # Validate
 
-Use the **`validate`** skill to ask the question: "Did we build the right
-thing?"
+Use the **`validate`** skill to check whether the software meets the user's
+original need.
 
-The agent finds the original statement of need and walks through the software
-as a user pursuing that goal. It identifies gaps between what was _specified_
-and what the user actually wanted. The agent classifies each gap, cites
-evidence, and estimates the cost of addressing it. It reports up to ten of the
-findings that matter most.
+The agent works through the task from the user's perspective. It looks for gaps
+between what the user wanted and what the software delivers, even when the
+software meets every acceptance criterion.
 
-This is evaluation only. The agent produces a prioritized report and an
-explicit verdict — MEETS THE NEED or GAPS FOUND — but changes no specification
-and no code. If the agent finds a report store, it saves the report there.
-Otherwise, it returns the report to the caller.
-
-Note the distinction from verification: checking the code against its acceptance
-criteria is a different job. Validation questions the acceptance criteria
-themselves.
-
-The skill writes a validation report to the resolved report store, or returns
-it to the caller where none resolves. It holds up to ten prioritized
-findings, and one verdict: MEETS THE NEED or GAPS FOUND. The specification and
-code are unchanged.
+The agent writes a validation report with an overall verdict and ranks any gaps
+by priority.
 
 ## Interactivity
 

@@ -1,13 +1,12 @@
 # Code
 
-Use the **`code`** skill to implement one small increment in a delivery plan.
-Code and tests are written together.
+Use the **`code`** skill to implement one small step in a delivery plan.
 
-The agent is instructed to set up a fast feedback loop driven by tests. It works
-in short red-green-refactor cycles, writing unit tests and, where appropriate,
-integration and systems tests ahead of writing the corresponding code.
+The agent writes a failing test for the next behavior, adds just enough code to
+make the test pass, and refactors the code. It repeats this cycle until the
+step is complete.
 
-Nothing is committed. All the changes are left "dirty" in the working tree.
+The agent commits the implementation and its tests together.
 
 ## Interactivity
 

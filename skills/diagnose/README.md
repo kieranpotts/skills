@@ -1,27 +1,14 @@
 # Diagnose
 
-Use the **`diagnose`** skill to find the cause of unexpected behavior and
-runtime issues. Use it when something breaks, throws an exception, fails, or
-slows down — and the cause isn't immediately obvious from the code or logs.
+Use the **`diagnose`** skill to find the cause of a bug or performance
+regression.
 
-The agent follows a fixed sequence — build a feedback loop →
-reproduce → hypothesize → instrument → converge on one cause → capture a failing
-regression test → hand over. The key is to build a fast, deterministic
-pass/fail check the agent can run _before_ forming a hypothesis.
+The agent reproduces the problem before proposing possible causes. It then
+tests each explanation against the evidence until it can show what went wrong
+and why.
 
-The skill is evaluation only. It stops at a confirmed cause and applies no
-remedy. The outcome is a handover — the symptom, the repro command, the ranked
-hypotheses with one confirmed and the rest eliminated, the causal chain, and a
-suggested remedy — plus a regression test left deliberately red.
-
-The skill leaves behind the following.
-
-- A handover in the resolved store, carrying the symptom, the repro command,
-  the ranked hypotheses, the confirmed causal chain, and a suggested remedy.
-
-- A regression test in the working tree, left deliberately failing.
-
-No remedy is applied, and all debug instrumentation is removed.
+The agent documents the cause and a suggested fix, and leaves a failing
+regression test that reproduces the problem.
 
 ## Interactivity
 

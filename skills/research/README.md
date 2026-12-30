@@ -1,28 +1,14 @@
 # Research
 
-Use the **`research`** skill to gather external sources on a topic, and produce
-a cited research report.
+Use the **`research`** skill to answer technical questions that require
+evidence from external sources.
 
-The agent frames the topic as specific, answerable questions. It checks the
-project's documentation and memory first, then finds and retrieves
-authoritative external sources to fill any gaps. It writes a report that opens
-with a direct answer, cites and dates every claim the decision rests on, keeps
-sourced fact visibly separate from its own inference, and lists what it could
-not settle.
+The agent checks what the project already documents and consults authoritative
+sources to fill the gaps. It distinguishes what the sources establish from what
+it infers.
 
-Use this skill when a decision is blocked on missing knowledge — how a library
-behaves, what a protocol mandates, what a regulation requires, whether an
-approach is still current.
-
-The skill is discovery and synthesis only. The agent produces a report and
-stops. It does not change code, configuration, or project documentation, and
-it does not file the findings into a design document or decision record — it
-names where they should go and leaves that step to the caller.
-
-The skill writes one research report to the resolved report store, or returns it
-in the conversation if there is none. It opens with a direct answer, cites and
-dates its sources, and lists what it could not settle. Code, configuration, and
-project documentation are unchanged.
+The agent writes a research report with citations and lists any unanswered
+questions.
 
 ## Interactivity
 

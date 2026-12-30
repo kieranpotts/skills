@@ -1,24 +1,13 @@
 # Handoff
 
-Use the **`handoff`** skill to summarize an agent session, so the next agent can
-pick up the remaining tasks.
+Use the **`handoff`** skill to help another agent pick up unfinished work in a
+new session.
 
-The agent writes one temporary handoff document covering completed work,
-outstanding items, the state of the codebase, suggested next steps, and
-potential pitfalls. Durable artifacts — specifications, designs, plans,
-issues, commits — are referenced rather than copied, so the handoff cannot
-drift from them. Anything that turns out to be durable is promoted into the
-project's own artifacts instead.
+The agent summarizes what you've completed, what remains to be done, and where
+to start. It links to relevant project files and highlights potential pitfalls.
 
-The agent writes the document outside the project tree, by default in the
-operating system's temporary directory. The document is disposable and should
-never be committed. The agent reports its absolute path and stops there.
-
-The skill writes one handoff document outside the project tree, in the OS temp
-directory by default. Durable artifacts are referenced, not copied. No file in
-the project is changed.
-
-The agent's report gives the document's absolute path.
+The agent writes a temporary handoff document outside the project and gives you
+its path.
 
 ## Interactivity
 

@@ -1,28 +1,13 @@
 # Specify
 
-Use the **`specify`** skill to turn a business-oriented product requirements
-document (PRD), or similar informal artifact, into a formal software
-requirements specification (SRS) written as testable acceptance criteria.
+Use the **`specify`** skill to turn product requirements into testable
+acceptance criteria.
 
-The agent validates the PRD first. If it's too vague or incomplete to support a
-specification, the agent rejects it and lists each gap. It never invents
-missing details. Where the PRD passes, the agent discovers where the project
-keeps its requirements, learns that store's own template, lifecycle, and filing
-mechanics, then authors the specification and leaves it awaiting the user's
-review. Approval and design remain with the user.
+The agent checks that the requirements are clear and complete enough to specify
+how the software should behave and how well it should perform. If essential
+details are missing, it identifies the gaps and stops.
 
-The outcome covers both functional behaviors and non-functional runtime
-qualities. Those acceptance criteria can then serve as a stable contract that
-agents operate against in away-from-keyboard, specs-to-code workflows — a
-fitness function to iterate toward, giving a deterministic signal of how close
-an implementation is to the desired outcome, rather than relying on judgment.
-This is acceptance test-driven development (ATDD) applied to agentic workflows.
-
-The skill files a software requirements specification in the project's store,
-following that store's own procedure, and leaves it awaiting review.
-
-The agent's closing message links whatever the store produced, and says that
-design can't begin until the user approves the specification.
+The agent writes a software requirements specification (SRS) for your review.
 
 ## Interactivity
 

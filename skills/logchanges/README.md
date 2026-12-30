@@ -1,30 +1,14 @@
 # Log Changes
 
-Use the **`logchanges`** skill to update the "unreleased" section of a project's
-changelog to accurately reflect the headline user-facing changes since the last
-release point.
+Use the **`logchanges`** skill to bring a project's changelog up to date before
+a release.
 
-The agent follows the conventions defined in [TS-10: Releasing][TS-10]. The
-changelog format is based on [Keep a Changelog](https://keepachangelog.com/).
+The agent reviews the changes since the last release and identifies the ones
+that matter to users. It checks these against the existing entries to find
+omissions, inaccuracies, and duplicates.
 
-The edits always land on the delivery pipeline's development trunk, eg.
-`latest/dev`. A bundled script finds the trunk's worktree. Where no worktree
-has the trunk checked out, the script creates one, but only in a bare clone
-whose worktrees sit beside its `.bare` directory, eg. `<project>/.bare` and
-`<project>/default`. The agent stops if the trunk's worktree has uncommitted
-changes.
-
-The target repository is changed in the following ways.
-
-- The "unreleased" section of the changelog is updated to cover every headline
-  change since the last release. Released sections are left untouched.
-
-- The edits are left uncommitted and unstaged in the development trunk's
-  worktree, which is created if it did not exist. No commit is made.
-
-The first line of the report reads `updated` or `no changes` so an orchestrator
-can read the result. The second line gives the trunk's worktree path. The
-report then lists the entries added, revised, merged, or removed.
+The agent updates the "unreleased" section on the development trunk and leaves
+the edits uncommitted.
 
 ## Interactivity
 

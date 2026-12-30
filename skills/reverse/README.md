@@ -1,32 +1,14 @@
 # Reverse
 
-Use the **`reverse`** skill to reverse engineer a legacy software system, and
-document it for the people who maintain it.
+Use the **`reverse`** skill to document the architecture of a legacy system for
+the people who maintain it.
 
-The agent works in both directions. It checks the claims in the existing
-documentation against the implementation. It also examines the code, build
-scripts, data structures, and configuration for relationships the documentation
-overlooks. Where there are no docs, it starts with what users and other systems
-can do.
+The agent examines the implementation and traces how the parts of the system
+interact in representative scenarios. It checks existing documentation against
+the evidence and identifies gaps.
 
-The agent then walks through representative scenarios to check that the
-different views of the system agree. A trace can confirm what
-happened in one run. The code may reveal other paths, including what happens
-when an operation fails halfway through.
-
-The agent creates or updates architectural artifacts in the design
-documentation store, following its conventions. These can include a system
-context diagram, a map of components to source modules, a data model, a
-deployment diagram, and sequences showing how the parts interact.
-
-The artifacts link back to the evidence. Readers can tell which behavior the
-agent observed, which it inferred from the code, and which parts of the
-deployment it could verify.
-
-The agent's report opens with the scope and revision examined. It links to
-the artifacts and lists the checks performed, gaps in coverage, and open
-questions. The documentation changes are left uncommitted. The software is
-unchanged.
+The agent creates or updates the architectural documentation and reports what
+it couldn't verify.
 
 ## Interactivity
 
