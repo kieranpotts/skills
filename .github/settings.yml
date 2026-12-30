@@ -43,8 +43,11 @@ repository:
   # Enable downloads?
   has_downloads: false
 
-  # The default branch. This is what users get when they clone the repository or
-  # install skills from it, so it is the release trunk, not the dev trunk.
+  # The default branch. ⚠️ This MUST be `latest/release` rather than the usual
+  # `latest/dev`. That's because Vercel's skill.sh installs from the tip of the
+  # default branch. The tip of `latest/dev` may be unstable, but our release
+  # pipeline guarantees that the tip of `latest/release` is always at a stable
+  # version tag.
   default_branch: latest/release
 
   # Allow PRs to be squash-merged.
