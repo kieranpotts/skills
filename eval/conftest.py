@@ -21,7 +21,14 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RESULTS_FILE = REPO_ROOT / "eval" / "results.md"
-KEY_VARIABLE = "EVAL_ANTHROPIC_API_KEY"
+
+# Maps our names for Claude Code's credentials to its own. The first one that is
+# set is used. The sandbox gets only that one, because Claude Code would prefer
+# the API key.
+CLAUDE_CREDENTIALS = {
+    "EVAL_CLAUDE_CODE_OAUTH_TOKEN": "CLAUDE_CODE_OAUTH_TOKEN",
+    "EVAL_ANTHROPIC_API_KEY": "ANTHROPIC_API_KEY",
+}
 
 # Where each session's directories appear inside the sandbox.
 HOME = "/home/dev"
@@ -188,12 +195,15 @@ class ClaudeCode:
 
     def __init__(self, config):
         self.options = config.option
-        self.key = os.environ.get(KEY_VARIABLE)
         program = shutil.which("claude")
         if not program:
             pytest.exit("eval: claude is not installed", returncode=2)
-        if not self.key:
-            pytest.exit(f"eval: set {KEY_VARIABLE} to an API key", returncode=2)
+        chosen = next((name for name in CLAUDE_CREDENTIALS if os.environ.get(name)), None)
+        if not chosen:
+            names = " or ".join(CLAUDE_CREDENTIALS)
+            pytest.exit(f"eval: set {names}", returncode=2)
+        self.credential_name = chosen
+        self.credential = {CLAUDE_CREDENTIALS[chosen]: os.environ[chosen]}
         self.program = Path(program)
 
     def run(self, home, skill, installed, prompt, model, transcript):
@@ -204,7 +214,7 @@ class ClaudeCode:
         command += ["--max-budget-usd", str(self.options.budget)]
         command += ["--", f"/{skill} {prompt}" if installed else prompt]
         env = {
-            "ANTHROPIC_API_KEY": self.key,
+            **self.credential,
             "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
             "CLAUDE_CODE_MAX_RETRIES": "3",
         }
@@ -240,11 +250,12 @@ class ClaudeCode:
             elif event.get("type") == "result":
                 end = event
 
-        # If the API refuses the first request, eg. for a bad key, no credit, or an
-        # unknown model, then it would refuse every other session too.
+        # If the API refuses the first request, eg. for a bad credential, no credit,
+        # or a plan's usage limit, then it would refuse every other session too.
         status = end.get("api_error_status") or 0
-        if 400 <= status < 500 and status != 429 and not end.get("total_cost_usd"):
-            pytest.exit(f"eval: {end.get('result')}", returncode=2)
+        if 400 <= status < 500 and not end.get("total_cost_usd"):
+            message = f"{end.get('result')} (using {self.credential_name})"
+            pytest.exit(f"eval: {message}", returncode=2)
 
         session = {
             "harness": f"Claude Code {start.get('claude_code_version', '?')}",

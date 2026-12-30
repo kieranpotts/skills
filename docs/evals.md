@@ -19,16 +19,33 @@ Code, and either pytest or `uv`.
 
 **Run the evals on the host, not in the devcontainer.**
 
-Create an Anthropic API key with a spending limit, in an account that has
-prepaid credit (a subscription key is not supported at this time). Export the
-key under this name:
+Then give the evals a credential of their own. Use either of these:
 
-```sh
-export EVAL_ANTHROPIC_API_KEY=…
-```
+- **A subscription token.** Run `claude setup-token` to create one, which needs
+  a paid Claude plan. It lasts for a year. Running the evals will count towards
+  your plan's usage limits.
 
-The name differs from the usual `ANTHROPIC_API_KEY` so that you can use a
-different API key from that used for your regular Claude Code sessions.
+  ```sh
+  export EVAL_CLAUDE_CODE_OAUTH_TOKEN=…
+  ```
+
+- **An API key.** Create one with a spending limit, in an Anthropic account that
+  has prepaid credit.
+
+  ```sh
+  export EVAL_ANTHROPIC_API_KEY=…
+  ```
+
+If you set both, the evals use the subscription token.
+
+The names differ from the usual `CLAUDE_CODE_OAUTH_TOKEN` and
+`ANTHROPIC_API_KEY` so that your regular Claude Code sessions don't use these
+credentials.
+
+> [!CAUTION]
+> The agent can read the credential, and it has network access. Use an API key
+> with a spending limit, not a subscription token, for any eval that reads
+> content you don't control, such as web pages.
 
 ## Running evals
 
@@ -73,15 +90,18 @@ the baseline.
 - Sessions that hit an error or a limit are reported as failures, but their
   checks aren't counted.
 
-- If the API refuses a session outright, for example because the key is wrong or
-  the account has no credit, the whole run stops with the API's message.
+- If the API refuses a session outright, for example because the credential is
+  wrong, the account has no credit, or your plan has reached its usage limit,
+  the whole run stops with the API's message.
 
 Transcripts and the finished repositories are kept in `tmp/evals/`. Read them
 when a check fails, because the check itself may be wrong.
 
-Costs are Claude Code's own estimates. A version of Claude Code that is older
-than the model doesn't know its price, and can report several times the real
-cost. Update Claude Code before you rely on the figures.
+Costs are Claude Code's own estimates, at API prices. With a subscription token,
+you aren't charged these amounts, but `--budget` still applies to them. A
+version of Claude Code that is older than the model doesn't know its price, and
+can report several times the real cost. Update Claude Code before you rely on
+the figures.
 
 ## Confirming that the evals catch a bad skill
 

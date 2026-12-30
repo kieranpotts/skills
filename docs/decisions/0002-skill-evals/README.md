@@ -163,15 +163,20 @@ across all of my personal repositories, has the same issue. For this reason, the
 evals need to be run in an environment isolated from the host machine.
 
 I will use [Bubblewrap][bubblewrap] to isolate the environment in which the
-evals run. The only credentials inside will be API keys for inference providers.
+evals run. The only credentials inside will be those for inference providers.
 Network access stays on because the harness needs it to reach the model.
 
+Claude Code can use either a Claude subscription token or an API key. The token
+avoids paying for API credit, but it lasts for a year and has no spending limit
+of its own. The agent can read whichever one it's given, so I'll use an API key
+with a spending limit for any evals that read content I don't control.
+
 I will run the agent and the Git checks in separate Bubblewrap sandboxes. They
-will share a temporary home directory and Git repository. Only the agent
-will have the API key and network access. Even `git status` can run an external
+will share a temporary home directory and Git repository. Only the agent will
+have the credential and network access. Even `git status` can run an external
 command specified in the repository's configuration through settings such as
-`core.fsmonitor`. Such a command could affect the results. The checks must
-leave the agent's artifacts untouched.
+`core.fsmonitor`. Such a command could affect the results. The checks must leave
+the agent's artifacts untouched.
 
 I will run the pytest runner directly on the host machine, rather than in my
 devcontainer. My devcontainer's security restrictions may prevent Bubblewrap
@@ -191,10 +196,10 @@ comes out.
 
 The main costs and limitations are as follows.
 
-- **Every run costs money.** Running three cases three times each with both
-  the skill and the baseline takes 18 agent sessions for one skill on one
-  model. The runner will enforce time and spending limits per session and
-  estimate the cost of running the suite.
+- **Every run costs money or uses up my plan's limits.** Running three cases
+  three times each with both the skill and the baseline takes 18 agent sessions
+  for one skill on one model. The runner will enforce time and spending limits
+  per session and estimate the cost of running the suite.
 
 - **Maintenance.** I'll have more test cases, checks, and harness adapters to
   maintain.
