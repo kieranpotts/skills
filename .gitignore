@@ -15,6 +15,7 @@ build/*
 # Python caches.
 test/__pycache__/*
 test/.pytest_cache/*
+eval/__pycache__/*
 
 # Temporary files.
 tmp/*

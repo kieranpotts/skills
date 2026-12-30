@@ -25,7 +25,7 @@ including blank lines — and MUST pass the validator checks described below.
 
 - **`pre-commit`** (Python) for Git hooks.
 
-- **`pytest`** (Python) for testing bundled scripts.
+- **`pytest`** (Python) for testing bundled scripts and running skill evals.
 
 - **`skills-ref`** (Python) for canonical `SKILL.md` validation.
 
@@ -47,6 +47,9 @@ including blank lines — and MUST pass the validator checks described below.
 - **`run/`** — Dev scripts, including the install script, `./run/install`.
 
 - **`test/`** — Pytest suite for the scripts bundled with skills.
+
+- **`eval/`** — Skill evals — the runner, the cases for each skill, and the
+  latest results.
 
 - **`docs/`** — Documentation for maintainers and contributors to this project.
 
@@ -78,6 +81,10 @@ including blank lines — and MUST pass the validator checks described below.
 
 - **`./run/test`** to test the bundled scripts, after changing one. Requires
   pytest or `uv`.
+
+- **`./run/eval <skill>`** to evaluate a skill in live agent sessions. Every
+  session costs money, so MUST NOT run it unless the user asks. See
+  [`docs/evals.md`](./docs/evals.md).
 
 - **`pre-commit run --all-files`** for linting commit messages. First run
   `pipx install pre-commit && pre-commit install`.

@@ -1,0 +1,510 @@
+# Skills report
+
+This report summarizes the inputs, behavior, interactivity, and outputs of all
+27 skills in this collection. It is based on a full read of every `SKILL.md`,
+cross-checked against the skill readmes, at revision `70f8d25` (2026-12-30). The
+skills were read, not run. The report also covers later changes to 15 of the
+skills, which added no-commit rules, made `review` post to pull requests, and
+made report stores mandatory.
+
+- [Common behavior](#common-behavior)
+- [Overview](#overview)
+- [Skill details](#skill-details)
+
+## Common behavior
+
+These conventions apply across the collection, so the skill details don't repeat
+them.
+
+- **Input resolution** — Every skill infers its inputs from the conversation,
+  the working directory, and the environment. If a required input is missing or
+  ambiguous, interactive skills ask the user. Non-interactive skills stop and
+  report what they need.
+
+- **Target codebase** — Skills that work on a codebase use the current Git
+  worktree, or else a repository named in the conversation. For a bare
+  repository, they fall back to the `default` worktree. They never clone.
+
+- **Stores** — A "store" is wherever a project keeps one kind of artifact, such
+  as its specifications or decision records. It can be a directory in the
+  codebase or a separate local repository. Skills discover stores rather than
+  assume a path, and follow each store's own templates and conventions. If a
+  store is identified but isn't on disk, they stop.
+
+## Overview
+
+19 skills are non-interactive (🤖) and 8 are interactive (🤖🧑).
+
+The "Git effect" column shows what each skill's instructions say about
+committing its output.
+
+| Skill                       | Mode | Main output                               | Destination                                   | Git effect                      |
+| --------------------------- | ---- | ----------------------------------------- | --------------------------------------------- | ------------------------------- |
+| [`audit`](#audit)           | 🤖   | Architecture audit report                 | Audit reports store                           | Leaves edits uncommitted        |
+| [`code`](#code)             | 🤖   | Code and tests for one step               | Target codebase                               | Commits                         |
+| [`commit`](#commit)         | 🤖   | One Git commit                            | Checked-out branch                            | Commits                         |
+| [`decide`](#decide)         | 🤖🧑 | RFC or ADR                                | Decision store                                | Leaves edits uncommitted        |
+| [`design`](#design)         | 🤖   | Decision record                           | Decision store                                | Leaves edits uncommitted        |
+| [`diagnose`](#diagnose) ⭐  | 🤖   | Diagnosis and a failing test              | Handover store and target codebase            | Leaves edits uncommitted        |
+| [`discover`](#discover)     | 🤖🧑 | Product requirements document (PRD)       | Product requirements store                    | Leaves edits uncommitted        |
+| [`elaborate`](#elaborate)   | 🤖🧑 | Sharpened design, glossary, and decisions | The draft, the glossary, and decision store   | Leaves edits uncommitted        |
+| [`fix`](#fix)               | 🤖   | Minimal verified repair                   | Target codebase                               | Commits                         |
+| [`handoff`](#handoff)       | 🤖   | Handoff document                          | Temporary directory, outside the project      | None                            |
+| [`logchanges`](#logchanges) | 🤖   | "Unreleased" changelog entries            | `CHANGELOG.md` in the trunk's worktree        | Leaves edits unstaged           |
+| [`plan`](#plan)             | 🤖   | Numbered delivery plan                    | Plan store                                    | Leaves edits uncommitted        |
+| [`probe`](#probe)           | 🤖🧑 | Threat report and register entries        | Risk store                                    | Leaves edits uncommitted        |
+| [`proof`](#proof)           | 🤖   | Copy edits                                | The target prose files                        | Leaves edits unstaged           |
+| [`refactor`](#refactor)     | 🤖   | Series of refactoring moves               | Target codebase                               | Commits each move               |
+| [`refine`](#refine)         | 🤖🧑 | Revised requirements and rationale        | Specification store                           | Leaves edits uncommitted        |
+| [`reflect`](#reflect)       | 🤖🧑 | Approved lessons                          | Agent memory or the project's convention file | Leaves edits uncommitted        |
+| [`research`](#research) ⭐  | 🤖   | Cited research report                     | Report store                                  | Leaves edits uncommitted        |
+| [`resolve`](#resolve)       | 🤖   | Review fixes and thread replies           | Pull request branch and review host           | Commits and pushes              |
+| [`reverse`](#reverse)       | 🤖   | As-built architecture docs                | Design documentation store                    | Leaves edits unstaged           |
+| [`review`](#review)         | 🤖   | Findings and a verdict                    | Pull request                                  | None                            |
+| [`specify`](#specify)       | 🤖   | Software requirements specification (SRS) | Specification store                           | Follows the store's procedure   |
+| [`spike`](#spike)           | 🤖   | Answer to one design question             | Store that owns the question                  | Leaves edits uncommitted        |
+| [`teach`](#teach)           | 🤖🧑 | Skill directory                           | Target project or home directory              | Leaves edits uncommitted        |
+| [`test`](#test) ⭐          | 🤖   | Verification report                       | Report store                                  | Leaves edits uncommitted        |
+| [`triage`](#triage)         | 🤖🧑 | Labels, comments, and issue closure       | Issue tracker                                 | None                            |
+| [`validate`](#validate) ⭐  | 🤖   | Validation report                         | Report store                                  | Makes no commits                |
+
+## Skill details
+
+### `audit`
+
+- **Input** — A target codebase and an audit reports store. Optionally, a
+  revision, which defaults to `HEAD`.
+
+- **What it does** — Reads all the source code and data schemas, and looks for
+  structural problems such as shallow modules, leaky boundaries, and tangled
+  dependencies. It ranks findings by impact divided by effort. It deliberately
+  ignores existing design docs and decision records, and excludes security,
+  privacy, and runtime performance.
+
+- **Interactive** — No.
+
+- **Output** — One audit report in the audit reports store, citing files and
+  lines for each finding. The audited codebase is unchanged.
+
+### `code`
+
+- **Input** — A target codebase and one step whose design is settled, such as a
+  numbered plan step. Optionally, the store holding that step, and the project's
+  coding, testing, and commit conventions.
+
+- **What it does** — Implements the step test-first, in single red, green, and
+  refactor cycles. It stops if the step is too big for one reviewable diff.
+
+- **Interactive** — No.
+
+- **Output** — One commit in the target codebase, holding the code and its
+  tests. Preparatory refactors and characterization tests go in earlier commits.
+  It doesn't push.
+
+### `commit`
+
+- **Input** — A target repository with pending changes. Optionally, context from
+  the conversation about why the changes were made.
+
+- **What it does** — Commits the staged changes or, if nothing is staged,
+  everything including untracked files. It derives the message from the diff and
+  its context, using a fixed `<type>: <description>` format. It refuses to
+  commit on `test`, `ready`, or `release` branches.
+
+- **Interactive** — No. It commits without asking for confirmation.
+
+- **Output** — Exactly one new commit on the checked-out branch. The response
+  opens with the commit's short hash, then gives the subject and files. It
+  doesn't push.
+
+### `decide`
+
+- **Input** — A decision that needs making, which can start out partial or
+  absent, and a decision store. Optionally, the state in which the record enters
+  the store.
+
+- **What it does** — Frames the decision in one contestable sentence, separates
+  facts from assumptions, and weighs at least two alternatives plus doing
+  nothing. It recommends one and states what would change that recommendation.
+  It stops if the decision is too small to need a record.
+
+- **Interactive** — Yes. It asks for missing details such as motivation,
+  constraints, options, and stakeholders.
+
+- **Output** — One RFC or ADR in the decision store. It takes no lifecycle
+  action, such as creating a branch or a pull request.
+
+### `design`
+
+- **Input** — An approved specification, the specification store, and the
+  decision store. It stops if the specification isn't approved.
+
+- **What it does** — Lists the constraints, ranks nine design qualities for the
+  domain, and compares two to four options for each significant decision. It
+  recommends one option per decision, or presents both if two are tied.
+
+- **Interactive** — No.
+
+- **Output** — A decision record in the decision store, covering context,
+  options, decision, and consequences. The response reports the design and any
+  soft edges. No code changes.
+
+### `diagnose`
+
+- **Input** — A target codebase, a handover store, and a reported failure, or a
+  baseline and threshold for performance problems.
+
+- **What it does** — Builds a repeatable feedback loop, reproduces the failure,
+  and tests three to five ranked hypotheses until one is confirmed. It then
+  removes its debugging code. It never applies the fix.
+
+- **Interactive** — No. It may show its ranked hypotheses, but doesn't wait for
+  a reply.
+
+- **Output** — Two things.
+
+  - A diagnosis with the symptom, repro command, causal chain, and suggested
+    remedy. It goes in the handover store.
+
+  - A failing regression test, left in the target codebase. If no suitable test
+    seam exists, the diagnosis says so instead.
+
+### `discover`
+
+- **Input** — A product requirements store. Optionally, a seed such as a draft
+  PRD, supplied as a path, URL, or pasted text.
+
+- **What it does** — Runs a structured interview covering the outcome,
+  stakeholders, scope, rules, examples, non-functional requirements,
+  assumptions, and open questions. It stays in business language and doesn't
+  suggest solutions.
+
+- **Interactive** — Yes. It asks one question at a time, and confirms that no
+  rules are missing before writing.
+
+- **Output** — One PRD in the product requirements store, based on a bundled
+  template. If the user chooses, it refines the supplied draft instead.
+
+### `elaborate`
+
+- **Input** — A draft design, the target codebase, and the code the design
+  touches, which it locates itself. Optionally, acceptance criteria, a glossary,
+  and a decision store.
+
+- **What it does** — Works through the draft's open decisions in dependency
+  order. It pins down vague terms, tests assumptions with scenarios, and checks
+  claims against the code.
+
+- **Interactive** — Yes. It asks one question at a time, each with a recommended
+  answer. If the user is away, it pauses.
+
+- **Output** — Edits to the draft design and the glossary, made as each point is
+  settled. It adds decision records only for choices that are hard to reverse,
+  surprising, and the result of a real trade-off. It creates a missing glossary
+  or decision store when first needed.
+
+### `fix`
+
+- **Input** — A target codebase, the breakage, and its established cause, which
+  is either a tool's error output or a completed diagnosis. Optionally, a
+  failing regression test.
+
+- **What it does** — Makes the smallest change that removes the cause, then
+  re-runs the original command and the project's other checks. If there's a
+  regression test, it also confirms that the test fails with the fix reverted.
+  It stops if the cause isn't established.
+
+- **Interactive** — No.
+
+- **Output** — The repair in the target codebase, in its own commit. The commit
+  message restates the diagnosed cause, if there was a diagnosis.
+
+### `handoff`
+
+- **Input** — The current session's context. Optionally, a focus for the next
+  session and an output location.
+
+- **What it does** — Summarizes completed work, open questions, codebase state,
+  next steps, and pitfalls. It refers to existing artifacts rather than copying
+  them, and redacts secrets and personal data.
+
+- **Interactive** — No.
+
+- **Output** — A disposable file, eg. `handoff-<topic>-<timestamp>.md`, in
+  `TMPDIR`, `TEMP`, or `/tmp`, unless the user names another location outside
+  the project. Unrelated streams of work get one file each. The response gives
+  the absolute path.
+
+### `logchanges`
+
+- **Input** — The current worktree, its development trunk, and that trunk's
+  `CHANGELOG.md`. Optionally, the name of the delivery pipeline.
+
+- **What it does** — Uses a bundled script to list commits since the last
+  release tag, then reconciles the "unreleased" section with the changes that
+  matter to end users. It works from commit messages, not diffs.
+
+- **Interactive** — No.
+
+- **Output** — Unstaged edits to the "unreleased" section of `CHANGELOG.md`, in
+  the development trunk's worktree. That might not be the current worktree, and
+  the script may create it. The response opens with `updated` or `no changes`,
+  followed by the worktree path and a list of entries.
+
+### `plan`
+
+- **Input** — An agreed design with its acceptance criteria, the project's
+  commit types and branch model, and the design, specification, and plan stores.
+
+- **What it does** — Splits the design into small steps that can each be merged,
+  tested, and reverted independently. It starts with the thinnest end-to-end
+  slice and puts the riskiest work first.
+
+- **Interactive** — No.
+
+- **Output** — A numbered checklist in the plan store. Each step has a pass/fail
+  signal, its dependencies, and a tag showing whether it needs a human. No code
+  changes.
+
+### `probe`
+
+- **Input** — Something to assess, such as a service, data flow, or design, and
+  a risk store. Optionally, a threat modeling framework, which defaults to
+  STRIDE, plus LINDDUN if personal data is in scope.
+
+- **What it does** — Leads a threat modeling workshop. It breaks down the
+  system, identifies threats, rates them by likelihood and impact, and agrees a
+  response to each risk worth tracking. It never exploits or changes the system.
+
+- **Interactive** — Yes. It asks one question at a time and challenges
+  optimistic ratings.
+
+- **Output** — One dated session report and new entries in the living risk
+  register, both in the risk store and both uncommitted. It uses a bundled
+  report template only if the store has none.
+
+### `proof`
+
+- **Input** — A set of prose files, given as a file, glob, or directory.
+  Optionally, a target codebase. If no files are named, it uses the prose files
+  changed in the working tree.
+
+- **What it does** — Corrects spelling, grammar, punctuation, and inconsistent
+  terminology. It leaves code, markup, structure, and facts alone, and flags
+  suspected errors, chatbot residue, and overused semicolons for the author.
+
+- **Interactive** — No.
+
+- **Output** — Unstaged edits to the target files, made in place. The response
+  summarizes the changes, skipped files, and flagged items by file.
+
+### `refactor`
+
+- **Input** — A target codebase, the code to restructure, one design quality to
+  improve, and passing tests that cover the code.
+
+- **What it does** — Restructures the code in small moves without changing its
+  observable behavior, running the tests after each one. It adds
+  characterization tests first if coverage is thin. It stops if it uncovers a
+  bug or a design change.
+
+- **Interactive** — No.
+
+- **Output** — A series of commits in the target codebase, one per move. The
+  response reports the improvement as a before-and-after measurement.
+
+### `refine`
+
+- **Input** — A feedback trigger, evidence for it, and the specification store.
+  Optionally, where to file the rationale.
+
+- **What it does** — Works out whether a requirement was wrong, missing, or
+  over-specified, and revises it. It then traces the effects on the design,
+  plan, code, and tests. It doesn't use refinement to expand scope.
+
+- **Interactive** — Yes. It asks one question at a time if the trigger,
+  evidence, or store is unclear.
+
+- **Output** — Edits to the requirements in the specification store. The
+  rationale goes wherever the store keeps it, or else alongside the edit. The
+  response also gives the downstream impact and follow-up items. No code or test
+  changes.
+
+### `reflect`
+
+- **Input** — The current conversation and the project's convention file, such
+  as `AGENTS.md`. Optionally, the agent's memory system.
+
+- **What it does** — Looks for corrections, validated approaches, preferences,
+  and project decisions that would change how a future agent behaves. It
+  discards anything obvious, already recorded, or one-off.
+
+- **Interactive** — Yes. It proposes one lesson at a time and saves only those
+  the user approves.
+
+- **Output** — Personal and project lessons go to agent memory, with an index
+  entry if the memory system has an index. Codebase conventions go to the
+  project's convention file. The response counts what was proposed and saved.
+  Saving nothing is a valid outcome.
+
+### `research`
+
+- **Input** — A question to answer, the project's own knowledge sources, and a
+  report store. Optionally, the decision it unblocks and an as-of date, which
+  defaults to today.
+
+- **What it does** — Checks the project's own sources first, then the web for
+  whatever is still missing. It prefers primary sources, corroborates key
+  claims, and separates sourced facts from inference.
+
+- **Interactive** — No.
+
+- **Output** — One cited report that leads with the answer. It goes in the
+  report store.
+
+### `resolve`
+
+- **Input** — A target codebase, a pull request with open review comments, the
+  review host, and the branch and base commit under review.
+
+- **What it does** — Implements every open comment as the smallest faithful
+  change, and verifies each fix. It doesn't question whether a comment is right.
+  It leaves a thread open if it is blocked or contradicts another.
+
+- **Interactive** — No.
+
+- **Output** — Commits pushed to the pull request's branch. On the review host,
+  each addressed thread gets a reply and is marked resolved. The response lists
+  threads left open and why. The pull request stays open.
+
+### `reverse`
+
+- **Input** — A target codebase and a design documentation store. Optionally, a
+  scope, which defaults to an overview of the whole system.
+
+- **What it does** — Reconstructs the as-built architecture from the
+  implementation. It inventories entry points, traces representative scenarios,
+  and compares the result with existing docs. It separates what the code
+  permits, what was observed, and what was inferred.
+
+- **Interactive** — No.
+
+- **Output** — New or updated architecture docs and diagrams in the design
+  documentation store, left unstaged. The response gives the revision, coverage,
+  checks run, and open questions. The software is unchanged.
+
+### `review`
+
+- **Input** — A target codebase, a code change to audit, the specification it
+  claims to satisfy, and the stores holding the project's specifications,
+  decisions, and standards.
+
+- **What it does** — Checks the change for correctness, design, clarity, test
+  coverage, security, and completeness. It labels each finding Blocking,
+  Suggestion, Nit, or Praise.
+
+- **Interactive** — No.
+
+- **Output** — Findings with file and line references, grouped under
+  Specification and Standards, then a verdict of Approve, Request changes, or
+  Comment. They are posted as one review on the open pull request, with a thread
+  for each change suggested, or go in the response if no pull request is open.
+  It doesn't formally approve the pull request or change the working tree.
+
+### `specify`
+
+- **Input** — A PRD, supplied as a path, pasted text, or earlier session output,
+  and the specification store.
+
+- **What it does** — Checks that the PRD is complete, then turns its rules and
+  examples into testable functional and non-functional acceptance criteria. It
+  rejects a PRD with substantive gaps rather than filling them in.
+
+- **Interactive** — No.
+
+- **Output** — A specification in the specification store, left awaiting review.
+  Following the store's procedure may also create a branch, a pull request, or a
+  discussion thread. If it rejects the PRD, the store is unchanged and the
+  response lists the gaps.
+
+### `spike`
+
+- **Input** — A target codebase, one falsifiable question, and the store that
+  owns the answer. Optionally, a time-box and a location for the throwaway code.
+
+- **What it does** — Defines the evidence that would settle the question, then
+  writes the least code needed to gather it within the time-box. It writes no
+  tests and never promotes the code to production.
+
+- **Interactive** — No.
+
+- **Output** — A verdict of yes, no, or inconclusive, with reproducible
+  findings, in the store that owns the question. The experimental code is
+  deleted, or kept in a marked throwaway location with a readme.
+
+### `teach`
+
+- **Input** — A skill name, a description of the workflow or requested changes,
+  and the triggers. Optionally, a target project, which defaults to the current
+  repository.
+
+- **What it does** — Creates or revises an agent skill from bundled templates.
+  It checks for overlap with existing skills, updates any skill indexes, and
+  runs a bundled validator.
+
+- **Interactive** — Yes. It asks about missing details and overlapping skills,
+  and confirms before a global installation.
+
+- **Output** — A skill directory with `SKILL.md`, `README.md`, and any
+  supporting files. The location is `.agents/skills/<skill-name>/` in the
+  project root or home directory, or `skills/<skill-name>/` in this repository.
+  The response lists changed files, checks, and warnings.
+
+### `test`
+
+- **Input** — A target codebase, a completed change, its specification, and a
+  report store. Optionally, an exploratory time-box, which defaults to 15–30
+  minutes.
+
+- **What it does** — Runs the automated suite, checks the remaining criteria by
+  hand, measures non-functional requirements, and explores off-script. It marks
+  each criterion PASS, FAIL, BLOCKED, or N/A, and classifies failures as
+  implementation or specification defects.
+
+- **Interactive** — No.
+
+- **Output** — One verification report with evidence, the test environment, and
+  a verdict. It goes in the report store. No code, test, or specification
+  changes.
+
+### `triage`
+
+- **Input** — An issue, the issue tracker, and the project's label vocabulary.
+  If only a queue is named, it helps the maintainer choose an issue. Optionally,
+  the project's record of rejected ideas.
+
+- **What it does** — Reads the issue and related code, tries to reproduce bugs,
+  and recommends one category and one state. It doesn't fix the issue.
+
+- **Interactive** — Yes. It waits for the maintainer to confirm before changing
+  labels, posting comments, or closing an issue.
+
+- **Output** — Changes to the issue in the tracker, which can be labels, an
+  agent brief, triage notes, or closure with an explanation. Comments are marked
+  as AI-generated. If an enhancement is rejected, the reason also goes in the
+  project's record of rejected ideas.
+
+### `validate`
+
+- **Input** — A target codebase, its requirements specification, and a report
+  store. Optionally, the original statement of need and a running instance.
+
+- **What it does** — Uses the software as a user would, and judges it against
+  the original need rather than the acceptance criteria. It classifies each gap
+  and weighs its impact against the cost of change.
+
+- **Interactive** — No.
+
+- **Output** — One report with up to ten prioritized findings and a verdict of
+  MEETS THE NEED or GAPS FOUND. It goes in the report store. No code or
+  specification changes.

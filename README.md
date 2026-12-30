@@ -13,7 +13,7 @@ session reflection.
 Mix and match the skills to compose the agentic workflows that fit the way you
 work. Install them once, globally, and reuse them across repositories and
 projects, regardless of technology stack or business domain. Each skill is
-evaluated to deliver predictable, consistent outcomes across mainstream coding
+designed to deliver predictable, consistent outcomes across mainstream coding
 models.
 
 The source files conform to the [Agent Skills](https://agentskills.io/)

@@ -10,6 +10,7 @@
 
 - [**Creating skills**](./docs/creating-skills.md)
 - [**Checks and tests**](./docs/checks-and-tests.md)
+- [**Skill evals**](./docs/evals.md)
 - [**Publishing to skills.sh**](./docs/publishing.md)
 - [**Releasing**](./docs/releasing.md)
 - [**Repository settings**](./docs/repository-settings.md)

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+
+#
+# Evaluate skills by running them in a real agent harness.
+#
+# Usage:
+#   run/eval [<skill>] [<pytest args>...]
+#
+# Without a skill, evaluate every skill that has evals. Every session costs
+# money. See `docs/evals.md` for the options and the setup.
+#
+
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+# Run pytest on the whole eval/ directory unless a skill is specified.
+target="eval"
+if [[ $# -gt 0 && $1 != -* ]]; then
+  target="eval/test_$1.py"
+  if [[ ! -f ${target} ]]; then
+    echo "run/eval: no evals for '$1'" >&2
+    exit 2
+  fi
+  shift
+fi
+
+if python3 -c 'import pytest' >/dev/null 2>&1; then
+  exec python3 -m pytest "${target}" "$@"
+elif command -v uvx >/dev/null 2>&1; then
+  exec uvx --from 'pytest>=8,<9' pytest "${target}" "$@"
+fi
+
+echo "run/eval: install pytest or uv first" >&2
+exit 1
