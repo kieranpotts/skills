@@ -5,15 +5,16 @@
 **A collection of agent skills** — also known as rules or instructions — for
 bringing structure and consistency to AI-assisted software development.
 
-THe skills cover the whole software development lifecycle, from specification
+The skills cover the whole software development lifecycle, from specification
 and design, via planning and coding, to refinement and validation of the
 product. They also cover peripheral activities such as business discovery and
 session reflection.
 
-Mix and match the skills the build agentic workflows that fit the way you work.
-Install them once, globally, and reuse them across repositories and projects,
-regardless of technology stack or business domain. Each skill is evaluated to
-deliver predictable, consistent outcomes across mainstream coding models.
+Mix and match the skills to compose the agentic workflows that fit the way you
+work. Install them once, globally, and reuse them across repositories and
+projects, regardless of technology stack or business domain. Each skill is
+evaluated to deliver predictable, consistent outcomes across mainstream coding
+models.
 
 The source files conform to the [Agent Skills](https://agentskills.io/)
 standard, which is natively compatible with Claude Code, Codex, OpenCode, Pi,
@@ -28,35 +29,35 @@ installation steps below for details.
 
 The following skills are included in this collection.
 
-| Skill                                    | Description                                                                                    | Mode |
-|------------------------------------------|------------------------------------------------------------------------------------------------|------|
-| [**`audit`**](./skills/audit/)           | Evaluate the as-built static structure of a system.                                            | 🤖   |
-| [**`code`**](./skills/code/)             | Write code and tests for one small increment.                                                  | 🤖   |
-| [**`commit`**](./skills/commit/)         | Commit changes with a conventional message.                                                    | 🤖   |
-| [**`decide`**](./skills/decide/)         | Make a technical decision and capture it as an RFC or ADR.                                     | 🤖🧑 |
-| [**`design`**](./skills/design/)         | Explore architectural options and their trade-offs.                                            | 🤖   |
-| [**`diagnose`**](./skills/diagnose/)     | Find the cause of unexpected behaviors and runtime issues.                                     | 🤖   |
-| [**`discover`**](./skills/discover/)     | Run a discovery workshop with the customer to elicit product requirements.                     | 🤖🧑 |
-| [**`elaborate`**](./skills/elaborate/)   | Refine a proposed solution by examining the design documents.                                  | 🤖🧑 |
-| [**`fix`**](./skills/fix/)               | Fix build failures, lint errors, type errors, and other bugs with known causes.                | 🤖   |
-| [**`handoff`**](./skills/handoff/)       | Summarize a conversation for handover to the next agent session.                               | 🤖   |
-| [**`logchanges`**](./skills/logchanges/) | Revise "unreleased" changelog entries to reflect recent changes.                               | 🤖   |
-| [**`plan`**](./skills/plan/)             | Decompose delivery into small, stable increments.                                              | 🤖   |
-| [**`probe`**](./skills/probe/)           | Run an interactive threat-modeling session. Record security risks.                             | 🤖🧑 |
-| [**`proof`**](./skills/proof/)           | Make light edits to documentation to improve spelling, grammar, and consistency.               | 🤖   |
-| [**`refactor`**](./skills/refactor/)     | Iterate the internal design of a system. Maintain external stability through system testing.   | 🤖   |
-| [**`refine`**](./skills/refine/)         | Produce new business requirements in response to acceptance testing feedback.                  | 🤖🧑 |
-| [**`reflect`**](./skills/reflect/)       | Distill durable lessons from an agent session into memory.                                     | 🤖🧑 |
-| [**`research`**](./skills/research/)     | Gather external sources on a topic and produce a cited research report.                        | 🤖   |
-| [**`resolve`**](./skills/resolve/)       | Address open review comments. Mark them as resolved.                                           | 🤖   |
-| [**`reverse`**](./skills/reverse/)       | Reverse engineer a legacy system and document its as-built architecture.                       | 🤖   |
-| [**`review`**](./skills/review/)         | Evaluate code for style conventions and pattern consistency.                                   | 🤖   |
-| [**`specify`**](./skills/specify/)       | Specify functional and non-functional requirements as testable acceptance criteria.            | 🤖   |
-| [**`spike`**](./skills/spike/)           | Develop throwaway code to answer design questions.                                             | 🤖   |
-| [**`teach`**](./skills/teach/)           | Create a new agent skill or improve an existing one.                                           | 🤖🧑 |
-| [**`test`**](./skills/test/)             | Check the evolving software for both functional correctness and runtime qualities.             | 🤖   |
-| [**`triage`**](./skills/triage/)         | Verify that a reported bug or incident is real and reproducible.                               | 🤖🧑 |
-| [**`validate`**](./skills/validate/)     | Ask, "Did we build the right thing?"                                                           | 🤖   |
+| Skill                                    | Description                                                                        | Mode |
+|------------------------------------------|------------------------------------------------------------------------------------|------|
+| [**`audit`**](./skills/audit/)           | Evaluate the as-built static structure of a system.                                | 🤖   |
+| [**`code`**](./skills/code/)             | Write code and tests for one small increment.                                      | 🤖   |
+| [**`commit`**](./skills/commit/)         | Commit changes with conventional messages.                                         | 🤖   |
+| [**`decide`**](./skills/decide/)         | Make a technical decision and capture it as an RFC or ADR.                         | 🤖🧑 |
+| [**`design`**](./skills/design/)         | Explore architectural options and their trade-offs.                                | 🤖   |
+| [**`diagnose`**](./skills/diagnose/)     | Find the cause of unexpected behaviors and runtime issues.                         | 🤖   |
+| [**`discover`**](./skills/discover/)     | Run a discovery workshop with the customer to elicit product requirements.         | 🤖🧑 |
+| [**`elaborate`**](./skills/elaborate/)   | Refine a proposed solution by examining the design documents.                      | 🤖🧑 |
+| [**`fix`**](./skills/fix/)               | Fix build failures, lint errors, type errors, and other bugs with known causes.    | 🤖   |
+| [**`handoff`**](./skills/handoff/)       | Summarize a conversation for handover to the next agent session.                   | 🤖   |
+| [**`logchanges`**](./skills/logchanges/) | Revise "unreleased" changelog entries to reflect recent changes.                   | 🤖   |
+| [**`plan`**](./skills/plan/)             | Decompose delivery into small, stable increments.                                  | 🤖   |
+| [**`probe`**](./skills/probe/)           | Run an interactive threat-modeling session. Record security risks.                 | 🤖🧑 |
+| [**`proof`**](./skills/proof/)           | Make light edits to documentation to improve spelling, grammar, and consistency.   | 🤖   |
+| [**`refactor`**](./skills/refactor/)     | Iterate the internal design of a system.                                           | 🤖   |
+| [**`refine`**](./skills/refine/)         | Produce new business requirements in response to acceptance testing feedback.      | 🤖🧑 |
+| [**`reflect`**](./skills/reflect/)       | Distill durable lessons from an agent session into memory.                         | 🤖🧑 |
+| [**`research`**](./skills/research/)     | Gather external sources on a topic and produce a cited research report.            | 🤖   |
+| [**`resolve`**](./skills/resolve/)       | Address open review comments. Mark them as resolved.                               | 🤖   |
+| [**`reverse`**](./skills/reverse/)       | Reverse engineer a legacy system and document its as-built architecture.           | 🤖   |
+| [**`review`**](./skills/review/)         | Evaluate code for style conventions and pattern consistency.                       | 🤖   |
+| [**`specify`**](./skills/specify/)       | Specify functional and non-functional requirements as acceptance criteria.         | 🤖   |
+| [**`spike`**](./skills/spike/)           | Develop throwaway code to answer design questions.                                 | 🤖   |
+| [**`teach`**](./skills/teach/)           | Create a new agent skill or improve an existing one.                               | 🤖🧑 |
+| [**`test`**](./skills/test/)             | Check the evolving software for both functional correctness and runtime qualities. | 🤖   |
+| [**`triage`**](./skills/triage/)         | Verify that a reported bug or incident is real and reproducible.                   | 🤖🧑 |
+| [**`validate`**](./skills/validate/)     | Ask, "Did we build the right thing?"                                               | 🤖   |
 
 **Legend**
 
@@ -67,11 +68,12 @@ The following skills are included in this collection.
 
 ### Context management
 
+It is RECOMMENDED to use use each skill as a **single-shot prompt** in a fresh
+agent session to complete exactly one narrowly defined development task.
+
 Each skill in this collection has a **single responsibility** for one discrete
-task in the software development lifecycle. Each skill is designed to be
-done in a single step by one agent. Thus, you can use each skill as a
-**single-shot prompt** in a fresh agent session to complete exactly one
-narrowly defined development task.
+task in the software development lifecycle. And each is designed to be done in
+a single step by one agent.
 
 The skills are **loosely coupled** to each other. No skill in this collection
 references any other skill, and no skill instructs an agent to delegate another
@@ -82,16 +84,16 @@ session.
 The next agent in a workflow, taught another skill, picks up from what was
 written to disk, with no prior context of how those artifacts were produced.
 
-This design has a number of advantages for **context management**.
+This design has a number of advantages.
 
 - **Shorter sessions** — Limiting each session to one task can reduce costs and
   improve the quality of the agent's work. Even after accounting for the cost of
   rereading input artifacts, the agent may use fewer tokens overall, because it
   has less conversation history to process on each turn. It's also easier for
   agents to stay focused on the task at hand, without the distraction of
-  abandoned approaches or outdated tool output polluting the context. Shorter
-  sessions are less likely to need compacting, too, so there's less risk of
-  losing important details.
+  abandoned approaches or outdated tool output contaminating the context.
+  Shorter sessions are less likely to need compacting, too, so there's less risk
+  of losing important details.
 
 - **Independent review** — Skills like [**`review`**](./skills/review/),
   [**`audit`**](./skills/audit/), and [**`validate`**](./skills/validate/) teach
@@ -153,9 +155,7 @@ flowchart TB
   classDef anthropic fill:#d4edda,stroke:#155724,color:#155724,stroke-width:2px,stroke-dasharray:6 3
 ```
 
-It is expected that agentic steps in a development workflow, enabled by these
-agent skills, would be augmented by deterministic and human checkpoints. These
-skills do not, on their own, represent a complete software development
+These skills do not, on their own, represent a complete software development
 lifecycle. Rather, the skills in this collection focus on tasks that require
 judgment and inference, such as turning vague requirements into measurable
 acceptance criteria, or weighing trade-offs between a number of alternative
@@ -164,13 +164,17 @@ triggering a build, running a test suite, tagging a release, or fast-forwarding
 a branch. These parts of a development workflow are better automated through
 conventional scripting.
 
-The workflow shown in the previous diagram could run almost entirely in the
-background through a **loop engineering** system, or you could have a supervisor
-agent orchestrate the whole thing. The workflow shown in the next diagram is
-more cautious. Here, a human (🧑) gates each step. Each agent (🤖) saves its
-output to disk for approval before the next agent or script (⚙️) uses it. This
-trades throughput for control, which suits high-risk changes or teams that are
-still building trust in their agentic workflows.
+So it is expected that these skills would be used to drive agentic steps within
+wider workflows that also consist of deterministic and humans steps.
+
+All sorts of workflows are possible. The workflow shown in the previous diagram
+could run almost entirely in the background through a **loop engineering**
+system, or you could have a supervisor agent orchestrate the whole thing. The
+workflow shown in the next diagram is more cautious. Here, a human (🧑) gates
+each step. Each agent (🤖) saves its output to disk for approval, before the
+next agent or script (⚙️) uses it. This trades throughput for control, which
+suits high-risk changes or teams that are still building trust in their agentic
+workflows.
 
 ```mermaid
 flowchart TB
@@ -214,22 +218,22 @@ Each skill runs in one of two modes.
   These skills are suitable for use in unattended — "away-from-keyboard" or
   "specs-to-code" — workflows.
 
-- A small number of skills are **interactive (🤖🧑)** by design. These skills
-  make decisions in collaboration with the user. For example, the
+- A small number of skills are **interactive (🤖🧑)**. These skills instruct
+  agents to make decisions in collaboration with the user. For example, the
   [**`discover`**](./skills/discover/) skill runs an interactive discovery
   workshop with the user, acting as the customer, with the goal of soliciting
   product requirements.
 
 The interactive skills are intended to be invoked directly by humans, rather
-than be integrated into an automated delivery pipeline. Nonetheless, the
+than be integrated into automated delivery pipelines. Nonetheless, the
 interactive skills, which mostly sit upstream in the software development
-lifecycle, may be used as triggers for away-from-keyboard workflows. In the
-following example, the artifacts produced by an agent invoking the
+lifecycle, may be used as triggers for such pipelines. In the following example,
+the artifacts produced by an agent invoking the
 [**`discover`**](./skills/discover/) skill serve as the input to subsequent
-agents that could, theoretically, be chained together in an automated way.
-Optionally, the [**`elaborate`**](./skills/elaborate/) skill could be used to
-interrogate a proposed design before passing it on to a planning agent to
-[**`plan`**](./skills/plan/) the delivery.
+agents in an automated pipeline. Optionally, the
+[**`elaborate`**](./skills/elaborate/) skill could be used to interrogate a
+proposed design before passing it on to a agent to [**`plan`**](./skills/plan/)
+the delivery of the proposed solution.
 
 ```mermaid
 flowchart LR
@@ -260,48 +264,24 @@ flowchart LR
 The outcome of every skill invocation is something written to disk. These
 **artifacts** are the input and output contracts between single-responsibility
 agents in a workflow. For example, the [**`discover`**](./skills/discover/)
-skill outputs an informal product requirements document (PRDs) that become the
+skill outputs an informal product requirements document (PRDs) that becomes the
 input to the [**`specify`**](./skills/specify/) skill. The **`specify`** skill
 turns a PRD into a more formal software requirements specification (SRS),
 consisting of verifiable acceptance criteria. In turn, the SRS becomes input
 to the [**`design`**](./skills/design/) skill, and so on.
 
-Thus, the skills instruct agents to read and write to stores of product ideas,
+The skills instruct agents to read and write to stores of product ideas,
 software requirements, technical decisions, system designs, delivery plans,
-application source code, and so on. Each agent writes its output to disk, to
-one of the stores. Agents running later in a workflow read those artifacts and
-build on them.
+application source code, and so on. The skills expect these stores to exist on
+the local filesystem. Although none of the skills are hardwired to a particular
+implementation of the required stores, the following template repository serve
+as reference implementations.
 
-Besides supporting **composable workflows**, this loose coupling in the design
-of the skills has numerous other advantages.
-
-- **Parallelization** — Agents can run in separate sessions at different times,
-  or at the same time in parallel. (Git worktrees are widely used to support
-  the parallelization of agents working on the same codebase.)
-
-- **Resume-ability** — You can rerun a failed step from its saved inputs, or
-  resume a workflow days later.
-
-- **Substitution** — A human or a script can take over any step, as long as it
-  produces the same artifact.
-
-- **Model choice** — Each step can use a different model or effort level, such
-  as a stronger model for [**`design`**](./skills/design/), or a different model
-  for [**`review`**](./skills/review/) than the one that wrote the
-  [**`code`**](./skills/code/).
-
-- **Testability** — A skill with defined inputs and outputs can be more easily
-  evaluated on its own terms.
-
-The skills expect the stores to exist on the local filesystem, but otherwise
-they are not hardwired to any particular implementation of these stores.
-Nevertheless, the following template repositories serve as reference
-implementations for most of the required stores. They illustrate best practices
-for designing stores of persisted artifacts. Crucially, they keep all artifacts
-under version control. That means ideas, requirements, decisions, designs,
-audits, risks, plans, and code all coexist in the same system. You can
-branch, commit, review, and merge every artifact an agent reads or writes in
-the same way. The version history lets you audit and roll back changes.
+Crucially, all of these repositories keep the artifacts under version control.
+That means ideas, requirements, decisions, designs, audits, risks, plans, and
+code all coexist in the same system. You can branch, commit, review, and merge
+every artifact an agent reads or writes in the same way. And the version history
+lets you audit and roll back changes in the normal way.
 
 - [**💡 Product Ideas**](https://github.com/kieranpotts/ideas) — Records what to
   build next, and why, as product requirements documents (PRDs).
@@ -328,9 +308,34 @@ the same way. The version history lets you audit and roll back changes.
 > The skills teach agents to find the relevant stores on the local filesystem.
 > It is RECOMMENDED to use an `AGENTS.md` file to instruct agents where to find
 > the artifacts they need. Mainstream agent harnesses load `AGENTS.md` into
-> context automatically. See the `AGENTS.md` file in my template repository for
-> an example:
-> <https://github.com/kieranpotts/template/blob/latest/dev/AGENTS.md>
+> context automatically.
+
+At each seam in a workflow, a durable artifact serves as the output of one
+step and the input to the next. This keeps the skills loosely coupled and
+has several advantages.
+
+- **Composable workflows** — You can combine skills in any order that makes
+  sense for the task, as long as each step has the inputs it needs. For
+  example, if you already have an SRS, you can start with
+  [**`design`**](./skills/design/).
+
+- **Parallelization** — Agents can run in separate sessions at different times,
+  or at the same time in parallel. (Git worktrees are widely used to support
+  the parallelization of agents working on the same codebase.)
+
+- **Resume-ability** — You can rerun a failed step from its saved inputs, or
+  resume a workflow days later.
+
+- **Substitution** — A human or a script can take over any step, as long as it
+  produces the same artifact.
+
+- **Model choice** — Each step can use a different model or effort level, such
+  as a stronger model for [**`design`**](./skills/design/), or a different model
+  for [**`review`**](./skills/review/) than the one that wrote the
+  [**`code`**](./skills/code/).
+
+- **Testability** — A skill with defined inputs and outputs can be more easily
+  evaluated on its own terms.
 
 ## Installation
 
