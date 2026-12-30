@@ -51,7 +51,9 @@ report what you need.
   for example, MUST change something observable from outside the system.
 
 - Your report MUST open with the new commit's short hash on a line of its own,
-  so a script can read it, followed by its subject and the files it touched.
+  so a script can read it, followed by its subject and the files it touched. If
+  the user described the changes, the report MUST also point out any committed
+  file that the user's description didn't cover.
 
 ## Step-by-step instructions
 
@@ -61,8 +63,10 @@ report what you need.
     could complete an operation already in progress.
 
 2.  If the index is empty, stage everything, including untracked files, with
-    `git add -A`. Otherwise, the changeset is the index alone. Stop and report
-    if there is still nothing to commit.
+    `git add -A` — even if the user described only some of the changes (you
+    should assume that the changeset is all dirty working changes). Otherwise,
+    the changeset is the staging index alone. Stop and report if there is
+    still nothing to commit.
 
 3.  Read `git diff --staged`, and weigh it against the session's conversation,
     recent commits from `git log`, and the surrounding code. Prior commits show
