@@ -182,6 +182,14 @@ Ask the user if a required input is missing or ambiguous.
 
 - The level 1 heading MUST be followed by one to three sentences of instruction.
 
+- A skill MUST NOT assign the agent a persona, such as "You are a skeptical
+  staff engineer". Models interpret personas differently, and one skill's
+  persona can linger in the session after another skill loads.
+
+- Where a task needs a particular stance, you SHOULD state it as rules and give
+  the reason for each. For example, "You MUST push back rather than agree,
+  because the user's answers may rest on untested assumptions."
+
 - Both `SKILL.md` and `README.md` MUST follow their templates' level 2
   headings and order. Omit unhelpful optional sections. Group long rule sets
   under level 3 headings.

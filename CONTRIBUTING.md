@@ -13,4 +13,5 @@
 - [**Publishing to skills.sh**](./docs/publishing.md)
 - [**Releasing**](./docs/releasing.md)
 - [**Repository settings**](./docs/repository-settings.md)
+- [**Decision records**](./docs/decisions/README.md)
 - [**Acknowledgements**](./docs/acknowledgements.md)
