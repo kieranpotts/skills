@@ -27,6 +27,9 @@ An optional argument scopes the handoff to what the next session will work on,
 eg. "hand off — next session continues with the API integration". Without one,
 the handoff covers the full state of the current work.
 
+The agent mentions the branch and recent commits only if they came up in the
+session. If they matter to the next session, include them in your request.
+
 ## Recommended models
 
 A mid-tier model is sufficient. The task is summarization over context the

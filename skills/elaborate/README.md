@@ -25,6 +25,9 @@ you'll revisit it.
 
 > Stress-test this design before we build it.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 A frontier reasoning model is best suited to this task. The work is open-ended

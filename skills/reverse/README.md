@@ -30,6 +30,13 @@ for a new maintainer. Name a subsystem, workflow, or question to narrow the
 scope. From outside a worktree, give the path to the local codebase. You can
 also name the directory or local repository where the design docs live.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
+The documentation doesn't say which commit the agent examined. If your design
+docs record that, add it before you commit them. Run `git rev-parse HEAD` in the
+codebase to get the commit.
+
 ## Examples
 
 Suppose an old diagram shows Checkout calling Settlement to issue a refund.

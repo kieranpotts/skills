@@ -9,8 +9,7 @@ description: >-
   or "how should we sequence this work?". Do not use this skill to make
   architectural decisions, to write requirements, or to implement any of the
   steps.
-compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, Bash (git status)
+compatibility: requires Read, Write, Edit, Glob, Grep
 license: CC0-1.0
 ---
 
@@ -205,15 +204,8 @@ report what you need.
 
   Leave it uncommitted in the plan store, for the caller to review and commit.
 
-- You MUST NOT stage any change, including your own.
-
-- You MUST abort if any Git working tree you read from or write to isn't clean.
-  Check each working tree you identify before you make your first edit to any
-  files within in. Run `git status --porcelain --untracked-files=normal` in each
-  working tree. Any output means the working tree has staged, unstaged, or
-  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
-  commit, or discard anything to get past this check. This check applies only
-  only to the parts of a filesystem that fall within a Git repository.
+- You MUST NOT use Git or any other version control tool. In particular, you
+  MUST NOT stage any change, including your own.
 
 ## Edge cases
 

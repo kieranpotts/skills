@@ -28,6 +28,14 @@ You can name the time-box up front ("spend half a day on…") to fix the budget.
 Otherwise the agent sets one proportionate to the question and states it
 before starting.
 
+Set up the place where you want the prototype before you start, such as a
+scratch directory or a throwaway worktree. Run the agent from there, or give the
+path. The agent writes its code in the working directory if you don't name a
+location. It doesn't create branches or worktrees.
+
+If that location is in a repository, start with a clean working tree, because
+the agent doesn't check for uncommitted changes.
+
 ## Recommended models
 
 A mid-tier coding model is sufficient: the code is small, disposable, and

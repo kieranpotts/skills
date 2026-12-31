@@ -27,6 +27,9 @@ significantly, it asks you to clarify the scope before proceeding.
 > Review the deploy skill. Update its instructions, readme, and examples
 > in place so they all explain what happens if a health check fails.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 A mid-tier model can adapt a well-defined checklist or make simple changes to

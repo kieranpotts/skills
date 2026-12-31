@@ -48,11 +48,11 @@ They don't read your Git configuration or touch your own repositories.
 
 The suite covers the following scripts so far:
 
-- the `logchanges` skill's
-  [`logchanges-range.sh`](../skills/logchanges/scripts/logchanges-range.sh);
 - the `teach` skill's
   [`teach-validate.sh`](../skills/teach/scripts/teach-validate.sh);
-- the [commit pipeline](../pipeline/commit/README.md); and
+- the [commit](../pipeline/commit/README.md),
+  [fix](../pipeline/fix/README.md), and
+  [logchanges](../pipeline/logchanges/README.md) pipelines; and
 - the [review pipeline](../pipeline/review/README.md) and the
   [triage pipeline](../pipeline/triage/README.md), using a stand-in for the `gh`
   CLI.
@@ -66,7 +66,7 @@ change to a script.
 
 ### Adding tests
 
-Name the file after the script, as in `test/test_logchanges_range.py`. For
+Name the file after the script, as in `test/test_logchanges_pipeline.py`. For
 scripts that need a Git repository, use the fixtures in
 [`test/conftest.py`](../test/conftest.py):
 

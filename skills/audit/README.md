@@ -23,6 +23,13 @@ directory or repository for audit reports, it aborts and reports what's missing.
 
 > Is the design still sound?
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
+The report doesn't say which commit the agent audited. Add that before you
+commit the report, so that readers can trace each finding to the code. Run
+`git rev-parse HEAD` in the audited codebase to get the commit.
+
 ## Recommended models
 
 Choose a strong reasoning model with enough context to trace dependencies across

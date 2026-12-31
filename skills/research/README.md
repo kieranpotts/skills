@@ -31,6 +31,9 @@ Name the decision the research unblocks, if you know it — the agent uses it to
 set the depth of the research and the point at which it stops. Name a
 destination for the report if the project has no convention for one.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 A mid-tier model can handle a focused lookup. Choose a strong reasoning model

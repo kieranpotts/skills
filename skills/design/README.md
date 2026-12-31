@@ -24,6 +24,9 @@ choice to you.
 
 > Work out the architecture for this change.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 Choose a strong reasoning model that can generate alternatives and weigh them

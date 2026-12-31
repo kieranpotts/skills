@@ -8,8 +8,7 @@ description: >-
   to the next agent/session", "write up where we've got to", or "I'm going to
   bed now, see you tomorrow". Do not use this skill to record durable lessons
   or decisions, which belong in the project's own artifacts.
-compatibility: >-
-  requires Read, Write, Glob, Grep, Bash (git status, git log)
+compatibility: requires Read, Write, Glob, Grep
 license: CC0-1.0
 ---
 
@@ -84,9 +83,10 @@ report what you need.
 
 3.  Establish the state of the codebase.
 
-    If the codebase is in a Git repository, read the current branch and recent
-    commits, so the next session knows where the work stands. Note any known
-    test failures.
+    Take the current branch, recent commits, and known test failures from what
+    this session has already shown, so the next session knows where the work
+    stands. Leave out anything that the session doesn't show. Don't try to look
+    it up.
 
 4.  Draft the document, following the structure under Examples.
 
@@ -136,15 +136,8 @@ report what you need.
   Leave it uncommitted where you wrote it. This applies even if the user names
   an output location that is in a Git repository.
 
-- You MUST NOT stage any change, including your own.
-
-- You MUST abort if any Git working tree you read from or write to isn't clean.
-  Check each working tree you identify before you make your first edit to any
-  files within in. Run `git status --porcelain --untracked-files=normal` in each
-  working tree. Any output means the working tree has staged, unstaged, or
-  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
-  commit, or discard anything to get past this check. This check applies only
-  only to the parts of a filesystem that fall within a Git repository.
+- You MUST NOT use Git or any other version control tool. In particular, you
+  MUST NOT stage any change, including your own.
 
 ## Edge cases
 
@@ -182,7 +175,8 @@ report what you need.
   its blocker named.
 
   ## State of the codebase
-  Current branch, recent commits, and tests known to be failing.
+  Current branch, recent commits, and tests known to be failing, as far as
+  this session shows.
 
   ## Suggested next steps
   The work the next session could pick up — eg. decomposition if the plan

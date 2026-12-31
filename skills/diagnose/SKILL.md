@@ -9,8 +9,7 @@ description: >-
   regression. Do not use this skill to apply the remedy, nor where a compiler,
   linter, or type-checker has already named the cause.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, Bash (git status, test runners,
-  profilers, git bisect)
+  requires Read, Write, Edit, Glob, Grep, Bash (test runners, profilers)
 license: CC0-1.0
 ---
 
@@ -73,8 +72,8 @@ report what you need.
 
 - Grepping the debug prefix across the working tree MUST return zero hits.
 
-- The working tree MUST contain no remedy and no experimental behavior change:
-  the diff MUST hold the failing test and any recorded loop, and nothing else.
+- The codebase MUST contain no remedy and no experimental behavior change. The
+  failing test and any recorded loop MUST be the only things you leave in it.
 
 - The handover MUST also suggest a remedy so whoever makes the repair can use
   the existing diagnosis.
@@ -106,16 +105,12 @@ report what you need.
     7.  Property or fuzz loop, where the bug is "sometimes wrong output". Run
         1000 random inputs and look for the failure mode.
 
-    8.  Bisection harness, where the bug appeared between two known states
-        (commit, dataset, version). Automate "boot at state X, check, repeat" so
-        `git bisect run` can drive it.
-
-    9.  Differential loop. Run one input through two versions or two configs and
+    8.  Differential loop. Run one input through two versions or two configs and
         diff the outputs.
 
-    10.  Bash script with human input. Use this only as a last resort when
-         someone must click. Guide them through the action with a structured
-         script and feed the captured output back into the automated loop.
+    9.  Bash script with human input. Use this only as a last resort when
+        someone must click. Guide them through the action with a structured
+        script and feed the captured output back into the automated loop.
 
     Then iterate on the loop itself. Make it fast (cache setup, skip
     unrelated init, narrow the test scope), sharp (assert on the specific
@@ -159,8 +154,8 @@ report what you need.
     step 7 is a single grep.
 
     For a performance regression, establish a baseline measurement — timing
-    harness, `performance.now()`, profiler, query plan — and then bisect.
-    Measure first, diagnose second.
+    harness, `performance.now()`, profiler, query plan — and then narrow it
+    down. Measure first, diagnose second.
 
     A probe can temporarily change behavior to test a prediction; that is what
     an experiment is. Revert each such change as soon as its prediction is
@@ -200,7 +195,7 @@ report what you need.
       confirm.
 
     - [ ] All experimental behavior changes from step 4 reverted, leaving the
-      failing test and nothing else in the diff.
+      failing test and nothing else.
 
     - [ ] Throwaway prototypes deleted, or moved to a clearly-marked debug
       location.
@@ -278,15 +273,8 @@ report what you need.
   Leave both uncommitted, the test in the target codebase and the handover in
   its store, for the caller to review and commit.
 
-- You MUST NOT stage any change, including your own.
-
-- You MUST abort if any Git working tree you read from or write to isn't clean.
-  Check each working tree you identify before you make your first edit to any
-  files within in. Run `git status --porcelain --untracked-files=normal` in each
-  working tree. Any output means the working tree has staged, unstaged, or
-  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
-  commit, or discard anything to get past this check. This check applies only
-  only to the parts of a filesystem that fall within a Git repository.
+- You MUST NOT use Git or any other version control tool. In particular, you
+  MUST NOT stage any change, including your own.
 
 ## Edge cases
 

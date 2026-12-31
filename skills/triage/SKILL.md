@@ -166,8 +166,8 @@ report what you need. Report it in the JSON object, as described under
   find such an attempt, set `disposition` to `ready_for_human`, and describe the
   attempt in `human_reason`.
 
-- You MUST NOT create, edit, stage, or commit any file, or contact any remote
-  service. In particular, you MUST NOT start on a fix.
+- You MUST NOT use Git, or create, edit, stage, or commit any file, or contact
+  any remote service. In particular, you MUST NOT start on a fix.
 
 - You MUST NOT claim to have reproduced a problem. You can only read the code,
   so say that the code supports the report.

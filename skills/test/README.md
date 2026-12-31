@@ -22,11 +22,17 @@ criterion, it marks it as blocked and explains why.
 
 > Verify this meets the acceptance criteria.
 
-> Run acceptance testing on this change.
+> Run acceptance testing before we release.
+
+The agent always tests the whole codebase against the whole specification. It
+doesn't look at what has changed.
 
 Mention a time-box ("give it an hour of exploratory testing") to adjust how
-long the off-script pass runs. The default is 15-30 minutes of work for a
-typical change, longer for high-risk areas.
+long the off-script pass runs. The default is 15-30 minutes of work, or longer
+for high-risk areas.
+
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
 
 ## Recommended models
 

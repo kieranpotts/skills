@@ -8,8 +8,7 @@ description: >-
   software requirements", or after a discovery step has produced a PRD. Do
   not use this skill to gather or invent requirements — an incomplete PRD is
   rejected, not filled in.
-compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, Bash (git status)
+compatibility: requires Read, Write, Edit, Glob, Grep
 license: CC0-1.0
 ---
 
@@ -211,8 +210,8 @@ report what you need. Reject the PRD if it lacks the detail you need.
 - You MUST run autonomously once the PRD passes validation.
 
   Create, author, and check the document without pausing for input. Abort only
-  to reject a validation failure surfaced mid-run, to report an artifact you
-  cannot find, or because a working tree isn't clean.
+  to reject a validation failure surfaced mid-run, or to report an artifact you
+  cannot find.
 
 - You MUST specify the need the PRD states, not transcribe its words.
 
@@ -231,15 +230,8 @@ report what you need. Reject the PRD if it lacks the detail you need.
   a branch, opening a pull request or a discussion thread, and applying a label
   belong to the store's own workflow.
 
-- You MUST NOT stage any change, including your own.
-
-- You MUST abort if any Git working tree you read from or write to isn't clean.
-  Check each working tree you identify before you make your first edit to any
-  files within in. Run `git status --porcelain --untracked-files=normal` in each
-  working tree. Any output means the working tree has staged, unstaged, or
-  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
-  commit, or discard anything to get past this check. This check applies only
-  only to the parts of a filesystem that fall within a Git repository.
+- You MUST NOT use Git or any other version control tool. In particular, you
+  MUST NOT stage any change, including your own.
 
 ## Edge cases
 

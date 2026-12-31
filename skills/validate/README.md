@@ -24,6 +24,9 @@ walkthrough in its report. It aborts if it can't find where to save the report.
 
 > What gaps can you find in the requirements specification?
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 Choose a strong reasoning model that can relate observed behavior to the user's

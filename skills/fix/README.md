@@ -27,6 +27,9 @@ investigating.
 
 > Audit the API package for anything broken and fix it.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes. If a diagnosis left a failing test, commit the test first.
+
 ## Recommended models
 
 A mid-tier coding model is sufficient for mechanical fixes, where the tool's
@@ -40,17 +43,24 @@ against the code.
 If a failing check identifies the cause, use **`fix`** directly. Otherwise,
 investigate the failure with **`diagnose`** first.
 
+The agent checks that a regression test passes with the fix, but not that it
+fails without it. The
+[fix pipeline](https://github.com/kieranpotts/skills/tree/latest/dev/pipeline/fix)
+has a script that checks both. It isn't installed with the skill.
+
 ```mermaid
 flowchart LR
   %% Node labels and classes.
   build["⚙️<br/>build"]:::scripted
   diagnose["🤖<br/>diagnose"]:::agentic
   fix["🤖<br/>fix"]:::agentic
+  verify["⚙️<br/>Test with and without the fix"]:::scripted
 
   %% Main workflow sequence.
   build == known cause ==> fix
   build -- unexplained failure --> diagnose
   diagnose == cause confirmed ==> fix
+  fix == regression test ==> verify
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px

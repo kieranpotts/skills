@@ -7,8 +7,7 @@ description: >-
   is already settled, or when the user says something like "implement step N",
   "code this up", or "build this change, test-first". Do not use it to design,
   decompose, or estimate work that has not yet been broken down.
-compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, Bash (test runner, git status)
+compatibility: requires Read, Write, Edit, Glob, Grep, Bash (test runner)
 license: CC0-1.0
 ---
 
@@ -87,7 +86,7 @@ report what you need.
 1.  Restate the step's scope.
 
     Quote the step verbatim, then summarize what's in and out of scope in one
-    sentence. In step 6, you'll compare the final diff with the original
+    sentence. In step 6, you'll compare your changes with the original
     wording.
 
     If the step is ambiguous or larger than a single reviewable diff, abort and
@@ -127,13 +126,13 @@ report what you need.
     error handling, and logging idioms. Where the project documents coding
     standards, those win over local habit.
 
-6.  Review the diff from a reviewer's perspective.
+6.  Review your changes from a reviewer's perspective.
 
-    Put the quoted step beside the diff and check: is everything here in scope;
-    are there unused imports, debug logs, or leftover markers; does each test
-    name describe the behavior rather than the implementation; could a future
-    reader understand the why without you? Remove anything that fails those
-    checks.
+    Reread every file you changed beside the quoted step, and check: is
+    everything here in scope; are there unused imports, debug logs, or leftover
+    markers; does each test name describe the behavior rather than the
+    implementation; could a future reader understand the why without you? Remove
+    anything that fails those checks.
 
 7.  Report the result, then finish.
 
@@ -205,15 +204,8 @@ report what you need.
 - You MUST NOT commit the code or the tests. Leave them uncommitted in the
   target codebase, for the caller to review and commit.
 
-- You MUST NOT stage any change, including your own.
-
-- You MUST abort if any Git working tree you read from or write to isn't clean.
-  Check each working tree you identify before you make your first edit to any
-  files within in. Run `git status --porcelain --untracked-files=normal` in each
-  working tree. Any output means the working tree has staged, unstaged, or
-  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
-  commit, or discard anything to get past this check. This check applies only
-  only to the parts of a filesystem that fall within a Git repository.
+- You MUST NOT use Git or any other version control tool. In particular, you
+  MUST NOT stage any change, including your own.
 
 ## Edge cases
 

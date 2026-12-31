@@ -22,6 +22,9 @@ splitting.
 
 > Build this change, test-first.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 A mid-tier coding model works well for a clearly scoped step. Choose a stronger

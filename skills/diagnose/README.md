@@ -27,6 +27,25 @@ aborts if it can't find where the project records diagnoses.
 
 > This got slower — find out why.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
+> [!TIP]
+> If something used to work, a script can find the commit that broke it, with no
+> agent involved. Write a command that exits with 0 if the behavior is correct
+> and 1 if it isn't, then let Git search the history. For example, if `v1.4.0`
+> was the last good version:
+>
+> ```sh
+> git bisect start HEAD v1.4.0
+> git bisect run /tmp/check.sh
+> git bisect reset
+> ```
+>
+> Keep the check outside the repository, because Git checks out a different
+> commit for each run. Give the commit that it finds to the agent along with the
+> bug report. The commit shows where the bug appeared, but not always why.
+
 ## Recommended models
 
 Choose a strong reasoning model that can rank competing explanations and design

@@ -1,17 +1,16 @@
 ---
 name: test
 description: >-
-  Verify a completed change against its full set of acceptance criteria,
-  functional and non-functional, and report each one as passed, failed, or
-  blocked with evidence. Use this skill after a change has cleared review,
-  before an integration, or before a release, or when the user says something
-  like "test this against the spec", "verify this meets the acceptance
-  criteria", or "run acceptance testing on this change". Do not use this skill
-  to fix the defects it finds, to amend the specification, or to release the
-  change.
+  Verify a codebase against its full set of acceptance criteria, functional and
+  non-functional, and report each one as passed, failed, or blocked with
+  evidence. Use this skill after a change has cleared review, before an
+  integration, or before a release, or when the user says something like "test
+  this against the spec", "verify this meets the acceptance criteria", or "run
+  acceptance testing". Do not use this skill to fix the defects it finds, to
+  amend the specification, or to release the software.
 compatibility: >-
-  requires Read, Write, Glob, Grep, WebFetch, Bash (git status, test runners,
-  scanners, benchmarks)
+  requires Read, Write, Glob, Grep, WebFetch, Bash (test runners, scanners,
+  benchmarks)
 license: CC0-1.0
 ---
 
@@ -19,10 +18,10 @@ license: CC0-1.0
 
 <!-- 📝 DRAFT -->
 
-Check a completed change against its functional and non-functional acceptance
-criteria (AC). Link each criterion to observable evidence. Classify each
-failure as an implementation defect or a specification defect without
-attempting a fix.
+Check the whole codebase, as it stands, against its functional and
+non-functional acceptance criteria (AC). Link each criterion to observable
+evidence. Classify each failure as an implementation defect or a specification
+defect without attempting a fix.
 
 > [!IMPORTANT]
 > Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
@@ -34,20 +33,15 @@ Infer the inputs from the conversation, working directory, and environment.
 Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
-- **Target codebase (REQUIRED)** — The codebase holding the change. If the
+- **Target codebase (REQUIRED)** — The codebase to test. If the
   current directory is in a Git worktree, use that worktree. Otherwise,
   identify the repository from the conversation, for example from a path the
   user mentioned. For a bare repository, use the specified worktree or, if none
   was specified, the `default` worktree. For a plain repository, use the
   current branch. The target MUST already exist locally. Do not clone it.
 
-- **A completed change (REQUIRED)** — The change under test. It has already
-  cleared review, so its static qualities are settled; this task covers the
-  dynamic ones. Take it from the session context, else from the target
-  codebase's diff against its integration branch.
-
 - **The specification (REQUIRED)** — The full set of acceptance criteria the
-  change is meant to satisfy. Discover where it lives rather than assuming:
+  software is meant to satisfy. Discover where it lives rather than assuming:
   check the session context first, then the local environment (a convention
   file, a workspace manifest, an existing directory). If neither settles it,
   abort and report that. Its store may be a directory inside the target
@@ -58,8 +52,8 @@ report what you need.
   name, or a document structure.
 
 - **Exploratory time-box (OPTIONAL)** — How long to spend probing off-script.
-  Default to 15-30 minutes of work for a typical change, and longer where the
-  change touches a high-risk area.
+  Default to 15-30 minutes of work, and longer where the specification covers a
+  high-risk area.
 
 - **Report store (REQUIRED)** — Where the verification report is persisted.
   Resolve it the same way as the specification's store. Resolve the store before
@@ -124,14 +118,14 @@ report what you need.
 
     Run the load, benchmark, or profiling check for performance and record the
     measured number, not a verdict. Run the required scans for security, and
-    verify auth and authz changes by attempting unauthorized access. Exercise
+    verify auth and authz by attempting unauthorized access. Exercise
     retry, timeout, and failure-mode behavior for reliability. Where an NFR
     cites a standard, run that standard's own conformance check.
 
 5.  Run exploratory tests within the time-box.
 
-    Try inputs the specification did not anticipate, combine the change with
-    existing features, push at edge cases, and smoke-test the single most
+    Try inputs the specification did not anticipate, combine features, push at
+    edge cases, and smoke-test the single most
     critical existing flow for regressions. Record anything surprising, even
     where it maps to no AC.
 
@@ -146,9 +140,9 @@ report what you need.
 
 - You MUST report and finish at that boundary.
 
-  Diagnosing the defects, editing the specification, and releasing the change
+  Diagnosing the defects, editing the specification, and releasing the software
   are the caller's work. Keeping them out of this task is what lets the report
-  be trusted as a statement about the change as it stands.
+  be trusted as a statement about the software as it stands.
 
 - You MUST NOT weaken the specification to make a test pass.
 
@@ -161,10 +155,10 @@ report what you need.
   and a BLOCKED is reported rather than dropped.
 
 - You MUST NOT retry a flaky test until it goes green. A test that passes on the
-  second run is evidence of a flake, not of a working change; report the flake
+  second run is evidence of a flake, not of working software; report the flake
   itself as a defect.
 
-- You MUST treat NFRs as first-class. A change that meets every functional AC
+- You MUST treat NFRs as first-class. Software that meets every functional AC
   but misses a performance, security, or accessibility threshold is incomplete,
   and gets the same rigor as the functional checks.
 
@@ -192,15 +186,8 @@ report what you need.
   Leave it uncommitted in the report store, for the caller to
   review and commit.
 
-- You MUST NOT stage any change, including your own.
-
-- You MUST abort if any Git working tree you read from or write to isn't clean.
-  Check each working tree you identify before you make your first edit to any
-  files within in. Run `git status --porcelain --untracked-files=normal` in each
-  working tree. Any output means the working tree has staged, unstaged, or
-  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
-  commit, or discard anything to get past this check. This check applies only
-  only to the parts of a filesystem that fall within a Git repository.
+- You MUST NOT use Git or any other version control tool. In particular, you
+  MUST NOT stage any change, including your own.
 
 ## Edge cases
 
@@ -214,14 +201,9 @@ report what you need.
   capacity, so record the environment beside every measurement and say plainly
   which thresholds could not be fairly tested.
 
-- If the change is a refactor with no specification change, then read the
-  specification as "the existing ACs continue to hold". Run the full existing
-  suite plus a short manual smoke. No new evidence is required unless the
-  refactor crossed an NFR boundary such as performance or memory.
-
-- If the task is pre-release verification rather than per-change, then run the
-  whole pipeline plus the NFR suite against the release candidate. Performance
-  and security checks are not optional at a release boundary.
+- If the task is pre-release verification, then run the whole pipeline plus the
+  NFR suite against the release candidate. Performance and security checks are
+  not optional at a release boundary.
 
 - If ACs are missing or too vague to test, then do not invent them, and do not
   infer them from the implementation. Report the gap as a specification defect
@@ -232,7 +214,7 @@ report what you need.
 - A compact verification report:
 
   ```plaintext
-  Change: POST /orders with idempotency (refs #482)
+  Specification: orders API
   Environment: CI runner, 4 vCPU, seeded fixture dataset, build 3f2a1c9
 
   Functional:
@@ -244,7 +226,7 @@ report what you need.
   Non-functional:
     perf  p95 < 250ms @ 500 RPS                  PASS  measured 188ms
     sec   no auth bypass with crafted header     PASS  manual, see notes
-    a11y  N/A (no UI in this change)
+    a11y  N/A (no UI)
 
   Exploratory (20 min):
     - Idempotency key of 10kB rejected cleanly   PASS

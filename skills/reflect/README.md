@@ -24,6 +24,9 @@ each one and saves only the lessons you approve.
 
 > Save the lessons from our work today.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 A mid-tier model is sufficient. The judgment calls — is this lesson durable,

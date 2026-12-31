@@ -29,6 +29,9 @@ You can seed the session by pointing the agent at an existing draft — a file
 path, a URL, or pasted text — and it will ask whether to refine that draft in
 place or to build a fresh PRD from it.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 Choose a model with strong conversational reasoning. It needs to spot

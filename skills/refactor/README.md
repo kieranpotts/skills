@@ -29,6 +29,9 @@ Name one quality to improve. If the code needs several changes, the agent makes
 one and lists the others. Commit the first, then run the skill again for the
 next.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 A frontier reasoning model, fine-tuned for programming tasks, is best suited

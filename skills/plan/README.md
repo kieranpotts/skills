@@ -24,6 +24,9 @@ missing.
 
 > How should we sequence this work?
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 Choose a strong reasoning model that can identify dependencies, weigh risks, and

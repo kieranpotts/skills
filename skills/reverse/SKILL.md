@@ -7,8 +7,8 @@ description: >-
   existing system works, or bring outdated design docs in line with the code.
   Do not use for a design proposal, an architecture audit, or a migration plan.
 compatibility: >-
-  requires Read, Glob, Grep, Write, Edit, Bash (git rev-parse, git status,
-  git diff, project tests and documentation checks)
+  requires Read, Glob, Grep, Write, Edit, Bash (project tests and documentation
+  checks)
 license: CC0-1.0
 ---
 
@@ -61,15 +61,14 @@ report what you need.
   point where the evidence ends.
 
 - Each significant component and relationship MUST be traceable to specific
-  evidence at the revision examined. The artifacts MUST distinguish what the
+  evidence in the codebase. The artifacts MUST distinguish what the
   implementation permits, what was observed at runtime, and what was inferred.
 
 - The views MUST use consistent names and agree on the direction and meaning
   of each interaction. Links between the artifacts MUST resolve.
 
-- The report MUST identify the revision examined, what you covered, which
-  artifacts you wrote, which checks you ran, and any questions the evidence
-  leaves open.
+- The report MUST identify what you covered, which artifacts you wrote, which
+  checks you ran, and any questions the evidence leaves open.
 
 ## Step-by-step instructions
 
@@ -79,9 +78,8 @@ report what you need.
     conventions, templates, indexes, and existing views. Check which version and
     environment the documentation describes.
 
-    Record the codebase revision with `git rev-parse HEAD`. Look for release
-    records tying a build and configuration to a deployment before describing
-    production.
+    Look for release records tying a build and configuration to a deployment
+    before describing production.
 
 2.  Decide what the reader needs to know.
 
@@ -170,7 +168,7 @@ report what you need.
     and label arrows with their purpose and direction. Identify the protocol
     or data contract where known.
 
-    Anchor the views to the revision examined. Cite the evidence alongside
+    Keep a list of every file you create or edit. Cite the evidence alongside
     the claims it supports. Mark inferences and explain what supports them.
     Leave unknowns explicit where the evidence is inconclusive.
 
@@ -178,15 +176,14 @@ report what you need.
 
     Walk the scenarios using only the artifacts. Check each hop against the
     source. Work back from the inventory to find omitted participants and
-    unexplained paths. Resolve conflicting labels, broken links, and
-    unsupported claims. Run the store's available local documentation checks,
-    correct failures, and repeat.
+    unexplained paths. Resolve conflicting labels, broken links, and unsupported
+    claims. Run the store's available local documentation checks, correct
+    failures, and repeat.
 
-    Review `git diff`, `git status --short`, and any new files against the
-    baseline. Open the final response with the scope and revision. Link to
-    the artifacts, summarize what they establish, and list checks run or
-    skipped. Name any gaps, conflicting evidence, and what would settle
-    each question.
+    Reread every file on your list, and correct any mistakes in your edits. Open
+    the final response with the scope. Link to the artifacts, summarize what
+    they establish, and list checks run or skipped. Name any gaps, conflicting
+    evidence, and what would settle each question.
 
 ## Rules
 
@@ -197,6 +194,10 @@ report what you need.
   about its quality, proposed changes, and decisions about its future out of
   the artifacts. You MUST NOT invent a rationale for a design choice.
 
+- You MUST NOT guess any detail that the store's conventions ask for but that
+  you don't know, such as which commit you examined. Leave it blank, and say so
+  in your report, so that the caller can fill it in.
+
 - You MUST NOT present a configured deployment as a verified production
   deployment, or infer that a path is unreachable because one run missed it.
 
@@ -204,15 +205,8 @@ report what you need.
   disposable data. You MUST NOT contact live systems or include credentials,
   personal data, or raw production payloads in the artifacts or report.
 
-- You MUST NOT stage any change, including your own.
-
-- You MUST abort if any Git working tree you read from or write to isn't clean.
-  Check each working tree you identify before you make your first edit to any
-  files within in. Run `git status --porcelain --untracked-files=normal` in each
-  working tree. Any output means the working tree has staged, unstaged, or
-  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
-  commit, or discard anything to get past this check. This check applies only
-  only to the parts of a filesystem that fall within a Git repository.
+- You MUST NOT use Git or any other version control tool. In particular, you
+  MUST NOT stage any change, including your own.
 
 ## Edge cases
 

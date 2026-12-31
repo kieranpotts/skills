@@ -5,8 +5,7 @@ description: >-
   workflow into a skill, add a skill to a project, or review and improve an
   existing skill and its supporting files.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, WebFetch, Bash (git status,
-  teach-validate.sh)
+  requires Read, Write, Edit, Glob, Grep, WebFetch, Bash (teach-validate.sh)
 license: CC0-1.0
 ---
 
@@ -144,21 +143,17 @@ Ask the user if a required input is missing or ambiguous.
 - You MUST NOT commit the new or revised skill. Leave your changes uncommitted,
   for the user to review and commit.
 
-- You MUST NOT stage any change, including your own.
+- You MUST NOT use Git or any other version control tool. In particular, you
+  MUST NOT stage any change, including your own.
 
-- You MUST abort if any Git working tree you read from or write to isn't clean.
-  Check each working tree you identify before you make your first edit to any
-  files within in. Run `git status --porcelain --untracked-files=normal` in each
-  working tree. Any output means the working tree has staged, unstaged, or
-  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
-  commit, or discard anything to get past this check. This check applies only
-  only to the parts of a filesystem that fall within a Git repository.
+- A skill MUST NOT use Git unless operating on the repository is its job, such
+  as opening a pull request. Otherwise, the caller supplies any diff, log, or
+  revision that the skill needs, and commits its output. The skill MUST tell the
+  agent not to use Git or stage any change.
 
-- A skill that doesn't commit MUST forbid staging, and MUST tell the agent to
-  abort if a Git working tree it reads or writes has staged, unstaged, or
-  untracked changes. It MUST skip that check for any directory outside Git.
-  A skill designed to work without Git MAY omit the check. If it edits files,
-  its readme MUST tell the user to start with a clean working tree.
+- A skill MUST NOT check for a clean working tree. A person or a script does
+  that before the skill runs. If the skill edits files in a project, its readme
+  MUST tell the user to start with a clean working tree.
 
 ### Naming
 
@@ -180,7 +175,7 @@ Ask the user if a required input is missing or ambiguous.
 - The `compatibility` field MUST start with `requires` and list the tools
   the instructions use. Choose from `Agent`, `Bash`, `Edit`, `Glob`, `Grep`,
   `Read`, `WebFetch`, `WebSearch`, and `Write`. Put shell commands in
-  parentheses after `Bash`, as in `requires Read, Bash (git diff)`.
+  parentheses after `Bash`, as in `requires Read, Bash (npm test)`.
 
 - Declare `Agent` only when the workflow depends on subagents. In that case,
   a step MUST say when to launch subagents, a rule MUST govern their use, and

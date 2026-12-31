@@ -26,6 +26,9 @@ leaves approval to the project's decision process.
 
 > Help me make the case for replacing the audit log.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 Choose a strong reasoning model that can compare competing options, challenge

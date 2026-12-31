@@ -33,17 +33,15 @@ them.
   `triage` don't use stores. The caller supplies any specification or list of
   known issues.
 
-- **Version control** — No skill commits or stages changes. Skills that write
-  files leave them uncommitted. `commit` only writes the message.
+- **Version control** — No skill uses Git. Skills that write files leave them
+  uncommitted. If a skill needs a diff or a log, the caller supplies it.
 
-- **Clean working tree** — All skills except `commit`, `review`, `resolve`, and
-  `triage` abort if a Git working tree they read or write has staged, unstaged,
-  or untracked changes. They skip the check outside Git. So when skills run in
-  sequence on the same repository, each one's output has to be committed before
-  the next can start. For example, `diagnose` leaves a failing test that must be
-  committed before `fix` can run. `commit`, `review`, `resolve`, and `triage`
-  work without Git. The script that collects the diff for `review` does the
-  check. `resolve` leaves it to the caller.
+- **Clean working tree** — No skill checks for uncommitted changes. A person or
+  a script is expected to do that first. So when skills run in sequence on the
+  same repository, each one's output should be committed before the next starts.
+  For example, `diagnose` leaves a failing test that should be committed before
+  `fix` runs. The scripts that collect the input for `review` and `logchanges`
+  do the check.
 
 ## Overview
 
@@ -64,7 +62,7 @@ committing its output.
 | [`elaborate`](#elaborate)   | 🤖🧑 | Sharpened design, glossary, and decisions | The draft, the glossary, and decision store   | Leaves edits uncommitted        |
 | [`fix`](#fix)               | 🤖   | Minimal verified repair                   | Target codebase                               | Leaves edits uncommitted        |
 | [`handoff`](#handoff)       | 🤖   | Handoff document                          | Temporary directory, outside the project      | Leaves edits uncommitted        |
-| [`logchanges`](#logchanges) | 🤖   | "Unreleased" changelog entries            | `CHANGELOG.md` in the trunk's worktree        | Leaves edits uncommitted        |
+| [`logchanges`](#logchanges) | 🤖   | "Unreleased" changelog entries            | The given changelog                           | Leaves edits uncommitted        |
 | [`plan`](#plan)             | 🤖   | Numbered delivery plan                    | Plan store                                    | Leaves edits uncommitted        |
 | [`probe`](#probe)           | 🤖🧑 | Threat report and register entries        | Risk store                                    | Leaves edits uncommitted        |
 | [`proof`](#proof)           | 🤖   | Copy edits                                | The target prose files                        | Leaves edits uncommitted        |
@@ -86,8 +84,7 @@ committing its output.
 
 ### `audit`
 
-- **Input** — A target codebase and an audit reports store. Optionally, a
-  revision, which defaults to `HEAD`.
+- **Input** — A target codebase and an audit reports store.
 
 - **What it does** — Reads all the source code and data schemas, and looks for
   structural problems such as shallow modules, leaky boundaries, and tangled
@@ -98,7 +95,8 @@ committing its output.
 - **Interactive** — No.
 
 - **Output** — One audit report in the audit reports store, citing files and
-  lines for each finding. The audited codebase is unchanged.
+  lines for each finding. It doesn't say which commit was audited, so the caller
+  has to add that. The audited codebase is unchanged.
 
 ### `code`
 
@@ -229,13 +227,14 @@ committing its output.
 
 - **What it does** — Makes the smallest change that removes the cause, then
   re-runs the original command and the project's other checks. If there's a
-  regression test, it also confirms that the test fails with the fix reverted.
-  It aborts if the cause isn't established.
+  regression test, it checks that the test fails before the fix and passes after
+  it. It aborts if the cause isn't established.
 
 - **Interactive** — No.
 
 - **Output** — The repair, left uncommitted in the target codebase. The response
-  restates the diagnosed cause, if there was a diagnosis.
+  restates the diagnosed cause, if there was a diagnosis. A separate script in
+  `pipeline/fix/` checks that the regression test fails without the fix.
 
 ### `handoff`
 
@@ -243,8 +242,9 @@ committing its output.
   session and an output location.
 
 - **What it does** — Summarizes completed work, open questions, codebase state,
-  next steps, and pitfalls. It refers to existing artifacts rather than copying
-  them, and redacts secrets and personal data.
+  next steps, and pitfalls. It gives the branch and recent commits only if the
+  session has already shown them. It refers to existing artifacts rather than
+  copying them, and redacts secrets and personal data.
 
 - **Interactive** — No.
 
@@ -255,19 +255,20 @@ committing its output.
 
 ### `logchanges`
 
-- **Input** — The current worktree, its development trunk, and that trunk's
-  `CHANGELOG.md`. Optionally, the name of the delivery pipeline.
+- **Input** — The Git log of the commits since the last release, as plain text,
+  and the changelog to edit, which defaults to `CHANGELOG.md` in the working
+  directory.
 
-- **What it does** — Uses a bundled script to list commits since the last
-  release tag, then reconciles the "unreleased" section with the changes that
-  matter to end users. It works from commit messages, not diffs.
+- **What it does** — Picks out the changes that matter to end users, and
+  reconciles the "unreleased" section with them. It works from commit messages,
+  not diffs or code. It doesn't use Git.
 
 - **Interactive** — No.
 
-- **Output** — Uncommitted edits to the "unreleased" section of `CHANGELOG.md`,
-  in the development trunk's worktree. That might not be the current worktree,
-  and the script may create it. The response opens with `updated` or
-  `no changes`, followed by the worktree path and a list of entries.
+- **Output** — Uncommitted edits to the "unreleased" section of the changelog.
+  The response opens with `updated`, `no changes`, or `aborted`, followed by a
+  list of entries or the reason. Separate scripts in `pipeline/logchanges/`
+  collect the log and check the edits.
 
 ### `plan`
 
@@ -410,8 +411,9 @@ committing its output.
 - **Interactive** — No.
 
 - **Output** — New or updated architecture docs and diagrams in the design
-  documentation store, left uncommitted. The response gives the revision,
-  coverage, checks run, and open questions. The software is unchanged.
+  documentation store, left uncommitted. The response gives the coverage, checks
+  run, and open questions, but not the commit examined. The software is
+  unchanged.
 
 ### `review`
 
@@ -451,7 +453,8 @@ committing its output.
 ### `spike`
 
 - **Input** — A target codebase, one falsifiable question, and the store that
-  owns the answer. Optionally, a time-box and a location for the throwaway code.
+  owns the answer. Optionally, a time-box and a location for the throwaway code,
+  which defaults to the working directory. The caller sets up the location.
 
 - **What it does** — Defines the evidence that would settle the question, then
   writes the least code needed to gather it within the time-box. It writes no
@@ -461,7 +464,7 @@ committing its output.
 
 - **Output** — A verdict of yes, no, or inconclusive, with reproducible
   findings, in the store that owns the question. The experimental code is
-  deleted, or kept in a marked throwaway location with a readme.
+  deleted, or left where it was written with a readme.
 
 ### `teach`
 
@@ -483,9 +486,9 @@ committing its output.
 
 ### `test`
 
-- **Input** — A target codebase, a completed change, its specification, and a
-  report store. Optionally, an exploratory time-box, which defaults to 15–30
-  minutes.
+- **Input** — A target codebase, its specification, and a report store.
+  Optionally, an exploratory time-box, which defaults to 15–30 minutes. It
+  always tests the whole codebase, and doesn't look at what has changed.
 
 - **What it does** — Runs the automated suite, checks the remaining criteria by
   hand, measures non-functional requirements, and explores off-script. It marks

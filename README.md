@@ -120,17 +120,33 @@ there may be no network access, and not even Git. Each skill should need only
 the tools that its task depends on. Scripts can do the rest outside the agent's
 environment, such as fetching inputs and delivering outputs.
 
-The [**`commit`**](./skills/commit/), [**`triage`**](./skills/triage/),
-[**`review`**](./skills/review/), and [**`resolve`**](./skills/resolve/) skills
-show the intended design. The **`commit`**, **`triage`**, and **`review`**
-skills need only to read and search files. The **`resolve`** skill also edits
-them, and uses a shell to run tests if it has one. The other skills don't go as
-far yet. They all need a shell, and most use Git to check for uncommitted
-changes before they start. A few, such as [**`research`**](./skills/research/),
-depend on network access to do their job.
+For example, the [**`commit`**](./skills/commit/),
+[**`triage`**](./skills/triage/), and [**`review`**](./skills/review/) skills
+need only to read and search files. The [**`logchanges`**](./skills/logchanges/)
+skill also edits one. Scripts in [`pipeline/`](./pipeline/) collect their inputs
+and deliver their outputs.
+
+No skill uses Git. If a skill needs a diff or a log, the caller supplies it.
+
+Some skills need more than access to files. Those that build, run, or test
+software need a shell. A few, such as [**`research`**](./skills/research/),
+depend on network access.
 
 The `compatibility` field at the top of each `SKILL.md` lists the tools that the
 skill requires.
+
+### Clean working trees
+
+No skill commits its work, and no skill checks for uncommitted changes. Start
+each skill with a clean working tree. Otherwise, the agent's edits are mixed
+with yours, and are harder to review or undo.
+
+When skills run in sequence on the same repository, commit each one's output
+before you start the next. In an automated workflow, have a script do the check:
+
+```sh
+changes=$(git status --porcelain) && [ -z "$changes" ] || exit 1
+```
 
 ### Workflow composition and orchestration
 

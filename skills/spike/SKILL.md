@@ -9,8 +9,7 @@ description: >-
   experiment on X". Do not use this skill to build production code, or to
   prototype something that is intended to ship.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, Bash (git status, running the spike
-  code)
+  requires Read, Write, Edit, Glob, Grep, Bash (running the spike code)
 license: CC0-1.0
 ---
 
@@ -54,12 +53,10 @@ report what you need.
   structural one. Discover it — check the session context first, then the local
   environment: a convention file, a workspace manifest, an existing directory.
 
-- **Where spike code may live (OPTIONAL)** — An isolated location outside the
-  production paths. Where the project has no convention of its own, default to
-  an unmergeable branch checked out in a new worktree beside the target
-  codebase's others, eg. `<project>/spike-<topic>`. In a plain repository, use a
-  scratch directory outside any tracked path instead, so the user's checkout is
-  left alone.
+- **Where spike code may live (OPTIONAL)** — The directory in which to write the
+  spike code. Use the location the prompt describes, otherwise the working
+  directory. The caller is expected to have prepared it, so don't set up another
+  one.
 
 A store may be a directory inside the target codebase, or a separate local
 repository. For a separate repository with worktrees, use the specified
@@ -89,13 +86,12 @@ abort and report which store you need before writing any code.
   that store's own form, and that store MUST trace to session context or to
   the local environment — never to an assumed path.
 
-- The spike code MUST be gone from every production path: deleted, or left in a
-  clearly marked throwaway location carrying a readme naming the question, the
-  answer, and the date.
+- The spike code MUST be deleted, or left in the location the caller gave you
+  with a readme naming the question, the answer, and the date.
 
-- The production codebase MUST be unchanged. No source, configuration,
-  dependency, or build change outside the spike's isolated location, and nothing
-  merged to the trunk.
+- Existing files MUST be unchanged, except where you file the answer. You MUST
+  NOT make any source, configuration, dependency, or build change outside the
+  spike's location.
 
 ## Step-by-step instructions
 
@@ -132,11 +128,9 @@ abort and report which store you need before writing any code.
 
 5.  Isolate and mark the spike.
 
-    Keep the code out of the production paths — a branch that will not be
-    merged, checked out in its own worktree in `<project>`, a dedicated
-    subdirectory, or a scratch directory outside any tracked path. Name the
-    location and the branch for what it is, and head the entry-point file with
-    a comment marking it a spike. The next reader should never have to ask.
+    Keep the code in the location the caller gave you, in new files of its own.
+    Name the files for what they are, and head the entry-point file with a
+    comment marking it a spike. The next reader should never have to ask.
 
 6.  Run the experiment and capture the findings.
 
@@ -161,8 +155,8 @@ abort and report which store you need before writing any code.
 
     Update the artifact in whichever store owns the question, following that
     store's own conventions for form and lifecycle. Once the answer is captured,
-    delete the spike code, or move it to a clearly marked throwaway location
-    with a readme naming the question, the answer, and the date.
+    delete the spike code. If it's worth keeping for reference, leave it where
+    it is, with a readme naming the question, the answer, and the date.
 
 ## Rules
 
@@ -220,17 +214,10 @@ abort and report which store you need before writing any code.
 - You MUST NOT commit the findings or the spike code.
 
   Leave the findings uncommitted in the store that owns the question. Leave any
-  spike code you keep uncommitted in its throwaway location.
+  spike code you keep uncommitted where you wrote it.
 
-- You MUST NOT stage any change, including your own.
-
-- You MUST abort if any Git working tree you read from or write to isn't clean.
-  Check each working tree you identify before you make your first edit to any
-  files within in. Run `git status --porcelain --untracked-files=normal` in each
-  working tree. Any output means the working tree has staged, unstaged, or
-  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
-  commit, or discard anything to get past this check. This check applies only
-  only to the parts of a filesystem that fall within a Git repository.
+- You MUST NOT use Git or any other version control tool. In particular, you
+  MUST NOT stage any change, including your own.
 
 ## Edge cases
 
@@ -249,9 +236,9 @@ abort and report which store you need before writing any code.
   project's production-safety rules. The throwaway discipline does not extend to
   ignoring production guardrails.
 
-- If old spikes have accumulated in the throwaway location, then prune them.
-  Their findings should already live in the stores that own them, and a spike
-  whose findings were never filed is a gap to report, not a file to keep.
+- If the location already holds old spikes, then leave them alone and mention
+  them in your report, so the caller can prune them. Their findings should
+  already live in the stores that own them, so report any that were never filed.
 
 - If the user asks for "just a quick proof of concept" with no time-box, then
   set a half-day or one-day box and state it before starting. An unbounded proof
@@ -282,8 +269,8 @@ abort and report which store you need before writing any code.
   will be implemented from scratch, applying our error handling,
   telemetry, and configuration conventions.
 
-  Disposal: spike retained in the throwaway location with a readme
-  naming the question, the answer, and the date. Not merged.
+  Disposal: spike left in the location provided, with a readme naming the
+  question, the answer, and the date.
   ```
 
 - A spike that returns a negative answer:

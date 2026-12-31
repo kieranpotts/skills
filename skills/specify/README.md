@@ -24,6 +24,9 @@ the specification and leaves approval to you.
 
 > Prepare these as software requirements.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 A mid-tier model is sufficient for this task. A frontier model helps with

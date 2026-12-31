@@ -28,6 +28,9 @@ project's usual process.
 Include the failing criterion, measurement, or stakeholder report that
 prompted the change.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 A mid-tier reasoning model is sufficient for most refinements, which are

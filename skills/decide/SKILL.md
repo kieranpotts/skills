@@ -9,9 +9,7 @@ description: >-
   "we need to decide whether to adopt Y", or "help me make the case for this
   change". Do not use this skill to move an existing record through its
   lifecycle, nor to implement a decision already taken.
-compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, WebFetch, WebSearch, Bash (git
-  status)
+compatibility: requires Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
 license: CC0-1.0
 ---
 
@@ -226,15 +224,8 @@ Ask the user if a required input is missing or ambiguous.
   A proposal without an audience does not get reviewed. Identify whose comment
   is actually needed, and whose approval gates the decision.
 
-- You MUST NOT stage any change, including your own.
-
-- You MUST abort if any Git working tree you read from or write to isn't clean.
-  Check each working tree you identify before you make your first edit to any
-  files within in. Run `git status --porcelain --untracked-files=normal` in each
-  working tree. Any output means the working tree has staged, unstaged, or
-  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
-  commit, or discard anything to get past this check. This check applies only
-  only to the parts of a filesystem that fall within a Git repository.
+- You MUST NOT use Git or any other version control tool. In particular, you
+  MUST NOT stage any change, including your own.
 
 ## Edge cases
 

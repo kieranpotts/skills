@@ -433,7 +433,7 @@ check_fence_languages() {
 
 # 'compatibility' names the agent tools a skill needs. External commands are
 # not agent tools: they belong in a parenthetical after Bash, eg.
-# 'Bash (git diff)'. Advisory for now — some skills still name a bare command.
+# 'Bash (npm test)'. Advisory for now — some skills still name a bare command.
 check_compatibility_tools() {
   local skill_md="$1"
   local allowed=" Agent Bash Edit Glob Grep Read WebFetch WebSearch Write "
@@ -471,7 +471,7 @@ check_compatibility_tools() {
     printf "  [PASS] 'compatibility' names known agent tools\n" >&2
   else
     printf "  [WARN] 'compatibility' names non-tool value(s):%s\n" "${unknown}" >&2
-    printf "         Put external commands in a parenthetical, eg. 'Bash (git diff)'\n" >&2
+    printf "         Put external commands in a parenthetical, eg. 'Bash (npm test)'\n" >&2
   fi
 }
 

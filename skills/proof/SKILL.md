@@ -7,8 +7,7 @@ description: >-
   before it ships, or when the user says something like "proofread this
   document" or "check this for spelling and grammar". Do not use this skill to
   rewrite, restructure, or fact-check a document.
-compatibility: >-
-  requires Read, Edit, Glob, Bash (git status, git diff)
+compatibility: requires Read, Edit, Glob
 license: CC0-1.0
 ---
 
@@ -44,9 +43,8 @@ report what you need.
 
 ## Success criteria
 
-- The target files MUST have been edited in place, so that the diff shows
-  word-level prose edits and nothing else — no reflowed blocks, no moved
-  sections, no touched code.
+- The target files MUST have been edited in place, with word-level prose edits
+  and nothing else — no reflowed blocks, no moved sections, no touched code.
 
 - Every technical fact, identifier, version number, and command MUST read
   exactly as it did before.
@@ -54,8 +52,8 @@ report what you need.
 - Each edited file MUST still parse and render as it did before, with its markup
   valid and its original line-wrapping convention intact.
 
-- A diff of the working tree MUST show no file created, renamed, deleted, or
-  modified beyond the resolved target list.
+- You MUST NOT create, rename, or delete any file, or edit any file that isn't
+  on the resolved target list.
 
 - A per-file summary MUST have been reported, naming which files changed, which
   were reviewed but left unchanged, which were skipped as generated or vendored,
@@ -78,8 +76,8 @@ report what you need.
 
     Before editing a file, note its format, so you know which syntax to protect,
     and its wrapping style — one sentence per line, hard-wrapped at a column, or
-    unwrapped paragraphs. Rewrapping a paragraph buries the prose edits in a
-    diff nobody can review, so keep the style unchanged.
+    unwrapped paragraphs. Rewrapping a paragraph buries the prose edits among
+    changes that nobody can review, so keep the style unchanged.
 
 3.  Proofread one file at a time, editing in place.
 
@@ -179,15 +177,8 @@ report what you need.
   the keys, and never structural metadata such as slugs, IDs, dates, and tags.
   Where you are unsure whether a value is prose or data, leave it.
 
-- You MUST NOT stage any change, including your own.
-
-- You MUST abort if any Git working tree you read from or write to isn't clean.
-  Check each working tree you identify before you make your first edit to any
-  files within in. Run `git status --porcelain --untracked-files=normal` in each
-  working tree. Any output means the working tree has staged, unstaged, or
-  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
-  commit, or discard anything to get past this check. This check applies only
-  only to the parts of a filesystem that fall within a Git repository.
+- You MUST NOT use Git or any other version control tool. In particular, you
+  MUST NOT stage any change, including your own.
 
 ## Edge cases
 

@@ -6,8 +6,7 @@ description: >-
   report. Use this skill when the user says something like "audit this codebase",
   "do an architectural audit", or "is the design still sound?". Do not use it to
   review security, privacy, or runtime performance.
-compatibility: >-
-  requires Read, Glob, Grep, Write, Edit, Bash (git status, git rev-parse)
+compatibility: requires Read, Glob, Grep, Write, Edit
 license: CC0-1.0
 ---
 
@@ -45,10 +44,6 @@ report what you need.
   branch. If the store does not exist on disk, abort and alert the user — do not
   clone it.
 
-- **Revision (OPTIONAL)** — A specific revision, usually a Git commit hash,
-  that is the subject of the audit, eg. `owner/repo@<commit-sha>`. Default to
-  the `HEAD` commit of the target codebase.
-
 ## Success criteria
 
 - Exactly one report MUST exist for this audit, written to the audit reports
@@ -70,9 +65,7 @@ report what you need.
 
 ## Step-by-step instructions
 
-1.  Identify the repositories, services, or directories in scope. Pin the
-    codebase to a specific revision so readers can trace each finding to the
-    code you audited.
+1.  Identify the repositories, services, or directories in scope.
 
 2.  Read all the source code.
 
@@ -165,15 +158,12 @@ report what you need.
   smells merely because the style is unconventional. Stay within the codebase's
   idioms. Report structural problems, not your preferences.
 
+- You MUST NOT guess any detail that the store's conventions ask for but that
+  you don't know, such as which commit you audited. Leave it blank, and say so
+  in your final response, so that the caller can fill it in.
+
 - You MUST NOT commit the audit report. Leave it uncommitted in the audit
   reports store, for the caller to review and commit.
 
-- You MUST NOT stage any change, including your own.
-
-- You MUST abort if any Git working tree you read from or write to isn't clean.
-  Check each working tree you identify before you make your first edit to any
-  files within in. Run `git status --porcelain --untracked-files=normal` in each
-  working tree. Any output means the working tree has staged, unstaged, or
-  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
-  commit, or discard anything to get past this check. This check applies only
-  to the parts of a filesystem that fall within a Git repository.
+- You MUST NOT use Git or any other version control tool. In particular, you
+  MUST NOT stage any change, including your own.

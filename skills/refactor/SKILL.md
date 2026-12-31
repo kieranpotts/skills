@@ -7,8 +7,7 @@ description: >-
   user says something like "refactor this for readability", "clean up the
   structure of this module", or "reduce the coupling here without changing
   behavior". Do not use this skill to fix a bug or to add a feature.
-compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, Bash (test runner, git status)
+compatibility: requires Read, Write, Edit, Glob, Grep, Bash (test runner)
 license: CC0-1.0
 ---
 
@@ -177,15 +176,8 @@ report what you need.
   Leave them uncommitted in the target codebase, for the caller to review and
   commit.
 
-- You MUST NOT stage any change, including your own.
-
-- You MUST abort if any Git working tree you read from or write to isn't clean.
-  Check each working tree you identify before you make your first edit to any
-  files within in. Run `git status --porcelain --untracked-files=normal` in each
-  working tree. Any output means the working tree has staged, unstaged, or
-  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
-  commit, or discard anything to get past this check. This check applies only
-  only to the parts of a filesystem that fall within a Git repository.
+- You MUST NOT use Git or any other version control tool. In particular, you
+  MUST NOT stage any change, including your own.
 
 ## Edge cases
 

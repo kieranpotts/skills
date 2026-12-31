@@ -33,6 +33,9 @@ You can name the framework up front ("do a LINDDUN session on…") to skip that
 question. Otherwise the agent asks, defaulting to STRIDE, and adds LINDDUN
 where personal data is in scope.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 Choose a strong reasoning model that can follow a discussion across several

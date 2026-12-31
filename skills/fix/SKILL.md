@@ -11,8 +11,7 @@ description: >-
   skill when the cause is still unknown and hypotheses would have to be formed
   and tested before a fix could be applied.
 compatibility: >-
-  requires Read, Edit, Grep, Bash (build, lint, and type-check commands,
-  git status, git diff, git apply)
+  requires Read, Edit, Grep, Bash (build, lint, type-check, and test commands)
 license: CC0-1.0
 ---
 
@@ -65,19 +64,21 @@ report what you need.
 - The project's other checks MUST also pass after the change, since narrowing a
   type or moving a dependency can surface failures elsewhere.
 
-- Where a failing regression test was handed over, it MUST pass with the change
-  applied and fail again with it reverted. If no test was supplied, the
-  original reproduction steps MUST no longer trigger the failure.
+- Where a failing regression test was handed over, it MUST fail before the
+  change and pass after it. If no test was supplied, the original reproduction
+  steps MUST no longer trigger the failure.
 
 - Every suppression directive introduced by the change MUST carry an inline
-  justification: grep the diff for suppression directives and check each one.
+  justification: grep the files you changed for suppression directives, and
+  check each one that you added.
 
-- The diff MUST contain nothing beyond the repair — no refactor, rename,
+- The change MUST contain nothing beyond the repair — no refactor, rename,
   feature, or presentation change riding along, and no test weakened to make it
   green.
 
 - The repair MUST be left uncommitted on disk. The report MUST name the files
-  changed and the checks run, with their results.
+  changed and the checks run, with their results. Where a regression test was
+  handed over, it MUST also give the exact command that runs that test.
 
 - Where the cause came from a diagnosis, the report MUST restate it, so whoever
   commits the repair can record what the real cause was and not just what the
@@ -146,14 +147,14 @@ report what you need.
     than the violation, because the next reader cannot tell a judgment call from
     laziness.
 
-8.  Verify, including in reverse.
+8.  Verify.
 
     Re-run after each fix and again after all fixes, confirming each reported
     issue is resolved and no new ones appeared.
 
-    Where a regression test was handed over, watch it go green, then revert the
-    change and watch it go red again before restoring it. A test that passes
-    either way proves nothing about the fix.
+    Where a regression test was handed over, watch it go green. You watched it
+    fail in step 5. Don't revert the change to watch it fail again. The caller
+    can do that.
 
 9.  Report the repair, then finish.
 
@@ -198,15 +199,8 @@ report what you need.
   Leave it uncommitted in the target codebase, for the caller to review and
   commit.
 
-- You MUST NOT stage any change, including your own.
-
-- You MUST abort if any Git working tree you read from or write to isn't clean.
-  Check each working tree you identify before you make your first edit to any
-  files within in. Run `git status --porcelain --untracked-files=normal` in each
-  working tree. Any output means the working tree has staged, unstaged, or
-  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
-  commit, or discard anything to get past this check. This check applies only
-  only to the parts of a filesystem that fall within a Git repository.
+- You MUST NOT use Git or any other version control tool. In particular, you
+  MUST NOT stage any change, including your own.
 
 ## Edge cases
 
@@ -296,11 +290,4 @@ report what you need.
   # Apply the diagnosed fix: include tenant ID in the key at cache.ts:42.
   $ npm test -- cache.tenant-isolation
   PASS
-
-  # Revert only the fix, keeping the test. Never use `git stash` here: all
-  # worktrees of a repository share one stash stack.
-  $ git diff -- src/cache.ts > "$patch" && git apply -R "$patch"
-  $ npm test -- cache.tenant-isolation
-  FAIL                                    # the test is testing the fix
-  $ git apply "$patch"
   ```

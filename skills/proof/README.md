@@ -24,6 +24,9 @@ questions in its report. It doesn't wait for answers or commit the edits.
 Name a file, a glob, or a directory to set the target. The skill aborts if you
 name none.
 
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes.
+
 ## Recommended models
 
 A small, fast model works well for routine corrections. Choose a stronger

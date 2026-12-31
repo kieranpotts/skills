@@ -106,6 +106,11 @@ including blank lines — and MUST pass the validator checks described below.
 - MUST use the [**`teach`**](./skills/teach/SKILL.md) skill to
   create or modify a skill.
 
+- Skills in this collection MUST NOT use Git. The caller supplies any diff, log,
+  or revision that a skill needs, and commits its output. Put any script that
+  does so in `pipeline/`. See
+  [decision 0007](./docs/decisions/0007-leave-git-to-the-caller/README.md).
+
 - MUST run the [validator](./skills/teach/scripts/teach-validate.sh)
   on any new or modified skill before committing the changes.
 
