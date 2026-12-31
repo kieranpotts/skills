@@ -34,9 +34,9 @@ the next version and its release. Commit the changelog edits before moving on.
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  commit["🤖<br/>commit"]:::agentic
+  commit["🧑<br/>Commit changes"]:::anthropic
   logchanges["🤖<br/>logchanges"]:::agentic
-  commitChangelog["🤖<br/>commit"]:::agentic
+  commitChangelog["🧑<br/>Commit changelog"]:::anthropic
 
   %% Main workflow sequence.
   commit ==> logchanges
@@ -51,8 +51,8 @@ flowchart LR
 
 ## Related skills
 
-- [**`commit`**](../commit/) — Use this skill to commit the changes made to
-  the changelog.
+- [**`commit`**](../commit/) — Use this skill to write the commit message for
+  the changes made to the changelog.
 
 ## References
 

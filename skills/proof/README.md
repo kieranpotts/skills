@@ -41,7 +41,7 @@ flowchart LR
   draft["🧑<br/>Write draft"]:::anthropic
   proof["🤖<br/>proof"]:::agentic
   inspect["🧑<br/>Review edits"]:::anthropic
-  commit["🤖<br/>commit"]:::agentic
+  commit["🧑<br/>Commit edits"]:::anthropic
 
   %% Main workflow sequence.
   draft ==> proof
@@ -60,5 +60,5 @@ flowchart LR
 - [**`logchanges`**](../logchanges/) — You could use the **`proof`** skill to
   proofread new CHANGELOG entries, produced by the **`logchanges`** skill.
 
-- [**`commit`**](../commit/) — Use this skill to commit the proofreading edits
-  once you've reviewed them.
+- [**`commit`**](../commit/) — Use this skill to write the commit message for
+  the proofreading edits, once you've reviewed them.

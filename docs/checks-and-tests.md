@@ -51,7 +51,8 @@ The suite covers the following scripts so far:
 - the `logchanges` skill's
   [`logchanges-range.sh`](../skills/logchanges/scripts/logchanges-range.sh);
 - the `teach` skill's
-  [`teach-validate.sh`](../skills/teach/scripts/teach-validate.sh); and
+  [`teach-validate.sh`](../skills/teach/scripts/teach-validate.sh);
+- the [commit pipeline](../pipeline/commit/README.md); and
 - the [review pipeline](../pipeline/review/README.md) and the
   [triage pipeline](../pipeline/triage/README.md), using a stand-in for the `gh`
   CLI.

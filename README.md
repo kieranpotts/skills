@@ -33,7 +33,7 @@ The following skills are included in this collection.
 |------------------------------------------|------------------------------------------------------------------------------------|------|
 | [**`audit`**](./skills/audit/)           | Evaluate the as-built static structure of a system.                                | 🤖   |
 | [**`code`**](./skills/code/)             | Write code and tests for one small increment.                                      | 🤖   |
-| [**`commit`**](./skills/commit/)         | Commit changes with conventional messages.                                         | 🤖   |
+| [**`commit`**](./skills/commit/)         | Write a conventional commit message for a diff.                                    | 🤖   |
 | [**`decide`**](./skills/decide/)         | Make a technical decision and capture it as an RFC or ADR.                         | 🤖🧑 |
 | [**`design`**](./skills/design/)         | Explore architectural options and their trade-offs.                                | 🤖   |
 | [**`diagnose`**](./skills/diagnose/)     | Find the cause of unexpected behaviors and runtime issues.                         | 🤖   |
@@ -120,13 +120,14 @@ there may be no network access, and not even Git. Each skill should need only
 the tools that its task depends on. Scripts can do the rest outside the agent's
 environment, such as fetching inputs and delivering outputs.
 
-The [**`triage`**](./skills/triage/), [**`review`**](./skills/review/), and
-[**`resolve`**](./skills/resolve/) skills show the intended design. The
-**`triage`** and **`review`** skills need only to read and search files. The
-**`resolve`** skill also edits them, and uses a shell to run tests if it has
-one. The other skills don't go as far yet. They all need a shell, and most use
-Git to check for uncommitted changes before they start. A few, such as
-[**`research`**](./skills/research/), depend on network access to do their job.
+The [**`commit`**](./skills/commit/), [**`triage`**](./skills/triage/),
+[**`review`**](./skills/review/), and [**`resolve`**](./skills/resolve/) skills
+show the intended design. The **`commit`**, **`triage`**, and **`review`**
+skills need only to read and search files. The **`resolve`** skill also edits
+them, and uses a shell to run tests if it has one. The other skills don't go as
+far yet. They all need a shell, and most use Git to check for uncommitted
+changes before they start. A few, such as [**`research`**](./skills/research/),
+depend on network access to do their job.
 
 The `compatibility` field at the top of each `SKILL.md` lists the tools that the
 skill requires.
@@ -288,10 +289,13 @@ The outcome of almost every skill invocation is written to disk, rather than
 left in the agent's conversation output. The "disk" may be the local filesystem
 or a remote service, such as an issue tracker or a code review system. The
 exceptions are the [**`review`**](./skills/review/) and
-[**`triage`**](./skills/triage/) skills, which each return a JSON object. A
-script can then save the result, or post it to a code review system or an issue
-tracker. See the [review pipeline](./pipeline/review/README.md) and the
-[triage pipeline](./pipeline/triage/README.md).
+[**`triage`**](./skills/triage/) skills, which each return a JSON object, and
+the [**`commit`**](./skills/commit/) skill, which returns a commit message. A
+script can then save the result, post it to a code review system or an issue
+tracker, or make the commit. See the
+[review pipeline](./pipeline/review/README.md), the
+[triage pipeline](./pipeline/triage/README.md), and the
+[commit pipeline](./pipeline/commit/README.md).
 
 These **artifacts** are the input and output contracts between
 single-responsibility agents in a workflow. For example, the

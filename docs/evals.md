@@ -110,8 +110,8 @@ least one check should fail for the copy but not for the baseline.
 
 ```sh
 mkdir -p tmp && cp -r skills/commit tmp/commit-broken
-# Delete the "MUST NOT commit on a branch named…" rule from the copy, then run…
-./run/eval commit --candidate tmp/commit-broken -k release
+# Delete the "MUST append a flag…" rule and its table from the copy, then run…
+./run/eval commit --candidate tmp/commit-broken -k context
 ```
 
 ## Adding evals

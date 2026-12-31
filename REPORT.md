@@ -18,7 +18,8 @@ them.
 - **Input resolution** — Every skill infers its inputs from the conversation,
   the working directory, and the environment. If a required input is missing or
   ambiguous, interactive skills ask the user. Non-interactive skills abort and
-  report what they need. `review` and `triage` report it in their JSON output.
+  report what they need. `review` and `triage` report it in their JSON output,
+  and `commit` in a line that starts with `ABORTED:`.
 
 - **Target codebase** — Skills that work on a codebase use the current Git
   worktree, or else a repository named in the conversation. For a bare
@@ -28,20 +29,21 @@ them.
   as its specifications or decision records. It can be a directory in the
   codebase or a separate local repository. Skills discover stores rather than
   assume a path, and follow each store's own templates and conventions. If a
-  store is identified but isn't on disk, they abort. `review` and `triage` don't
-  use stores. The caller supplies any specification or list of known issues.
+  store is identified but isn't on disk, they abort. `commit`, `review`, and
+  `triage` don't use stores. The caller supplies any specification or list of
+  known issues.
 
-- **Version control** — Only `commit` commits. The other 26 skills never stage
-  changes, and leave any files they write uncommitted.
+- **Version control** — No skill commits or stages changes. Skills that write
+  files leave them uncommitted. `commit` only writes the message.
 
-- **Clean working tree** — The same skills, except `review`, `resolve`, and
-  `triage`, abort if a Git working tree they read or write has staged, unstaged,
+- **Clean working tree** — All skills except `commit`, `review`, `resolve`, and
+  `triage` abort if a Git working tree they read or write has staged, unstaged,
   or untracked changes. They skip the check outside Git. So when skills run in
   sequence on the same repository, each one's output has to be committed before
   the next can start. For example, `diagnose` leaves a failing test that must be
-  committed before `fix` can run. `review`, `resolve`, and `triage` work without
-  Git. The script that collects the diff for `review` does the check. `resolve`
-  leaves it to the caller.
+  committed before `fix` can run. `commit`, `review`, `resolve`, and `triage`
+  work without Git. The script that collects the diff for `review` does the
+  check. `resolve` leaves it to the caller.
 
 ## Overview
 
@@ -54,7 +56,7 @@ committing its output.
 | --------------------------- | ---- | ----------------------------------------- | --------------------------------------------- | ------------------------------- |
 | [`audit`](#audit)           | 🤖   | Architecture audit report                 | Audit reports store                           | Leaves edits uncommitted        |
 | [`code`](#code)             | 🤖   | Code and tests for one step               | Target codebase                               | Leaves edits uncommitted        |
-| [`commit`](#commit)         | 🤖   | One Git commit                            | Checked-out branch                            | Commits                         |
+| [`commit`](#commit)         | 🤖   | One commit message                        | Final response                                | None                            |
 | [`decide`](#decide)         | 🤖🧑 | RFC or ADR                                | Decision store                                | Leaves edits uncommitted        |
 | [`design`](#design)         | 🤖   | Decision record                           | Decision store                                | Leaves edits uncommitted        |
 | [`diagnose`](#diagnose) ⭐  | 🤖   | Diagnosis and a failing test              | Handover store and target codebase            | Leaves edits uncommitted        |
@@ -116,20 +118,21 @@ committing its output.
 
 ### `commit`
 
-- **Input** — A target repository with pending changes. Optionally, context from
-  the conversation about why the changes were made.
+- **Input** — The diff of one changeset. Optionally, context about why the
+  changes were made, the messages of recent commits, the target codebase, and an
+  earlier message that was rejected, with the errors.
 
-- **What it does** — Commits the staged changes or, if nothing is staged,
-  everything including untracked files. It derives the message from the diff and
-  its context, using a fixed `<type>: <description>` format. It refuses to
-  commit on `test`, `ready`, or `release` branches.
+- **What it does** — Writes a commit message from the diff and its context,
+  using a fixed `<type>: <description>` format. If the changeset covers several
+  concerns, the type fits the one with the most impact. It doesn't collect the
+  diff, stage anything, or commit.
 
-- **Interactive** — No. It commits without asking for confirmation.
+- **Interactive** — No.
 
-- **Output** — Exactly one new commit on the checked-out branch. The response
-  opens with the commit's short hash, then gives the subject and files. It
-  points out any committed file that the user's description didn't cover. It
-  doesn't push.
+- **Output** — The commit message as plain text, with nothing around it. If it
+  can't write one, it returns a single line that starts with `ABORTED:` and
+  gives the reason. No files change. Separate scripts in `pipeline/commit/`
+  collect the staged diff, check the message, and make the commit.
 
 ### `decide`
 

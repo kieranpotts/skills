@@ -1,28 +1,38 @@
 # Commit
 
-Use the **`commit`** skill to record changes in a single Git commit.
+Use the **`commit`** skill to write the message for a Git commit. Give the agent
+a diff, and anything it should know about why you made the changes.
 
-If you've staged changes, the agent commits only those. Otherwise, it stages
-all changes in the working tree, including untracked files.
+The agent returns only the message, formatted to the project's version control
+conventions, so that a script can pass it straight to Git.
 
-The agent creates a single commit with a message that follows the project's
-version control conventions.
+The agent doesn't need Git, a shell, or network access. It doesn't collect the
+diff, stage anything, or make the commit.
 
 ## Interactivity
 
-**🤖 Non-interactive** — The agent commits without asking you to confirm the
-file list. It aborts if the branch prohibits commits, `HEAD` is detached, or a
-Git operation such as a rebase is in progress.
+**🤖 Non-interactive** — The agent never asks questions. If it can't write the
+message, for example because there is no diff, it returns a single line that
+starts with `ABORTED:` and gives the reason.
 
 ## How to invoke
 
-> Commit this.
+> Write a commit message for the diff in /tmp/out/diff.patch. The recent commits
+> are in /tmp/out/log.txt.
 
-> Commit the staged changes.
+> Write a commit message for this diff. It's temporary debug logging.
 
-> Commit this — it's temporary debug logging.
+> Write a commit message for the diff in changes.patch. It closes #123, and I
+> paired with Alice <alice@example.com>.
 
-> Commit this. It closes #123, and I paired with Alice <alice@example.com>.
+Asking an agent to "commit this" isn't enough, because the agent doesn't look
+for the changes itself.
+
+The recent commits are optional. They help the agent to tell whether a change
+completes earlier work.
+
+If a commit hook rejects the message, run the skill again with the same diff,
+the rejected message, and the errors.
 
 ## Recommended models
 
@@ -30,18 +40,22 @@ A small, fast model is sufficient.
 
 ## Suggested workflows
 
-Use this after making changes you want to record together. For example, review
-the edits to the changelog and stage just that file before committing it.
+The
+[commit pipeline](https://github.com/kieranpotts/skills/tree/latest/dev/pipeline/commit)
+has scripts that collect the staged changes, check the message, and make the
+commit. They aren't installed with the skill.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  inspect["🧑<br/>Review and stage edits"]:::anthropic
-  commit["🤖<br/>commit"]:::agentic
-  logchanges["🤖<br/>logchanges"]:::agentic
+  stage["🧑<br/>Review and stage edits"]:::anthropic
+  collect["⚙️<br/>Collect diff"]:::scripted
+  message["🤖<br/>commit"]:::agentic
+  commit["⚙️<br/>Check message and commit"]:::scripted
 
   %% Main workflow sequence.
-  logchanges ==> inspect ==> commit
+  stage ==> collect ==> message ==> commit
+  commit -- message rejected --> message
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
