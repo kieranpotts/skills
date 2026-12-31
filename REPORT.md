@@ -24,14 +24,14 @@ describes it. Genie wasn't run, and `commit` is the only skill that was. See
 ## Summary
 
 Most of the remaining work is in genie, not in the skills. If everything in
-genie's plan is built, I expect 25 of the 27 skills to work there. The other
-two, `test` and `validate`, would do most of their job, but couldn't judge how
-something looks.
+genie's plan is built, I expect 26 of the 27 skills to work there. The other
+one, `test`, would do most of its job, but a person would still have to do any
+checks that need a screen reader.
 
 | Result                     | Now | After the plan |
 | -------------------------- | --- | -------------- |
-| **Works**                  | 12  | 25             |
-| **Weaker**, or **Partly**  | 6   | 2              |
+| **Works**                  | 12  | 26             |
+| **Weaker**, or **Partly**  | 6   | 1              |
 | **Fails**                  | 9   | 0              |
 
 - **Works** means that the skill can do its job.
@@ -43,19 +43,21 @@ something looks.
 The results for now assume that the caller puts the skill and its inputs in the
 prompt or the project, because genie doesn't load any skills yet. The results
 after the plan depend on the caller. The container needs the right tools, and
-each run needs the right programs, directories, and web access turned on.
+each run needs the right programs, directories, and web access turned on. To
+judge how something looks, it also needs a model that accepts images.
 
 ## What genie needs
 
 The agent in genie has eight file tools. It has no shell, no Git, no network,
-and no way to search the contents of files. Each item below is in genie's
-`PLAN.md`.
+and no way to search the contents of files or view images. Each item below is in
+genie's `PLAN.md`.
 
 | Change to genie                          | Skills that need it                                                         |
 | ---------------------------------------- | --------------------------------------------------------------------------- |
 | Load skills and their bundled files      | All                                                                         |
 | Start in the project, and read `AGENTS.md` | All, to find the project's stores and conventions                         |
 | Run programs that the caller allows      | `code`, `diagnose`, `fix`, `refactor`, `spike`, `teach`, `test`, `validate` |
+| View images                              | `test` and `validate`, for software with a visual interface                 |
 | Web access                               | `research`, and optionally `decide`, `discover`, and `test`                 |
 | Search the contents of files             | Most, and above all `elaborate`, `refine`, and `reverse`                    |
 | Mount several directories                | The 17 skills whose stores can be in another repository                     |
@@ -70,7 +72,7 @@ writing to `.git`, and stop it saving redacted placeholders over real values.
 
 ## What has changed in the skills
 
-These three problems are fixed in the instructions, but the new rules have been
+These four problems are fixed in the instructions, but the new rules have been
 tested with an agent only in `commit`.
 
 - **Success and failure look the same in every skill.** All 20 non-interactive
@@ -83,6 +85,12 @@ tested with an agent only in `commit`.
 
 - **Untrusted input is handled in every skill.** Before, only five skills
   covered it. `teach` now requires all three rules in new skills.
+
+- **Agents can't judge the look of something they haven't seen.** `test` now
+  marks criteria about appearance as BLOCKED if it can't view images or settle
+  them by measurement. `validate` says that its verdict doesn't cover how the
+  software looks. Before, it could report MEETS THE NEED without saying that it
+  hadn't seen the interface.
 
 ## Findings
 
@@ -190,7 +198,7 @@ skills need a `genie --tui` session.
 | [`teach`](#teach) | 🤖🧑 | Fails | Works | Skill directory | Target project or home directory |
 | [`test`](#test) | 🤖 | Fails | Partly | Verification report | Report store |
 | [`triage`](#triage) | 🤖 | Works | Works | Triage instructions as a JSON object | Final response |
-| [`validate`](#validate) | 🤖 | Weaker | Partly | Validation report | Report store |
+| [`validate`](#validate) | 🤖 | Weaker | Works | Validation report | Report store |
 
 ## Common behavior
 
@@ -804,11 +812,10 @@ them.
 
 - **In genie** — Fails now, because it would mark almost every criterion as
   BLOCKED. After the plan, it can run the tests, and use a web application if
-  the container has a browser. It can't judge how a page looks, because it has
-  no tool for viewing images.
-
-- **Still to do** — Leave screen readers, contrast, and other checks of that
-  kind to a person.
+  the container has a browser. It can judge how a page looks if the caller also
+  chooses a model that accepts images. Without one, it can still measure
+  contrast and layout, and it lists the rest for a person to check. A person
+  still has to do any checks that need a screen reader.
 
 ### `triage`
 
@@ -848,7 +855,9 @@ them.
 
 - **In genie** — Weaker now, because it can't use the software. After the plan,
   it can use a command-line program or an API, and a web application if the
-  container has a browser. It can't judge how a page looks.
+  container has a browser. It can judge how a page looks if the caller also
+  chooses a model that accepts images. Without one, it limits its verdict to
+  what it observed, and lists the screens for a person to check.
 
 - **Still to do**
 
@@ -865,6 +874,7 @@ them.
 
 - **Genie's plan hasn't been built.** The results after the plan are
   predictions. Several items still have open questions that could change them.
+  In particular, nobody has yet sent an image through genie's model proxy.
 
 - **The latest version of `commit` was only partly evaluated.** Only the case
   with no diff was run again after the explicit first step was added.
