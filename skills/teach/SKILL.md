@@ -157,8 +157,8 @@ Ask the user if a required input is missing or ambiguous.
 - A skill that doesn't commit MUST forbid staging, and MUST tell the agent to
   abort if a Git working tree it reads or writes has staged, unstaged, or
   untracked changes. It MUST skip that check for any directory outside Git.
-  A read-only skill that doesn't use Bash MAY omit the check, because it can't
-  run Git and has no changes of its own to mix with the user's.
+  A skill designed to work without Git MAY omit the check. If it edits files,
+  its readme MUST tell the user to start with a clean working tree.
 
 ### Naming
 

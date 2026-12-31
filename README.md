@@ -49,7 +49,7 @@ The following skills are included in this collection.
 | [**`refine`**](./skills/refine/)         | Produce new business requirements in response to acceptance testing feedback.      | 🤖🧑 |
 | [**`reflect`**](./skills/reflect/)       | Distill durable lessons from an agent session into memory.                         | 🤖🧑 |
 | [**`research`**](./skills/research/)     | Gather external sources on a topic and produce a cited research report.            | 🤖   |
-| [**`resolve`**](./skills/resolve/)       | Address open review comments. Mark them as resolved.                               | 🤖   |
+| [**`resolve`**](./skills/resolve/)       | Change the code to resolve one review comment.                                     | 🤖   |
 | [**`reverse`**](./skills/reverse/)       | Reverse engineer a legacy system and document its as-built architecture.           | 🤖   |
 | [**`review`**](./skills/review/)         | Review a diff for defects and breaches of its specification and standards.         | 🤖   |
 | [**`specify`**](./skills/specify/)       | Specify functional and non-functional requirements as acceptance criteria.         | 🤖   |
@@ -120,11 +120,13 @@ there may be no network access, and not even Git. Each skill should need only
 the tools that its task depends on. Scripts can do the rest outside the agent's
 environment, such as fetching inputs and delivering outputs.
 
-The [**`review`**](./skills/review/) skill shows the intended design. It needs
-only to read and search files. The other skills don't go as far yet. They all
-need a shell, and most use Git to check for uncommitted changes before they
-start. A few, such as [**`research`**](./skills/research/) and
-[**`resolve`**](./skills/resolve/), depend on network access to do their job.
+The [**`review`**](./skills/review/) and [**`resolve`**](./skills/resolve/)
+skills show the intended design. The **`review`** skill needs only to read and
+search files. The **`resolve`** skill also edits them, and uses a shell to run
+tests if it has one. The other skills don't go as far yet. They all need a
+shell, and most use Git to check for uncommitted changes before they start. A
+few, such as [**`research`**](./skills/research/), depend on network access to
+do their job.
 
 The `compatibility` field at the top of each `SKILL.md` lists the tools that the
 skill requires.

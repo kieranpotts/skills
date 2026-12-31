@@ -46,7 +46,7 @@ has scripts that collect the diff, check the findings, and post them to a GitHub
 pull request. They aren't installed with the skill.
 
 Each inline comment opens a thread on the pull request. Close the threads you
-don't want implemented before running **`resolve`**.
+don't want implemented, then run **`resolve`** once for each of the others.
 
 ```mermaid
 flowchart LR
@@ -75,8 +75,8 @@ flowchart LR
 
 ## Related skills
 
-- [**`resolve`**](../resolve/) — Address open PR threads after you've decided
-  which recommendations to act on.
+- [**`resolve`**](../resolve/) — Change the code to address one comment, after
+  you've decided which recommendations to act on.
 
 - [**`audit`**](../audit/) — This is a wider, design-level companion to the
   **`review`** skill's change-level pass. Reach for audit when the question is

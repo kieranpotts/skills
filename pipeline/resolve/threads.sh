@@ -1,15 +1,16 @@
 #!/bin/sh
-# resolve-threads.sh — list, reply to, and resolve GitHub pull request review
+# threads.sh — list, reply to, and resolve GitHub pull request review
 # threads. This GitHub-only script requires an authenticated `gh` CLI.
 #
 # Usage:
-#   resolve-threads.sh list <pr-number>
-#   resolve-threads.sh reply <thread-id> <body-file>
-#   resolve-threads.sh resolve <thread-id>
+#   threads.sh list <pr-number>
+#   threads.sh reply <thread-id> <body-file>
+#   threads.sh resolve <thread-id>
 #
 # `list` prints one JSON object per unresolved thread, with the keys id, path,
-# line, originalLine, isOutdated, url, author, and body. The last three fields
-# describe the first comment.
+# startLine, line, originalLine, isOutdated, url, author, and body. The last
+# three fields describe the first comment. startLine is null for a single-line
+# comment. line can be null for an outdated thread or one about a whole file.
 # Exits 0 on success, 1 on failure, 2 on bad usage.
 
 set -eu
@@ -20,7 +21,7 @@ usage() {
 }
 
 die() {
-  printf 'resolve-threads: %s\n' "$*" >&2
+  printf 'threads: %s\n' "$*" >&2
   exit 1
 }
 
@@ -50,7 +51,7 @@ list)
             reviewThreads(first:100, after:$endCursor) {
               pageInfo { hasNextPage endCursor }
               nodes {
-                id isResolved isOutdated path line originalLine
+                id isResolved isOutdated path startLine line originalLine
                 comments(first:1) { nodes { url body author { login } } }
               }
             }
@@ -59,7 +60,7 @@ list)
       }' \
     --jq '.data.repository.pullRequest.reviewThreads.nodes[]
       | select(.isResolved == false)
-      | {id, path, line, originalLine, isOutdated,
+      | {id, path, startLine, line, originalLine, isOutdated,
          url: .comments.nodes[0].url,
          author: .comments.nodes[0].author.login,
          body: .comments.nodes[0].body}' ||

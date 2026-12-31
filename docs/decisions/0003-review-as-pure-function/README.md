@@ -120,8 +120,10 @@ as a formal approval.
 ## Alternatives
 
 **Keep the current skill, and bundle a script for posting.** The `resolve` skill
-works this way. It would make posting more reliable, but the agent would still
-need credentials and network access.
+worked this way until
+[decision 0004](../0004-resolve-one-comment-locally/README.md). It would make
+posting more reliable, but the agent would still need credentials and network
+access.
 
 **Return Markdown, and parse it with a script.** This is easier to read by hand,
 but models vary the format, so parsing would be fragile.

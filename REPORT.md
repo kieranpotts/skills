@@ -31,17 +31,18 @@ them.
   store is identified but isn't on disk, they abort. `review` doesn't use
   stores. The caller supplies the specification.
 
-- **Version control** — Only `commit` and `resolve` commit. The other 25 skills
-  never stage changes, and leave any files they write uncommitted. The one gap
-  is `triage`, whose instructions forbid staging but don't mention committing.
+- **Version control** — Only `commit` commits. The other 26 skills never stage
+  changes, and leave any files they write uncommitted. The one gap is `triage`,
+  whose instructions forbid staging but don't mention committing.
 
-- **Clean working tree** — The same skills, except `review`, abort if a Git
-  working tree they read or write has staged, unstaged, or untracked changes.
-  They skip the check outside Git. So when skills run in sequence on the same
-  repository, each one's output has to be committed before the next can start.
-  For example, `diagnose` leaves a failing test that must be committed before
-  `fix` can run. `review` has no shell access, so the script that collects its
-  diff does the check.
+- **Clean working tree** — The same skills, except `review` and `resolve`, abort
+  if a Git working tree they read or write has staged, unstaged, or untracked
+  changes. They skip the check outside Git. So when skills run in sequence on
+  the same repository, each one's output has to be committed before the next can
+  start. For example, `diagnose` leaves a failing test that must be committed
+  before `fix` can run. `review` and `resolve` work without Git. The script that
+  collects the diff for `review` does the check. `resolve` leaves it to the
+  caller.
 
 ## Overview
 
@@ -70,7 +71,7 @@ committing its output.
 | [`refine`](#refine)         | 🤖🧑 | Revised requirements and rationale        | Specification store                           | Leaves edits uncommitted        |
 | [`reflect`](#reflect)       | 🤖🧑 | Approved lessons                          | Agent memory or the project's convention file | Leaves edits uncommitted        |
 | [`research`](#research) ⭐  | 🤖   | Cited research report                     | Report store                                  | Leaves edits uncommitted        |
-| [`resolve`](#resolve)       | 🤖   | Review fixes and thread replies           | Pull request branch and review host           | Commits and pushes              |
+| [`resolve`](#resolve)       | 🤖   | Code change for one review comment        | Target codebase                               | Leaves edits uncommitted        |
 | [`reverse`](#reverse)       | 🤖   | As-built architecture docs                | Design documentation store                    | Leaves edits uncommitted        |
 | [`review`](#review)         | 🤖   | Findings as a JSON object                 | Final response                                | None                            |
 | [`specify`](#specify)       | 🤖   | Software requirements specification (SRS) | Specification store                           | Leaves edits uncommitted        |
@@ -379,18 +380,20 @@ committing its output.
 
 ### `resolve`
 
-- **Input** — A target codebase, a pull request with open review comments, the
-  review host, and the branch and base commit under review.
+- **Input** — A file, a line number or range, and one review comment.
+  Optionally, a target codebase, which defaults to the working directory.
 
-- **What it does** — Implements every open comment as the smallest faithful
-  change, and verifies each fix. It doesn't question whether a comment is right.
-  It leaves a thread open if it is blocked or contradicts another.
+- **What it does** — Makes the smallest change that resolves the comment, and
+  runs the tests that cover it if it has a shell. It doesn't question whether
+  the comment is right. It doesn't use Git, the network, or a code review
+  system.
 
 - **Interactive** — No.
 
-- **Output** — Commits pushed to the pull request's branch. On the review host,
-  each addressed thread gets a reply and is marked resolved. The response lists
-  threads left open and why. The pull request stays open.
+- **Output** — Edits to the target codebase, left uncommitted. The response is a
+  short report with the status `resolved` or `blocked`. If it is blocked, no
+  files change. A separate script in `pipeline/resolve/` lists the open threads
+  on a GitHub pull request, and replies to and closes them.
 
 ### `reverse`
 

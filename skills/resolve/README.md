@@ -1,52 +1,68 @@
 # Resolve
 
-Use the **`resolve`** skill to address outstanding review comments on a pull
-request.
+Use the **`resolve`** skill to act on one review comment. Give the agent a file,
+a line number or range, and the comment.
 
-The agent treats every open request as work to do. It makes and verifies
-the changes, then explains why it left any threads open.
+The agent changes the code in your local codebase, adds a test if the comment is
+about incorrect behavior, and runs the tests that cover the change. It then
+reports what it did, or why it couldn't resolve the comment.
 
-The agent pushes new commits, replies to the threads it addressed, and marks
-them as resolved. The pull request stays open for review.
+The agent doesn't need Git, network access, or a code review system. It doesn't
+fetch comments, reply to them, or commit anything. The comment can come from
+anywhere, such as a pull request, another agent, or your own notes.
 
 ## Interactivity
 
-**🤖 Non-interactive** — The agent acts on open threads without asking which
-changes you want. If two requests conflict, it leaves both threads open and
-reports the conflict.
+**🤖 Non-interactive** — The agent never asks questions. If the comment is
+ambiguous, or the code it describes is gone, the agent reports `blocked` with
+the reason, and leaves your files as it found them.
 
 ## How to invoke
 
-> Action the review comments.
+> Resolve this comment on src/orders.ts:42. "This accepts negative amounts.
+> Return a 400 instead."
 
-> Address the feedback on this PR.
+> Address this feedback on lines 10-20 of auth.py. The retry loop needs jitter.
 
-> Resolve the open review threads on #482.
+The agent treats every comment as work to do. It doesn't question whether the
+comment is right, so send it only the comments you want implemented.
+
+Start with a clean working tree, because the agent doesn't check for uncommitted
+changes. Send one comment at a time, and commit each change before you send the
+next one. If two comments conflict, settle the conflict first, because the agent
+sees only one of them.
+
+If the agent can't run commands, it still makes the change, but reports that it
+didn't run the tests. Run them yourself.
 
 ## Recommended models
 
-A mid-tier coding model works well for independent fixes. Choose a stronger
-coding model when changes interact. Clarify ambiguous comments before running
-the skill.
+A mid-tier coding model works well for most comments. Choose a stronger model
+for a change that affects code in several files.
 
 ## Suggested workflows
 
-Leave open only the requests you want implemented. Review the changes again
-after the agent pushes them and before you integrate them.
+The
+[resolve pipeline](https://github.com/kieranpotts/skills/tree/latest/dev/pipeline/resolve)
+has a script that lists the open review threads on a GitHub pull request, and
+replies to and closes them afterwards. It isn't installed with the skill.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  review["🤖<br/>review"]:::agentic
-  curate["🧑<br/>Select PR threads to address"]:::anthropic
+  collect["⚙️<br/>Collect comments"]:::scripted
+  curate["🧑<br/>Select comments to address"]:::anthropic
   resolve["🤖<br/>resolve"]:::agentic
-  integrate["⚙️<br/>integrate"]:::scripted
+  commit["⚙️<br/>Test, commit, and push"]:::scripted
+  close["⚙️<br/>Reply and close thread"]:::scripted
+  human["🧑<br/>Settle the comment"]:::anthropic
 
   %% Main workflow sequence.
-  review -- changes requested --> curate
-  curate ==> resolve
-  resolve ==> review
-  review == approved ==> integrate
+  collect ==> curate
+  curate == each comment ==> resolve
+  resolve == resolved ==> commit
+  commit ==> close
+  resolve -- blocked --> human
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
@@ -57,5 +73,5 @@ flowchart LR
 
 ## Related skills
 
-- [**`review`**](../review/) — Check the revised change against the
-  specification and project standards.
+- [**`review`**](../review/) — Review a diff and return findings. Each finding
+  that has a location can become a comment for the **`resolve`** skill.
