@@ -30,7 +30,7 @@ Review the documents.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **Scope (REQUIRED)** — The documents to review.
@@ -191,7 +191,7 @@ class TestValidSkill:
     def test_accepts_the_interactive_preamble(self, skill):
         skill.edit(
             "Do not prompt the user. If a required input is missing or ambiguous, "
-            "stop and\nreport what you need.",
+            "abort and\nreport what you need.",
             "Ask the user if a required input is missing or ambiguous.",
         )
         skill.assert_passes()

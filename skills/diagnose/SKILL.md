@@ -9,8 +9,8 @@ description: >-
   regression. Do not use this skill to apply the remedy, nor where a compiler,
   linter, or type-checker has already named the cause.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, Bash (test runners, profilers, git
-  bisect)
+  requires Read, Write, Edit, Glob, Grep, Bash (git status, test runners,
+  profilers, git bisect)
 license: CC0-1.0
 ---
 
@@ -30,7 +30,7 @@ cause and the evidence, and leave the fix for later.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase in which the failure shows up.
@@ -51,8 +51,8 @@ report what you need.
   or a separate local repository. For a separate repository with worktrees, use
   the specified worktree or fall back to `default`. For a plain repository, use
   the current branch. If the store is identified but does not exist on disk,
-  stop and alert the user — do not clone it. Do not assume a filesystem path.
-  Resolve the store before you start. If nothing settles it, stop and report
+  abort and alert the user — do not clone it. Do not assume a filesystem path.
+  Resolve the store before you start. If nothing settles it, abort and report
   that.
 
 ## Success criteria
@@ -225,7 +225,7 @@ report what you need.
   Build the right loop and the bug is most of the way found; without one you are
   guessing.
 
-- Where you genuinely cannot build a loop, you MUST stop and say so explicitly,
+- Where you genuinely cannot build a loop, you MUST abort and say so explicitly,
   rather than hypothesizing without one.
 
   List what you tried, and state what you need in order to proceed: access to an
@@ -278,10 +278,20 @@ report what you need.
   Leave both uncommitted, the test in the target codebase and the handover in
   its store, for the caller to review and commit.
 
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
+
 ## Edge cases
 
 - If a compiler, linter, or type-checker has already named the cause, then there
-  is nothing to diagnose — this is mechanical repair. Say so and stop, rather
+  is nothing to diagnose — this is mechanical repair. Say so and abort, rather
   than building a loop around a known cause.
 
 - If the problem is a performance regression, not a functional bug, then skip
@@ -296,13 +306,13 @@ report what you need.
 
 - If the bug only reproduces in production, then do not skip the loop. Capture a
   production artifact — HAR, request log, database snapshot — and replay it
-  locally. Where that is impossible, stop and report that you need permission
+  locally. Where that is impossible, abort and report that you need permission
   to add production instrumentation. If the user has already given it, tag the
   instrumentation the same way (`[DEBUG-...]`) so cleanup stays deterministic.
 
 - If the user's reported symptom is not the real bug, ie. in step 2 the loop
   fails to reproduce the described symptom but reproduces something nearby, then
-  stop and report the discrepancy rather than chasing the wrong bug.
+  abort and report the discrepancy rather than chasing the wrong bug.
 
 - If the cause turns out to be trivial once reproduced, then a one-line typo is
   still a diagnosis. Hand it over the same way; do not fix it just because it is

@@ -14,7 +14,7 @@ conversation.
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't identify the change, specification,
-or applicable standards, it stops and reports what's missing. It posts
+or applicable standards, it aborts and reports what's missing. It posts
 the review without asking you to confirm, and leaves the working tree unchanged.
 
 ## How to invoke

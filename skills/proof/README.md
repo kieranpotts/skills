@@ -19,10 +19,10 @@ questions in its report. It doesn't wait for answers or commit the edits.
 
 > Check this for spelling and grammar.
 
-> Proofread the docs I've changed.
+> Proofread everything under `docs/`.
 
-Name a file, a glob, or a directory to set the target. With no target named,
-the skill proofreads the prose files changed in the working tree.
+Name a file, a glob, or a directory to set the target. The skill aborts if you
+name none.
 
 ## Recommended models
 
@@ -32,8 +32,8 @@ meaning.
 
 ## Suggested workflows
 
-Once your draft is ready, run **`proof`** on the changed files. Review the edits
-and resolve any questions the agent flagged before you commit.
+Once you've committed your draft, run **`proof`** on those files. Review the
+edits and resolve any questions the agent flagged before you commit.
 
 ```mermaid
 flowchart LR

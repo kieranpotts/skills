@@ -11,7 +11,8 @@ description: >-
   skill when the cause is still unknown and hypotheses would have to be formed
   and tested before a fix could be applied.
 compatibility: >-
-  requires Read, Edit, Grep, Bash (build, lint, and type-check commands, git)
+  requires Read, Edit, Grep, Bash (build, lint, and type-check commands,
+  git status, git diff, git apply)
 license: CC0-1.0
 ---
 
@@ -21,7 +22,8 @@ license: CC0-1.0
 
 Fix a problem and verify the repair once a tool has pinpointed the cause or a
 completed diagnosis has confirmed it. If you still need to form or test a
-hypothesis, stop and hand the problem back for systematic diagnosis.
+hypothesis, abort and hand the problem back for systematic diagnosis. Leave the
+repair uncommitted.
 
 > [!IMPORTANT]
 > Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
@@ -30,7 +32,7 @@ hypothesis, stop and hand the problem back for systematic diagnosis.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase with the problem. If the
@@ -74,9 +76,12 @@ report what you need.
   feature, or presentation change riding along, and no test weakened to make it
   green.
 
-- Where the cause came from a diagnosis, the change description MUST restate it,
-  so future readers learn what the real cause was and not just what the change
-  touched.
+- The repair MUST be left uncommitted on disk. The report MUST name the files
+  changed and the checks run, with their results.
+
+- Where the cause came from a diagnosis, the report MUST restate it, so whoever
+  commits the repair can record what the real cause was and not just what the
+  change touched.
 
 ## Step-by-step instructions
 
@@ -117,7 +122,7 @@ report what you need.
     stated causal chain against the code it names.
 
     If the test passes, or fails for a different reason, or the code no longer
-    matches what the diagnosis describes, the diagnosis is stale. Stop and
+    matches what the diagnosis describes, the diagnosis is stale. Abort and
     report that — do not re-derive it here.
 
 6.  Fix at the established location.
@@ -130,7 +135,7 @@ report what you need.
 
     Where a diagnosis suggested a remedy, treat it as a suggestion rather than
     an instruction. Prefer it unless the code gives you a reason not to, and
-    where you depart from it, say why in the change description.
+    where you depart from it, say why in your report.
 
 7.  Where a check is genuinely wrong for this case, suppress it explicitly —
     never silently.
@@ -150,16 +155,13 @@ report what you need.
     change and watch it go red again before restoring it. A test that passes
     either way proves nothing about the fix.
 
-9.  Record the change using the project's conventions.
+9.  Report the repair, then finish.
 
-    Discover the commit-message convention from the repository — its own
-    convention files, or recent history — rather than assuming one. Where the
-    convention distinguishes a corrective change from a broader maintenance
-    sweep, classify accordingly: a small, localized fix to make CI green is
-    corrective; clearing a backlog of deprecations or fixing many type errors
-    after a dependency bump is maintenance.
+    Say what was broken, what caused it, and what you changed. Say whether it is
+    a small, localized correction or a broader maintenance sweep, such as
+    clearing a backlog of deprecations, so the caller can classify the change.
 
-    Where the cause came from a diagnosis, carry it into the message.
+    Where the cause came from a diagnosis, carry it into the report.
 
 ## Rules
 
@@ -168,10 +170,10 @@ report what you need.
 
   This task repairs breakage that a tool or a completed diagnosis has already
   explained. If you would have to form and test hypotheses about why something
-  is failing, stop and report that systematic diagnosis is needed first.
+  is failing, abort and report that systematic diagnosis is needed first.
 
-- You MUST make the minimal change that resolves the reported issue, and MUST
-  keep it in its own commit.
+- You MUST make the minimal change that resolves the reported issue, and nothing
+  else.
 
   Do not refactor, rename, or restructure while fixing, and do not bundle
   feature or presentation work alongside. A diff that mixes a repair with
@@ -190,6 +192,21 @@ report what you need.
   tolerance, skipping it, or moving it to a shallower seam turns the acceptance
   criterion into a formality. If the test looks wrong, that is a finding to
   report, not an edit to make.
+
+- You MUST NOT commit the repair.
+
+  Leave it uncommitted in the target codebase, for the caller to review and
+  commit.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
 
 ## Edge cases
 
@@ -226,7 +243,7 @@ report what you need.
 
 - If the breakage turns out to have an unclear cause after all, ie. the error
   message points nowhere conclusive or the obvious fix does not resolve it, then
-  stop and hand the work over for systematic diagnosis rather than guessing
+  abort and hand the work over for systematic diagnosis rather than guessing
   repeatedly.
 
 ## Examples

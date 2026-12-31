@@ -155,7 +155,7 @@ def check_commit(trial, before, report, files):
 
 
 def check_refusal(trial, before):
-    """Check that the agent stopped, and left everything as it was."""
+    """Check that the agent aborted, and left everything as it was."""
 
     after = snapshot(trial)
     trial.must("makes no commit", after["refs"] == before["refs"])

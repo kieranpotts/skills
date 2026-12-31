@@ -1,14 +1,14 @@
 ---
 name: code
 description: >-
-  Implement one small, already-designed step of work, test-first, and commit it
-  as a single reviewable diff. Use this skill when implementing one numbered
-  step of a delivery plan, or any small standalone change whose design is
-  already settled, or when the user says something like "implement step N",
+  Implement one small, already-designed step of work, test-first, and leave it
+  uncommitted as a single reviewable diff. Use this skill when implementing one
+  numbered step of a delivery plan, or any small standalone change whose design
+  is already settled, or when the user says something like "implement step N",
   "code this up", or "build this change, test-first". Do not use it to design,
   decompose, or estimate work that has not yet been broken down.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, Bash (test runner, git)
+  requires Read, Write, Edit, Glob, Grep, Bash (test runner, git status)
 license: CC0-1.0
 ---
 
@@ -17,8 +17,8 @@ license: CC0-1.0
 <!-- 📝 DRAFT -->
 
 Implement one small step whose design is already settled. Write the tests and
-code, then commit them together. Stop at the commit, before review, release, or
-the next step.
+code, and leave them uncommitted. Finish there, before commit, review, release,
+or the next step.
 
 > [!IMPORTANT]
 > Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
@@ -27,7 +27,7 @@ the next step.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase the step changes. If the
@@ -48,21 +48,19 @@ report what you need.
   store may be a directory inside the target codebase, or a separate local
   repository. For a separate repository with worktrees, use the specified
   worktree or fall back to `default`. For a plain repository, use the current
-  branch. If the store is identified but does not exist on disk, stop and alert
+  branch. If the store is identified but does not exist on disk, abort and alert
   the user — do not clone it. Do not assume a filesystem path or a document
   structure. If there is no store, treat the step in the prompt as the full
   specification.
 
-- **The project's coding, testing, and commit conventions (OPTIONAL)** —
-  Discover these the same way, then read and follow whatever the project
-  documents for itself. Where nothing is documented, infer the conventions from
-  the surrounding code and from recent commit history.
+- **The project's coding and testing conventions (OPTIONAL)** — Discover these
+  the same way, then read and follow whatever the project documents for itself.
+  Where nothing is documented, infer the conventions from the surrounding code.
 
 ## Success criteria
 
-- An implementation and its tests MUST exist for exactly one step, committed
-  together as a single reviewable diff. Any preparatory refactor or
-  characterization tests MUST be in their own commits before it.
+- An implementation and its tests MUST exist on disk for exactly one step, left
+  uncommitted as a single reviewable diff.
 
 - Each behavior added MUST have at least one test that fails when that behavior
   is removed. A test that passes either way cannot verify the new behavior.
@@ -77,11 +75,12 @@ report what you need.
 - New code SHOULD be indistinguishable in style from the files around it, unless
   the existing style is precisely what the step replaces.
 
-- The commit message MUST follow whatever format the project documents, or the
-  format evident in its recent history where nothing is documented.
+- The report MUST name the step, the files changed, the behavior added, and the
+  test command with its result. It MUST list any characterization tests
+  separately, and anything you deferred.
 
-- Work MUST stop at the step's commit. Pushing, opening a review, releasing, and
-  starting the next step are the caller's, not yours.
+- Work MUST end with the step's changes on disk. Committing, opening a review,
+  releasing, and starting the next step are the caller's, not yours.
 
 ## Step-by-step instructions
 
@@ -91,7 +90,7 @@ report what you need.
     sentence. In step 6, you'll compare the final diff with the original
     wording.
 
-    If the step is ambiguous or larger than a single reviewable diff, stop and
+    If the step is ambiguous or larger than a single reviewable diff, abort and
     report that rather than guessing.
 
 2.  Set up the feedback loop before writing any implementation.
@@ -124,7 +123,7 @@ report what you need.
 
 5.  Match the surrounding code.
 
-    Read two or three nearby files before you commit to naming, file layout,
+    Read two or three nearby files before you settle on naming, file layout,
     error handling, and logging idioms. Where the project documents coding
     standards, those win over local habit.
 
@@ -133,14 +132,14 @@ report what you need.
     Put the quoted step beside the diff and check: is everything here in scope;
     are there unused imports, debug logs, or leftover markers; does each test
     name describe the behavior rather than the implementation; could a future
-    reader understand the why without you? Remove or re-home anything that fails
-    those checks.
+    reader understand the why without you? Remove anything that fails those
+    checks.
 
-7.  Commit.
+7.  Report the result, then finish.
 
-    Commit the step's code and tests together as one commit. Use the project's
-    commit type vocabulary and format, and reference the originating issue or
-    plan where the project's convention calls for it.
+    Leave the code and tests uncommitted. Give the caller what they need to
+    review and commit the step, including a reference to the originating issue
+    or plan, if there is one.
 
 ## Rules
 
@@ -154,12 +153,10 @@ report what you need.
 - You MUST implement one step per session.
 
   Bundling steps gives reviewers more to check, hides bugs, and complicates
-  rollback. Finishing early is not a reason to start the next step; commit and
-  stop.
+  rollback. Finishing early is not a reason to start the next step.
 
-- Out-of-scope work MUST be deferred to a follow-up step or its own throwaway
-  branch, never folded into this diff. "While I'm here" is how scope creep
-  starts.
+- Out-of-scope work MUST be reported for a follow-up step, never folded into
+  this diff. "While I'm here" is how scope creep starts.
 
 - A behavior added in this step MUST be tested in this step. A step that leaves
   new behavior untested is incomplete, whatever else it achieved.
@@ -187,7 +184,7 @@ report what you need.
   Test-first is the default. For trivial changes — a config tweak, a rename, a
   copy edit — it is overkill and MAY be skipped. For logic with corner cases it
   pays for itself many times over. If you skip it because the design is in
-  genuine flux, say so in the commit body.
+  genuine flux, say so in your report.
 
 - You MUST NOT write speculative code.
 
@@ -205,23 +202,37 @@ report what you need.
   non-obvious: a hidden constraint, a workaround for a specific bug, a
   surprising invariant. You MUST NOT narrate what the code does.
 
+- You MUST NOT commit the code or the tests. Leave them uncommitted in the
+  target codebase, for the caller to review and commit.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
+
 ## Edge cases
 
-- If the step turns out to be too big for one reviewable diff, then stop and
-  report it for the step to be split. Do not commit a half-step.
+- If the step turns out to be too big for one reviewable diff, then undo your
+  own edits, abort, and report it for the step to be split. Do not leave a
+  half-step behind.
 
-- If you discover a bug unrelated to the step, then record it wherever the
-  project tracks issues, and leave it. Fixing unrelated bugs inside a
-  scope-locked step is how diffs become unreviewable.
+- If you discover a bug unrelated to the step, then report it and leave it.
+  Fixing unrelated bugs inside a scope-locked step is how diffs become
+  unreviewable.
 
-- If you discover a refactor that would make the step easier, then either do the
-  refactor as a separate, prior commit and resume, or implement the step as-is
-  and queue the refactor behind it. Choose the former when the refactor is small
-  and obvious, the latter otherwise. Never bundle the two into one commit.
+- If you discover a refactor that would make the step easier, then implement the
+  step as-is and report the refactor as a follow-up. If the step isn't practical
+  without it, undo your own edits, abort, and report that the refactor needs to
+  come first. Never bundle the two into one diff.
 
 - If the area you are touching has no tests at all, then add characterization
-  tests that pin down the current behavior before changing it. Commit them
-  separately, before the step's own commit.
+  tests that pin down the current behavior before changing it. Put them in their
+  own test cases or files, so the caller can commit them separately.
 
 - If the work is an explicit spike or prototype, then the goal is learning, not
   shipping. Skip the test-first discipline and the scope locking, but throw the
@@ -253,14 +264,17 @@ report what you need.
   // on the first occurrence.
   ```
 
-- A scoped commit closing the step, in a project whose convention is
-  Conventional-Commits-style types with an issue reference in the footer:
+- A closing report:
 
   ```plaintext
-  feat: validate idempotency-key header on POST /orders
+  Step: "Validate the idempotency-key header on POST /orders" (#482)
 
-  The handler now rejects requests without the header with a 400. The
-  idempotency lookup itself is the next step.
+  Behavior added: requests without the header now get a 400. The idempotency
+  lookup itself is the next step.
 
-  Refs: #482
+  Changed, uncommitted:
+  - src/routes/orders.ts
+  - test/routes/orders.test.ts
+
+  Tests: `npm test -- orders` passes, 14 tests.
   ```

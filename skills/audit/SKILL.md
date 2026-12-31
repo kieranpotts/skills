@@ -7,7 +7,7 @@ description: >-
   "do an architectural audit", or "is the design still sound?". Do not use it to
   review security, privacy, or runtime performance.
 compatibility: >-
-  requires Read, Glob, Grep, Write, Edit, Bash (git rev-parse)
+  requires Read, Glob, Grep, Write, Edit, Bash (git status, git rev-parse)
 license: CC0-1.0
 ---
 
@@ -27,7 +27,7 @@ modes.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase you will audit. If the current
@@ -42,7 +42,7 @@ report what you need.
   store may be a directory inside the target codebase, or a separate local
   repository. For a separate repository with worktrees, use the specified
   worktree or fall back to `default`. For a plain repository, use the current
-  branch. If the store does not exist on disk, stop and alert the user — do not
+  branch. If the store does not exist on disk, abort and alert the user — do not
   clone it.
 
 - **Revision (OPTIONAL)** — A specific revision, usually a Git commit hash,
@@ -167,3 +167,13 @@ report what you need.
 
 - You MUST NOT commit the audit report. Leave it uncommitted in the audit
   reports store, for the caller to review and commit.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  to the parts of a filesystem that fall within a Git repository.

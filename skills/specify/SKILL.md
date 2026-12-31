@@ -9,7 +9,7 @@ description: >-
   not use this skill to gather or invent requirements — an incomplete PRD is
   rejected, not filled in.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, Bash (git, review host CLI)
+  requires Read, Write, Edit, Glob, Grep, Bash (git status)
 license: CC0-1.0
 ---
 
@@ -20,7 +20,8 @@ license: CC0-1.0
 Turn a product requirements document (PRD) or other informal business
 requirements into a formal software requirements specification with testable
 acceptance criteria. Reject requirements that are too vague or incomplete to
-specify without guessing. Leave the software unchanged.
+specify without guessing. Leave the specification uncommitted and the software
+unchanged.
 
 > [!IMPORTANT]
 > Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
@@ -29,7 +30,7 @@ specify without guessing. Leave the software unchanged.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need. Reject the PRD if it lacks the detail you need.
 
 - **A PRD to transform (REQUIRED)** — Supplied as a file path, pasted text, or
@@ -38,20 +39,23 @@ report what you need. Reject the PRD if it lacks the detail you need.
   the user.
 
 - **The specification store (REQUIRED)** — Where the project keeps its
-  requirements, and how to file into it. Check the conversation first, then the
+  requirements, and how it lays them out. Check the conversation first, then the
   local environment (a convention file such as `AGENTS.md`, a workspace
-  manifest). If neither settles it, stop and report that. The store may be a
+  manifest). If neither settles it, abort and report that. The store may be a
   directory inside the current repository, or a separate local repository. For a
   separate repository with worktrees, use the specified worktree or fall back to
   `default`. For a plain repository, use the current branch. If the store does
-  not exist on disk, stop and alert the user — do not clone it. Do not assume a
+  not exist on disk, abort and alert the user — do not clone it. Do not assume a
   filesystem path, a file name, or a document structure.
 
 ## Success criteria
 
-- The specification MUST exist in the project's store, filed by that store's own
-  scaffold → author → mark-ready procedure, and left at whatever state the store
-  uses for "awaiting review".
+- The specification MUST exist on disk in the project's store, following that
+  store's own template, layout, and content conventions, and MUST be left
+  uncommitted.
+
+- No lifecycle action MUST have been taken: nothing committed, no branch cut, no
+  pull request or discussion thread opened, no label applied.
 
 - Every rule and example in the PRD MUST be traceable to at least one acceptance
   criterion, and each feature MUST name who it is for, what they achieve, and
@@ -70,11 +74,11 @@ report what you need. Reject the PRD if it lacks the detail you need.
 
 - The software itself MUST be unchanged — no application code, tests, build
   configuration, or dependencies touched — and the specification MUST NOT have
-  been approved or advanced past "awaiting review".
+  been marked as approved.
 
-- The closing message MUST state that the requirements are filed and await the
-  user's approval, MUST say that design cannot begin until the specification is
-  approved, and MUST link whatever the store produced.
+- The closing message MUST state that the specification is written, uncommitted,
+  and awaits the user's approval, MUST say that design cannot begin until it is
+  approved, and MUST give the path of every file written.
 
 ## Step-by-step instructions
 
@@ -82,7 +86,7 @@ report what you need. Reject the PRD if it lacks the detail you need.
 
     Read the entire PRD before doing anything else. Look for it at the supplied
     path, in pasted text, or in earlier session output. If you can't find a
-    PRD, stop immediately and explain that you need a PRD before you can
+    PRD, abort immediately and explain that you need a PRD before you can
     proceed.
 
 2.  Validate the PRD for completeness.
@@ -116,25 +120,28 @@ report what you need. Reject the PRD if it lacks the detail you need.
 
     Work outward: what the session context already tells you, then the
     environment — a convention file at the project root, a workspace manifest.
-    If none of that settles it, stop and report that the store needs naming.
+    If none of that settles it, abort and report that the store needs naming.
 
-4.  Learn the store's own workflow.
+4.  Learn the store's conventions.
 
     Read whatever the store publishes about itself — its convention file,
-    contributor documentation, templates, or bundled procedures — to establish
-    its document template, its lifecycle states, and the mechanics it expects
-    for filing a change (branching, review, labelling, discussion). Follow
-    whatever it prescribes.
+    contributor documentation, or templates — to establish its document
+    template, its file layout and naming, and the state it gives a new,
+    unreviewed document. Ignore the steps it prescribes for branching,
+    committing, review, labelling, and discussion. Those are the caller's.
 
-    If the store documents no procedure at all, infer its conventions from the
-    artifacts already in it, and say in your report what you inferred.
+    If the store documents no conventions at all, infer them from the artifacts
+    already in it, and say in your report what you inferred.
 
-5.  Follow the store's procedure to scaffold the change.
+5.  Create the document.
 
-    Create the document from the store's template and set up whatever review
-    vehicle it uses. Derive the change description, its identifier, and its type
-    from the PRD's outcome rather than prompting for them. Preserve the
-    originating PRD as the origin artifact where the store provides for it.
+    If a document has already been scaffolded for this change, fill it in.
+    Otherwise, create one from the store's template. Derive its title,
+    identifier, and type from the PRD's outcome rather than prompting for them.
+    If the identifier comes from something you don't create, such as a pull
+    request number, leave the store's placeholder and say so in your report.
+    Preserve the originating PRD as the origin artifact where the store provides
+    for it.
 
 6.  Author the specification content.
 
@@ -152,19 +159,19 @@ report what you need. Reject the PRD if it lacks the detail you need.
     - The PRD's out-of-scope list → the specification's out-of-scope boundary.
 
     If the store defines a readiness checklist and checking it surfaces a gap
-    stemming from missing PRD information, return to step 2 and reject.
+    stemming from missing PRD information, undo your own edits, return to step
+    2, and reject.
 
-7.  Follow the store's procedure to mark the change ready.
+7.  Check the content against whatever readiness bar the store defines.
 
-    Once the content meets whatever readiness bar the store defines, carry out
-    its checks and advance the change to its "ready for review" state.
+    Fix what falls short. Leave the document in the store's state for a new,
+    unreviewed document. Moving it on from there is the caller's job.
 
 8.  Report the outcome and the approval still required.
 
-    Tell the user plainly that the requirements are filed and awaiting review,
-    and that the next SDLC phase — design — does not start until they approve
-    the specification. Link whatever the store produced: the document, its
-    review vehicle, and any discussion thread.
+    Tell the user plainly that the specification is written, uncommitted, and
+    awaiting their review, and that the next SDLC phase — design — does not
+    start until they approve it. Give the path of every file you wrote.
 
 ## Rules
 
@@ -187,14 +194,14 @@ report what you need. Reject the PRD if it lacks the detail you need.
   formats, and tools. A path, file name, template, or section structure that is
   right in one project is wrong in the next. If you cannot establish where
   requirements belong from the context or the environment, report what you could
-  not resolve and stop, rather than inventing a destination.
+  not resolve and abort, rather than inventing a destination.
 
-- You MUST defer the content rules and the filing mechanics to the store.
+- You MUST defer the content rules and the file layout to the store.
 
   The acceptance-criteria format, how NFRs are expressed, the artifact taxonomy,
-  the readiness bar, the branch convention, and the lifecycle states all belong
-  to the target store, and you MUST read them fresh each time rather than
-  hard-coding any of them here.
+  the readiness bar, and the names of the lifecycle states all belong to the
+  target store, and you MUST read them fresh each time rather than hard-coding
+  any of them here.
 
 - You SHOULD prefer agent-facing guidance where a store publishes both.
 
@@ -203,9 +210,9 @@ report what you need. Reject the PRD if it lacks the detail you need.
 
 - You MUST run autonomously once the PRD passes validation.
 
-  Drive the scaffold, author, and mark-ready phases through to the store's
-  "awaiting review" state without pausing for input. Stop only to reject a
-  validation failure surfaced mid-run, or to report an artifact you cannot find.
+  Create, author, and check the document without pausing for input. Abort only
+  to reject a validation failure surfaced mid-run, to report an artifact you
+  cannot find, or because a working tree isn't clean.
 
 - You MUST specify the need the PRD states, not transcribe its words.
 
@@ -217,11 +224,28 @@ report what you need. Reject the PRD if it lacks the detail you need.
 
   Approval, and everything downstream of it, is the user's decision.
 
+- You MUST write the specification to disk and finish there. You MUST NOT commit
+  it.
+
+  Leave it uncommitted in the store, for the user to review and commit. Cutting
+  a branch, opening a pull request or a discussion thread, and applying a label
+  belong to the store's own workflow.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
+
 ## Edge cases
 
 - If the specification store cannot be discovered, ie. nothing in context or the
-  environment names one, then stop and report that the project has no known home
-  for requirements. Do not write them into an arbitrary file.
+  environment names one, then abort and report that the project has no known
+  home for requirements. Do not write them into an arbitrary file.
 
 - If the task is a spike or research task, then the goal is to learn, not to
   ship a feature. Write the specification as a list of questions to answer, with
@@ -237,6 +261,6 @@ report what you need. Reject the PRD if it lacks the detail you need.
   not belong here; the existing criteria continue to pass unchanged.
 
 - If the PRD contradicts requirements already in the store, then do not
-  silently rewrite what is already there. Surface the conflict in the change and
-  its discussion thread for reviewers to resolve, citing both the existing
+  silently rewrite what is already there. Surface the conflict in the new
+  document and in your report for reviewers to resolve, citing both the existing
   criterion and the conflicting PRD rule.

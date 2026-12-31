@@ -1,19 +1,21 @@
 # Refactor
 
-Use the **`refactor`** skill to improve the internal design of a system while
-preserving its observable behavior.
+Use the **`refactor`** skill to make one small improvement to the internal
+design of a system while preserving its observable behavior.
 
 The agent focuses on one goal, such as making the code easier to read or
-reducing coupling between modules. It makes small, reversible changes and runs
-the tests after each change to check that the system still behaves as before.
+reducing coupling between modules. It makes a single change, such as extracting
+one function, and runs the tests to check that the system still behaves as
+before.
 
-The agent commits each change separately and reports how the design improved.
+The agent leaves the change uncommitted. It reports how the design improved and
+suggests any follow-up refactors.
 
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't identify the target code or the
-quality to improve, it stops and reports what's missing. If it uncovers a bug,
-it stops and reports it separately.
+quality to improve, it aborts and reports what's missing. If it uncovers a bug,
+it reports the bug without fixing it.
 
 ## How to invoke
 
@@ -23,13 +25,15 @@ it stops and reports it separately.
 
 > Reduce the coupling here without changing behavior.
 
-Name one quality to improve. If a legacy module has several problems, the
-agent can outline a sequence of follow-up refactors for the others.
+Name one quality to improve. If the code needs several changes, the agent makes
+one and lists the others. Commit the first, then run the skill again for the
+next.
 
 ## Recommended models
 
 A frontier reasoning model, fine-tuned for programming tasks, is best suited
-to this task. Small, well-scoped refactors can use a mid-tier coding model.
+to this task. If you name the exact change you want, a mid-tier coding model is
+enough.
 
 ## Suggested workflows
 

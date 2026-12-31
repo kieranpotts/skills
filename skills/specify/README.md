@@ -5,15 +5,16 @@ acceptance criteria.
 
 The agent checks that the requirements are clear and complete enough to specify
 how the software should behave and how well it should perform. If essential
-details are missing, it identifies the gaps and stops.
+details are missing, it identifies the gaps and aborts.
 
-The agent writes a software requirements specification (SRS) for your review.
+The agent writes a software requirements specification (SRS) for your review and
+leaves it uncommitted. It doesn't create a branch or a pull request.
 
 ## Interactivity
 
 **🤖 Non-interactive** — The agent reports gaps in the product requirements
-document (PRD) and stops if it lacks essential details. Otherwise, it prepares
-the specification for review and leaves approval to you.
+document (PRD) and aborts if it lacks essential details. Otherwise, it writes
+the specification and leaves approval to you.
 
 ## How to invoke
 

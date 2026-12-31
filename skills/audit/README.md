@@ -13,7 +13,7 @@ The agent writes a single architectural audit report and leaves it uncommitted.
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't identify the codebase or locate the
-directory or repository for audit reports, it stops and reports what's missing.
+directory or repository for audit reports, it aborts and reports what's missing.
 
 ## How to invoke
 

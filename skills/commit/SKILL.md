@@ -27,7 +27,7 @@ commit message. Leave all files in the working tree untouched.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **Target codebase (REQUIRED)** — The repository to commit in. If the current
@@ -57,7 +57,7 @@ report what you need.
 
 ## Step-by-step instructions
 
-1.  Run `git status` in the target codebase. Stop and report if `HEAD` is
+1.  Run `git status` in the target codebase. Abort and report if `HEAD` is
     detached, if a merge, rebase, cherry-pick, or revert is in progress, or if
     the rules prohibit commits on the current branch. Running `git commit`
     could complete an operation already in progress.
@@ -65,7 +65,7 @@ report what you need.
 2.  If the index is empty, stage everything, including untracked files, with
     `git add -A` — even if the user described only some of the changes (you
     should assume that the changeset is all dirty working changes). Otherwise,
-    the changeset is the staging index alone. Stop and report if there is
+    the changeset is the staging index alone. Abort and report if there is
     still nothing to commit.
 
 3.  Read `git diff --staged`, and weigh it against the session's conversation,
@@ -85,7 +85,7 @@ report what you need.
     ```
 
     If the commit-message hook rejects the message, correct it and retry only
-    once. If any other hook rejects the commit, stop and report its output,
+    once. If any other hook rejects the commit, abort and report its output,
     leaving the changeset staged.
 
 5.  Run `git log -1 --stat`, and report.

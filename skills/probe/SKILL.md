@@ -9,7 +9,7 @@ description: >-
   use this skill to fix findings, to change the assessed system, or to exploit
   it.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep
+  requires Read, Write, Edit, Glob, Grep, Bash (git status)
 license: CC0-1.0
 ---
 
@@ -45,7 +45,7 @@ time.
   settles it, ask the user. The store may be a directory inside the current
   repository, or a separate local repository. For a separate repository with
   worktrees, use the specified worktree or fall back to `default`. For a plain
-  repository, use the current branch. If the store does not exist on disk, stop
+  repository, use the current branch. If the store does not exist on disk, abort
   and alert the user — do not clone it. Do not assume a filesystem path, a file
   name, or a document structure.
 
@@ -276,7 +276,7 @@ you can build the report as you go.
      Keep it ordered however the store orders it.
 
      Then report both artifacts — where the report was written, and which
-     register entries were added — and stop.
+     register entries were added — and finish.
 
 ## Rules
 
@@ -296,7 +296,7 @@ you can build the report as you go.
 
   Branching, committing, reviewing, and indexing belong to the store's own
   documented workflow, or to a human. Writing the artifacts is where this skill
-  stops. The user decides what happens to the outcome next.
+  ends. The user decides what happens to the outcome next.
 
 - You MUST discover the store's location and conventions, and MUST NOT assume
   them.
@@ -305,8 +305,8 @@ you can build the report as you go.
   formats — a directory of Markdown in the codebase, a separate repository of
   CSV registers. A path, file name, field set, or rating scale that is right in
   one project is wrong in the next. Where no store can be established even after
-  asking, you MUST stop and alert the user: there is nowhere valid to record the
-  outcome.
+  asking, you MUST abort and alert the user: there is nowhere valid to record
+  the outcome.
 
 - The register MUST be the living source of truth for where each risk stands.
 
@@ -339,6 +339,16 @@ you can build the report as you go.
 
 - The tone MUST be rigorous: direct, no padding, and showing the reasoning
   behind a severity rather than just the verdict.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
 
 ## Edge cases
 

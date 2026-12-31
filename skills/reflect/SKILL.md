@@ -7,7 +7,7 @@ description: >-
   remember from this?", or "save the lessons from our work today". Do not use
   this skill to record where a task got to so work can resume later.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep
+  requires Read, Write, Edit, Glob, Grep, Bash (git status)
 license: CC0-1.0
 ---
 
@@ -46,7 +46,7 @@ lesson to the user and wait for their answer before saving anything.
   environment, then ask. It lives in the current repository, or in a repository
   named in the conversation. For a separate repository with worktrees, use the
   specified worktree or fall back to `default`. For a plain repository, use the
-  current branch. If the file's repository does not exist on disk, stop and
+  current branch. If the file's repository does not exist on disk, abort and
   alert the user — do not clone it.
 
 ## Success criteria
@@ -200,10 +200,20 @@ lesson to the user and wait for their answer before saving anything.
   Leave your edits uncommitted, for the user to review and commit. This applies
   to the convention file, and to the memory store if it's under version control.
 
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
+
 ## Edge cases
 
 - If the session contained nothing worth saving, then say so explicitly and
-  stop. Do not lower the filter to produce output.
+  finish. Do not lower the filter to produce output.
 
 - If a candidate closely resembles an existing memory, then update the existing
   entry where it is stale or wrong, and edit it to fold the refinement in where

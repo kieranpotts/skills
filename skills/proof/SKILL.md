@@ -36,21 +36,11 @@ meaning unchanged.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
-- **Target codebase (OPTIONAL)** — Use the codebase to find changed prose files
-  only if the user did not specify which files to proofread. If the current
-  directory is in a Git worktree, use that worktree. Otherwise, identify the
-  repository from the conversation, for example from a path the user mentioned.
-  For a bare repository, use the specified worktree or, if none was specified,
-  the `default` worktree. For a plain repository, use the current branch. The
-  target MUST already exist locally. Do not clone it.
-
 - **A set of prose files (REQUIRED)** — Markdown, AsciiDoc, reStructuredText, or
-  plain text. Accept a file, a glob, or a directory to search recursively. If
-  the request names no files, default to the prose files changed in the target
-  codebase's working tree.
+  plain text. Accept a file, a glob, or a directory to search recursively.
 
 ## Success criteria
 
@@ -79,12 +69,7 @@ report what you need.
 1.  Resolve the set of files to proofread.
 
     List the files that match the requested path or glob. For directories,
-    include prose files in all subdirectories. If the user didn't specify any
-    files, use the prose files changed in the working tree.
-
-    ```sh
-    git status --porcelain
-    ```
+    include prose files in all subdirectories.
 
     Apply the file-selection rules below: prose files only, generated and
     vendored files skipped.
@@ -102,13 +87,13 @@ report what you need.
     Record what you changed for the summary, then drop the file from working
     memory before opening the next — do not re-read a completed file.
 
-4.  Report a summary and stop.
+4.  Report a summary.
 
     Print a concise summary grouped by file. For each file that changed, give a
     short bulleted list of the types of edits, eg. "3 typos, 1 subject-verb
     agreement, standardized 'web-site' to 'website'". Name any file reviewed but
     left unchanged, and any file skipped as generated or vendored. List every
-    item flagged for the author. Then stop.
+    item flagged for the author.
 
 ## Rules
 
@@ -194,11 +179,20 @@ report what you need.
   the keys, and never structural metadata such as slugs, IDs, dates, and tags.
   Where you are unsure whether a value is prose or data, leave it.
 
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
+
 ## Edge cases
 
-- If no file set is given and the working tree is clean, then there is nothing
-  to proofread and you MUST NOT prompt for a target. Stop and report that no
-  candidate files were found.
+- If the request names no files, or nothing matches, then you MUST NOT prompt
+  for a target. Abort and report that no candidate files were found.
 
 - If the files mix varieties of English and no project convention is
   discoverable, then you MUST NOT impose one. Leave the existing spellings,

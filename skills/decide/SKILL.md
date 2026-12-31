@@ -10,7 +10,8 @@ description: >-
   change". Do not use this skill to move an existing record through its
   lifecycle, nor to implement a decision already taken.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
+  requires Read, Write, Edit, Glob, Grep, WebFetch, WebSearch, Bash (git
+  status)
 license: CC0-1.0
 ---
 
@@ -44,7 +45,7 @@ Ask the user if a required input is missing or ambiguous.
   directory inside the current repository, or a separate local repository. For
   a separate repository with worktrees, use the specified worktree or fall back
   to `default`. For a plain repository, use the current branch. If the store
-  does not exist on disk, stop and alert the user — do not clone it. Do not
+  does not exist on disk, abort and alert the user — do not clone it. Do not
   assume a filesystem path, a file name, or a document structure. Projects
   variously call this an RFC archive, a decision log, an ADR directory, or a
   set of key design decisions; they are the same role.
@@ -93,7 +94,7 @@ Ask the user if a required input is missing or ambiguous.
     sets a precedent others will follow.
 
     If the decision is easy to reverse and affects only one module, explain
-    this and stop.
+    this and abort.
 
     Where the decision is already settled and only needs recording, still write
     it here — same store, same shape, entered at the store's state for a
@@ -172,8 +173,7 @@ Ask the user if a required input is missing or ambiguous.
      would be. Lead with the summary and keep it skimmable. Where a diagram
      carries the argument better than prose, embed one.
 
-12.  Self-review against the rules and success criteria, report the record, and
-     stop.
+12.  Self-review against the rules and success criteria, then report the record.
 
 ## Rules
 
@@ -198,7 +198,7 @@ Ask the user if a required input is missing or ambiguous.
   inevitable, is worse than listing no alternatives at all. It signals the
   decision was made before the RFC was written.
 
-- You MUST write the record and stop there. You MUST NOT commit it.
+- You MUST write the record and finish there. You MUST NOT commit it.
 
   Leave the record uncommitted in the store. Committing it, cutting a branch,
   opening a pull request, applying a label, and merging belong to the store's
@@ -225,6 +225,16 @@ Ask the user if a required input is missing or ambiguous.
 
   A proposal without an audience does not get reviewed. Identify whose comment
   is actually needed, and whose approval gates the decision.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
 
 ## Edge cases
 

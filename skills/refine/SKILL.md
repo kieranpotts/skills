@@ -12,7 +12,7 @@ description: >-
   use this skill to correct code that drifted from a criterion that was already
   right, nor to specify a new feature.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep
+  requires Read, Write, Edit, Glob, Grep, Bash (git status)
 license: CC0-1.0
 ---
 
@@ -50,7 +50,7 @@ time and wait for the answer before continuing.
   If neither settles it, ask. The store may be a directory inside the current
   repository, or a separate local repository. For a separate repository with
   worktrees, use the specified worktree or fall back to `default`. For a plain
-  repository, use the current branch. If the store does not exist on disk, stop
+  repository, use the current branch. If the store does not exist on disk, abort
   and alert the user — do not clone it. Do not assume a filesystem path, a file
   name, or a document structure.
 
@@ -86,7 +86,7 @@ time and wait for the answer before continuing.
   outside this refinement's edit.
 
 - Application code and test code MUST be unchanged. This skill produces a
-  specification change and stops there.
+  specification change and goes no further.
 
 ## Step-by-step instructions
 
@@ -198,6 +198,16 @@ time and wait for the answer before continuing.
 
   Leave the edits uncommitted in the specification store, for the user to review
   and commit.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
 
 ## Edge cases
 

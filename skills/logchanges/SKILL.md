@@ -10,7 +10,8 @@ description: >-
   "unreleased" section to a released version, to edit released sections, or to
   commit the changelog.
 compatibility: >-
-  requires Bash (logchanges-range.sh, git diff), Edit, Glob, Grep, Read
+  requires Bash (git status, logchanges-range.sh, git diff), Edit, Glob, Grep,
+  Read
 license: CC0-1.0
 ---
 
@@ -30,13 +31,13 @@ leave the changes uncommitted in the development trunk's worktree.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **The current worktree (REQUIRED)** — If the current directory is in a Git
   worktree, use that worktree. Otherwise, identify the repository from the
   conversation and use the specified worktree or, if none was specified, the
-  `default` worktree. It MUST already exist locally. If you can't find it, stop
+  `default` worktree. It MUST already exist locally. If you can't find it, abort
   and report the missing worktree. Do not clone the repository.
 
 - **The delivery pipeline (OPTIONAL)** — This is usually a major version number
@@ -54,7 +55,7 @@ report what you need.
   current worktree has checked out. The script finds or creates that worktree.
 
 - **The changelog (REQUIRED)** — Look for `CHANGELOG.md` at the root of the
-  trunk's worktree. If it's missing, stop and report it.
+  trunk's worktree. If it's missing, abort and report it.
 
 ## Success criteria
 
@@ -89,7 +90,7 @@ report what you need.
     The script resolves the pipeline and the trunk's worktree, refuses unless
     that worktree is clean, fetches, finds the release baseline, and checks that
     the changelog and the pipeline agree. It exits 2 and prints a reason on a
-    refusal: stop and report that reason. It exits 1 if you called it
+    refusal: abort and report that reason. It exits 1 if you called it
     incorrectly: correct the arguments and retry. Otherwise it prints a header
     of `key=value` lines, a line holding `---`, and then the commits since the
     baseline, oldest first, merges excluded. The header holds:
@@ -208,9 +209,19 @@ report what you need.
 - You MUST NOT edit a released section. Where you find an error in one, report
   it: released sections are the permanent record of what shipped.
 
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
+
 ## Edge cases
 
-- If the script's `prepare` command refuses, ie. exits 2, then stop and report
+- If the script's `prepare` command refuses, ie. exits 2, then abort and report
   its message. It covers a missing trunk, a refused `git worktree add`, a dirty
   trunk worktree, a changelog whose latest release falls outside the pipeline's
   version series, and a released version with no tag. Do not create the trunk,

@@ -14,8 +14,8 @@ changes uncommitted.
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't establish a reliable way to
-reproduce and check the failure, it stops and explains what's missing. It also
-stops if it can't find where the project records diagnoses.
+reproduce and check the failure, it aborts and explains what's missing. It also
+aborts if it can't find where the project records diagnoses.
 
 ## How to invoke
 

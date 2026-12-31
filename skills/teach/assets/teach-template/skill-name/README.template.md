@@ -12,7 +12,7 @@ Outcomes: the agent reports violations and leaves the files unchanged.
 **🤖 Non-interactive** — This skill instructs the agent to complete the task on
 its own. If it can't complete the task, rather than blocking by prompting you
 for clarification on anything it is unsure about, the agent is instead
-instructed to stop and return an error message. This makes the skill suitable
+instructed to abort and return an error message. This makes the skill suitable
 for using in unattended workflows.
 
 <!-- OR: -->

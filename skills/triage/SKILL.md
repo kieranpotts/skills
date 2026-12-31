@@ -9,8 +9,8 @@ description: >-
   an agent". Do not use this skill to implement a fix or to write the
   specification the fix works from.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, Bash (issue tracker CLI, project build
-  and test commands)
+  requires Read, Write, Edit, Glob, Grep, Bash (git status, issue tracker CLI,
+  project build and test commands)
 license: CC0-1.0
 ---
 
@@ -54,7 +54,7 @@ posting comments, or closing an issue.
   the current repository, or a separate local repository. For a separate
   repository with worktrees, use the specified worktree or fall back to
   `default`. For a plain repository, use the current branch. If the record is
-  identified but does not exist on disk, stop and alert the user — do not clone
+  identified but does not exist on disk, abort and alert the user — do not clone
   it. Where a project has none, propose a location rather than assuming one.
 
 ## Success criteria
@@ -200,7 +200,7 @@ posting comments, or closing an issue.
   without their consent, and is much harder to undo than a recommendation is to
   reject.
 
-- You MUST triage and stop there.
+- You MUST triage and finish there.
 
   The fix, and the specification that precedes it, are the caller's. Classifying
   an issue is not the same as taking it on.
@@ -250,6 +250,16 @@ posting comments, or closing an issue.
 - Questions to a reporter MUST each name what is missing and why it matters.
 
   "Please provide more info" is not a question, and produces no answer.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  to the parts of a filesystem that fall within a Git repository.
 
 ## Edge cases
 

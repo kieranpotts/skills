@@ -45,7 +45,7 @@ The following skills are included in this collection.
 | [**`plan`**](./skills/plan/)             | Decompose delivery into small, stable increments.                                  | 🤖   |
 | [**`probe`**](./skills/probe/)           | Run an interactive threat-modeling session. Record security risks.                 | 🤖🧑 |
 | [**`proof`**](./skills/proof/)           | Make light edits to documentation to improve spelling, grammar, and consistency.   | 🤖   |
-| [**`refactor`**](./skills/refactor/)     | Iterate the internal design of a system.                                           | 🤖   |
+| [**`refactor`**](./skills/refactor/)     | Make one small improvement to the internal design of a system.                     | 🤖   |
 | [**`refine`**](./skills/refine/)         | Produce new business requirements in response to acceptance testing feedback.      | 🤖🧑 |
 | [**`reflect`**](./skills/reflect/)       | Distill durable lessons from an agent session into memory.                         | 🤖🧑 |
 | [**`research`**](./skills/research/)     | Gather external sources on a topic and produce a cited research report.            | 🤖   |
@@ -214,7 +214,7 @@ Each skill runs in one of two modes.
 
 - Most skills run **non-interactively (🤖)**. The agent gathers the information
   it needs from its context and environment. If it can't find the artifacts or
-  knowledge it needs to complete the task, it stops and reports what's missing.
+  knowledge it needs to complete the task, it aborts and reports what's missing.
   These skills are suitable for use in unattended — "away-from-keyboard" or
   "specs-to-code" — workflows.
 

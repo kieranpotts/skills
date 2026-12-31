@@ -13,7 +13,7 @@ it couldn't verify.
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't tell where to write the
-documentation, it stops and reports what's missing. It flags gaps in the
+documentation, it aborts and reports what's missing. It flags gaps in the
 evidence for a maintainer to review.
 
 ## How to invoke

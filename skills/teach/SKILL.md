@@ -5,8 +5,8 @@ description: >-
   workflow into a skill, add a skill to a project, or review and improve an
   existing skill and its supporting files.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, WebFetch,
-  Bash (teach-validate.sh)
+  requires Read, Write, Edit, Glob, Grep, WebFetch, Bash (git status,
+  teach-validate.sh)
 license: CC0-1.0
 ---
 
@@ -25,7 +25,7 @@ Infer the inputs from the conversation, working directory, and environment.
 Ask the user if a required input is missing or ambiguous.
 
 - **Skill name (REQUIRED)** — The user MUST explicitly name the skill. If
-  the name is unclear or missing, stop and ask for it.
+  the name is unclear or missing, ask for it before going further.
 
 - **Skill description (REQUIRED)** — Identify the workflow, scope, rules,
   and expected output. For a revision to an existing skill, identify the
@@ -65,7 +65,7 @@ Ask the user if a required input is missing or ambiguous.
 2.  If you're updating a skill, read its `SKILL.md`, its `README.md`, and
     every bundled file.
 
-3.  If the existing skill doesn't follow the Agent Skills standard, stop
+3.  If the existing skill doesn't follow the Agent Skills standard, abort
     and explain why it isn't compliant. See <https://agentskills.io/>.
 
 4.  Check whether other skills in the same project or home directory already
@@ -77,7 +77,7 @@ Ask the user if a required input is missing or ambiguous.
     agent would need before it can follow the skill's instructions. Describe
     what the agent should produce and which tools it may use.
 
-6.  Specify when the agent should stop, and when it should ask the user
+6.  Specify when the agent should abort, and when it should ask the user
     questions. Follow the
     [interactivity guidelines](./references/teach-interactive.md) to choose
     between interactive and non-interactive modes.
@@ -132,9 +132,8 @@ Ask the user if a required input is missing or ambiguous.
   standard.
 
 - Changes MUST stay within the target skill directory, plus any entries in skill
-  indexes and manifests within the same project. Preserve any unrelated file
-  edits in the Git working tree. Leave application code, build configuration,
-  and dependencies untouched.
+  indexes and manifests within the same project. Leave application code, build
+  configuration, and dependencies untouched.
 
 - Each skill MUST do one job. Its instructions MUST work independently and
   MUST NOT name or invoke other skills, even within a family of skills.
@@ -144,6 +143,20 @@ Ask the user if a required input is missing or ambiguous.
 
 - You MUST NOT commit the new or revised skill. Leave your changes uncommitted,
   for the user to review and commit.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
+
+- A skill that doesn't commit MUST forbid staging, and MUST tell the agent to
+  abort if a Git working tree it reads or writes has staged, unstaged, or
+  untracked changes. It MUST skip that check for any directory outside Git.
 
 ### Naming
 

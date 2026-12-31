@@ -27,7 +27,7 @@ happens when someone uses the system.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase to reverse engineer. If the
@@ -43,7 +43,7 @@ report what you need.
   store may be a directory inside the target codebase or a separate local
   repository. For a separate repository with worktrees, use the specified
   worktree or fall back to `default`. For a plain repository, use the current
-  branch. If the store is ambiguous or does not exist on disk, stop and explain
+  branch. If the store is ambiguous or does not exist on disk, abort and explain
   which location needs clarifying. Do not clone it or assume a path, file name,
   or document structure.
 
@@ -76,14 +76,12 @@ report what you need.
 1.  Establish the baseline.
 
     Locate the codebase and the documentation store. Read the store's
-    conventions, templates, indexes, and existing views. Check which version
-    and environment the documentation describes.
+    conventions, templates, indexes, and existing views. Check which version and
+    environment the documentation describes.
 
-    Record the codebase revision with `git rev-parse HEAD`. Check
-    `git status --short` in each worktree before editing. Identify local
-    changes that affect the analysis and qualify any claims that depend on
-    them. Look for release records tying a build and configuration to a
-    deployment before describing production.
+    Record the codebase revision with `git rev-parse HEAD`. Look for release
+    records tying a build and configuration to a deployment before describing
+    production.
 
 2.  Decide what the reader needs to know.
 
@@ -192,8 +190,8 @@ report what you need.
 
 ## Rules
 
-- You MUST limit edits to descriptive architecture documentation. Preserve
-  unrelated work. You MUST NOT change the software, stage, commit, or publish.
+- You MUST limit edits to descriptive architecture documentation. You MUST NOT
+  change the software, commit, or publish.
 
 - You MUST describe the current system in the present tense. Leave judgments
   about its quality, proposed changes, and decisions about its future out of
@@ -205,6 +203,16 @@ report what you need.
 - You MUST use only local evidence and authorized, isolated tests with
   disposable data. You MUST NOT contact live systems or include credentials,
   personal data, or raw production payloads in the artifacts or report.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
 
 ## Edge cases
 

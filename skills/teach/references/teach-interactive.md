@@ -5,7 +5,7 @@ Declare the mode in the preamble to the skill's `## Parameters` section.
 
 Walk through the parameters, steps, and edge cases. For each prompt, check
 that the preamble permits it. For each missing input, check that the agent
-has a default, a permitted question, or a reason to stop.
+has a default, a permitted question, or a reason to abort.
 
 ## Interactive
 
@@ -22,6 +22,6 @@ Choose this mode if the agent can do the work without asking the user to
 resolve requirements or make decisions.
 
 Give each optional input a default. If a required input is missing or ambiguous,
-stop and report what's missing. Don't make an exception for asking where to find
-an artifact or how to access it. If an action requires approval the agent lacks,
-stop before that action.
+abort and report what's missing. Don't make an exception for asking where to
+find an artifact or how to access it. If an action requires approval the agent
+lacks, abort before that action.

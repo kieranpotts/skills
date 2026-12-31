@@ -8,13 +8,13 @@ between what the user wanted and what the software delivers, even when the
 software meets every acceptance criterion.
 
 The agent writes a validation report with an overall verdict and ranks any gaps
-by priority.
+by priority. It leaves the report uncommitted.
 
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't run the software, it uses evidence
 such as screenshots, telemetry, or acceptance tests and flags the missing
-walkthrough in its report. It stops if it can't find where to save the report.
+walkthrough in its report. It aborts if it can't find where to save the report.
 
 ## How to invoke
 

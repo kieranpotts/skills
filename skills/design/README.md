@@ -12,7 +12,7 @@ uncommitted.
 
 ## Interactivity
 
-**🤖 Non-interactive** — The agent stops if the specification lacks approval or
+**🤖 Non-interactive** — The agent aborts if the specification lacks approval or
 a key constraint is unclear. If two options tie, it presents both and leaves the
 choice to you.
 

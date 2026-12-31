@@ -9,7 +9,7 @@ description: >-
   "review my changes before I push", or "check this diff against the spec and
   our conventions". Do not use this skill to apply the fixes it recommends.
 compatibility: >-
-  requires Read, Glob, Grep, Bash (git diff, review host CLI)
+  requires Read, Glob, Grep, Bash (git status, git diff, review host CLI)
 license: CC0-1.0
 ---
 
@@ -29,7 +29,7 @@ unchanged.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase the change applies to. If the
@@ -48,11 +48,11 @@ report what you need.
 - **The artifact stores (REQUIRED)** — Where the specification, the decision
   records, and the project's standards live. Discover each rather than assuming
   it: check the session context first, then the local environment (a convention
-  file, a workspace manifest). If none settles it, stop and report what you
+  file, a workspace manifest). If none settles it, abort and report what you
   need. A store may be a directory inside the target codebase, or a separate
   local repository. For a separate repository with worktrees, use the specified
   worktree or fall back to `default`. For a plain repository, use the current
-  branch. If a store does not exist on disk, stop and alert the user — do not
+  branch. If a store does not exist on disk, abort and alert the user — do not
   clone it. Do not assume a filesystem path, a file name, or a document
   structure.
 
@@ -262,7 +262,7 @@ report what you need.
   right in one project is wrong in the next. Resolve each store first, then
   follow whatever conventions that store documents for itself.
 
-- You MUST report findings and stop there.
+- You MUST report findings and finish there.
 
   Fixing the code, restructuring it, or re-running the system is downstream work
   for someone else. A reviewer who starts editing forfeits the independence that
@@ -300,6 +300,16 @@ report what you need.
   One logical change per commit is the convention. A single squashed commit
   hides intermediate states and drive-by edits.
 
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
+
 ## Edge cases
 
 - If the review can't be posted, then report the host's error and give the
@@ -312,7 +322,7 @@ report what you need.
   procedure over your own diff as though it were a stranger's, before anyone
   else is asked to look. Most of the easy findings surface that way.
 
-- If the change is very large, then stop and ask the author to split it. Review
+- If the change is very large, then abort and ask the author to split it. Review
   effectiveness falls off sharply past a few hundred changed lines — reviewers
   skim and miss issues. An oversized change is a planning failure; say so, and
   address it there.

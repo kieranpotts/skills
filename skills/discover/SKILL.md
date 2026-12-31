@@ -9,7 +9,7 @@ description: >-
   about this feature". Do not use this skill to write acceptance criteria,
   technical design, or code.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, WebFetch
+  requires Read, Write, Edit, Glob, Grep, WebFetch, Bash (git status)
 license: CC0-1.0
 ---
 
@@ -42,7 +42,7 @@ for the PRD in conversation, one question at a time.
   may be a file inside the current repository, or a separate local repository.
   For a separate repository with worktrees, use the specified worktree or fall
   back to `default`. For a plain repository, use the current branch. If the
-  store does not exist on disk, stop and alert the user — do not clone it. Do
+  store does not exist on disk, abort and alert the user — do not clone it. Do
   not assume a filesystem path or file name.
 
 ## Success criteria
@@ -166,7 +166,7 @@ shape the question that follows.
      out the bundled template and write the result to the resolved store,
      following whatever conventions that store documents for itself.
 
-     Report the PRD as this skill's output and stop.
+     Report the PRD as this skill's output and finish.
 
 ## Rules
 
@@ -175,7 +175,7 @@ shape the question that follows.
   A user cannot answer four questions in a row without losing context, and
   batching erases the chance to let one answer shape the next.
 
-- You MUST produce the PRD and stop there.
+- You MUST produce the PRD and finish there.
 
   You MUST NOT translate its rules and examples into testable acceptance
   criteria, nor carry it into design. Those are separate downstream
@@ -222,6 +222,16 @@ shape the question that follows.
 - You MUST NOT commit the PRD.
 
   Leave it uncommitted in the store, for the user to review and commit.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
 
 ## Edge cases
 

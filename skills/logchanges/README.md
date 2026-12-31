@@ -12,7 +12,7 @@ the edits uncommitted.
 
 ## Interactivity
 
-**🤖 Non-interactive** — The agent stops and explains why if the development
+**🤖 Non-interactive** — The agent aborts and explains why if the development
 worktree has pending changes or the changelog disagrees with the release tags.
 
 ## How to invoke

@@ -10,8 +10,8 @@ description: >-
   to fix the defects it finds, to amend the specification, or to release the
   change.
 compatibility: >-
-  requires Read, Write, Glob, Grep, WebFetch, Bash (test runners, scanners,
-  benchmarks)
+  requires Read, Write, Glob, Grep, WebFetch, Bash (git status, test runners,
+  scanners, benchmarks)
 license: CC0-1.0
 ---
 
@@ -31,7 +31,7 @@ attempting a fix.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase holding the change. If the
@@ -50,12 +50,12 @@ report what you need.
   change is meant to satisfy. Discover where it lives rather than assuming:
   check the session context first, then the local environment (a convention
   file, a workspace manifest, an existing directory). If neither settles it,
-  stop and report that. Its store may be a directory inside the target codebase,
-  or a separate local repository. For a separate repository with worktrees, use
-  the specified worktree or fall back to `default`. For a plain repository, use
-  the current branch. If the store does not exist on disk, stop and alert the
-  user — do not clone it. Do not assume a filesystem path, a file name, or a
-  document structure.
+  abort and report that. Its store may be a directory inside the target
+  codebase, or a separate local repository. For a separate repository with
+  worktrees, use the specified worktree or fall back to `default`. For a plain
+  repository, use the current branch. If the store does not exist on disk, abort
+  and alert the user — do not clone it. Do not assume a filesystem path, a file
+  name, or a document structure.
 
 - **Exploratory time-box (OPTIONAL)** — How long to spend probing off-script.
   Default to 15-30 minutes of work for a typical change, and longer where the
@@ -63,7 +63,7 @@ report what you need.
 
 - **Report store (REQUIRED)** — Where the verification report is persisted.
   Resolve it the same way as the specification's store. Resolve the store before
-  you start. If nothing settles it, stop and report that.
+  you start. If nothing settles it, abort and report that.
 
 ## Success criteria
 
@@ -139,12 +139,12 @@ report what you need.
 
     Map each AC to its status and evidence, note the environment, classify every
     FAIL, and close with the verdict. Write the report in the report store,
-    following whatever conventions it documents for itself. Stop there — do not
-    act on it.
+    following whatever conventions it documents for itself. Finish there — do
+    not act on it.
 
 ## Rules
 
-- You MUST report and stop at that boundary.
+- You MUST report and finish at that boundary.
 
   Diagnosing the defects, editing the specification, and releasing the change
   are the caller's work. Keeping them out of this task is what lets the report
@@ -191,6 +191,16 @@ report what you need.
 
   Leave it uncommitted in the report store, for the caller to
   review and commit.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
 
 ## Edge cases
 

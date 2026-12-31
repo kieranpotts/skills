@@ -6,8 +6,8 @@ new session.
 The agent summarizes what you've completed, what remains to be done, and where
 to start. It links to relevant project files and highlights potential pitfalls.
 
-The agent writes a temporary handoff document outside the project and gives you
-its path.
+The agent writes a temporary handoff document outside the project, leaves it
+uncommitted, and gives you its path.
 
 ## Interactivity
 
@@ -34,8 +34,9 @@ agent already holds, not open-ended analysis.
 
 ## Suggested workflows
 
-If you pause a coding task, run **`handoff`** before closing the session. Give
-the next agent the path to the handoff document and ask it to resume the work.
+If you pause a coding task, commit your work, then run **`handoff`** before
+closing the session. Give the next agent the path to the handoff document and
+ask it to resume the work.
 
 ```mermaid
 flowchart LR

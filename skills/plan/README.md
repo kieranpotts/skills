@@ -13,7 +13,7 @@ uncommitted.
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't establish the agreed design,
-acceptance criteria, or project conventions, it stops and reports what's
+acceptance criteria, or project conventions, it aborts and reports what's
 missing.
 
 ## How to invoke

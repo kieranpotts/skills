@@ -7,7 +7,7 @@ description: >-
   "what are the options for X". Do not use this skill to make the decision the
   research informs, or to file the findings into their destination.
 compatibility: >-
-  requires Read, Write, Glob, Grep, WebSearch, WebFetch
+  requires Read, Write, Glob, Grep, WebSearch, WebFetch, Bash (git status)
 license: CC0-1.0
 ---
 
@@ -27,7 +27,7 @@ documentation apart from the report itself.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **A knowledge gap to close (REQUIRED)** — A topic or question blocked on
@@ -53,9 +53,9 @@ report what you need.
   repository, or a separate local repository. For a separate repository with
   worktrees, use the specified worktree or fall back to `default`. For a plain
   repository, use the current branch. If the store is identified but does not
-  exist on disk, stop and alert the user — do not clone it. Do not assume a path
-  or a file format. Resolve the store before you start. If nothing settles it,
-  stop and report that.
+  exist on disk, abort and alert the user — do not clone it. Do not assume a
+  path or a file format. Resolve the store before you start. If nothing settles
+  it, abort and report that.
 
 - **As-of date (OPTIONAL)** — The date the findings are photographed at. Default
   to today.
@@ -92,7 +92,7 @@ report what you need.
     testing claims against evidence. For example, narrow "research library X"
     to "Does library X support streaming responses, and from which version?"
     Identify the decision the answer will inform. Use it to judge how far to
-    investigate and when to stop.
+    investigate and when to finish.
 
     Where the request is too broad to answer in one pass, narrow it to the
     questions that actually block progress and list the rest as deferred.
@@ -131,7 +131,7 @@ report what you need.
 
 7.  Name where the findings should go next — an input to a design decision, a
     decision record, a persisted memory entry, or simply the user's review — and
-    stop there. Filing them is a separate step the caller initiates.
+    finish there. Filing them is a separate step the caller initiates.
 
 ## Rules
 
@@ -157,7 +157,7 @@ report what you need.
 - You MUST NOT run an external search where the codebase or the project's own
   documentation already answers the question.
 
-- You MUST stop once the framed questions are answered to the confidence the
+- You MUST finish once the framed questions are answered to the confidence the
   decision needs.
 
   Research expands to fill the time available. Continuing to read for
@@ -173,6 +173,16 @@ report what you need.
 
   Leave it uncommitted in the report store, for the caller to
   review and commit.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
 
 ## Edge cases
 

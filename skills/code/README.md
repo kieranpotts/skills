@@ -6,12 +6,12 @@ The agent writes a failing test for the next behavior, adds just enough code to
 make the test pass, and refactors the code. It repeats this cycle until the
 step is complete.
 
-The agent commits the implementation and its tests together.
+The agent leaves the implementation and its tests uncommitted.
 
 ## Interactivity
 
 **🤖 Non-interactive** — If the step is ambiguous or too large for a single
-reviewable change, the agent stops and explains what needs clarifying or
+reviewable change, the agent aborts and explains what needs clarifying or
 splitting.
 
 ## How to invoke

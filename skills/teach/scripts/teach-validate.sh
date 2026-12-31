@@ -352,7 +352,7 @@ check_parameters() {
     BEGIN {
       lead = "Infer the inputs from the conversation, working directory, and environment. "
       interactive = lead "Ask the user if a required input is missing or ambiguous."
-      unattended = lead "Do not prompt the user. If a required input is missing or ambiguous, stop and report what you need."
+      unattended = lead "Do not prompt the user. If a required input is missing or ambiguous, abort and report what you need."
     }
     /^## +/ {
       finish_block()

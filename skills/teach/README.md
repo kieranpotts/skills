@@ -3,7 +3,7 @@
 Use the **`teach`** skill to create or revise a reusable agent skill.
 
 You describe when the agent should follow the workflow, what it should produce,
-and when it should stop or ask for help. The agent turns that guidance into
+and when it should abort or ask for help. The agent turns that guidance into
 instructions it can follow in future sessions.
 
 The agent writes or updates the skill and its readme, then validates the skill.
@@ -22,7 +22,7 @@ significantly, it asks you to clarify the scope before proceeding.
 > Report violations and leave the files unchanged.
 
 > Turn the release checklist we just used into an unattended `draft-notes`
-> skill. Draft release notes from the changes and stop before publishing.
+> skill. Draft release notes from the changes and end before publishing.
 
 > Review the deploy skill. Update its instructions, readme, and examples
 > in place so they all explain what happens if a health check fails.

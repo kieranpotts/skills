@@ -13,8 +13,8 @@ questions. It leaves the report uncommitted.
 ## Interactivity
 
 **🤖 Non-interactive** — If the question is unclear, or the agent can't find
-where to save the report, it stops and reports what's missing. If it can't reach
-external sources, it reports what local evidence supports and what remains
+where to save the report, it aborts and reports what's missing. If it can't
+reach external sources, it reports what local evidence supports and what remains
 unverified.
 
 ## How to invoke

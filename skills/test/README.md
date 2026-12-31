@@ -12,7 +12,7 @@ overall verdict. It leaves the report uncommitted.
 
 ## Interactivity
 
-**🤖 Non-interactive** — The agent stops if it can't find the acceptance
+**🤖 Non-interactive** — The agent aborts if it can't find the acceptance
 criteria or the place to save its report. If it can't check a particular
 criterion, it marks it as blocked and explains why.
 

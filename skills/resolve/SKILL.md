@@ -28,7 +28,7 @@ whether the reviewer was right to raise the issue.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase whose pull request is under
@@ -85,7 +85,7 @@ report what you need.
     `skill_dir` to the directory containing these instructions and run the
     bundled script. It prints one JSON object per open thread. On failure it
     exits 1, or 2 if you called it incorrectly. Correct a usage error and retry,
-    otherwise stop and report the script's message.
+    otherwise abort and report the script's message.
 
     ```sh
     "$skill_dir/scripts/resolve-threads.sh" list <number>
@@ -94,7 +94,7 @@ report what you need.
     Capture each thread's `id`, anchored `path` and `line`, and requested change
     (`body`). A thread with `isOutdated` set was anchored to code that has since
     changed, so re-anchor it in step 2. If there are no open comments, report
-    that and stop.
+    that and finish.
 
 2.  Pin the working base.
 
@@ -126,7 +126,7 @@ report what you need.
     Commit the fixes with a message tying them to the review, eg.
     `fix: address review comments on order validation`. Keep this work in its
     own commit(s), separate from the commits under review, then push the branch.
-    If the push fails, stop and report it, leaving every thread open.
+    If the push fails, abort and report it, leaving every thread open.
 
 7.  Reply to each thread, then mark it resolved.
 

@@ -11,7 +11,7 @@ version control conventions.
 ## Interactivity
 
 **🤖 Non-interactive** — The agent commits without asking you to confirm the
-file list. It stops if the branch prohibits commits, `HEAD` is detached, or a
+file list. It aborts if the branch prohibits commits, `HEAD` is detached, or a
 Git operation such as a rebase is in progress.
 
 ## How to invoke

@@ -3,9 +3,8 @@
 This report summarizes the inputs, behavior, interactivity, and outputs of all
 27 skills in this collection. It is based on a full read of every `SKILL.md`,
 cross-checked against the skill readmes, at revision `70f8d25` (2026-12-30). The
-skills were read, not run. The report also covers later changes to 15 of the
-skills, which added no-commit rules, made `review` post to pull requests, and
-made report stores mandatory.
+skills were read, not run. The report has since been updated for later changes,
+up to revision `9441be0` and the uncommitted edits that follow it.
 
 - [Common behavior](#common-behavior)
 - [Overview](#overview)
@@ -18,7 +17,7 @@ them.
 
 - **Input resolution** — Every skill infers its inputs from the conversation,
   the working directory, and the environment. If a required input is missing or
-  ambiguous, interactive skills ask the user. Non-interactive skills stop and
+  ambiguous, interactive skills ask the user. Non-interactive skills abort and
   report what they need.
 
 - **Target codebase** — Skills that work on a codebase use the current Git
@@ -29,7 +28,17 @@ them.
   as its specifications or decision records. It can be a directory in the
   codebase or a separate local repository. Skills discover stores rather than
   assume a path, and follow each store's own templates and conventions. If a
-  store is identified but isn't on disk, they stop.
+  store is identified but isn't on disk, they abort.
+
+- **Version control** — Only `commit` and `resolve` commit. The other 25 skills
+  never stage changes, and leave any files they write uncommitted. The one gap
+  is `triage`, whose instructions forbid staging but don't mention committing.
+
+- **Clean working tree** — The same 25 skills abort if a Git working tree they
+  read or write has staged, unstaged, or untracked changes. They skip the check
+  outside Git. So when skills run in sequence on the same repository, each one's
+  output has to be committed before the next can start. For example, `diagnose`
+  leaves a failing test that must be committed before `fix` can run.
 
 ## Overview
 
@@ -41,32 +50,32 @@ committing its output.
 | Skill                       | Mode | Main output                               | Destination                                   | Git effect                      |
 | --------------------------- | ---- | ----------------------------------------- | --------------------------------------------- | ------------------------------- |
 | [`audit`](#audit)           | 🤖   | Architecture audit report                 | Audit reports store                           | Leaves edits uncommitted        |
-| [`code`](#code)             | 🤖   | Code and tests for one step               | Target codebase                               | Commits                         |
+| [`code`](#code)             | 🤖   | Code and tests for one step               | Target codebase                               | Leaves edits uncommitted        |
 | [`commit`](#commit)         | 🤖   | One Git commit                            | Checked-out branch                            | Commits                         |
 | [`decide`](#decide)         | 🤖🧑 | RFC or ADR                                | Decision store                                | Leaves edits uncommitted        |
 | [`design`](#design)         | 🤖   | Decision record                           | Decision store                                | Leaves edits uncommitted        |
 | [`diagnose`](#diagnose) ⭐  | 🤖   | Diagnosis and a failing test              | Handover store and target codebase            | Leaves edits uncommitted        |
 | [`discover`](#discover)     | 🤖🧑 | Product requirements document (PRD)       | Product requirements store                    | Leaves edits uncommitted        |
 | [`elaborate`](#elaborate)   | 🤖🧑 | Sharpened design, glossary, and decisions | The draft, the glossary, and decision store   | Leaves edits uncommitted        |
-| [`fix`](#fix)               | 🤖   | Minimal verified repair                   | Target codebase                               | Commits                         |
-| [`handoff`](#handoff)       | 🤖   | Handoff document                          | Temporary directory, outside the project      | None                            |
-| [`logchanges`](#logchanges) | 🤖   | "Unreleased" changelog entries            | `CHANGELOG.md` in the trunk's worktree        | Leaves edits unstaged           |
+| [`fix`](#fix)               | 🤖   | Minimal verified repair                   | Target codebase                               | Leaves edits uncommitted        |
+| [`handoff`](#handoff)       | 🤖   | Handoff document                          | Temporary directory, outside the project      | Leaves edits uncommitted        |
+| [`logchanges`](#logchanges) | 🤖   | "Unreleased" changelog entries            | `CHANGELOG.md` in the trunk's worktree        | Leaves edits uncommitted        |
 | [`plan`](#plan)             | 🤖   | Numbered delivery plan                    | Plan store                                    | Leaves edits uncommitted        |
 | [`probe`](#probe)           | 🤖🧑 | Threat report and register entries        | Risk store                                    | Leaves edits uncommitted        |
-| [`proof`](#proof)           | 🤖   | Copy edits                                | The target prose files                        | Leaves edits unstaged           |
-| [`refactor`](#refactor)     | 🤖   | Series of refactoring moves               | Target codebase                               | Commits each move               |
+| [`proof`](#proof)           | 🤖   | Copy edits                                | The target prose files                        | Leaves edits uncommitted        |
+| [`refactor`](#refactor)     | 🤖   | One small refactor                        | Target codebase                               | Leaves edits uncommitted        |
 | [`refine`](#refine)         | 🤖🧑 | Revised requirements and rationale        | Specification store                           | Leaves edits uncommitted        |
 | [`reflect`](#reflect)       | 🤖🧑 | Approved lessons                          | Agent memory or the project's convention file | Leaves edits uncommitted        |
 | [`research`](#research) ⭐  | 🤖   | Cited research report                     | Report store                                  | Leaves edits uncommitted        |
 | [`resolve`](#resolve)       | 🤖   | Review fixes and thread replies           | Pull request branch and review host           | Commits and pushes              |
-| [`reverse`](#reverse)       | 🤖   | As-built architecture docs                | Design documentation store                    | Leaves edits unstaged           |
+| [`reverse`](#reverse)       | 🤖   | As-built architecture docs                | Design documentation store                    | Leaves edits uncommitted        |
 | [`review`](#review)         | 🤖   | Findings and a verdict                    | Pull request                                  | None                            |
-| [`specify`](#specify)       | 🤖   | Software requirements specification (SRS) | Specification store                           | Follows the store's procedure   |
+| [`specify`](#specify)       | 🤖   | Software requirements specification (SRS) | Specification store                           | Leaves edits uncommitted        |
 | [`spike`](#spike)           | 🤖   | Answer to one design question             | Store that owns the question                  | Leaves edits uncommitted        |
 | [`teach`](#teach)           | 🤖🧑 | Skill directory                           | Target project or home directory              | Leaves edits uncommitted        |
 | [`test`](#test) ⭐          | 🤖   | Verification report                       | Report store                                  | Leaves edits uncommitted        |
-| [`triage`](#triage)         | 🤖🧑 | Labels, comments, and issue closure       | Issue tracker                                 | None                            |
-| [`validate`](#validate) ⭐  | 🤖   | Validation report                         | Report store                                  | Makes no commits                |
+| [`triage`](#triage)         | 🤖🧑 | Labels, comments, and issue closure       | Issue tracker and rejected-ideas record       | Doesn't say                     |
+| [`validate`](#validate) ⭐  | 🤖   | Validation report                         | Report store                                  | Leaves edits uncommitted        |
 
 ## Skill details
 
@@ -90,16 +99,17 @@ committing its output.
 
 - **Input** — A target codebase and one step whose design is settled, such as a
   numbered plan step. Optionally, the store holding that step, and the project's
-  coding, testing, and commit conventions.
+  coding and testing conventions.
 
 - **What it does** — Implements the step test-first, in single red, green, and
-  refactor cycles. It stops if the step is too big for one reviewable diff.
+  refactor cycles. It aborts if the step is too big for one reviewable diff, or
+  isn't practical without a refactor first.
 
 - **Interactive** — No.
 
-- **Output** — One commit in the target codebase, holding the code and its
-  tests. Preparatory refactors and characterization tests go in earlier commits.
-  It doesn't push.
+- **Output** — The code and its tests, left uncommitted in the target codebase.
+  The response lists the files changed, the test result, any characterization
+  tests, and anything deferred, such as a refactor.
 
 ### `commit`
 
@@ -115,6 +125,7 @@ committing its output.
 
 - **Output** — Exactly one new commit on the checked-out branch. The response
   opens with the commit's short hash, then gives the subject and files. It
+  points out any committed file that the user's description didn't cover. It
   doesn't push.
 
 ### `decide`
@@ -126,7 +137,7 @@ committing its output.
 - **What it does** — Frames the decision in one contestable sentence, separates
   facts from assumptions, and weighs at least two alternatives plus doing
   nothing. It recommends one and states what would change that recommendation.
-  It stops if the decision is too small to need a record.
+  It aborts if the decision is too small to need a record.
 
 - **Interactive** — Yes. It asks for missing details such as motivation,
   constraints, options, and stakeholders.
@@ -137,7 +148,7 @@ committing its output.
 ### `design`
 
 - **Input** — An approved specification, the specification store, and the
-  decision store. It stops if the specification isn't approved.
+  decision store. It aborts if the specification isn't approved.
 
 - **What it does** — Lists the constraints, ranks nine design qualities for the
   domain, and compares two to four options for each significant decision. It
@@ -166,8 +177,8 @@ committing its output.
   - A diagnosis with the symptom, repro command, causal chain, and suggested
     remedy. It goes in the handover store.
 
-  - A failing regression test, left in the target codebase. If no suitable test
-    seam exists, the diagnosis says so instead.
+  - A failing regression test, left uncommitted in the target codebase. If no
+    suitable test seam exists, the diagnosis says so instead.
 
 ### `discover`
 
@@ -196,7 +207,8 @@ committing its output.
   claims against the code.
 
 - **Interactive** — Yes. It asks one question at a time, each with a recommended
-  answer. If the user is away, it pauses.
+  answer. It challenges weak answers, but accepts the user's final decision. If
+  the user is away, it pauses.
 
 - **Output** — Edits to the draft design and the glossary, made as each point is
   settled. It adds decision records only for choices that are hard to reverse,
@@ -212,12 +224,12 @@ committing its output.
 - **What it does** — Makes the smallest change that removes the cause, then
   re-runs the original command and the project's other checks. If there's a
   regression test, it also confirms that the test fails with the fix reverted.
-  It stops if the cause isn't established.
+  It aborts if the cause isn't established.
 
 - **Interactive** — No.
 
-- **Output** — The repair in the target codebase, in its own commit. The commit
-  message restates the diagnosed cause, if there was a diagnosis.
+- **Output** — The repair, left uncommitted in the target codebase. The response
+  restates the diagnosed cause, if there was a diagnosis.
 
 ### `handoff`
 
@@ -232,8 +244,8 @@ committing its output.
 
 - **Output** — A disposable file, eg. `handoff-<topic>-<timestamp>.md`, in
   `TMPDIR`, `TEMP`, or `/tmp`, unless the user names another location outside
-  the project. Unrelated streams of work get one file each. The response gives
-  the absolute path.
+  the project. It is left uncommitted wherever it goes. Unrelated streams of
+  work get one file each. The response gives the absolute path.
 
 ### `logchanges`
 
@@ -246,10 +258,10 @@ committing its output.
 
 - **Interactive** — No.
 
-- **Output** — Unstaged edits to the "unreleased" section of `CHANGELOG.md`, in
-  the development trunk's worktree. That might not be the current worktree, and
-  the script may create it. The response opens with `updated` or `no changes`,
-  followed by the worktree path and a list of entries.
+- **Output** — Uncommitted edits to the "unreleased" section of `CHANGELOG.md`,
+  in the development trunk's worktree. That might not be the current worktree,
+  and the script may create it. The response opens with `updated` or
+  `no changes`, followed by the worktree path and a list of entries.
 
 ### `plan`
 
@@ -286,8 +298,7 @@ committing its output.
 ### `proof`
 
 - **Input** — A set of prose files, given as a file, glob, or directory.
-  Optionally, a target codebase. If no files are named, it uses the prose files
-  changed in the working tree.
+  It aborts if no files are named.
 
 - **What it does** — Corrects spelling, grammar, punctuation, and inconsistent
   terminology. It leaves code, markup, structure, and facts alone, and flags
@@ -295,23 +306,24 @@ committing its output.
 
 - **Interactive** — No.
 
-- **Output** — Unstaged edits to the target files, made in place. The response
-  summarizes the changes, skipped files, and flagged items by file.
+- **Output** — Uncommitted edits to the target files, made in place. The
+  response summarizes the changes, skipped files, and flagged items by file.
 
 ### `refactor`
 
 - **Input** — A target codebase, the code to restructure, one design quality to
   improve, and passing tests that cover the code.
 
-- **What it does** — Restructures the code in small moves without changing its
-  observable behavior, running the tests after each one. It adds
-  characterization tests first if coverage is thin. It stops if it uncovers a
-  bug or a design change.
+- **What it does** — Makes one small structural change, such as extracting a
+  function, without changing observable behavior, then runs the tests. It adds
+  characterization tests first if coverage is thin. It reports any bug it
+  uncovers without fixing it, and aborts if the work is really a design change.
 
 - **Interactive** — No.
 
-- **Output** — A series of commits in the target codebase, one per move. The
-  response reports the improvement as a before-and-after measurement.
+- **Output** — One refactor, left uncommitted in the target codebase. The
+  response reports the improvement as a before-and-after measurement, and lists
+  any follow-up refactors.
 
 ### `refine`
 
@@ -390,8 +402,8 @@ committing its output.
 - **Interactive** — No.
 
 - **Output** — New or updated architecture docs and diagrams in the design
-  documentation store, left unstaged. The response gives the revision, coverage,
-  checks run, and open questions. The software is unchanged.
+  documentation store, left uncommitted. The response gives the revision,
+  coverage, checks run, and open questions. The software is unchanged.
 
 ### `review`
 
@@ -422,10 +434,10 @@ committing its output.
 
 - **Interactive** — No.
 
-- **Output** — A specification in the specification store, left awaiting review.
-  Following the store's procedure may also create a branch, a pull request, or a
-  discussion thread. If it rejects the PRD, the store is unchanged and the
-  response lists the gaps.
+- **Output** — A specification in the specification store, left uncommitted and
+  awaiting review. It takes no lifecycle action, such as creating a branch or a
+  pull request. If it rejects the PRD, the store is unchanged and the response
+  lists the gaps.
 
 ### `spike`
 
@@ -506,5 +518,5 @@ committing its output.
 - **Interactive** — No.
 
 - **Output** — One report with up to ten prioritized findings and a verdict of
-  MEETS THE NEED or GAPS FOUND. It goes in the report store. No code or
-  specification changes.
+  MEETS THE NEED or GAPS FOUND. It goes in the report store, uncommitted. No
+  code or specification changes.

@@ -28,7 +28,7 @@ without copying their contents.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **The current session's context (REQUIRED)** — The work done, the decisions
@@ -84,9 +84,9 @@ report what you need.
 
 3.  Establish the state of the codebase.
 
-    Read the current branch, the working-tree status, and recent commits, so the
-    next session is not surprised by uncommitted or in-flight work. Note any
-    known test failures and any temporary instrumentation left behind.
+    If the codebase is in a Git repository, read the current branch and recent
+    commits, so the next session knows where the work stands. Note any known
+    test failures.
 
 4.  Draft the document, following the structure under Examples.
 
@@ -97,7 +97,7 @@ report what you need.
     addresses; and internal-only URLs or hostnames. Where in doubt, redact.
 
 6.  Write the file, naming it so it is recognizable later, eg.
-    `handoff-<topic>-<timestamp>.md`, then report its absolute path and stop.
+    `handoff-<topic>-<timestamp>.md`, then report its absolute path.
 
 ## Rules
 
@@ -131,10 +131,25 @@ report what you need.
   Whether the next session is an agent or a human is the caller's concern, not
   yours, so the document SHOULD read equally well to both.
 
+- You MUST NOT commit the handoff document.
+
+  Leave it uncommitted where you wrote it. This applies even if the user names
+  an output location that is in a Git repository.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
+
 ## Edge cases
 
 - If a context limit is imminent, then write the handoff immediately, even with
-  other work mid-flight, and record what was interrupted under what is open.
+  the task unfinished, and record what was interrupted under what is open.
 
 - If the session covered two or more unrelated streams of work, then write one
   handoff per stream, and report each path. A single document covering unrelated
@@ -145,7 +160,7 @@ report what you need.
   would let the next session build on a decision nobody made.
 
 - If the session covered nothing substantive, and the user named no topic, then
-  say so and stop. Do not write a document.
+  say so and abort. Do not write a document.
 
 - If the handoff is explicitly for a human rather than an agent, then replace
   the suggested next steps section with a single concrete first action for them
@@ -167,8 +182,7 @@ report what you need.
   its blocker named.
 
   ## State of the codebase
-  Current branch, working-tree status, tests known to be failing, any
-  temporary instrumentation still in place.
+  Current branch, recent commits, and tests known to be failing.
 
   ## Suggested next steps
   The work the next session could pick up — eg. decomposition if the plan

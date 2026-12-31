@@ -11,7 +11,7 @@ description: >-
   design before we build it". Do not use this skill to originate a design, to
   decompose one into increments, or to implement one.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep
+  requires Read, Write, Edit, Glob, Grep, Bash (git status)
 license: CC0-1.0
 ---
 
@@ -71,7 +71,7 @@ time and wait for the answer before asking the next.
   target codebase, or a separate local repository. For a separate repository
   with worktrees, use the specified worktree or fall back to `default`. For a
   plain repository, use the current branch. If a store is identified but its
-  repository does not exist on disk, stop and alert the user — do not clone it.
+  repository does not exist on disk, abort and alert the user — do not clone it.
   Do not assume a filesystem path, a file name, or a document structure.
 
 ## Success criteria
@@ -143,7 +143,7 @@ time and wait for the answer before asking the next.
 
 8.  End when the tree is resolved.
 
-    Stop once every open decision is resolved or explicitly deferred, terms
+    Finish once every open decision is resolved or explicitly deferred, terms
     match the glossary, and no contradictions remain. Report the sharpened
     design — or, where elaboration uncovered a flaw too large to resolve, report
     that the draft needs structural rework before it can proceed.
@@ -211,7 +211,7 @@ time and wait for the answer before asking the next.
   as it solidifies. Put it where that project would conventionally expect it,
   and say where you put it.
 
-- You MUST sharpen the design and stop there.
+- You MUST sharpen the design and finish there.
 
   Decomposing it into increments and implementing it are the caller's work. This
   skill's product is a design someone else can now break up with no questions
@@ -226,21 +226,31 @@ time and wait for the answer before asking the next.
   Leave the changes to the draft, the glossary, and the decision store
   uncommitted, for the user to review and commit.
 
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
+
 ## Edge cases
 
 - If the user is away from the keyboard, then do not push ahead silently. Pause,
   leave a one-line note ("queued questions: 1, 2, 3 — asking 1 when you're
-  back"), and stop. The value comes from the dialogue; a unilateral decision
+  back"), and abort. The value comes from the dialogue; a unilateral decision
   document defeats it.
 
 - If the draft turns out to be too unfinished to elaborate, ie. three or four
   questions in a row reveal that the design has not actually decided anything,
-  then stop and report that the draft needs reworking from scratch. Elaboration
+  then abort and report that the draft needs reworking from scratch. Elaboration
   cannot rescue a draft with no spine.
 
-- If a question reveals a missing acceptance criterion, then stop, capture the
-  gap, and suggest the user revise the requirements. Do not paper over it with a
-  guess at what the requirement probably is.
+- If a question reveals a missing acceptance criterion, then capture the gap,
+  suggest the user revise the requirements, and abort. Do not paper over it with
+  a guess at what the requirement probably is.
 
 - If the user disagrees with your recommended answer, then good — that is the
   signal that the recommendation surfaced a real choice. Ask one follow-up to

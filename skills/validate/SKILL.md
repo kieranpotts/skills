@@ -9,7 +9,7 @@ description: >-
   whether the code satisfies its acceptance criteria — that is verification,
   not validation.
 compatibility: >-
-  requires Read, Write, Glob, Grep, Bash (running the software)
+  requires Read, Write, Glob, Grep, Bash (git status, running the software)
 license: CC0-1.0
 ---
 
@@ -28,7 +28,7 @@ priority order. Leave the specification and code unchanged.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase of the system under validation.
@@ -45,7 +45,7 @@ report what you need.
   a directory inside the target codebase, or a separate local repository. For a
   separate repository with worktrees, use the specified worktree or fall back
   to `default`. For a plain repository, use the current branch. If the store
-  does not exist on disk, stop and alert the user — do not clone it. Do not
+  does not exist on disk, abort and alert the user — do not clone it. Do not
   assume a filesystem path, a file name, or a document structure.
 
 - **Statement of need (OPTIONAL)** — A preserved product requirements document,
@@ -60,7 +60,7 @@ report what you need.
 
 - **Report store (REQUIRED)** — Where the validation report is persisted.
   Resolve it the same way as the specification's store. Resolve the store before
-  you start. If nothing settles it, stop and report that.
+  you start. If nothing settles it, abort and report that.
 
 ## Success criteria
 
@@ -84,11 +84,10 @@ report what you need.
   GAPS FOUND. An implied verdict does not count.
 
 - The report MUST be written to the report store, using its documented
-  conventions.
+  conventions, and MUST be left uncommitted.
 
-- The working tree MUST be unchanged when the task ends, beyond the validation
-  report itself: no specification edits, no code
-  edits, no commits, branches, issues, or pull requests.
+- Nothing else MUST have changed when the task ends: no specification edits, no
+  code edits, no commits, branches, issues, or pull requests.
 
 ## Step-by-step instructions
 
@@ -148,7 +147,7 @@ report what you need.
     ...
     ```
 
-6.  Deliver the report and the verdict, then stop.
+6.  Deliver the report and the verdict, then finish.
 
     Write the report in the report store, following whatever conventions it
     documents for itself. Acting on the report belongs to whoever revises the
@@ -189,6 +188,19 @@ report what you need.
 
   Where the need has to be reconstructed rather than read, say so in the
   finding, so the reader can weigh it accordingly.
+
+- You MUST NOT commit the validation report. Leave it uncommitted in the
+  report store, for the caller to review and commit.
+
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  to the parts of a filesystem that fall within a Git repository.
 
 ## Edge cases
 

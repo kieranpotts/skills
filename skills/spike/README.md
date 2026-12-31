@@ -12,7 +12,7 @@ experimental code. It leaves its changes uncommitted.
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't identify a single testable question,
-it stops and explains why. When time runs out, it reports the result, even if
+it aborts and explains why. When time runs out, it reports the result, even if
 it's inconclusive.
 
 ## How to invoke

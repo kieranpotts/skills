@@ -9,7 +9,8 @@ description: >-
   experiment on X". Do not use this skill to build production code, or to
   prototype something that is intended to ship.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep, Bash (running the spike code)
+  requires Read, Write, Edit, Glob, Grep, Bash (git status, running the spike
+  code)
 license: CC0-1.0
 ---
 
@@ -29,7 +30,7 @@ the production software or incorporate any of the experiment into it.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **Target codebase (REQUIRED)** — The codebase the question concerns. If the
@@ -42,7 +43,7 @@ report what you need.
 - **One falsifiable question (REQUIRED)** — A single feasibility, performance,
   ergonomics, or integration-risk question that reasoning alone cannot close. If
   the session context offers a topic or an area to explore rather than a
-  question, the design work is not finished; stop and say so.
+  question, the design work is not finished; abort and say so.
 
 - **The time-box (OPTIONAL)** — The budget, in hours or days. Where none is
   given, set one proportionate to the question and state it before starting.
@@ -63,10 +64,10 @@ report what you need.
 A store may be a directory inside the target codebase, or a separate local
 repository. For a separate repository with worktrees, use the specified
 worktree or fall back to `default`. For a plain repository, use the current
-branch. If a store does not exist on disk, stop and alert the user — do not
+branch. If a store does not exist on disk, abort and alert the user — do not
 clone it. You MUST NOT assume a filesystem path, a file name, or a document
 structure. If session context and local environment settle it, proceed; if not,
-stop and report which store you need before writing any code.
+abort and report which store you need before writing any code.
 
 ## Success criteria
 
@@ -180,9 +181,10 @@ stop and report which store you need before writing any code.
 - The time-box MUST be enforced rather than aspirational, and a single spike's
   box SHOULD NOT exceed three to five days.
 
-  When the budget is gone, stop and report. Extending is the caller's decision
-  and MUST be explicit; it MUST NOT be absorbed quietly into the work. A
-  question needing longer than a week is either several spikes or project work.
+  When the budget is gone, end the experiment and report. Extending is the
+  caller's decision and MUST be explicit; it MUST NOT be absorbed quietly into
+  the work. A question needing longer than a week is either several spikes or
+  project work.
 
 - Production concerns MUST be absent from spike code.
 
@@ -203,7 +205,7 @@ stop and report which store you need before writing any code.
   one production-style discipline a spike keeps: a spike that needs a debugger
   to learn from produces no usable evidence.
 
-- You MUST answer the question and stop there.
+- You MUST answer the question and finish there.
 
   Resuming the design, revising the specification, and any production
   re-implementation belong to the caller. The spike buys a decision; the
@@ -220,6 +222,16 @@ stop and report which store you need before writing any code.
   Leave the findings uncommitted in the store that owns the question. Leave any
   spike code you keep uncommitted in its throwaway location.
 
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
+
 ## Edge cases
 
 - If the prototype "almost works" and the user wants to keep it, then resist.
@@ -232,7 +244,7 @@ stop and report which store you need before writing any code.
   the choice of whether to spend another time-box on the corrected question.
 
 - If the question genuinely requires a real production system, eg. measuring
-  behavior under real customer load, then stop and report the permission you
+  behavior under real customer load, then abort and report the permission you
   need, unless the user has already given it. With permission, observe the
   project's production-safety rules. The throwaway discipline does not extend to
   ignoring production guardrails.

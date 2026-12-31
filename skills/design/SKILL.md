@@ -9,7 +9,7 @@ description: >-
   requirements, to decompose a design into delivery steps, or to implement
   anything.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep
+  requires Read, Write, Edit, Glob, Grep, Bash (git status)
 license: CC0-1.0
 ---
 
@@ -29,7 +29,7 @@ code or configuration.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **An approved specification (REQUIRED)** — The functional acceptance criteria
@@ -48,10 +48,10 @@ report what you need.
 Either store may be a directory inside the current repository, or a separate
 local repository. For a separate repository with worktrees, use the specified
 worktree or fall back to `default`. For a plain repository, use the current
-branch. If a store does not exist on disk, stop and alert the user — do not
+branch. If a store does not exist on disk, abort and alert the user — do not
 clone it. You MUST NOT assume a filesystem path, a file name, or a document
 structure. If the session context and local environment don't identify a store,
-stop and report which one you need.
+abort and report which one you need.
 
 ## Success criteria
 
@@ -76,7 +76,7 @@ stop and report which one you need.
 - The software itself MUST be unchanged: no source file, configuration file,
   schema, or dependency manifest may have been written by this task.
 
-- The design MUST stop short of a delivery plan: no decomposition into tasks,
+- The design MUST end short of a delivery plan: no decomposition into tasks,
   estimates, or sequencing.
 
 ## Step-by-step instructions
@@ -85,7 +85,7 @@ stop and report which one you need.
 
     Find the specification store and check how it marks requirements as
     approved and ready to build. If any relevant requirements are missing,
-    still in draft, or under review, stop. Report which requirements need
+    still in draft, or under review, abort. Report which requirements need
     writing or approving before design work can start.
 
 2.  Gather the constraints.
@@ -104,7 +104,7 @@ stop and report which one you need.
     - Budget: time, complexity tolerance, team familiarity, operational
       headroom.
 
-    If any constraint is unclear, stop and report what is missing rather than
+    If any constraint is unclear, abort and report what is missing rather than
     designing against a guess.
 
 3.  Rank the qualities for this domain.
@@ -171,7 +171,7 @@ stop and report which one you need.
     decision store and let the design documentation link to it, so there is one
     place to correct when the reasoning is revisited.
 
-9.  Report the design and stop.
+9.  Report the design and finish.
 
     Flag any soft edges that remain — ambiguous terms, unstated assumptions,
     contested trade-offs — so they can be stress-tested before decomposition.
@@ -184,7 +184,7 @@ stop and report which one you need.
   The specification is the design's contract. Until it is approved, its
   acceptance criteria can still change in review, and designing against a moving
   target wastes the work. This is the phase gate: if the specification is
-  missing, draft, or still under review, stop and report that it needs writing
+  missing, draft, or still under review, abort and report that it needs writing
   or approving.
 
 - You MUST discover artifact locations and conventions rather than assuming
@@ -196,7 +196,7 @@ stop and report which one you need.
   the next. Resolve each store first, then follow whatever conventions it
   documents for itself.
 
-- You MUST produce the design and stop there.
+- You MUST produce the design and finish there.
 
   Decomposing it into steps and implementing it belong to the caller, so that
   the design can be argued with before anyone has built against it.
@@ -214,7 +214,7 @@ stop and report which one you need.
   X", restate it as which quality you are optimizing and why that quality
   matters here.
 
-- You MUST stop and report the gap when the specification omits a
+- You MUST abort and report the gap when the specification omits a
   non-functional requirement the design turns on.
 
   Requirements around scalability, durability, security, and compliance often
@@ -244,6 +244,16 @@ stop and report which one you need.
   Leave it uncommitted in the decision store, for the caller to review and
   commit.
 
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
+
 ## Edge cases
 
 - If the design is forced by an existing constraint, eg. a regulation names the
@@ -252,14 +262,14 @@ stop and report which one you need.
   constraint is real first: "we've always done it that way" is not a constraint.
 
 - If the goal is a prototype or spike, ie. the question is whether something is
-  feasible at all, then stop and report the question that needs an experiment.
+  feasible at all, then abort and report the question that needs an experiment.
   Design work can resume once there is evidence to inform it.
 
 - If a design choice is failing during implementation, then redo the design
   rather than patching around it. Sunk cost is not a quality.
 
 - If two options are genuinely tied, then present both with their trade-offs and
-  stop. The tie is the caller's to break, so do not flip a coin and proceed
+  finish. The tie is the caller's to break, so do not flip a coin and proceed
   silently.
 
 ## Examples

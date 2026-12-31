@@ -29,7 +29,7 @@ Ask the user if a required input is missing or ambiguous.
 For a non-interactive skill, replace the preamble with the following:
 
 > Infer the inputs from the conversation, working directory, and environment.
-> Do not prompt the user. If a required input is missing or ambiguous, stop and
+> Do not prompt the user. If a required input is missing or ambiguous, abort and
 > report what you need.
 -->
 
@@ -86,7 +86,7 @@ or both sections. -->
 
 - If a file is unreadable, then mark it as unchecked and explain why.
 
-- If the scope contains no Markdown files, then report that and stop.
+- If the scope contains no Markdown files, then report that and abort.
 
 ## Examples
 

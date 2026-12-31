@@ -7,12 +7,12 @@ The agent uses the findings of an investigation or the output of a failing
 check to identify the smallest change that addresses the cause. It verifies the
 repair and checks for regressions.
 
-The agent commits the verified fix.
+The agent leaves the verified fix uncommitted.
 
 ## Interactivity
 
 **🤖 Non-interactive** — If the evidence doesn't establish the cause or the
-diagnosis no longer matches the code, the agent stops and reports what needs
+diagnosis no longer matches the code, the agent aborts and reports what needs
 investigating.
 
 ## How to invoke

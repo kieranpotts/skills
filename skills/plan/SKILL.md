@@ -10,7 +10,7 @@ description: >-
   architectural decisions, to write requirements, or to implement any of the
   steps.
 compatibility: >-
-  requires Read, Write, Edit, Glob, Grep
+  requires Read, Write, Edit, Glob, Grep, Bash (git status)
 license: CC0-1.0
 ---
 
@@ -29,7 +29,7 @@ You MUST NOT change the software's code or configuration.
 ## Parameters
 
 Infer the inputs from the conversation, working directory, and environment.
-Do not prompt the user. If a required input is missing or ambiguous, stop and
+Do not prompt the user. If a required input is missing or ambiguous, abort and
 report what you need.
 
 - **An agreed design and its acceptance criteria (REQUIRED)** — The chosen
@@ -49,10 +49,10 @@ report what you need.
   existing directory. Each may be a directory inside the current repository, or
   a separate local repository. For a separate repository with worktrees, use
   the specified worktree or fall back to `default`. For a plain repository, use
-  the current branch. If a store does not exist on disk, stop and alert the
+  the current branch. If a store does not exist on disk, abort and alert the
   user — do not clone it. You MUST NOT assume a filesystem path, a file name,
   or a document structure. If neither session context nor local environment
-  settles a store, stop and report which one you need.
+  settles a store, abort and report which one you need.
 
 ## Success criteria
 
@@ -88,7 +88,7 @@ report what you need.
 
     Read the acceptance criteria in the specification and the chosen option in
     the design. In one or two sentences, describe what you're building and what
-    users will see when it's ready. If you can't do that clearly, stop and tell
+    users will see when it's ready. If you can't do that clearly, abort and tell
     the user what needs clarifying in the specification or design.
 
 2.  Find the thinnest first slice.
@@ -156,7 +156,7 @@ report what you need.
   next. Resolve each store first, then follow whatever conventions it documents
   for itself.
 
-- You MUST produce the plan and stop there.
+- You MUST produce the plan and finish there.
 
   Implementing it is a separate act, done against the plan once someone has
   agreed to it. A plan written and executed in one breath never gets challenged.
@@ -205,6 +205,16 @@ report what you need.
 
   Leave it uncommitted in the plan store, for the caller to review and commit.
 
+- You MUST NOT stage any change, including your own.
+
+- You MUST abort if any Git working tree you read from or write to isn't clean.
+  Check each working tree you identify before you make your first edit to any
+  files within in. Run `git status --porcelain --untracked-files=normal` in each
+  working tree. Any output means the working tree has staged, unstaged, or
+  untracked changes. Report those paths and abort. You MUST NOT stash, stage,
+  commit, or discard anything to get past this check. This check applies only
+  only to the parts of a filesystem that fall within a Git repository.
+
 ## Edge cases
 
 - If the work is genuinely a single step, then say so explicitly and direct the
@@ -215,9 +225,9 @@ report what you need.
   coding, split the step in the plan, and resume on the first sub-step. Do not
   merge a half-step.
 
-- If a step uncovers a flaw in the design, then stop and loop back to the
-  design, and replan the remaining steps once it is settled. Sunk cost is not a
-  reason to push forward.
+- If a step uncovers a flaw in the design, then abort and report that the design
+  needs revisiting. Replan the remaining steps once it is settled. Sunk cost is
+  not a reason to push forward.
 
 - If the plan will run for weeks across multiple contributors, then the steps
   will outlive any short-lived branch, so integrate them on whichever shared
