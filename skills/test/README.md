@@ -16,6 +16,11 @@ overall verdict. It leaves the report uncommitted.
 criteria or the place to save its report. If it can't check a particular
 criterion, it marks it as blocked and explains why.
 
+If the agent can't view images, it measures what it can, such as contrast and
+overlapping elements. It lists the other criteria about appearance for you to
+check, and won't call the software ready to ship until someone has. It does the
+same for criteria that need a screen reader, if it can't run one.
+
 The agent's response starts with `Status: complete` or `Status: aborted`. It
 describes the agent's work, not the software, so a report of failed criteria is
 still `complete`.
@@ -42,7 +47,8 @@ changes.
 
 A mid-tier model can run the suite and match results to acceptance criteria.
 Choose a stronger reasoning model for exploratory testing or interpreting
-performance measurements.
+performance measurements. If any criteria are about appearance, the model and
+the agent's tools must both support images.
 
 ## Suggested workflows
 

@@ -16,6 +16,10 @@ by priority. It leaves the report uncommitted.
 such as screenshots, telemetry, or acceptance tests and flags the missing
 walkthrough in its report. It aborts if it can't find where to save the report.
 
+If the agent can't view images, it can still walk through the software using its
+text and behavior. The report then says that the verdict doesn't cover how the
+software looks, and lists the screens for you to check.
+
 The agent's response starts with `Status: complete` or `Status: aborted`. It
 describes the agent's work, not the software, so a report of gaps is still
 `complete`.
@@ -34,7 +38,9 @@ changes.
 ## Recommended models
 
 Choose a strong reasoning model that can relate observed behavior to the user's
-original goal and distinguish unmet needs from requests for new features.
+original goal and distinguish unmet needs from requests for new features. If the
+software has a visual interface, the model and the agent's tools must both
+support images.
 
 ## Suggested workflows
 
