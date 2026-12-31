@@ -1,0 +1,127 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Review findings",
+  "description": "The output of the review skill.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "abort_reason", "summary", "coverage", "findings"],
+  "properties": {
+    "schema_version": { "type": "integer", "enum": [1] },
+    "status": {
+      "type": "string",
+      "enum": ["complete", "aborted"],
+      "description": "Use aborted if the review could not be done. An aborted review has no findings."
+    },
+    "abort_reason": {
+      "type": ["string", "null"],
+      "description": "What was missing or wrong. Null if the review is complete."
+    },
+    "summary": {
+      "type": "string",
+      "description": "One to three sentences on what the change does and its main problem, if any."
+    },
+    "coverage": {
+      "type": "object",
+      "description": "Whether each category was assessed.",
+      "additionalProperties": false,
+      "required": ["correctness", "design", "clarity", "tests", "security", "completeness"],
+      "properties": {
+        "correctness": { "$ref": "#/definitions/assessment" },
+        "design": { "$ref": "#/definitions/assessment" },
+        "clarity": { "$ref": "#/definitions/assessment" },
+        "tests": { "$ref": "#/definitions/assessment" },
+        "security": { "$ref": "#/definitions/assessment" },
+        "completeness": { "$ref": "#/definitions/assessment" }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/finding" }
+    }
+  },
+  "definitions": {
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assessed", "note"],
+      "properties": {
+        "assessed": { "type": "boolean" },
+        "note": {
+          "type": ["string", "null"],
+          "description": "Why the category was not assessed, or a limit on the assessment. Otherwise null."
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "category", "title", "problem", "suggestion", "location", "basis"],
+      "properties": {
+        "severity": {
+          "type": "string",
+          "enum": ["blocking", "suggestion", "nit", "praise"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["correctness", "design", "clarity", "tests", "security", "completeness"]
+        },
+        "title": {
+          "type": "string",
+          "description": "The finding in one plain-text line, without its severity."
+        },
+        "problem": {
+          "type": "string",
+          "description": "What is wrong and what happens as a result, or what was done well. Markdown."
+        },
+        "suggestion": {
+          "type": ["string", "null"],
+          "description": "A direction for the fix. Markdown. Null only for praise."
+        },
+        "location": {
+          "type": ["object", "null"],
+          "description": "Null if no line applies, eg. because a file is missing.",
+          "additionalProperties": false,
+          "required": ["path", "side", "start_line", "end_line", "quote"],
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "The path from the repository root, without the a/ or b/ prefix."
+            },
+            "side": {
+              "type": "string",
+              "enum": ["new", "old"],
+              "description": "Use old only for a deleted line."
+            },
+            "start_line": { "type": "integer" },
+            "end_line": { "type": "integer" },
+            "quote": {
+              "type": "string",
+              "description": "The exact text of start_line, without the diff's leading +, - or space."
+            }
+          }
+        },
+        "basis": {
+          "type": ["object", "null"],
+          "description": "What the finding rests on. Null only for praise.",
+          "additionalProperties": false,
+          "required": ["type", "source", "quote"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["specification", "standard", "defect"],
+              "description": "Use defect for a problem that breaches no written requirement or standard."
+            },
+            "source": {
+              "type": ["string", "null"],
+              "description": "The file and the criterion or rule. Null for a defect."
+            },
+            "quote": {
+              "type": ["string", "null"],
+              "description": "The exact text of the criterion or rule. Null for a defect."
+            }
+          }
+        }
+      }
+    }
+  }
+}

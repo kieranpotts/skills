@@ -13,6 +13,7 @@ build/*
 !build/README.md
 
 # Python caches.
+pipeline/**/__pycache__/*
 test/__pycache__/*
 test/.pytest_cache/*
 eval/__pycache__/*

@@ -13,7 +13,8 @@
 #
 #   4. Cursor rules preserve multiline skill descriptions.
 #
-#   5. ShellCheck, if installed, passes for every bundled and dev script.
+#   5. ShellCheck, if installed, passes for every bundled, pipeline, and dev
+#      script.
 #
 # By default, check the whole working tree. With --staged, check the snapshot
 # that would go into the next commit.
@@ -156,6 +157,7 @@ check_shellcheck() {
   while IFS= read -r f; do
     shellcheck "${f}" || fail "shellcheck failed for ${f#"${repo_root}"/}"
   done < <(find "${skills_dir}" -path '*/scripts/*.sh' -type f | sort
+    find "${repo_root}/pipeline" -name '*.sh' -type f | sort
     printf '%s\n' "${repo_root}/run/install" "${repo_root}/run/check" \
       "${repo_root}/run/test")
 }

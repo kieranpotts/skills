@@ -20,7 +20,7 @@ Both exit with a nonzero status if anything fails.
 - every skill passes the
   [validator](../skills/teach/scripts/teach-validate.sh);
 - the installer preserves multiline descriptions in Cursor rules; and
-- the bundled scripts and the scripts in `run/` pass
+- the bundled scripts and the scripts in `pipeline/` and `run/` pass
   [ShellCheck](https://www.shellcheck.net/). This check is skipped if
   ShellCheck isn't installed.
 
@@ -46,13 +46,14 @@ Any arguments are passed to pytest:
 The tests create throwaway Git repositories in the system's temporary directory.
 They don't read your Git configuration or touch your own repositories.
 
-The suite covers two scripts so far:
+The suite covers the following scripts so far:
 
 - the `logchanges` skill's
   [`logchanges-range.sh`](../skills/logchanges/scripts/logchanges-range.sh);
-  and
 - the `teach` skill's
-  [`teach-validate.sh`](../skills/teach/scripts/teach-validate.sh).
+  [`teach-validate.sh`](../skills/teach/scripts/teach-validate.sh); and
+- the [review pipeline](../pipeline/review/README.md), using a stand-in for the
+  `gh` CLI.
 
 Tests reported as `xfailed` record known defects. When you fix one, its test
 fails until you remove its `xfail` marker.

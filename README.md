@@ -51,7 +51,7 @@ The following skills are included in this collection.
 | [**`research`**](./skills/research/)     | Gather external sources on a topic and produce a cited research report.            | 🤖   |
 | [**`resolve`**](./skills/resolve/)       | Address open review comments. Mark them as resolved.                               | 🤖   |
 | [**`reverse`**](./skills/reverse/)       | Reverse engineer a legacy system and document its as-built architecture.           | 🤖   |
-| [**`review`**](./skills/review/)         | Evaluate code for style conventions and pattern consistency.                       | 🤖   |
+| [**`review`**](./skills/review/)         | Review a diff for defects and breaches of its specification and standards.         | 🤖   |
 | [**`specify`**](./skills/specify/)       | Specify functional and non-functional requirements as acceptance criteria.         | 🤖   |
 | [**`spike`**](./skills/spike/)           | Develop throwaway code to answer design questions.                                 | 🤖   |
 | [**`teach`**](./skills/teach/)           | Create a new agent skill or improve an existing one.                               | 🤖🧑 |
@@ -74,6 +74,11 @@ agent session to complete exactly one narrowly defined development task.
 Each skill in this collection has a **single responsibility** for one discrete
 task in the software development lifecycle. And each is designed to be done in
 a single step by one agent.
+
+For example, the [**`review`**](./skills/review/) skill simply reviews a diff.
+It doesn't fetch the change, post comments to a code review system, or commit
+anything. This makes each skill easy to test on its own, and easier to compose
+into all sorts of workflows.
 
 The skills are **loosely coupled** to each other. No skill in this collection
 references any other skill, and no skill instructs an agent to delegate another
@@ -107,6 +112,22 @@ This design has a number of advantages.
   or another agent can check a generated requirements specification for missing
   requirements, and an automated test suite can check that the generated code
   meets those requirements.
+
+### Restricted environments
+
+The skills are designed to work in highly restrictive agent harnesses, where
+there may be no network access, and not even Git. Each skill should need only
+the tools that its task depends on. Scripts can do the rest outside the agent's
+environment, such as fetching inputs and delivering outputs.
+
+The [**`review`**](./skills/review/) skill shows the intended design. It needs
+only to read and search files. The other skills don't go as far yet. They all
+need a shell, and most use Git to check for uncommitted changes before they
+start. A few, such as [**`research`**](./skills/research/) and
+[**`resolve`**](./skills/resolve/), depend on network access to do their job.
+
+The `compatibility` field at the top of each `SKILL.md` lists the tools that the
+skill requires.
 
 ### Workflow composition and orchestration
 
@@ -261,17 +282,17 @@ flowchart LR
 
 ### Artifacts
 
-The outcome of every skill invocation is always written to disk, rather than
+The outcome of almost every skill invocation is written to disk, rather than
 left in the agent's conversation output. The "disk" may be the local filesystem
-or a remote service, such as an issue tracker or a code review system. The
-[**`review`**](./skills/review/) skill, for one, posts its findings to the open
-pull request. The one exception is a review of changes that have no open pull
-request yet, which the agent returns in the conversation.
+or a remote service, such as an issue tracker or a code review system. The one
+exception is the [**`review`**](./skills/review/) skill, which returns its
+findings as a JSON object. A script can then save them, or post them to a code
+review system. See the [review pipeline](./pipeline/review/README.md).
 
-These **artifacts**
-are the input and output contracts between single-responsibility agents in a
-workflow. For example, the [**`discover`**](./skills/discover/) skill outputs an
-informal product requirements document (PRDs) that becomes the input to the
+These **artifacts** are the input and output contracts between
+single-responsibility agents in a workflow. For example, the
+[**`discover`**](./skills/discover/) skill outputs an informal
+product requirements document (PRDs) that becomes the input to the
 [**`specify`**](./skills/specify/) skill. The **`specify`** skill turns a PRD
 into a more formal software requirements specification (SRS), consisting of
 verifiable acceptance criteria. In turn, the SRS becomes input to the

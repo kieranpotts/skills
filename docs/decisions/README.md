@@ -42,3 +42,4 @@ To revisit a past decision, write a new record. Do not edit an old one.
 
 - [0001 No personas in skills](./0001-no-personas/README.md)
 - [0002 Evaluate skills by running them in real agent harnesses](./0002-skill-evals/README.md)
+- [0003 Limit the review skill to reviewing a diff](./0003-review-as-pure-function/README.md)

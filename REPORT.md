@@ -18,7 +18,7 @@ them.
 - **Input resolution** — Every skill infers its inputs from the conversation,
   the working directory, and the environment. If a required input is missing or
   ambiguous, interactive skills ask the user. Non-interactive skills abort and
-  report what they need.
+  report what they need. `review` reports it in its JSON output.
 
 - **Target codebase** — Skills that work on a codebase use the current Git
   worktree, or else a repository named in the conversation. For a bare
@@ -28,17 +28,20 @@ them.
   as its specifications or decision records. It can be a directory in the
   codebase or a separate local repository. Skills discover stores rather than
   assume a path, and follow each store's own templates and conventions. If a
-  store is identified but isn't on disk, they abort.
+  store is identified but isn't on disk, they abort. `review` doesn't use
+  stores. The caller supplies the specification.
 
 - **Version control** — Only `commit` and `resolve` commit. The other 25 skills
   never stage changes, and leave any files they write uncommitted. The one gap
   is `triage`, whose instructions forbid staging but don't mention committing.
 
-- **Clean working tree** — The same 25 skills abort if a Git working tree they
-  read or write has staged, unstaged, or untracked changes. They skip the check
-  outside Git. So when skills run in sequence on the same repository, each one's
-  output has to be committed before the next can start. For example, `diagnose`
-  leaves a failing test that must be committed before `fix` can run.
+- **Clean working tree** — The same skills, except `review`, abort if a Git
+  working tree they read or write has staged, unstaged, or untracked changes.
+  They skip the check outside Git. So when skills run in sequence on the same
+  repository, each one's output has to be committed before the next can start.
+  For example, `diagnose` leaves a failing test that must be committed before
+  `fix` can run. `review` has no shell access, so the script that collects its
+  diff does the check.
 
 ## Overview
 
@@ -69,7 +72,7 @@ committing its output.
 | [`research`](#research) ⭐  | 🤖   | Cited research report                     | Report store                                  | Leaves edits uncommitted        |
 | [`resolve`](#resolve)       | 🤖   | Review fixes and thread replies           | Pull request branch and review host           | Commits and pushes              |
 | [`reverse`](#reverse)       | 🤖   | As-built architecture docs                | Design documentation store                    | Leaves edits uncommitted        |
-| [`review`](#review)         | 🤖   | Findings and a verdict                    | Pull request                                  | None                            |
+| [`review`](#review)         | 🤖   | Findings as a JSON object                 | Final response                                | None                            |
 | [`specify`](#specify)       | 🤖   | Software requirements specification (SRS) | Specification store                           | Leaves edits uncommitted        |
 | [`spike`](#spike)           | 🤖   | Answer to one design question             | Store that owns the question                  | Leaves edits uncommitted        |
 | [`teach`](#teach)           | 🤖🧑 | Skill directory                           | Target project or home directory              | Leaves edits uncommitted        |
@@ -407,21 +410,22 @@ committing its output.
 
 ### `review`
 
-- **Input** — A target codebase, a code change to audit, the specification it
-  claims to satisfy, and the stores holding the project's specifications,
-  decisions, and standards.
+- **Input** — A diff, and a target codebase with the change applied. Optionally,
+  the author's intent, the specification, and the project's standards, which
+  default to the convention files in the codebase.
 
-- **What it does** — Checks the change for correctness, design, clarity, test
-  coverage, security, and completeness. It labels each finding Blocking,
-  Suggestion, Nit, or Praise.
+- **What it does** — Checks the change for correctness, design, clarity, tests,
+  security, and completeness. It labels each finding `blocking`, `suggestion`,
+  `nit`, or `praise`. It aborts if the diff doesn't match the codebase. It
+  doesn't use Git, the network, or a code review system.
 
 - **Interactive** — No.
 
-- **Output** — Findings with file and line references, grouped under
-  Specification and Standards, then a verdict of Approve, Request changes, or
-  Comment. They are posted as one review on the open pull request, with a thread
-  for each change suggested, or go in the response if no pull request is open.
-  It doesn't formally approve the pull request or change the working tree.
+- **Output** — One JSON object that conforms to a bundled schema. It gives the
+  status, the coverage of each category, and the findings with their locations.
+  It has no verdict, and no files change. Separate scripts in `pipeline/review/`
+  collect the diff, check the findings, derive a verdict, and post the review to
+  a GitHub pull request.
 
 ### `specify`
 

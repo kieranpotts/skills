@@ -1,33 +1,37 @@
 # Review
 
-Use the **`review`** skill to assess a proposed code change against its
+Use the **`review`** skill to review a diff for defects, and against its
 specification and the project's technical standards.
 
-The agent examines the changes in commit order, checking whether the
-implementation satisfies the acceptance criteria and follows the project's
-conventions. It points to the relevant lines of code for each finding.
+The agent reads the diff and the surrounding code, then returns its findings as
+a single JSON object. It doesn't fetch the diff, post the findings, or change
+any files. Scripts can do those things more reliably, and the skill works with
+any code review system as a result.
 
-The agent posts its findings to the open pull request, with a severity for each
-and an overall verdict. If no pull request is open, it reports them in the
-conversation.
+The [findings schema](./assets/review-findings.schema.json) defines the output.
+Each finding has a severity, a category, a location, and the requirement or
+standard it rests on. The output also says which categories were assessed, so
+you can tell a clean result from a skipped one. There is no overall verdict,
+because a script can work that out from the severities.
 
 ## Interactivity
 
-**🤖 Non-interactive** — If the agent can't identify the change, specification,
-or applicable standards, it aborts and reports what's missing. It posts
-the review without asking you to confirm, and leaves the working tree unchanged.
+**🤖 Non-interactive** — The agent never asks questions. If the diff is missing,
+or doesn't match the code on disk, the agent returns a JSON object with the
+status `aborted` and the reason.
 
 ## How to invoke
 
-> Review this PR.
+> Review the diff in /tmp/review/diff.patch.
 
-> Review my changes before I push.
+> Review the diff in /tmp/review/diff.patch. The author's intent is in
+> /tmp/review/intent.md. The specification is specs/orders.md.
 
-> Check this diff against the spec and our conventions.
+> Check this patch against our conventions. [paste the diff]
 
-Name the comparison base if it is not obvious — for example, "review this branch
-against `latest/release/2.1`" — otherwise the agent pins one itself and states
-which it used.
+The agent needs a copy of the codebase with the change already applied. The
+specification is optional. Without one, the agent marks completeness as not
+assessed.
 
 ## Recommended models
 
@@ -36,24 +40,30 @@ against the acceptance criteria, and spot overlooked edge cases.
 
 ## Suggested workflows
 
-Run this after automated checks pass. The agent opens a thread on the pull
-request for each change it suggests, including optional ones. Close the threads
-you don't want implemented before running **`resolve`**.
+Run this after automated checks pass. The
+[review pipeline](https://github.com/kieranpotts/skills/tree/latest/dev/pipeline/review)
+has scripts that collect the diff, check the findings, and post them to a GitHub
+pull request. They aren't installed with the skill.
 
-The agent gives its verdict as a comment. Formal approval of the pull request is
-left to you.
+Each inline comment opens a thread on the pull request. Close the threads you
+don't want implemented before running **`resolve`**.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  test["⚙️<br/>run tests"]:::scripted
+  collect["⚙️<br/>Collect diff"]:::scripted
   review["🤖<br/>review"]:::agentic
+  check["⚙️<br/>Check findings"]:::scripted
+  publish["⚙️<br/>Post to PR"]:::scripted
   curate["🧑<br/>Select PR threads to address"]:::anthropic
   resolve["🤖<br/>resolve"]:::agentic
 
   %% Main workflow sequence.
-  test ==> review
-  review -- changes requested --> curate
+  collect ==> review
+  review ==> check
+  check == valid ==> publish
+  check -- invalid --> review
+  publish ==> curate
   curate ==> resolve
 
   %% Class definitions.
