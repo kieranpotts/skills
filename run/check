@@ -15,7 +15,10 @@
 #
 #   5. Every non-interactive skill reports its status in the same way.
 #
-#   6. ShellCheck, if installed, passes for every bundled, pipeline, and dev
+#   6. Every skill's readme says how it writes its outcome, and the readme table
+#      agrees.
+#
+#   7. ShellCheck, if installed, passes for every bundled, pipeline, and dev
 #      script.
 #
 # By default, check the whole working tree. With --staged, check the snapshot
@@ -149,22 +152,39 @@ alwaysApply: true
 EOF
 )
 
-# A skill either opens its response with a status line, or returns JSON with the
-# same values in a `status` field.
+# A skill that runs unattended opens its response with a status line.
 check_status_convention() {
   echo "== Status convention =="
-  local name file schema value
+  local name file value
   while IFS= read -r name; do
     file="${skills_dir}/${name}/SKILL.md"
     grep -q '^Do not prompt the user\.' "${file}" || continue
-    schema="$(find "${skills_dir}/${name}" -name '*.schema.json' | head -n 1)"
     for value in complete aborted; do
-      if [[ -n "${schema}" ]]; then
-        grep -qF "\"${value}\"" "${schema}" || fail "${name}: the schema has no status \`${value}\`"
-      else
-        grep -qxE "[[:space:]]*Status: ${value}" "${file}" || fail "${name}: SKILL.md has no \`Status: ${value}\` form"
-      fi
+      grep -qxE "[[:space:]]*Status: ${value}" "${file}" || fail "${name}: SKILL.md has no \`Status: ${value}\` form"
     done
+  done < <(disk_skills)
+}
+
+# The `Output` section of each skill's readme opens with one of three labels. The
+# last column of the readme table has the same symbol.
+check_outputs() {
+  echo "== Outputs =="
+  local name label symbol row
+  while IFS= read -r name; do
+    label="$(awk '/^## /{f = ($0 == "## Output"); next} f && NF {print; exit}' \
+      "${skills_dir}/${name}/README.md")"
+    case "${label}" in
+      '**📚 Store** — '*) symbol=📚 ;;
+      '**🔧 In place** — '*) symbol=🔧 ;;
+      '**📄 Temporary file** — '*) symbol=📄 ;;
+      *)
+        fail "${name}/README.md: \`## Output\` does not start with a known label"
+        continue
+        ;;
+    esac
+    row="$(grep -F "](./skills/${name}/) " "${readme}" | grep '^|' | head -n 1)"
+    [[ "${row}" =~ \|[[:space:]]*"${symbol}"[[:space:]]*\|$ ]] ||
+      fail "the readme table does not show ${symbol} for ${name}"
   done < <(disk_skills)
 }
 
@@ -188,6 +208,7 @@ check_cross_references
 check_validator
 check_cursor_description || fail "Cursor rule did not preserve the skill description"
 check_status_convention
+check_outputs
 check_shellcheck
 
 if ((failures > 0)); then

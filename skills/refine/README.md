@@ -7,15 +7,18 @@ The agent examines the evidence to determine whether the requirement itself
 needs to change. It traces the effects of a proposed revision on the design,
 delivery plan, code, and tests.
 
-The agent updates the specification and records the reason for each change. It
-leaves its changes uncommitted.
-
 ## Interactivity
 
 **🤖🧑 Interactive** — If the feedback or evidence is unclear, the agent asks
 one question at a time and waits for each answer. If stakeholders disagree about
 the requirement, it records both positions and leaves the decision to the
 project's usual process.
+
+## Output
+
+**📚 Store** — The agent edits the requirements in the project's specification
+store, and records the reason for each change. It leaves its changes
+uncommitted.
 
 ## How to invoke
 

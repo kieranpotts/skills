@@ -7,9 +7,6 @@ The agent works through the task from the user's perspective. It looks for gaps
 between what the user wanted and what the software delivers, even when the
 software meets every acceptance criterion.
 
-The agent writes a validation report with an overall verdict and ranks any gaps
-by priority. It leaves the report uncommitted.
-
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't run the software, it uses evidence
@@ -23,6 +20,12 @@ software looks, and lists the screens for you to check.
 The agent's response starts with `Status: complete` or `Status: aborted`. It
 describes the agent's work, not the software, so a report of gaps is still
 `complete`.
+
+## Output
+
+**📚 Store** — The agent writes a validation report to the place where the
+project keeps them, with an overall verdict and any gaps in order of priority.
+It leaves the report uncommitted, and doesn't change the software.
 
 ## How to invoke
 

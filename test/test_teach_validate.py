@@ -507,6 +507,10 @@ class TestReadme:
         skill.edit("## Recommended", "## Examples\n\n## Recommended", "README.md")
         skill.assert_passes()
 
+    def test_output_section_in_order(self, skill):
+        skill.edit("## How to", "## Output\n\nA report.\n\n## How to", "README.md")
+        skill.assert_passes()
+
     def test_optional_section_out_of_order(self, skill):
         skill.append("\n## Examples\n", "README.md")
         skill.assert_fails("README.md sections are out of order")

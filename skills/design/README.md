@@ -7,9 +7,6 @@ The agent identifies the decisions that will shape the architecture. For each
 decision, it weighs the trade-offs between the options and recommends one
 unless the options are tied.
 
-The agent writes a decision record explaining its recommendations and leaves it
-uncommitted.
-
 ## Interactivity
 
 **🤖 Non-interactive** — The agent aborts if the specification lacks approval or
@@ -17,6 +14,12 @@ a key constraint is unclear. If two options tie, it presents both and leaves the
 choice to you.
 
 The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**📚 Store** — The agent writes a decision record, which explains its
+recommendations, to the project's decision store. It leaves the record
+uncommitted, and doesn't change the software.
 
 ## How to invoke
 

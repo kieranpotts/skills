@@ -226,6 +226,12 @@ Ask the user if a required input is missing or ambiguous.
   and destination. Give each observable result its own bullet and include
   deterministic checks where possible.
 
+- A skill SHOULD write its outcome to disk, so that it outlives the session. It
+  MUST do so in one of three ways: write to a store, which is where a project
+  keeps one kind of artifact, edit files in place, or write temporary files
+  outside the project. The response then reports what was written and where. If
+  a skill only replies in the conversation, its readme MUST say so.
+
 - A non-interactive skill MUST tell the agent to start its final response with
   `Status: complete` or `Status: aborted`, and what each means for that skill.
   See [Interactivity](./references/teach-interactive.md#status).
@@ -251,7 +257,8 @@ Ask the user if a required input is missing or ambiguous.
   `## Examples` MAY pair representative inputs with expected outputs.
 
 - The readme MUST include `Interactivity`, `How to invoke`, and
-  `Recommended models`.
+  `Recommended models`. It SHOULD include `Output`, which names the way the
+  skill writes its outcome.
 
 - Workflow diagrams in the readme MUST use Mermaid and MUST follow the
   [workflow diagram conventions](./references/teach-workflow-diagrams.md).

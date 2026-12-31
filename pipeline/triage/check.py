@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-Check the instructions that a triage agent returned, and prepare them for use.
+Check the instructions that a triage agent wrote, and prepare them for use.
 
 Usage:
   check.py <collected-dir> <instructions.json>
 
-<collected-dir> is the output directory of `collect.sh`. Use `-` to read the
-instructions from standard input. Run from the directory that the agent used as
+<collected-dir> is the output directory of `collect.sh`. <instructions.json> is
+the file that the agent wrote. Use `-` to read the instructions from standard
+input. Run from the directory that the agent used as
 the target codebase, with the same files checked out.
 
 Checks the instructions against the schema and the rules that it can't express.
@@ -213,7 +214,7 @@ def main(args):
     try:
         result = json.loads(text)
     except ValueError as error:
-        sys.exit(f"check: the response is not a JSON object: {error}")
+        sys.exit(f"check: the instructions are not valid JSON: {error}")
 
     checked, errors = check(result, issue, known, Path.cwd().resolve())
     if errors:

@@ -32,11 +32,10 @@ class Pipeline:
     def collect(self, *args):
         return self.run("collect.sh", *args, self.out)
 
-    def respond(self, response, *args):
-        return self.run("commit.py", *args, self.out, "-", stdin=response)
-
     def commit(self, message, *args):
-        return self.respond(f"Status: complete\n\n{message}", *args)
+        path = self.out / "message.txt"
+        path.write_text(message)
+        return self.run("commit.py", *args, self.out, path)
 
     def read(self, name):
         return (self.out / name).read_text()
@@ -146,6 +145,11 @@ class TestCollect:
         result = pipeline.run("collect.sh", pipeline.repo.path / "out")
         refused(result, "inside the worktree")
 
+    def test_deletes_an_earlier_message(self, collected):
+        (collected.out / "message.txt").write_text("fix: count pages\n")
+        assert collected.collect().returncode == 0
+        assert not (collected.out / "message.txt").exists()
+
     @pytest.mark.parametrize("args", [[], ["--log", "x", "o"], ["--no", "o"], ["a", "b"]])
     def test_rejects_bad_usage(self, pipeline, args):
         assert pipeline.run("collect.sh", *args).returncode == 2
@@ -178,33 +182,24 @@ class TestCommit:
         assert (result.returncode, result.stdout) == (0, "chore: add file\n")
         assert collected.count() == before
 
-    def test_never_commits_an_aborted_response(self, collected):
-        before = collected.count()
-        response = "Status: aborted\nReason: the diff is empty"
-        result = collected.respond(response)
-        refused(result, "commit: the agent aborted: the diff is empty")
-        assert collected.count() == before
+    def test_reads_standard_input(self, collected):
+        result = collected.run(
+            "commit.py", "--dry-run", collected.out, "-", stdin="chore: add file\n"
+        )
+        assert (result.returncode, result.stdout) == (0, "chore: add file\n")
 
-    @pytest.mark.parametrize(
-        "response",
-        [
-            "",
-            "fix: count pages",
-            "Status: done\n\nfix: count pages",
-            "Here it is:\nStatus: complete\n\nfix: count pages",
-        ],
-    )
-    def test_rejects_a_response_without_a_valid_status(self, collected, response):
+    def test_refuses_if_there_is_no_message(self, collected):
         before = collected.count()
-        result = collected.respond(response)
-        assert result.returncode == 3
-        assert "Status: complete" in result.stderr
+        path = collected.out / "message.txt"
+        result = collected.run("commit.py", collected.out, path)
+        refused(result, f"commit: there is no {path}; did the agent abort?")
         assert collected.count() == before
 
     @pytest.mark.parametrize(
         "message",
         [
             "",
+            "Status: complete\n\nfix: count pages",
             "Here is the message:\n\nfix: count pages",
             "```\nfix: count pages\n```",
             "feat: count pages",
@@ -276,4 +271,5 @@ class TestCommit:
         assert collected.run("commit.py").returncode == 2
 
     def test_fails_without_collected_files(self, pipeline):
+        pipeline.out.mkdir()
         refused(pipeline.commit("chore: add file"), "state.json")

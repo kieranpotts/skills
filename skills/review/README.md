@@ -3,29 +3,39 @@
 Use the **`review`** skill to review a diff for defects, and against its
 specification and the project's technical standards.
 
-The agent reads the diff and the surrounding code, then returns its findings as
-a single JSON object. It doesn't fetch the diff, post the findings, or change
-any files. Scripts can do those things more reliably, and the skill works with
-any code review system as a result.
-
-The [findings schema](./assets/review-findings.schema.json) defines the output.
-Each finding has a severity, a category, a location, and the requirement or
-standard it rests on. The output also says which categories were assessed, so
-you can tell a clean result from a skipped one. There is no overall verdict,
-because a script can work that out from the severities.
+The agent reads the diff and the surrounding code, then writes its findings to a
+file. It doesn't fetch the diff, post the findings, or change the code. Scripts
+can do those things more reliably, and the skill works with any code review
+system as a result.
 
 ## Interactivity
 
 **🤖 Non-interactive** — The agent never asks questions. If the diff is missing,
-or doesn't match the code on disk, the agent returns a JSON object with the
-status `aborted` and the reason.
+or doesn't match the code on disk, it aborts and gives the reason.
+
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**📄 Temporary file** — The agent writes its findings to a file, as a single
+JSON object, and gives you the path. If it aborts, the file gives the reason.
+
+To choose the location, name a path in your request. Otherwise, it goes in the
+system's temporary directory, as `review-findings-<topic>.json`.
+
+The [findings schema](./assets/review-findings.schema.json) defines the
+contents. Each finding has a severity, a category, a location, and the
+requirement or standard it rests on. The file also says which categories were
+assessed, so you can tell a clean result from a skipped one. There is no overall
+verdict, because a script can work that out from the severities.
 
 ## How to invoke
 
 > Review the diff in /tmp/review/diff.patch.
 
 > Review the diff in /tmp/review/diff.patch. The author's intent is in
-> /tmp/review/intent.md. The specification is specs/orders.md.
+> /tmp/review/intent.md. The specification is specs/orders.md. Save the findings
+> as /tmp/review/findings.json.
 
 > Check this patch against our conventions. [paste the diff]
 

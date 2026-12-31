@@ -7,9 +7,6 @@ The agent checks that the requirements are clear and complete enough to specify
 how the software should behave and how well it should perform. If essential
 details are missing, it identifies the gaps and aborts.
 
-The agent writes a software requirements specification (SRS) for your review and
-leaves it uncommitted. It doesn't create a branch or a pull request.
-
 ## Interactivity
 
 **🤖 Non-interactive** — The agent reports gaps in the product requirements
@@ -17,6 +14,12 @@ document (PRD) and aborts if it lacks essential details. Otherwise, it writes
 the specification and leaves approval to you.
 
 The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**📚 Store** — The agent writes a software requirements specification (SRS) to
+the project's specification store. It leaves it uncommitted for you to review,
+and doesn't create a branch or a pull request.
 
 ## How to invoke
 

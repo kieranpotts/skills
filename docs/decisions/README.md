@@ -48,3 +48,4 @@ To revisit a past decision, write a new record. Do not edit an old one.
 - [0006 Limit the commit skill to writing the message](./0006-commit-as-pure-function/README.md)
 - [0007 Leave Git to the caller](./0007-leave-git-to-the-caller/README.md)
 - [0008 Use one status convention in every non-interactive skill](./0008-one-status-convention/README.md)
+- [0009 Save every skill's outcome to disk](./0009-save-every-outcome-to-disk/README.md)

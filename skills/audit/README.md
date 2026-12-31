@@ -8,14 +8,17 @@ The agent examines the implementation without consulting design documents,
 decision records, or risk registers. It ranks structural findings by impact
 and effort and cites the relevant files and lines.
 
-The agent writes a single architectural audit report and leaves it uncommitted.
-
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't identify the codebase or locate the
 directory or repository for audit reports, it aborts and reports what's missing.
 
 The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**📚 Store** — The agent writes one audit report to the place where the project
+keeps them, and leaves it uncommitted. It doesn't change the code.
 
 ## How to invoke
 

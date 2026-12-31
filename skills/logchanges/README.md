@@ -6,9 +6,8 @@ a release. Give the agent the Git log of the commits since the last release.
 The agent identifies the changes that matter to users. It checks these against
 the existing entries to find omissions, inaccuracies, and duplicates.
 
-The agent updates the "unreleased" section of the changelog and leaves the edits
-uncommitted. It doesn't need Git, a shell, or network access, and it doesn't
-collect the log itself.
+The agent doesn't need Git, a shell, or network access. It doesn't collect the
+log itself.
 
 ## Interactivity
 
@@ -16,6 +15,12 @@ collect the log itself.
 why if it has no log, or can't find the changelog.
 
 The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**🔧 In place** — The agent edits the "unreleased" section of the changelog, and
+leaves the changes uncommitted. Its response lists the entries it added,
+revised, merged, removed, or kept.
 
 ## How to invoke
 

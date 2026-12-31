@@ -47,8 +47,8 @@ For a non-interactive skill, replace the preamble with the following:
   the project's documented Markdown conventions in its contributor guidance.
 
 - **Output (OPTIONAL)** — Save the report where the user specifies, otherwise in
-  the project's existing reports directory. If there isn't one, return the
-  report in the conversation.
+  the project's existing reports directory. If there isn't one, create a file in
+  the system's temporary directory.
 
 ## Success criteria
 
@@ -58,8 +58,8 @@ For a non-interactive skill, replace the preamble with the following:
 - Each finding MUST identify the location, the convention it violates, and
   a suggested fix.
 
-- The user MUST receive the report in the conversation or the path to the
-  saved report.
+- The report MUST be saved to the output location, and the user MUST receive its
+  absolute path.
 
 <!--
 For a non-interactive skill, end this section with the following. Say if a result
@@ -93,8 +93,7 @@ or both sections. -->
     checks when the guide covers headings.
 
 3.  Fill in the report template. Compare its entries with the file list.
-    Save the report to the output location and return its path, or return the
-    report directly if there is no output location.
+    Save the report to the output location and return its path.
 
 ## Rules
 

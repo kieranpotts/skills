@@ -538,9 +538,9 @@ check_bundled_resources() {
 # The human-facing README.md carries a fixed set of sections, in a fixed
 # order. 'Interactivity', 'How to invoke', and 'Recommended models' are
 # required — every skill has an interactivity mode, an invocation, and a model
-# class. 'Examples', 'Suggested workflows', 'Related skills', and 'References'
-# are contingent on the skill, so they are optional, but must sit in their
-# canonical positions when present.
+# class. 'Output' is recommended. 'Examples', 'Suggested workflows', 'Related
+# skills', and 'References' are contingent on the skill. These are all optional,
+# but must sit in their canonical positions when present.
 check_readme_sections() {
   local readme="$1"
   local failed=0
@@ -548,6 +548,7 @@ check_readme_sections() {
 
   canonical="$(printf '%s\n' \
     'Interactivity' \
+    'Output' \
     'How to invoke' \
     'Examples' \
     'Recommended models' \

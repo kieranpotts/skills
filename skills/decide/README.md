@@ -7,14 +7,17 @@ The agent interviews you about the proposed change, why you need it, and who it
 affects. It challenges your assumptions by presenting alternative ways to
 achieve the same goal.
 
-The agent writes a Request for Comments (RFC) or an Architecture Decision
-Record (ADR) and leaves it uncommitted.
-
 ## Interactivity
 
 **🤖🧑 Interactive** — The agent asks about any missing details, such as who the
 decision affects, which constraints matter, and where to file the record. It
 leaves approval to the project's decision process.
+
+## Output
+
+**📚 Store** — The agent writes a Request for Comments (RFC) or an Architecture
+Decision Record (ADR) to the project's decision store, and leaves it
+uncommitted.
 
 ## How to invoke
 

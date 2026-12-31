@@ -7,9 +7,6 @@ The agent examines the implementation and traces how the parts of the system
 interact in representative scenarios. It checks existing documentation against
 the evidence and identifies gaps.
 
-The agent creates or updates the architectural documentation and reports what
-it couldn't verify.
-
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't tell where to write the
@@ -17,6 +14,12 @@ documentation, it aborts and reports what's missing. It flags gaps in the
 evidence for a maintainer to review.
 
 The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**📚 Store** — The agent creates or updates the architectural documentation in
+the place where the project keeps it, and leaves the changes uncommitted. Its
+response lists what it couldn't verify.
 
 ## How to invoke
 

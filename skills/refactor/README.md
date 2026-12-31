@@ -8,9 +8,6 @@ reducing coupling between modules. It makes a single change, such as extracting
 one function, and runs the tests to check that the system still behaves as
 before.
 
-The agent leaves the change uncommitted. It reports how the design improved and
-suggests any follow-up refactors.
-
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't identify the target code or the
@@ -18,6 +15,12 @@ quality to improve, it aborts and reports what's missing. If it uncovers a bug,
 it reports the bug without fixing it.
 
 The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**🔧 In place** — The agent edits the code in your working tree, and leaves the
+change uncommitted. Its response says how the design improved, and suggests any
+follow-up refactors.
 
 ## How to invoke
 

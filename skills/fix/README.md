@@ -7,8 +7,6 @@ The agent uses the findings of an investigation or the output of a failing
 check to identify the smallest change that addresses the cause. It verifies the
 repair and checks for regressions.
 
-The agent leaves the verified fix uncommitted.
-
 ## Interactivity
 
 **🤖 Non-interactive** — If the evidence doesn't establish the cause or the
@@ -16,6 +14,12 @@ diagnosis no longer matches the code, the agent aborts and reports what needs
 investigating.
 
 The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**🔧 In place** — The agent edits the code or configuration in your working
+tree, and leaves the verified fix uncommitted. Its response lists the files it
+changed and the results of the checks.
 
 ## How to invoke
 

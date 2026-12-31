@@ -5,7 +5,7 @@ content — replace it, but keep the headings. Remove all authoring comments.
 Save the file as `README.md`. -->
 
 Use this skill to check Markdown files against your project's writing guide.
-Outcomes: the agent reports violations and leaves the files unchanged.
+The agent reports violations and leaves the files unchanged.
 
 ## Interactivity
 
@@ -22,6 +22,24 @@ The agent's response starts with `Status: complete` or `Status: aborted`.
 **🤖🧑 Interactive** — This skill triggers an interactive agent session in which
 the agent may block to prompt you for clarification on anything it is unsure
 about. This makes the skill unsuitable for using in unattended workflows.
+
+## Output
+
+<!-- Keep one of these. If the skill writes in more than one way, choose the one
+that suits its main outcome, and describe the others in the same paragraph. -->
+
+**📚 Store** — The agent writes a report to the project's reports directory, and
+leaves it uncommitted.
+
+<!-- OR: -->
+
+**🔧 In place** — The agent edits the files you name, and leaves the changes
+uncommitted.
+
+<!-- OR: -->
+
+**📄 Temporary file** — The agent writes a report to the system's temporary
+directory, unless you name another path. It gives you the path.
 
 ## How to invoke
 

@@ -1,7 +1,7 @@
 # Triage pipeline
 
 These scripts surround the [**`triage`**](../../skills/triage/) skill. They
-collect a GitHub issue for it to assess, check the JSON that it returns, and
+collect a GitHub issue for it to assess, check the JSON that it writes, and
 update the issue.
 
 | Script       | What it does                                                         |
@@ -23,27 +23,31 @@ runs the triage.
 
 ```sh
 pipeline="$skills/pipeline/triage"
-schema="$skills/skills/triage/assets/triage-instructions.schema.json"
 out=$(mktemp -d)
 
 sh "$pipeline/collect.sh" 42 "$out"
 
-claude --print --output-format json --json-schema "$(cat "$schema")" \
-  --tools "Read,Glob,Grep" --add-dir "$out" -- \
-  "/triage Triage the issue in $out/issue.md. Known issues are in $out/known-issues.md." |
-  jq .structured_output >"$out/instructions.json"
+claude --print --tools "Read,Write,Glob,Grep" --add-dir "$out" \
+  --allowedTools "Edit(/$out/instructions.json)" -- \
+  "/triage Triage the issue in $out/issue.md. Known issues are in $out/known-issues.md. Save the instructions as $out/instructions.json."
 
 python3 "$pipeline/check.py" "$out" "$out/instructions.json" >"$out/checked.json"
 python3 "$pipeline/render.py" "$out/checked.json"
 python3 "$pipeline/apply.py" --dry-run "$out" "$out/checked.json"
 ```
 
+The agent prints its status and the path of the file. `--allowedTools` lets it
+write that one file, and nothing else unless your own settings allow it. An
+`Edit` rule covers every tool that changes files, and the extra slash marks the
+path as absolute.
+
 The last two commands print the instructions, and what would be done to the
 issue. If you agree with them, run `apply.py` again without `--dry-run`. Add
 `--close` to close an issue that is a duplicate or has been declined.
 
-If `check.py` fails, send its error messages back to the agent and ask for a
-corrected response. Stop after one retry.
+If `check.py` fails, send its error messages back to the agent and ask it to
+correct the file. Stop after one retry. If there is no file, read the agent's
+response to find out why.
 
 If the project records its scope decisions outside the codebase, name the files
 in the prompt.
@@ -104,8 +108,12 @@ added it. It leaves all other labels alone.
 Anyone who can file an issue, or comment on one, can put text in the agent's
 prompt.
 
-- Run the agent with read-only tools, and without the credentials for your issue
-  tracker. Only `collect.sh` and `apply.py` need them.
+- Let the agent write only its output file, and run it without the
+  credentials for your issue tracker. Only `collect.sh` and `apply.py` need
+  them.
+
+- Don't let the agent write to the rest of the output directory. `issue.json`
+  decides which issue `apply.py` updates.
 
 - Use a checkout that contains no secrets, because the instructions can quote
   any file that the agent can read.

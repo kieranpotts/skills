@@ -61,7 +61,7 @@ genie's `PLAN.md`.
 | Web access                               | `research`, and optionally `decide`, `discover`, and `test`                 |
 | Search the contents of files             | Most, and above all `elaborate`, `refine`, and `reverse`                    |
 | Mount several directories                | The 17 skills whose stores can be in another repository                     |
-| Share a `/tmp` directory with the caller | `handoff`, and the inputs for `commit`, `logchanges`, and `review`          |
+| Share a `/tmp` directory with the caller | `commit`, `handoff`, `review`, and `triage` for outputs, and all but `handoff`, plus `logchanges`, for inputs |
 | Line numbers                             | `audit`, `reverse`, `review`, and `triage`                                  |
 | Delete files                             | `code`, `diagnose`, `refactor`, `resolve`, `specify`, and `spike`           |
 | Today's date                             | Skills that write dated documents, such as `decide` and `probe`             |
@@ -72,8 +72,9 @@ writing to `.git`, and stop it saving redacted placeholders over real values.
 
 ## What has changed in the skills
 
-These four problems are fixed in the instructions, but the new rules have been
-tested with an agent only in `commit`.
+These five problems are fixed in the instructions. The first four fixes have
+been tested with an agent only in `commit`. The last one hasn't been tested with
+an agent at all.
 
 - **Success and failure look the same in every skill.** All 20 non-interactive
   skills report `complete` or `aborted`. `run/check` enforces it. See
@@ -92,15 +93,30 @@ tested with an agent only in `commit`.
   software looks. Before, it could report MEETS THE NEED without saying that it
   hadn't seen the interface.
 
+- **Every skill saves its outcome to disk.** `commit`, `review`, and `triage`
+  used to return their whole result in the conversation. They now write a
+  temporary file, as `handoff` does, and report its path. Every readme says
+  which of [three kinds of output](#common-behavior) the skill has, and
+  `run/check` enforces it. See
+  [decision 0009](./docs/decisions/0009-save-every-outcome-to-disk/README.md).
+
+  This has two costs. The three agents are no longer read-only, so the caller
+  should let them write only their output file. Genie can't do that now, because
+  the project is one writable directory. Once its plan is built, mount the
+  project read-only and let them write to `/tmp`. The other cost is that a
+  harness can't enforce the JSON schema of `review` and `triage` on a file, so
+  `check.py` is the only check.
+
 ## Findings
 
 ### 1. The new rules are mostly untested
 
-Only `commit` has evals. With a diff, the agent used the right format in all 12
-sessions. Without one, it should abort, but it did so in only two of six
-sessions. In the other four, it ran `git diff` and wrote a message anyway. The
-skill now checks for a diff as an explicit first step, and has aborted in all
-three sessions since. That is a small sample.
+Only `commit` has evals, and these results are from before it wrote its message
+to a file. With a diff, the agent used the right format in all 12 sessions.
+Without one, it should abort, but it did so in only two of six sessions. In the
+other four, it ran `git diff` and wrote a message anyway. The skill now checks
+for a diff as an explicit first step, and has aborted in all three sessions
+since. That is a small sample.
 
 Other skills may have the same weakness. A rule not to collect an input may not
 be enough if the agent has a shell and can see how to collect it. Genie would
@@ -165,6 +181,9 @@ same problem appears in `decide`, `probe`, `refine`, `specify`, and `validate`.
     [finding 5](#5-some-requirements-say-the-opposite-of-what-they-mean) at the
     same time.
 
+7.  **Run the `commit` evals again.** They now check the file that the agent
+    writes, but haven't been run since that change. They cost money.
+
 ## Overview
 
 20 skills are non-interactive (🤖) and 7 are interactive (🤖🧑). Interactive
@@ -174,14 +193,14 @@ skills need a `genie --tui` session.
 | --- | --- | --- | --- | --- | --- |
 | [`audit`](#audit) | 🤖 | Weaker | Works | Architecture audit report | Audit reports store |
 | [`code`](#code) | 🤖 | Fails | Works | Code and tests for one step | Target codebase |
-| [`commit`](#commit) | 🤖 | Works | Works | One commit message | Final response |
+| [`commit`](#commit) | 🤖 | Works | Works | One commit message | Temporary file |
 | [`decide`](#decide) | 🤖🧑 | Works | Works | RFC or ADR | Decision store |
 | [`design`](#design) | 🤖 | Works | Works | Decision record | Decision store |
 | [`diagnose`](#diagnose) | 🤖 | Fails | Works | Diagnosis and a failing test | Handover store and target codebase |
 | [`discover`](#discover) | 🤖🧑 | Works | Works | Product requirements document (PRD) | Product requirements store |
 | [`elaborate`](#elaborate) | 🤖🧑 | Weaker | Works | Sharpened design, glossary, and decisions | The draft, the glossary, and decision store |
 | [`fix`](#fix) | 🤖 | Fails | Works | Minimal verified repair | Target codebase |
-| [`handoff`](#handoff) | 🤖 | Fails | Works | Handoff document | Temporary directory, outside the project |
+| [`handoff`](#handoff) | 🤖 | Fails | Works | Handoff document | Temporary file |
 | [`logchanges`](#logchanges) | 🤖 | Works | Works | "Unreleased" changelog entries | The given changelog |
 | [`plan`](#plan) | 🤖 | Works | Works | Numbered delivery plan | Plan store |
 | [`probe`](#probe) | 🤖🧑 | Works | Works | Threat report and register entries | Risk store |
@@ -192,12 +211,12 @@ skills need a `genie --tui` session.
 | [`research`](#research) | 🤖 | Fails | Works | Cited research report | Report store |
 | [`resolve`](#resolve) | 🤖 | Works | Works | Code change for one review comment | Target codebase |
 | [`reverse`](#reverse) | 🤖 | Weaker | Works | As-built architecture docs | Design documentation store |
-| [`review`](#review) | 🤖 | Works | Works | Findings as a JSON object | Final response |
+| [`review`](#review) | 🤖 | Works | Works | Findings as a JSON object | Temporary file |
 | [`specify`](#specify) | 🤖 | Weaker | Works | Software requirements specification (SRS) | Specification store |
 | [`spike`](#spike) | 🤖 | Fails | Works | Answer to one design question | Store that owns the question |
 | [`teach`](#teach) | 🤖🧑 | Fails | Works | Skill directory | Target project or home directory |
 | [`test`](#test) | 🤖 | Fails | Partly | Verification report | Report store |
-| [`triage`](#triage) | 🤖 | Works | Works | Triage instructions as a JSON object | Final response |
+| [`triage`](#triage) | 🤖 | Works | Works | Triage instructions as a JSON object | Temporary file |
 | [`validate`](#validate) | 🤖 | Weaker | Works | Validation report | Report store |
 
 ## Common behavior
@@ -217,13 +236,27 @@ them.
   the prompt, or else the working directory. This shorter rule suits genie
   better, where the caller has to name `/workspace` anyway.
 
+- **Output** — Every skill writes its outcome to disk in one of three ways. The
+  symbol is for its main outcome. For example, `diagnose` also leaves a failing
+  test in the codebase.
+
+  | Output | Skills |
+  | --- | --- |
+  | 📚 Store (16) | `audit`, `decide`, `design`, `diagnose`, `discover`, `elaborate`, `plan`, `probe`, `refine`, `reflect`, `research`, `reverse`, `specify`, `spike`, `test`, `validate` |
+  | 🔧 In place (7) | `code`, `fix`, `logchanges`, `proof`, `refactor`, `resolve`, `teach` |
+  | 📄 Temporary file (4) | `commit`, `handoff`, `review`, `triage` |
+
+  For `reflect`, the store is the agent's memory or the project's convention
+  file. The caller can name the path of a temporary file. Otherwise, it goes in
+  `TMPDIR`, `TEMP`, or `/tmp`.
+
 - **Stores** — A "store" is wherever a project keeps one kind of artifact, such
   as its specifications or decision records. It can be a directory in the
   codebase or a separate local repository. Skills discover stores rather than
   assume a path, and follow each store's own templates and conventions. If a
-  store is identified but isn't on disk, they abort. `commit`, `logchanges`,
-  `proof`, `resolve`, `review`, and `triage` don't use stores. The caller names
-  or supplies what they need.
+  store is identified but isn't on disk, they abort. `code` can also read its
+  step from a store, although it doesn't write to one. The other skills that
+  edit in place or write temporary files don't use stores.
 
 - **Version control** — No skill uses Git. Skills that write files leave them
   uncommitted. If a skill needs a diff or a log, the caller supplies it.
@@ -236,8 +269,8 @@ them.
   do the check.
 
 - **Status** — The first line of a non-interactive skill's response is
-  `Status: complete` or `Status: aborted`. `review` and `triage` return JSON
-  instead, with the same values in a `status` field. `complete` means that the
+  `Status: complete` or `Status: aborted`. The files that `review` and `triage`
+  write have the same values in a `status` field. `complete` means that the
   agent met the skill's success criteria, even if the result is bad news.
 
 - **Evidence** — Every skill forbids claims that the agent hasn't verified, and
@@ -318,12 +351,14 @@ them.
 
 - **Interactive** — No.
 
-- **Output** — A status line, then the commit message as plain text. No files
-  change. Separate scripts in `pipeline/commit/` collect the staged diff, check
-  the message, and make the commit.
+- **Output** — A temporary text file that holds only the commit message. The
+  response gives the status and the path. If it aborts, it writes no file. No
+  other files change. Separate scripts in `pipeline/commit/` collect the staged
+  diff, check the message, and make the commit.
 
-- **In genie** — Works now. It needs only the diff and, sometimes, the code
-  around it.
+- **In genie** — Works now, if the caller names an output path in the project.
+  It needs only the diff and, sometimes, the code around it. After the plan, it
+  can write to the shared `/tmp` directory.
 
 ### `decide`
 
@@ -716,13 +751,15 @@ them.
 
 - **Interactive** — No.
 
-- **Output** — One JSON object that conforms to a bundled schema. It gives the
-  status, the coverage of each category, and the findings with their locations.
-  It has no verdict, and no files change. Separate scripts in `pipeline/review/`
-  collect the diff, check the findings, derive a verdict, and post the review to
-  a GitHub pull request.
+- **Output** — A temporary file that holds one JSON object, which conforms to a
+  bundled schema. It gives the status, the coverage of each category, and the
+  findings with their locations. It has no verdict. The response gives the
+  status and the path. No other files change. Separate scripts in
+  `pipeline/review/` collect the diff, check the findings, derive a verdict, and
+  post the review to a GitHub pull request.
 
-- **In genie** — Works now. It was designed for this.
+- **In genie** — Works now, if the caller names an output path in the project.
+  After the plan, it can write to the shared `/tmp` directory.
 
 - **Still to do** — List content search as optional.
 
@@ -828,15 +865,17 @@ them.
 
 - **Interactive** — No.
 
-- **Output** — One JSON object that conforms to a bundled schema. It has a type,
-  a severity, the evidence from the code, and one of five dispositions. Work
-  that is ready to start comes with a brief, and an unclear report comes with
-  questions for the reporter. If it can't triage the issue, it returns the
-  status `aborted` and the reason. No files change. Separate scripts in
-  `pipeline/triage/` collect the issue, check the instructions, and update the
-  issue on GitHub.
+- **Output** — A temporary file that holds one JSON object, which conforms to a
+  bundled schema. The response gives the status and the path. The object has a
+  type, a severity, the evidence from the code, and one of five dispositions.
+  Work that is ready to start comes with a brief, and an unclear report comes
+  with questions for the reporter. If it can't triage the issue, the file has
+  the status `aborted` and the reason. No other files change. Separate scripts
+  in `pipeline/triage/` collect the issue, check the instructions, and update
+  the issue on GitHub.
 
-- **In genie** — Works now. It was designed for this.
+- **In genie** — Works now, if the caller names an output path in the project.
+  After the plan, it can write to the shared `/tmp` directory.
 
 ### `validate`
 
@@ -876,8 +915,13 @@ them.
   predictions. Several items still have open questions that could change them.
   In particular, nobody has yet sent an image through genie's model proxy.
 
-- **The latest version of `commit` was only partly evaluated.** Only the case
-  with no diff was run again after the explicit first step was added.
+- **The latest version of `commit` wasn't evaluated.** Its evals were updated
+  when it started writing to a file, but haven't been run since. Before that,
+  only the case with no diff was run again after the explicit first step was
+  added.
+
+- **The commands in the pipeline readmes weren't run.** The rule that limits the
+  agent to one output file follows Claude Code's documentation.
 
 - **The pinned file server wasn't inspected.** Its image isn't on this machine.
   The tool list comes from genie's own documentation. How the tools search and

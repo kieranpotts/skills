@@ -5,8 +5,8 @@ Check the message that an agent wrote, and commit the staged changes with it.
 Usage:
   commit.py [--dry-run] <collected-dir> <message.txt>
 
-<collected-dir> is the output directory of `collect.sh`. <message.txt> is the
-agent's whole response, which starts with a status line. Use `-` to read it from
+<collected-dir> is the output directory of `collect.sh`. <message.txt> is the file
+that the agent wrote, which holds only the message. Use `-` to read it from
 standard input. Run from inside the same worktree.
 
 Checks the parts of the message format that code can judge. If the branch, its
@@ -20,10 +20,9 @@ Prints the new commit's full hash. With --dry-run, prints the message, and
 doesn't commit. Exits as follows. Problems are printed to standard error.
 
   0  Success.
-  1  The commit was refused or failed, or the agent aborted.
+  1  The commit was refused or failed, or there is no message.
   2  Bad usage.
-  3  The response has no status line, or the message breaks the format. Send the
-     errors back to the agent.
+  3  The message breaks the format. Send the errors back to the agent.
 """
 
 import argparse
@@ -33,8 +32,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-COMPLETE = "Status: complete"
-ABORTED = "Status: aborted"
 MAX_SUBJECT = 72
 TYPES = (
     "behavior", "quality", "fix", "step", "refactor", "style", "maintenance", "chore",
@@ -107,17 +104,14 @@ def main():
             message = sys.stdin.read()
         else:
             message = Path(options.message).read_text()
+    except FileNotFoundError as error:
+        # The agent writes no message if it aborts, and its response says why.
+        sys.exit(f"commit: there is no {error.filename}; did the agent abort?")
     except (OSError, ValueError) as error:
         sys.exit(f"commit: {error}")
 
-    status, _, message = message.strip().partition("\n")
     message = message.strip()
-    if status.rstrip() == ABORTED:
-        sys.exit(f"commit: the agent aborted: {message.removeprefix('Reason:').strip()}")
-    if status.rstrip() == COMPLETE:
-        errors = message_errors(message)
-    else:
-        errors = [f"the first line must be `{COMPLETE}` or `{ABORTED}`"]
+    errors = message_errors(message)
     if errors:
         for error in errors:
             print(f"commit: {error}", file=sys.stderr)

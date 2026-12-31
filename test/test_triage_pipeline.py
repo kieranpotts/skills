@@ -175,6 +175,11 @@ DISPOSITIONS = ["ready_for_agent", "ready_for_human", "needs_info", "duplicate",
 
 
 class TestCollect:
+    def test_deletes_earlier_instructions(self, pipeline):
+        (pipeline.out / "instructions.json").write_text("{}")
+        assert pipeline.collect().returncode == 0
+        assert not (pipeline.out / "instructions.json").exists()
+
     def test_writes_the_issue(self, pipeline):
         text = (pipeline.out / "issue.md").read_text()
         assert text.startswith("# Checkout fails\n")
@@ -272,7 +277,7 @@ class TestCheck:
         assert "not one of the known issues" in self.refusal(pipeline, response)
 
     def test_refuses_a_response_that_is_not_json(self, pipeline):
-        assert "not a JSON object" in self.refusal(pipeline, "Here you go: {}")
+        assert "not valid JSON" in self.refusal(pipeline, "Here you go: {}")
 
     @pytest.mark.parametrize(
         ("disposition", "change", "message"),

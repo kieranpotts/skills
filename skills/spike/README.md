@@ -6,9 +6,6 @@ The agent defines what evidence would settle the question, then writes
 throwaway code to gather that evidence within a time limit. It keeps the
 experiment separate from production code.
 
-The agent records the findings and its conclusion, then deletes or isolates the
-experimental code. It leaves its changes uncommitted.
-
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't identify a single testable question,
@@ -16,6 +13,14 @@ it aborts and explains why. When time runs out, it reports the result, even if
 it's inconclusive.
 
 The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**📚 Store** — The agent records its findings and conclusion in the store that
+the question belongs to, such as the decision store. It leaves them uncommitted.
+
+It deletes the experimental code, or leaves it in the location you gave, with a
+readme.
 
 ## How to invoke
 

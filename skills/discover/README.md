@@ -6,14 +6,16 @@ The agent interviews the customer about the business problem, who it affects,
 and what a successful outcome would look like. Together they agree on the scope
 of the product and identify questions that still need answers.
 
-The agent writes a product requirements document (PRD) and leaves it
-uncommitted.
-
 ## Interactivity
 
 **🤖🧑 Interactive** — The agent asks one question at a time and waits for your
 answer. For each rule, it asks for an example and a counterexample. It checks
 that you've covered all the rules before writing the PRD.
+
+## Output
+
+**📚 Store** — The agent writes a product requirements document (PRD) to the
+place where the project keeps them, and leaves it uncommitted.
 
 ## How to invoke
 

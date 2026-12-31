@@ -17,6 +17,11 @@ anywhere, such as a pull request, another agent, or your own notes.
 ambiguous, or the code it describes is gone, the agent reports `aborted` with
 the reason, and leaves your files as it found them.
 
+## Output
+
+**🔧 In place** — The agent edits the code in your working tree, and leaves the
+changes uncommitted. Its response says what it changed and how it checked it.
+
 ## How to invoke
 
 > Resolve this comment on src/orders.ts:42. "This accepts negative amounts.

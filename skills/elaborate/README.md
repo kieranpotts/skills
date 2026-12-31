@@ -6,9 +6,6 @@ The agent compares the proposed design with the existing code and asks you
 about the reasoning behind key decisions. Together you work through
 contradictions, clarify terminology, and decide which questions can wait.
 
-The agent revises the draft and updates the project's glossary and decision
-records as needed. It leaves its changes uncommitted.
-
 ## Interactivity
 
 **🤖🧑 Interactive** — The agent asks one question at a time, suggests an
@@ -16,6 +13,12 @@ answer, and explains why. It waits for your response, challenges answers that
 look weak or contradict the code, and records decisions as you make them. The
 final decision is always yours. You can defer a decision by saying why and when
 you'll revisit it.
+
+## Output
+
+**📚 Store** — The agent revises the draft design where it is stored, and
+updates the project's glossary and decision store as needed. It leaves its
+changes uncommitted, and doesn't change the software.
 
 ## How to invoke
 

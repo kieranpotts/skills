@@ -7,9 +7,6 @@ The agent checks what the project already documents and consults authoritative
 sources to fill the gaps. It distinguishes what the sources establish from what
 it infers.
 
-The agent writes a research report with citations and lists any unanswered
-questions. It leaves the report uncommitted.
-
 ## Interactivity
 
 **🤖 Non-interactive** — If the question is unclear, or the agent can't find
@@ -18,6 +15,12 @@ reach external sources, it reports what local evidence supports and what remains
 unverified.
 
 The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**📚 Store** — The agent writes a research report, with citations and any
+unanswered questions, to the place where the project keeps them. It leaves the
+report uncommitted.
 
 ## How to invoke
 

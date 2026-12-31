@@ -20,6 +20,8 @@
 #   diff.patch  The diff.
 #   intent.md   The pull request's description, and the commit messages.
 #   meta.json   The base and head commits, and the pull request number or null.
+# Deletes findings.json from <out-dir>, so that findings from an earlier run can't
+# be used by mistake.
 #
 # Exits 0 on success, 1 on failure or refusal, 2 on bad usage.
 
@@ -96,6 +98,7 @@ out=$(cd "$out" && pwd -P)
 case $out/ in
 "$(cd "$root" && pwd -P)"/*) die "the output directory is inside the worktree" ;;
 esac
+rm -f "$out/findings.json"
 
 if [ -n "$pr" ]; then
   command -v gh >/dev/null 2>&1 || die "the gh CLI is not installed"

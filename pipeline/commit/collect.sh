@@ -20,6 +20,8 @@
 #   log.txt     The recent commit messages, for the agent.
 #   state.json  The branch, its head commit or null, and the staged tree, for
 #               `commit.py`.
+# Deletes message.txt from <out-dir>, so that a message from an earlier run can't
+# be used by mistake.
 #
 # Exits 0 on success, 1 on failure or refusal, 2 on bad usage.
 
@@ -83,6 +85,7 @@ out=$(cd "$out" && pwd -P)
 case $out/ in
 "$(cd "$root" && pwd -P)"/*) die "the output directory is inside the worktree" ;;
 esac
+rm -f "$out/message.txt"
 
 [ -z "$all" ] || git -C "$root" add --all
 

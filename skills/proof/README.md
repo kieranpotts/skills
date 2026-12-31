@@ -6,14 +6,17 @@ The agent corrects spelling, grammar, and punctuation and makes terminology
 consistent. It preserves the author's meaning and flags passages that need more
 substantial revision.
 
-The agent edits the files in place and reports any questions for the author.
-
 ## Interactivity
 
 **🤖 Non-interactive** — The agent leaves ambiguous passages unchanged and lists
 questions in its report. It doesn't wait for answers or commit the edits.
 
 The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**🔧 In place** — The agent edits the files you name, and leaves the changes
+uncommitted. Its response lists what changed, and any questions for the author.
 
 ## How to invoke
 

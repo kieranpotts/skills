@@ -161,6 +161,12 @@ AMOUNT = "amount = body.amount"
 
 
 class TestCollect:
+    def test_deletes_earlier_findings(self, pipeline):
+        assert pipeline.collect().returncode == 0
+        (pipeline.out / "findings.json").write_text("{}")
+        assert pipeline.collect().returncode == 0
+        assert not (pipeline.out / "findings.json").exists()
+
     def test_collects_a_branch(self, pipeline):
         result = pipeline.collect()
         assert result.returncode == 0, result.stderr
@@ -320,7 +326,7 @@ class TestCheck:
         assert pipeline.checked(aborted())["verdict"] is None
 
     def test_refuses_a_response_that_is_not_json(self, pipeline):
-        assert "not a JSON object" in self.refusal(pipeline, "```json\n{}\n```")
+        assert "not valid JSON" in self.refusal(pipeline, "```json\n{}\n```")
 
     @pytest.mark.parametrize(
         ("change", "message"),

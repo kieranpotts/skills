@@ -29,40 +29,45 @@ installation steps below for details.
 
 The following skills are included in this collection.
 
-| Skill                                    | Description                                                                        | Mode |
-|------------------------------------------|------------------------------------------------------------------------------------|------|
-| [**`audit`**](./skills/audit/)           | Evaluate the as-built static structure of a system.                                | 🤖   |
-| [**`code`**](./skills/code/)             | Write code and tests for one small increment.                                      | 🤖   |
-| [**`commit`**](./skills/commit/)         | Write a conventional commit message for a diff.                                    | 🤖   |
-| [**`decide`**](./skills/decide/)         | Make a technical decision and capture it as an RFC or ADR.                         | 🤖🧑 |
-| [**`design`**](./skills/design/)         | Explore architectural options and their trade-offs.                                | 🤖   |
-| [**`diagnose`**](./skills/diagnose/)     | Find the cause of unexpected behaviors and runtime issues.                         | 🤖   |
-| [**`discover`**](./skills/discover/)     | Run a discovery workshop with the customer to elicit product requirements.         | 🤖🧑 |
-| [**`elaborate`**](./skills/elaborate/)   | Refine a proposed solution by examining the design documents.                      | 🤖🧑 |
-| [**`fix`**](./skills/fix/)               | Fix build failures, lint errors, type errors, and other bugs with known causes.    | 🤖   |
-| [**`handoff`**](./skills/handoff/)       | Summarize a conversation for handover to the next agent session.                   | 🤖   |
-| [**`logchanges`**](./skills/logchanges/) | Revise "unreleased" changelog entries to reflect recent changes.                   | 🤖   |
-| [**`plan`**](./skills/plan/)             | Decompose delivery into small, stable increments.                                  | 🤖   |
-| [**`probe`**](./skills/probe/)           | Run an interactive threat-modeling session. Record security risks.                 | 🤖🧑 |
-| [**`proof`**](./skills/proof/)           | Make light edits to documentation to improve spelling, grammar, and consistency.   | 🤖   |
-| [**`refactor`**](./skills/refactor/)     | Make one small improvement to the internal design of a system.                     | 🤖   |
-| [**`refine`**](./skills/refine/)         | Produce new business requirements in response to acceptance testing feedback.      | 🤖🧑 |
-| [**`reflect`**](./skills/reflect/)       | Distill durable lessons from an agent session into memory.                         | 🤖🧑 |
-| [**`research`**](./skills/research/)     | Gather external sources on a topic and produce a cited research report.            | 🤖   |
-| [**`resolve`**](./skills/resolve/)       | Change the code to resolve one review comment.                                     | 🤖   |
-| [**`reverse`**](./skills/reverse/)       | Reverse engineer a legacy system and document its as-built architecture.           | 🤖   |
-| [**`review`**](./skills/review/)         | Review a diff for defects and breaches of its specification and standards.         | 🤖   |
-| [**`specify`**](./skills/specify/)       | Specify functional and non-functional requirements as acceptance criteria.         | 🤖   |
-| [**`spike`**](./skills/spike/)           | Develop throwaway code to answer design questions.                                 | 🤖   |
-| [**`teach`**](./skills/teach/)           | Create a new agent skill or improve an existing one.                               | 🤖🧑 |
-| [**`test`**](./skills/test/)             | Check the evolving software for both functional correctness and runtime qualities. | 🤖   |
-| [**`triage`**](./skills/triage/)         | Assess a reported issue or incident, and decide what should happen to it next.     | 🤖   |
-| [**`validate`**](./skills/validate/)     | Ask, "Did we build the right thing?"                                               | 🤖   |
+| Skill                                    | Description                                                                        | Mode | Output |
+|------------------------------------------|------------------------------------------------------------------------------------|------|--------|
+| [**`audit`**](./skills/audit/)           | Evaluate the as-built static structure of a system.                                | 🤖   | 📚     |
+| [**`code`**](./skills/code/)             | Write code and tests for one small increment.                                      | 🤖   | 🔧     |
+| [**`commit`**](./skills/commit/)         | Write a conventional commit message for a diff.                                    | 🤖   | 📄     |
+| [**`decide`**](./skills/decide/)         | Make a technical decision and capture it as an RFC or ADR.                         | 🤖🧑 | 📚     |
+| [**`design`**](./skills/design/)         | Explore architectural options and their trade-offs.                                | 🤖   | 📚     |
+| [**`diagnose`**](./skills/diagnose/)     | Find the cause of unexpected behaviors and runtime issues.                         | 🤖   | 📚     |
+| [**`discover`**](./skills/discover/)     | Run a discovery workshop with the customer to elicit product requirements.         | 🤖🧑 | 📚     |
+| [**`elaborate`**](./skills/elaborate/)   | Refine a proposed solution by examining the design documents.                      | 🤖🧑 | 📚     |
+| [**`fix`**](./skills/fix/)               | Fix build failures, lint errors, type errors, and other bugs with known causes.    | 🤖   | 🔧     |
+| [**`handoff`**](./skills/handoff/)       | Summarize a conversation for handover to the next agent session.                   | 🤖   | 📄     |
+| [**`logchanges`**](./skills/logchanges/) | Revise "unreleased" changelog entries to reflect recent changes.                   | 🤖   | 🔧     |
+| [**`plan`**](./skills/plan/)             | Decompose delivery into small, stable increments.                                  | 🤖   | 📚     |
+| [**`probe`**](./skills/probe/)           | Run an interactive threat-modeling session. Record security risks.                 | 🤖🧑 | 📚     |
+| [**`proof`**](./skills/proof/)           | Make light edits to documentation to improve spelling, grammar, and consistency.   | 🤖   | 🔧     |
+| [**`refactor`**](./skills/refactor/)     | Make one small improvement to the internal design of a system.                     | 🤖   | 🔧     |
+| [**`refine`**](./skills/refine/)         | Produce new business requirements in response to acceptance testing feedback.      | 🤖🧑 | 📚     |
+| [**`reflect`**](./skills/reflect/)       | Distill durable lessons from an agent session into memory.                         | 🤖🧑 | 📚     |
+| [**`research`**](./skills/research/)     | Gather external sources on a topic and produce a cited research report.            | 🤖   | 📚     |
+| [**`resolve`**](./skills/resolve/)       | Change the code to resolve one review comment.                                     | 🤖   | 🔧     |
+| [**`reverse`**](./skills/reverse/)       | Reverse engineer a legacy system and document its as-built architecture.           | 🤖   | 📚     |
+| [**`review`**](./skills/review/)         | Review a diff for defects and breaches of its specification and standards.         | 🤖   | 📄     |
+| [**`specify`**](./skills/specify/)       | Specify functional and non-functional requirements as acceptance criteria.         | 🤖   | 📚     |
+| [**`spike`**](./skills/spike/)           | Develop throwaway code to answer design questions.                                 | 🤖   | 📚     |
+| [**`teach`**](./skills/teach/)           | Create a new agent skill or improve an existing one.                               | 🤖🧑 | 🔧     |
+| [**`test`**](./skills/test/)             | Check the evolving software for both functional correctness and runtime qualities. | 🤖   | 📚     |
+| [**`triage`**](./skills/triage/)         | Assess a reported issue or incident, and decide what should happen to it next.     | 🤖   | 📄     |
+| [**`validate`**](./skills/validate/)     | Ask, "Did we build the right thing?"                                               | 🤖   | 📚     |
 
 **Legend**
 
 - 🤖 — Non-interactive
 - 🤖🧑 — Interactive
+- 📚 — Writes to a store, where the project keeps one kind of artifact
+- 🔧 — Edits files in the workspace in place
+- 📄 — Writes one or more temporary files
+
+See [Interactivity](#interactivity) and [Artifacts](#artifacts).
 
 ## Usage
 
@@ -122,9 +127,9 @@ environment, such as fetching inputs and delivering outputs.
 
 For example, the [**`commit`**](./skills/commit/),
 [**`triage`**](./skills/triage/), and [**`review`**](./skills/review/) skills
-need only to read and search files. The [**`logchanges`**](./skills/logchanges/)
-skill also edits one. Scripts in [`pipeline/`](./pipeline/) collect their inputs
-and deliver their outputs.
+need only to read and search files, and to write one. The
+[**`logchanges`**](./skills/logchanges/) skill edits one instead. Scripts in
+[`pipeline/`](./pipeline/) collect their inputs and deliver their outputs.
 
 No skill uses Git. If a skill needs a diff or a log, the caller supplies it.
 
@@ -261,9 +266,7 @@ Each skill runs in one of two modes.
   The first line of the agent's response is always `Status: complete` or
   `Status: aborted`, so a script can tell a success from a failure. `complete`
   means that the agent did its job, even if the result is bad news, such as a
-  failed test. Treat a missing or different status as `aborted`. The
-  [**`review`**](./skills/review/) and [**`triage`**](./skills/triage/) skills
-  return JSON, with the same two values in a `status` field.
+  failed test. Treat a missing or different status as `aborted`.
 
 - A small number of skills are **interactive (🤖🧑)**. These skills instruct
   agents to make decisions in collaboration with the user. For example, the
@@ -308,14 +311,28 @@ flowchart LR
 
 ### Artifacts
 
-The outcome of almost every skill invocation is written to disk, rather than
-left in the agent's conversation output. The "disk" may be the local filesystem
-or a remote service, such as an issue tracker or a code review system. The
-exceptions are the [**`review`**](./skills/review/) and
-[**`triage`**](./skills/triage/) skills, which each return a JSON object, and
-the [**`commit`**](./skills/commit/) skill, which returns a commit message. A
-script can then save the result, post it to a code review system or an issue
-tracker, or make the commit. See the
+The outcome of every skill is written to disk, rather than left in the agent's
+conversation output. The agent's response says what it wrote, and where. Each
+skill does this in one of three ways, which its readme describes under "Output".
+
+- **📚 Store** — Most skills write to a store, which is wherever a project keeps
+  one kind of artifact, such as its specifications or decision records. It can
+  be a directory in the codebase, or a separate repository.
+
+- **🔧 In place** — Some skills edit files in the workspace, such as code,
+  tests, or a changelog.
+
+- **📄 Temporary file** — The [**`commit`**](./skills/commit/),
+  [**`handoff`**](./skills/handoff/), [**`review`**](./skills/review/), and
+  [**`triage`**](./skills/triage/) skills write disposable files. You can name
+  the path. Otherwise, they go in the system's temporary directory.
+
+The symbol shows each skill's main outcome. For example,
+[**`diagnose`**](./skills/diagnose/) writes a diagnosis to a store, and also
+leaves a failing test in the codebase.
+
+A script can pick up a temporary file, and post it to a code review system or an
+issue tracker, or make the commit. See the
 [review pipeline](./pipeline/review/README.md), the
 [triage pipeline](./pipeline/triage/README.md), and the
 [commit pipeline](./pipeline/commit/README.md).

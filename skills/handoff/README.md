@@ -6,9 +6,6 @@ new session.
 The agent summarizes what you've completed, what remains to be done, and where
 to start. It links to relevant project files and highlights potential pitfalls.
 
-The agent writes a temporary handoff document outside the project, leaves it
-uncommitted, and gives you its path.
-
 ## Interactivity
 
 **🤖 Non-interactive** — The agent uses the current conversation. If there's no
@@ -16,6 +13,15 @@ substantive work to hand over and you haven't named a topic, it says so and
 skips the file.
 
 The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**📄 Temporary file** — The agent writes a handoff document outside the project,
+and gives you the path. If the session covered unrelated streams of work, it
+writes one file for each.
+
+To choose the location, name a path in your request. Otherwise, it goes in the
+system's temporary directory, as `handoff-<topic>-<timestamp>.md`.
 
 ## How to invoke
 

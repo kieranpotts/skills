@@ -1,7 +1,7 @@
 # Review pipeline
 
 These scripts surround the [**`review`**](../../skills/review/) skill. They
-collect a diff for it to review, check the JSON that it returns, and post the
+collect a diff for it to review, check the JSON that it writes, and post the
 findings to a GitHub pull request.
 
 | Script       | What it does                                                         |
@@ -23,29 +23,33 @@ a clone of this repository, and Claude Code runs the review.
 
 ```sh
 pipeline="$skills/pipeline/review"
-schema="$skills/skills/review/assets/review-findings.schema.json"
 out=$(mktemp -d)
 
 sh "$pipeline/collect.sh" --pr 482 "$out"
 
-claude --print --output-format json --json-schema "$(cat "$schema")" \
-  --tools "Read,Glob,Grep" --add-dir "$out" -- \
-  "/review Review the diff in $out/diff.patch. The intent is in $out/intent.md." |
-  jq .structured_output >"$out/findings.json"
+claude --print --tools "Read,Write,Glob,Grep" --add-dir "$out" \
+  --allowedTools "Edit(/$out/findings.json)" -- \
+  "/review Review the diff in $out/diff.patch. The intent is in $out/intent.md. Save the findings as $out/findings.json."
 
 python3 "$pipeline/check.py" "$out" "$out/findings.json" >"$out/checked.json"
 python3 "$pipeline/publish.py" --dry-run "$out" "$out/checked.json"
 ```
 
+The agent prints its status and the path of the file. `--allowedTools` lets it
+write that one file, and nothing else unless your own settings allow it. An
+`Edit` rule covers every tool that changes files, and the extra slash marks the
+path as absolute.
+
 The last command prints the review without posting it. Remove `--dry-run` to
 post it. If there is a specification, name it in the prompt.
 
-If `check.py` fails, send its error messages back to the agent and ask for a
-corrected response. Stop after one retry.
+If `check.py` fails, send its error messages back to the agent and ask it to
+correct the file. Stop after one retry. If there is no file, read the agent's
+response to find out why.
 
-Not every harness can enforce a JSON schema or read files outside the project.
-In those cases, put the diff and intent in the prompt, and rely on `check.py` to
-validate the response.
+Not every harness can use files outside the project. In those cases, put the
+diff and intent in the prompt, and name an output path in the project that Git
+ignores.
 
 ## Reviewing a branch
 
@@ -63,8 +67,12 @@ python3 "$pipeline/render.py" "$out/checked.json"
 The author of a change controls the diff and the description, and could use them
 to try to manipulate the agent.
 
-- Run the agent with read-only tools, and without the credentials for your code
-  review system. Only `collect.sh` and `publish.py` need them.
+- Let the agent write only its output file, and run it without the
+  credentials for your code review system. Only `collect.sh` and `publish.py`
+  need them.
+
+- Don't let the agent write to the rest of the output directory. `meta.json`
+  decides which pull request `publish.py` posts to.
 
 - Use a checkout that contains no secrets, because findings can quote any file
   that the agent can read.

@@ -17,6 +17,8 @@
 #                    agent.
 #   issue.json       The same issue, for `check.py` and `apply.py`.
 #   known.json       The numbers of the known issues, for `check.py`.
+# Deletes instructions.json from <out-dir>, so that instructions from an earlier
+# run can't be used by mistake.
 #
 # Exits 0 on success, 1 on failure or refusal, 2 on bad usage.
 
@@ -74,6 +76,7 @@ if [ "$known" -gt 0 ]; then
 fi
 
 mkdir -p "$out"
+rm -f "$out/instructions.json"
 printf '%s\n' "$issue" >"$out/issue.json"
 printf '%s' "$others" | jq 'map(.number)' >"$out/known.json"
 

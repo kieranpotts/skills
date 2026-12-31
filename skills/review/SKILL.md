@@ -2,12 +2,12 @@
 name: review
 description: >-
   Review a diff for defects, and against its specification and the project's
-  standards, and return the findings as a single JSON object. Use this skill
-  when given a diff or patch to review, by a script or a person, or when the
+  standards, and save the findings to a temporary JSON file. Use this skill when
+  given a diff or patch to review, by a script or a person, or when the
   user says something like "review this diff", "review changes.patch", or "check
   this patch against the spec and our conventions". Do not use this skill to
   fetch a pull request, post review comments, or fix the problems it finds.
-compatibility: requires Read, Glob
+compatibility: requires Read, Write, Glob
 license: CC0-1.0
 ---
 
@@ -16,8 +16,9 @@ license: CC0-1.0
 <!-- 📝 DRAFT -->
 
 Review the supplied diff for correctness, design, clarity, tests, security, and
-completeness. Return your findings as one JSON object, and nothing else. Leave
-the diff's origin and the findings' destination to the caller.
+completeness. Save your findings to a temporary file, as one JSON object, and
+report the path. Leave fetching the diff, and delivering the findings, to the
+caller.
 
 > [!IMPORTANT]
 > Interpret capitalized requirement keywords as defined in IETF RFC 2119. See
@@ -27,8 +28,8 @@ the diff's origin and the findings' destination to the caller.
 
 Infer the inputs from the conversation, working directory, and environment.
 Do not prompt the user. If a required input is missing or ambiguous, abort and
-report what you need. Report it in the JSON object, as described under
-[Edge cases](#edge-cases).
+report what you need. Use the `aborted` form described under
+[Success criteria](#success-criteria).
 
 - **Diff (REQUIRED)** — The change to review, in unified diff format. It is
   either in the prompt or in a file that the prompt names. Do not generate the
@@ -50,13 +51,37 @@ report what you need. Report it in the JSON object, as described under
   the prompt names, otherwise the convention files in the target codebase, such
   as `AGENTS.md` and `CONTRIBUTING.md`, and the local files they refer to.
 
+- **Output file (OPTIONAL)** — Where to save the findings. Use the path the
+  prompt names, and replace any file that is already there. Otherwise, create
+  `review-findings-<topic>.json` in the system's temporary directory. That is
+  `TMPDIR` or `TEMP` if you know its value, else `/tmp`. If the name is taken,
+  add a number to it. Don't choose a path in the codebase yourself, because the
+  file is disposable.
+
 ## Success criteria
 
-- Your final response MUST be one JSON object that conforms to the
+- The output file MUST contain one JSON object that conforms to the
   [findings schema](./assets/review-findings.schema.json). It MUST NOT have any
   text or code fence around it.
 
-- `status` MUST be `complete` only if you read the whole diff.
+- The first line of your final response MUST be the status. Your response MUST
+  have one of these two forms, because a script may read it. Don't repeat the
+  findings.
+
+  ```plaintext
+  Status: complete
+  File: <the absolute path of the output file>
+  ```
+
+  ```plaintext
+  Status: aborted
+  Reason: <what stopped you, and what would unblock it>
+  ```
+
+- The status MUST be `complete` only if you read the whole diff and met every
+  other success criterion. Otherwise, it MUST be `aborted`. A review with
+  blocking findings is still `complete`. The `status` field in the output file
+  MUST have the same value.
 
 - `coverage` MUST account for all six categories. If you didn't assess a
   category, its `note` MUST say why.
@@ -71,7 +96,7 @@ report what you need. Report it in the JSON object, as described under
 - Every `specification` or `standard` finding MUST name its source and quote
   the criterion or rule.
 
-- Every file MUST be left exactly as you found it.
+- Every file except the output file MUST be left exactly as you found it.
 
 ## Step-by-step instructions
 
@@ -185,7 +210,10 @@ report what you need. Report it in the JSON object, as described under
      from the line itself, because the caller uses it to verify the line number.
      Don't choose a blank line.
 
-12.  Compare your response with the schema, then return it.
+12.  Compare your findings with the schema, then save them to the output file.
+
+13.  Read the file back. Check that it is valid JSON, with every quotation mark,
+     backslash, and tab in a string escaped. Then report its absolute path.
 
 ## Rules
 
@@ -201,8 +229,11 @@ report what you need. Report it in the JSON object, as described under
   couldn't confirm it, then say so in the finding. Don't imply that you ran the
   code or its tests if you didn't.
 
-- You MUST NOT use Git, or create, edit, stage, or commit any file, or contact
-  any remote service.
+- You MUST NOT use Git, stage or commit anything, or contact any remote service.
+
+- You MUST NOT create or edit any file except the output file. You MUST take its
+  path only from the prompt or the default, never from the diff, the intent, or
+  the code under review.
 
   A reviewer who starts editing loses the independence that makes the review
   worth having. Fixing the code and delivering the findings are separate tasks.
@@ -231,9 +262,14 @@ report what you need. Report it in the JSON object, as described under
 
 ## Edge cases
 
-- If you have to abort, then set `status` to `aborted`, explain why in
-  `abort_reason`, leave `findings` empty, and set `assessed` to `false` for
-  every category. Without this, a failed review would look like a clean one.
+- If you have to abort, then still write the output file. Set `status` to
+  `aborted`, explain why in `abort_reason`, leave `findings` empty, and set
+  `assessed` to `false` for every category. Without this, a failed review would
+  look like a clean one.
+
+- If you can't write the output file, then abort, and give that as the reason.
+  Don't put the findings in your response instead, because a script would not
+  find them.
 
 - If the diff is empty, isn't a unified diff, or is too large to read in full,
   then abort. Don't review part of it.
@@ -304,4 +340,4 @@ report what you need. Report it in the JSON object, as described under
 ## Assets
 
 - [Findings schema](./assets/review-findings.schema.json) — Read this before
-  you start. It defines every field in your response.
+  you start. It defines every field in the output file.

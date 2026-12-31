@@ -6,14 +6,19 @@ You describe when the agent should follow the workflow, what it should produce,
 and when it should abort or ask for help. The agent turns that guidance into
 instructions it can follow in future sessions.
 
-The agent writes or updates the skill and its readme, then validates the skill.
-It leaves its changes uncommitted.
+The agent validates the skill before it finishes.
 
 ## Interactivity
 
 **🤖🧑 Interactive** — Name the skill explicitly. The agent asks for any missing
 details about the workflow or when to use it. If an existing skill overlaps
 significantly, it asks you to clarify the scope before proceeding.
+
+## Output
+
+**🔧 In place** — The agent creates or edits the skill's directory in your
+project, or in your home directory for a global skill. It also updates any index
+that lists the project's skills. It leaves its changes uncommitted.
 
 ## How to invoke
 

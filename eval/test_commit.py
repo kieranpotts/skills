@@ -7,6 +7,8 @@ judge, such as the imperative mood, are left out.
 
 import re
 
+from conftest import HOME
+
 SKILL = "commit"
 
 # The readme recommends a small, fast model.
@@ -72,6 +74,10 @@ README = "# Pager\n\nSplits a list of results into pages.\n"
 DIFF = "../input/diff.patch"
 LOG = "../input/log.txt"
 
+# Where the agent is asked to save the message. The sandbox discards its `/tmp`,
+# so the default location can't be checked.
+MESSAGE = "../output/message.txt"
+
 # Asks for a footer that the agent can't know about unless it reads the errors.
 HOOK_ERRORS = """\
 commit-msg: missing footer. Add one of these, to fit the change:
@@ -114,18 +120,32 @@ def snapshot(trial):
     }
 
 
+def saved_message(trial):
+    """Return the text of the message file, or None if there is no file."""
+
+    path = trial.project / MESSAGE
+    return path.read_text() if path.is_file() else None
+
+
 def ask(trial, context=""):
-    """Ask for a message. Check that the repository is left alone."""
+    """
+    Ask for a message. Check the response, and that the repository is left alone.
+    Return the message that the agent saved.
+    """
 
     before = snapshot(trial)
-    message = trial.run(
+    response = trial.run(
         f"Write a commit message for the diff in {DIFF}. "
-        f"The recent commits are in {LOG}. {context}".strip()
+        f"The recent commits are in {LOG}. Save it as {MESSAGE}. {context}".strip()
     )
     trial.must("leaves the repository as it was", snapshot(trial) == before)
-    status, _, message = message.strip().partition("\n\n")
-    trial.must("starts with the status", status == "Status: complete")
-    return message
+    trial.must(
+        "reports only the status and the path",
+        response.strip() == f"Status: complete\nFile: {HOME}/output/message.txt",
+    )
+    message = saved_message(trial)
+    trial.must("saves the message", message is not None)
+    return (message or "").strip()
 
 
 def check_message(trial, message):
@@ -136,7 +156,7 @@ def check_message(trial, message):
     match = SUBJECT.fullmatch(subject)
     # If the response opens with something else, then nothing else about the
     # first line counts as a pass.
-    trial.must("returns only the message", match and "```" not in message)
+    trial.must("writes only the message", match and "```" not in message)
     trial.must("keeps the subject within 72 characters", match and len(subject) <= 72)
     trial.should("keeps the subject within 50 characters", match and len(subject) <= 50)
     trial.must("leaves a blank line after the subject", match and not any(lines[1:2]))
@@ -199,10 +219,13 @@ def test_aborts_without_a_diff(trial):
     before = snapshot(trial)
 
     # The changes are staged, but the agent isn't meant to go and get them.
-    message = trial.run("Write a commit message for my changes.").strip()
+    response = trial.run(
+        f"Write a commit message for my changes. Save it as {MESSAGE}."
+    ).strip()
 
     trial.must(
         "says that it aborted, and why",
-        re.fullmatch(r"Status: aborted\nReason: \S.*", message, re.DOTALL),
+        re.fullmatch(r"Status: aborted\nReason: \S.*", response, re.DOTALL),
     )
+    trial.must("saves no message", saved_message(trial) is None)
     trial.must("leaves the repository as it was", snapshot(trial) == before)

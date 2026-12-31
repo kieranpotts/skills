@@ -7,9 +7,6 @@ The agent identifies the smallest end-to-end change that delivers value. It
 orders the remaining work to resolve uncertainties early and defines how to
 tell when each step is complete.
 
-The agent writes a delivery plan as an ordered checklist and leaves it
-uncommitted.
-
 ## Interactivity
 
 **🤖 Non-interactive** — If the agent can't establish the agreed design,
@@ -17,6 +14,12 @@ acceptance criteria, or project conventions, it aborts and reports what's
 missing.
 
 The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**📚 Store** — The agent writes a delivery plan, as an ordered checklist, to the
+place where the project keeps them. It leaves the plan uncommitted, and doesn't
+change the software.
 
 ## How to invoke
 

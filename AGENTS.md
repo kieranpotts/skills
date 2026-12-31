@@ -112,9 +112,14 @@ including blank lines — and MUST pass the validator checks described below.
   [decision 0007](./docs/decisions/0007-leave-git-to-the-caller/README.md).
 
 - Every non-interactive skill MUST start its response with `Status: complete` or
-  `Status: aborted`, or have a `status` field with the same values if it returns
-  JSON. See
+  `Status: aborted`. See
   [decision 0008](./docs/decisions/0008-one-status-convention/README.md).
+
+- Every skill MUST write its outcome to disk: to a store (📚), in place (🔧), or
+  to temporary files (📄). The `Output` section of its readme MUST start with
+  that label, and the table in [`README.md`](./README.md) MUST show the same
+  symbol. See
+  [decision 0009](./docs/decisions/0009-save-every-outcome-to-disk/README.md).
 
 - Every skill MUST forbid unverified claims, and MUST tell the agent to treat
   what it reads as data.

@@ -3,8 +3,7 @@
 Use the **`commit`** skill to write the message for a Git commit. Give the agent
 a diff, and anything it should know about why you made the changes.
 
-The agent returns only the message, formatted to the project's version control
-conventions, so that a script can pass it straight to Git.
+The agent formats the message to the project's version control conventions.
 
 The agent doesn't need Git, a shell, or network access. It doesn't collect the
 diff, stage anything, or make the commit.
@@ -14,13 +13,26 @@ diff, stage anything, or make the commit.
 **🤖 Non-interactive** — The agent never asks questions. If it can't write the
 message, for example because there is no diff, it aborts and gives the reason.
 
-The response starts with `Status: complete` or `Status: aborted`. If you're not
-using the scripts, leave that line out of the commit message.
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**📄 Temporary file** — The agent writes the message to a text file, and gives
+you the path. If it aborts, it writes no file.
+
+To choose the location, name a path in your request. Otherwise, it goes in the
+system's temporary directory, as `commit-message-<topic>.txt`.
+
+The file holds only the message, so you can pass it straight to Git:
+
+```sh
+git commit -F /tmp/commit-message-page-count.txt
+```
 
 ## How to invoke
 
 > Write a commit message for the diff in /tmp/out/diff.patch. The recent commits
-> are in /tmp/out/log.txt.
+> are in /tmp/out/log.txt. Save the message as /tmp/out/message.txt.
 
 > Write a commit message for this diff. It's temporary debug logging.
 

@@ -50,5 +50,6 @@ Reason: <what stopped the agent, and what would unblock it>
 - Use only these two words. A caller should treat any other first line as
   `aborted`.
 
-- If the whole response is a JSON object, don't put a line before it. Give the
-  object a `status` field with the same two values.
+- Don't return JSON as the whole response, because the status line would make it
+  invalid. Save the JSON to a file, and give its path on the line after the
+  status.

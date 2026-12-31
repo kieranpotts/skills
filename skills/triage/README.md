@@ -3,13 +3,29 @@
 Use the **`triage`** skill to assess a bug report, incident, or feature request
 before anyone works on it.
 
-The agent reads the issue you give it, compares it with the code, and returns
-instructions for handling it as a single JSON object. It doesn't fetch the
-issue, apply labels, post comments, or change any files. Scripts can do those
-things more reliably, and the skill works with any issue tracker as a result.
+The agent reads the issue you give it, compares it with the code, and writes
+instructions for handling it to a file. It doesn't fetch the issue, apply
+labels, post comments, or change the code. Scripts can do those things more
+reliably, and the skill works with any issue tracker as a result.
+
+## Interactivity
+
+**🤖 Non-interactive** — The agent never asks you questions. If the report lacks
+detail, the output lists questions for the reporter. If there is no report to
+triage, it aborts and gives the reason.
+
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
+## Output
+
+**📄 Temporary file** — The agent writes its instructions to a file, as a single
+JSON object, and gives you the path. If it aborts, the file gives the reason.
+
+To choose the location, name a path in your request. Otherwise, it goes in the
+system's temporary directory, as `triage-instructions-<topic>.json`.
 
 The [instructions schema](./assets/triage-instructions.schema.json) defines the
-output. The main field is `disposition`, which says what should happen next.
+contents. The main field is `disposition`, which says what should happen next.
 
 | Disposition       | Meaning                                       | Comes with                |
 | ----------------- | --------------------------------------------- | ------------------------- |
@@ -19,15 +35,8 @@ output. The main field is `disposition`, which says what should happen next.
 | `duplicate`       | A known issue already covers it.              | The original issue        |
 | `decline`         | No work should follow.                        | The reason                |
 
-The output also gives the type of issue, its severity, and the code that
-supports or contradicts the report.
-
-## Interactivity
-
-**🤖 Non-interactive** — The agent never asks you questions. If the report lacks
-detail, the output lists questions for the reporter. If there is no report to
-triage, the agent returns a JSON object with the status `aborted` and the
-reason.
+The file also gives the type of issue, its severity, and the code that supports
+or contradicts the report.
 
 ## How to invoke
 
@@ -35,6 +44,7 @@ reason.
 
 > Triage the issue in /tmp/triage/issue.md. Known issues are in
 > /tmp/triage/open-issues.md. Our scope decisions are in docs/out-of-scope/.
+> Save the instructions as /tmp/triage/instructions.json.
 
 > Triage this incident. [paste the report]
 

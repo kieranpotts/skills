@@ -7,15 +7,18 @@ The agent guides participants through the system, paying particular attention
 to how data crosses trust boundaries. Together they assess security and privacy
 threats and consider how to reduce the risks.
 
-The agent writes a workshop report and adds risks that need tracking to the
-project's risk register.
-
 ## Interactivity
 
 **🤖🧑 Interactive** — The agent asks one question at a time and waits for your
 answer. You agree on the scope, rate each threat, and decide which risks to
 track and how to handle them. The agent asks you to confirm the assessment
 is complete before writing the report.
+
+## Output
+
+**📚 Store** — The agent writes a workshop report to the project's risk store,
+and adds the risks that need tracking to the risk register there. It leaves both
+uncommitted.
 
 ## How to invoke
 

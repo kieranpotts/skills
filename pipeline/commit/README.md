@@ -1,8 +1,8 @@
 # Commit pipeline
 
 These scripts surround the [**`commit`**](../../skills/commit/) skill. They
-collect the staged changes for it to describe, check the message that it
-returns, and make the commit.
+collect the staged changes for it to describe, check the message that it writes,
+and make the commit.
 
 | Script       | What it does                                                       |
 | ------------ | ------------------------------------------------------------------ |
@@ -24,12 +24,17 @@ out=$(mktemp -d)
 
 sh "$pipeline/collect.sh" "$out"
 
-claude --print --tools "Read,Glob,Grep" --add-dir "$out" -- \
-  "/commit Write a commit message for the diff in $out/diff.patch. The recent commits are in $out/log.txt." \
-  >"$out/message.txt"
+claude --print --tools "Read,Write,Glob,Grep" --add-dir "$out" \
+  --allowedTools "Edit(/$out/message.txt)" -- \
+  "/commit Write a commit message for the diff in $out/diff.patch. The recent commits are in $out/log.txt. Save the message as $out/message.txt."
 
 python3 "$pipeline/commit.py" "$out" "$out/message.txt"
 ```
+
+The agent prints its status and the path of the file. `--allowedTools` lets it
+write that one file, and nothing else unless your own settings allow it. An
+`Edit` rule covers every tool that changes files, and the extra slash marks the
+path as absolute.
 
 To stage every change in the worktree first, including untracked files, run
 `collect.sh` with `--all`.
@@ -59,9 +64,14 @@ start again from `collect.sh`. The changes stay staged.
 - the branch is named `test`, `ready`, or `release`, with or without a prefix
   such as `latest/`. These trunks only move by fast-forward.
 
-`commit.py` refuses to commit if the agent's response starts with
-`Status: aborted`. It also refuses if the branch, its head commit, or the staged
-changes have changed since you ran `collect.sh`.
+`commit.py` refuses to commit if there is no message, which usually means that
+the agent aborted. The agent's response gives the reason. It also refuses if the
+branch, its head commit, or the staged changes have changed since you ran
+`collect.sh`.
+
+`collect.sh` deletes any `message.txt` in the output directory. If you give the
+message another name, delete the old one yourself before you run the agent
+again.
 
 ## Limitations
 
@@ -76,8 +86,11 @@ changes have changed since you ran `collect.sh`.
 The diff can contain text that someone else wrote, such as a vendored file, and
 that text could try to manipulate the agent.
 
-- Run the agent with read-only tools, and without credentials for your Git
-  remote. Neither script pushes anything.
+- Let the agent write only its output file, and run it without
+  credentials for your Git remote. Neither script pushes anything.
+
+- Don't let the agent write to the rest of the output directory. `commit.py`
+  relies on `state.json`.
 
 - Check the message before you push it. Many issue trackers act on footers such
   as `Closes: #123`.

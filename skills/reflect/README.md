@@ -7,14 +7,17 @@ The agent reviews the conversation for corrections, preferences, and project
 decisions that would help it work with you again. It asks you which lessons to
 keep.
 
-The agent saves approved lessons in its memory or in the project's guidelines
-for contributors. It leaves its changes uncommitted.
-
 ## Interactivity
 
 **🤖🧑 Interactive** — The agent shows you one proposed lesson at a time,
 including the wording and where it would be saved. It waits for your decision on
 each one and saves only the lessons you approve.
+
+## Output
+
+**📚 Store** — The agent saves approved lessons in its own memory, or in the
+project's guidelines for contributors, such as `AGENTS.md`. It leaves its
+changes uncommitted.
 
 ## How to invoke
 

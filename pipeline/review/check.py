@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Check the findings that a reviewer returned, and prepare them for delivery.
+Check the findings that a reviewer wrote, and prepare them for delivery.
 
 Usage:
   check.py <collected-dir> <findings.json>
 
-<collected-dir> is the output directory of `collect.sh`. Use `-` to read the
-findings from standard input. Run from inside a worktree of the same repository.
+<collected-dir> is the output directory of `collect.sh`. <findings.json> is the
+file that the reviewer wrote. Use `-` to read the findings from standard input. Run from inside a worktree of the same repository.
 
 Checks the findings against the schema, and each quoted line against the code.
 Models often miscount lines, so if the quote is on a different line, the line
@@ -224,7 +224,7 @@ def main(args):
     try:
         review = json.loads(text)
     except ValueError as error:
-        sys.exit(f"check: the response is not a JSON object: {error}")
+        sys.exit(f"check: the findings are not valid JSON: {error}")
 
     checked, errors = check(review, diff, meta)
     if errors:

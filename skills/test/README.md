@@ -7,9 +7,6 @@ The agent uses automated and manual tests to check functional behavior and
 measure runtime qualities such as performance. It also explores scenarios the
 acceptance criteria may have missed.
 
-The agent writes a verification report with evidence for each criterion and an
-overall verdict. It leaves the report uncommitted.
-
 ## Interactivity
 
 **🤖 Non-interactive** — The agent aborts if it can't find the acceptance
@@ -24,6 +21,12 @@ same for criteria that need a screen reader, if it can't run one.
 The agent's response starts with `Status: complete` or `Status: aborted`. It
 describes the agent's work, not the software, so a report of failed criteria is
 still `complete`.
+
+## Output
+
+**📚 Store** — The agent writes a verification report to the place where the
+project keeps them, with evidence for each criterion and an overall verdict. It
+leaves the report uncommitted, and doesn't change the software.
 
 ## How to invoke
 
