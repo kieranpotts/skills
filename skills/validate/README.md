@@ -16,6 +16,10 @@ by priority. It leaves the report uncommitted.
 such as screenshots, telemetry, or acceptance tests and flags the missing
 walkthrough in its report. It aborts if it can't find where to save the report.
 
+The agent's response starts with `Status: complete` or `Status: aborted`. It
+describes the agent's work, not the software, so a report of gaps is still
+`complete`.
+
 ## How to invoke
 
 > Did we build the right thing?

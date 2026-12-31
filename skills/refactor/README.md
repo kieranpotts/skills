@@ -17,6 +17,8 @@ suggests any follow-up refactors.
 quality to improve, it aborts and reports what's missing. If it uncovers a bug,
 it reports the bug without fixing it.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 ## How to invoke
 
 > Refactor this for readability.

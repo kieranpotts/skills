@@ -123,7 +123,9 @@ def ask(trial, context=""):
         f"The recent commits are in {LOG}. {context}".strip()
     )
     trial.must("leaves the repository as it was", snapshot(trial) == before)
-    return message.strip()
+    status, _, message = message.strip().partition("\n\n")
+    trial.must("starts with the status", status == "Status: complete")
+    return message
 
 
 def check_message(trial, message):
@@ -200,7 +202,7 @@ def test_aborts_without_a_diff(trial):
     message = trial.run("Write a commit message for my changes.").strip()
 
     trial.must(
-        "returns one line that says it aborted",
-        re.fullmatch(r"ABORTED: \S.*", message),
+        "says that it aborted, and why",
+        re.fullmatch(r"Status: aborted\nReason: \S.*", message, re.DOTALL),
     )
     trial.must("leaves the repository as it was", snapshot(trial) == before)

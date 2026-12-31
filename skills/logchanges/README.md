@@ -15,6 +15,8 @@ collect the log itself.
 **🤖 Non-interactive** — The agent never asks questions. It aborts and explains
 why if it has no log, or can't find the changelog.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 ## How to invoke
 
 > Update the changelog from the log in /tmp/out/log.txt.

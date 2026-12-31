@@ -12,8 +12,10 @@ diff, stage anything, or make the commit.
 ## Interactivity
 
 **🤖 Non-interactive** — The agent never asks questions. If it can't write the
-message, for example because there is no diff, it returns a single line that
-starts with `ABORTED:` and gives the reason.
+message, for example because there is no diff, it aborts and gives the reason.
+
+The response starts with `Status: complete` or `Status: aborted`. If you're not
+using the scripts, leave that line out of the commit message.
 
 ## How to invoke
 

@@ -32,8 +32,11 @@ class Pipeline:
     def collect(self, *args):
         return self.run("collect.sh", *args, self.out)
 
+    def respond(self, response, *args):
+        return self.run("commit.py", *args, self.out, "-", stdin=response)
+
     def commit(self, message, *args):
-        return self.run("commit.py", *args, self.out, "-", stdin=message)
+        return self.respond(f"Status: complete\n\n{message}", *args)
 
     def read(self, name):
         return (self.out / name).read_text()
@@ -177,7 +180,25 @@ class TestCommit:
 
     def test_never_commits_an_aborted_response(self, collected):
         before = collected.count()
-        refused(collected.commit("ABORTED: the diff is empty"), "the diff is empty")
+        response = "Status: aborted\nReason: the diff is empty"
+        result = collected.respond(response)
+        refused(result, "commit: the agent aborted: the diff is empty")
+        assert collected.count() == before
+
+    @pytest.mark.parametrize(
+        "response",
+        [
+            "",
+            "fix: count pages",
+            "Status: done\n\nfix: count pages",
+            "Here it is:\nStatus: complete\n\nfix: count pages",
+        ],
+    )
+    def test_rejects_a_response_without_a_valid_status(self, collected, response):
+        before = collected.count()
+        result = collected.respond(response)
+        assert result.returncode == 3
+        assert "Status: complete" in result.stderr
         assert collected.count() == before
 
     @pytest.mark.parametrize(

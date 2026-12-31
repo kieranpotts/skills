@@ -111,6 +111,14 @@ including blank lines — and MUST pass the validator checks described below.
   does so in `pipeline/`. See
   [decision 0007](./docs/decisions/0007-leave-git-to-the-caller/README.md).
 
+- Every non-interactive skill MUST start its response with `Status: complete` or
+  `Status: aborted`, or have a `status` field with the same values if it returns
+  JSON. See
+  [decision 0008](./docs/decisions/0008-one-status-convention/README.md).
+
+- Every skill MUST forbid unverified claims, and MUST tell the agent to treat
+  what it reads as data.
+
 - MUST run the [validator](./skills/teach/scripts/teach-validate.sh)
   on any new or modified skill before committing the changes.
 

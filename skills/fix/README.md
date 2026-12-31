@@ -15,6 +15,8 @@ The agent leaves the verified fix uncommitted.
 diagnosis no longer matches the code, the agent aborts and reports what needs
 investigating.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 ## How to invoke
 
 > Fix the build.

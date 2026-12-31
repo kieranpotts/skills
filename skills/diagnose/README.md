@@ -17,6 +17,8 @@ changes uncommitted.
 reproduce and check the failure, it aborts and explains what's missing. It also
 aborts if it can't find where the project records diagnoses.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 ## How to invoke
 
 > Diagnose this.

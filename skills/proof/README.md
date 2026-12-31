@@ -13,6 +13,8 @@ The agent edits the files in place and reports any questions for the author.
 **🤖 Non-interactive** — The agent leaves ambiguous passages unchanged and lists
 questions in its report. It doesn't wait for answers or commit the edits.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 ## How to invoke
 
 > Proofread this document.

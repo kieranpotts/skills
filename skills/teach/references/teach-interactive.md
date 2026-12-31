@@ -25,3 +25,30 @@ Give each optional input a default. If a required input is missing or ambiguous,
 abort and report what's missing. Don't make an exception for asking where to
 find an artifact or how to access it. If an action requires approval the agent
 lacks, abort before that action.
+
+### Status
+
+A script may decide what to do next from the agent's response, so the first line
+is always the status.
+
+```plaintext
+Status: complete
+<the report>
+```
+
+```plaintext
+Status: aborted
+Reason: <what stopped the agent, and what would unblock it>
+```
+
+- `complete` means that the agent met every success criterion. The result can
+  still be bad news, such as a failed test or a gap in the requirements. Say so
+  in the skill if that applies.
+
+- `aborted` means anything else.
+
+- Use only these two words. A caller should treat any other first line as
+  `aborted`.
+
+- If the whole response is a JSON object, don't put a line before it. Give the
+  object a `status` field with the same two values.

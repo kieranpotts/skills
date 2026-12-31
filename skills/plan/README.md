@@ -16,6 +16,8 @@ uncommitted.
 acceptance criteria, or project conventions, it aborts and reports what's
 missing.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 ## How to invoke
 
 > Break this design into steps.

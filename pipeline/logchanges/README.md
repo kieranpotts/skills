@@ -32,7 +32,9 @@ trunk=$(jq -r .trunk_worktree "$out/meta.json")
 sh "$pipeline/check.sh" "$trunk"
 ```
 
-The first line of the report is `updated`, `no changes`, or `aborted`.
+The first line of the report is `Status: complete` or `Status: aborted`. If it
+is `complete`, the second line is `Changelog: updated` or
+`Changelog: unchanged`.
 
 If `check.sh` fails, discard the edits or correct them yourself. If it passes,
 review them, then commit the changelog in the trunk's worktree.

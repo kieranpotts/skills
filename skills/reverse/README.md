@@ -16,6 +16,8 @@ it couldn't verify.
 documentation, it aborts and reports what's missing. It flags gaps in the
 evidence for a maintainer to review.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 ## How to invoke
 
 > Reverse engineer this legacy system and write up the architecture.

@@ -15,6 +15,8 @@ uncommitted, and gives you its path.
 substantive work to hand over and you haven't named a topic, it says so and
 skips the file.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 ## How to invoke
 
 > Hand this off to the next session.

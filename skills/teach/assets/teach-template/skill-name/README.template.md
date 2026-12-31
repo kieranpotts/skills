@@ -15,6 +15,8 @@ for clarification on anything it is unsure about, the agent is instead
 instructed to abort and return an error message. This makes the skill suitable
 for using in unattended workflows.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 <!-- OR: -->
 
 **🤖🧑 Interactive** — This skill triggers an interactive agent session in which

@@ -15,6 +15,8 @@ The agent writes a single architectural audit report and leaves it uncommitted.
 **🤖 Non-interactive** — If the agent can't identify the codebase or locate the
 directory or repository for audit reports, it aborts and reports what's missing.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 ## How to invoke
 
 > Audit this codebase.

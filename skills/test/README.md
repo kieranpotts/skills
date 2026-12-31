@@ -16,6 +16,10 @@ overall verdict. It leaves the report uncommitted.
 criteria or the place to save its report. If it can't check a particular
 criterion, it marks it as blocked and explains why.
 
+The agent's response starts with `Status: complete` or `Status: aborted`. It
+describes the agent's work, not the software, so a report of failed criteria is
+still `complete`.
+
 ## How to invoke
 
 > Test this against the spec.

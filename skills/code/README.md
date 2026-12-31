@@ -14,6 +14,8 @@ The agent leaves the implementation and its tests uncommitted.
 reviewable change, the agent aborts and explains what needs clarifying or
 splitting.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 ## How to invoke
 
 > Implement step 3 of the plan.

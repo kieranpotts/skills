@@ -258,6 +258,13 @@ Each skill runs in one of two modes.
   These skills are suitable for use in unattended — "away-from-keyboard" or
   "specs-to-code" — workflows.
 
+  The first line of the agent's response is always `Status: complete` or
+  `Status: aborted`, so a script can tell a success from a failure. `complete`
+  means that the agent did its job, even if the result is bad news, such as a
+  failed test. Treat a missing or different status as `aborted`. The
+  [**`review`**](./skills/review/) and [**`triage`**](./skills/triage/) skills
+  return JSON, with the same two values in a `status` field.
+
 - A small number of skills are **interactive (🤖🧑)**. These skills instruct
   agents to make decisions in collaboration with the user. For example, the
   [**`discover`**](./skills/discover/) skill runs an interactive discovery

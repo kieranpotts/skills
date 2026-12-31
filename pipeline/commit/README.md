@@ -59,7 +59,8 @@ start again from `collect.sh`. The changes stay staged.
 - the branch is named `test`, `ready`, or `release`, with or without a prefix
   such as `latest/`. These trunks only move by fast-forward.
 
-`commit.py` refuses to commit if the branch, its head commit, or the staged
+`commit.py` refuses to commit if the agent's response starts with
+`Status: aborted`. It also refuses if the branch, its head commit, or the staged
 changes have changed since you ran `collect.sh`.
 
 ## Limitations

@@ -17,6 +17,8 @@ where to save the report, it aborts and reports what's missing. If it can't
 reach external sources, it reports what local evidence supports and what remains
 unverified.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 ## How to invoke
 
 > Research X.

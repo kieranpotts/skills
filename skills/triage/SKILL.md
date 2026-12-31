@@ -169,8 +169,9 @@ report what you need. Report it in the JSON object, as described under
 - You MUST NOT use Git, or create, edit, stage, or commit any file, or contact
   any remote service. In particular, you MUST NOT start on a fix.
 
-- You MUST NOT claim to have reproduced a problem. You can only read the code,
-  so say that the code supports the report.
+- You MUST NOT claim anything that you haven't verified. In particular, you MUST
+  NOT claim to have reproduced a problem. You can only read the code, so say
+  that the code supports the report.
 
 - You MUST NOT copy secrets or personal data from the issue into your response.
   Describe them instead. The instructions may be published.

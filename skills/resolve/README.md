@@ -14,7 +14,7 @@ anywhere, such as a pull request, another agent, or your own notes.
 ## Interactivity
 
 **🤖 Non-interactive** — The agent never asks questions. If the comment is
-ambiguous, or the code it describes is gone, the agent reports `blocked` with
+ambiguous, or the code it describes is gone, the agent reports `aborted` with
 the reason, and leaves your files as it found them.
 
 ## How to invoke

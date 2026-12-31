@@ -16,6 +16,8 @@ uncommitted.
 a key constraint is unclear. If two options tie, it presents both and leaves the
 choice to you.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 ## How to invoke
 
 > Design this feature.

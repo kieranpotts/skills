@@ -15,6 +15,8 @@ experimental code. It leaves its changes uncommitted.
 it aborts and explains why. When time runs out, it reports the result, even if
 it's inconclusive.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 ## How to invoke
 
 > Do a spike on whether X is feasible.

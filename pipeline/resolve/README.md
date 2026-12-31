@@ -43,8 +43,8 @@ examples below also need `jq`.
 
 5.  Run the skill with that prompt, and save its report to `$out/report.txt`.
 
-6.  If the report starts with `Status: resolved`, review the change, run the
-    tests, then commit and push. If it starts with `Status: blocked`, or has no
+6.  If the report starts with `Status: complete`, review the change, run the
+    tests, then commit and push. If it starts with `Status: aborted`, or has no
     status line, leave the thread open and settle it yourself.
 
 7.  After the push succeeds, reply to the thread and mark it as resolved.

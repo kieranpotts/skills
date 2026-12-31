@@ -16,6 +16,8 @@ leaves it uncommitted. It doesn't create a branch or a pull request.
 document (PRD) and aborts if it lacks essential details. Otherwise, it writes
 the specification and leaves approval to you.
 
+The agent's response starts with `Status: complete` or `Status: aborted`.
+
 ## How to invoke
 
 > Turn this into acceptance criteria.

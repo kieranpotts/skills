@@ -19,7 +19,10 @@ Both exit with a nonzero status if anything fails.
 - no `SKILL.md` depends on another skill;
 - every skill passes the
   [validator](../skills/teach/scripts/teach-validate.sh);
-- the installer preserves multiline descriptions in Cursor rules; and
+- the installer preserves multiline descriptions in Cursor rules;
+- every non-interactive skill
+  [reports its status](./decisions/0008-one-status-convention/README.md) in the
+  same way; and
 - the bundled scripts and the scripts in `pipeline/` and `run/` pass
   [ShellCheck](https://www.shellcheck.net/). This check is skipped if
   ShellCheck isn't installed.
