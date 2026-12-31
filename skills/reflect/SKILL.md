@@ -152,8 +152,7 @@ lesson to the user and wait for their answer before saving anything.
 
 - You MUST filter ruthlessly. Drop a candidate if any of the following hold:
 
-  - It is derivable from the current code, the git history, or existing project
-    documentation.
+  - It is derivable from the current code or existing project documentation.
 
   - It is a standard best practice any competent agent would follow anyway.
 
