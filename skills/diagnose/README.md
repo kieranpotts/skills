@@ -40,7 +40,7 @@ established the cause, pass the diagnosis to **`fix`**.
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  triage["🤖🧑<br/>triage"]:::interactive
+  triage["🤖<br/>triage"]:::agentic
   diagnose["🤖<br/>diagnose"]:::agentic
   fix["🤖<br/>fix"]:::agentic
 
@@ -57,8 +57,8 @@ flowchart LR
 
 ## Related skills
 
-- [**`triage`**](../triage/) — Use this skill to establish whether or not a
-  reported bug is real and reproducible, before anyone spends time on it.
+- [**`triage`**](../triage/) — Use this skill to check a bug report against the
+  code, and decide what to do with it, before anyone spends time on it.
 
 - [**`fix`**](../fix/) — Use this skill to apply a remedy, once the
   **`diagnose`** step has confirmed the cause.

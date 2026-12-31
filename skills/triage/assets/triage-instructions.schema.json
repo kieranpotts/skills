@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Triage instructions",
+  "description": "The output of the triage skill.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "abort_reason", "summary", "type", "severity", "evidence", "disposition", "rationale", "duplicate_of", "questions", "brief", "separate_issues"],
+  "properties": {
+    "schema_version": { "type": "integer", "enum": [1] },
+    "status": {
+      "type": "string",
+      "enum": ["complete", "aborted"],
+      "description": "Use aborted if the issue could not be triaged. An issue that lacks detail is complete, with the disposition needs_info."
+    },
+    "abort_reason": {
+      "type": ["string", "null"],
+      "description": "What was missing or wrong. Null if the triage is complete."
+    },
+    "summary": {
+      "type": "string",
+      "description": "The issue in one or two sentences, in your own words."
+    },
+    "type": {
+      "type": ["string", "null"],
+      "enum": ["bug", "incident", "enhancement", "question", null],
+      "description": "Null only if the triage was aborted."
+    },
+    "severity": {
+      "type": ["string", "null"],
+      "enum": ["critical", "high", "medium", "low", null],
+      "description": "The impact of a bug or incident. Null for other types, or if the impact is unknown."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "How the issue compares with the codebase.",
+      "additionalProperties": false,
+      "required": ["result", "explanation", "locations"],
+      "properties": {
+        "result": {
+          "type": "string",
+          "enum": ["supported", "contradicted", "inconclusive", "not_checked"]
+        },
+        "explanation": {
+          "type": "string",
+          "description": "What you found in the code, or why you did not check it. Markdown."
+        },
+        "locations": {
+          "type": "array",
+          "description": "The code that the result rests on. Empty if there is none.",
+          "items": { "$ref": "#/definitions/location" }
+        }
+      }
+    },
+    "disposition": {
+      "type": ["string", "null"],
+      "enum": ["ready_for_agent", "ready_for_human", "needs_info", "duplicate", "decline", null],
+      "description": "What should happen to the issue next. Null only if the triage was aborted."
+    },
+    "rationale": {
+      "type": ["string", "null"],
+      "description": "Why this disposition is right, in words that could be posted as a reply to the reporter. Markdown. Null only if the triage was aborted."
+    },
+    "duplicate_of": {
+      "type": ["string", "null"],
+      "description": "The ID or URL of the original issue, exactly as supplied. Null unless the disposition is duplicate."
+    },
+    "questions": {
+      "type": "array",
+      "description": "What the reporter needs to answer. Empty unless the disposition is needs_info.",
+      "items": { "$ref": "#/definitions/question" }
+    },
+    "brief": {
+      "type": ["object", "null"],
+      "description": "Instructions for whoever does the work. Null unless the disposition is ready_for_agent or ready_for_human.",
+      "additionalProperties": false,
+      "required": ["problem", "reproduction", "cause", "expected_behavior", "acceptance_criteria", "likely_files", "out_of_scope", "human_reason"],
+      "properties": {
+        "problem": {
+          "type": "string",
+          "description": "What is wrong or missing, and who it affects. Markdown."
+        },
+        "reproduction": {
+          "type": ["string", "null"],
+          "description": "The reported steps, marked as not run. Markdown. Null if there are none."
+        },
+        "cause": {
+          "type": ["string", "null"],
+          "description": "The cause, if the code makes it plain. Null if it still needs to be diagnosed, or if nothing is broken."
+        },
+        "expected_behavior": {
+          "type": "string",
+          "description": "What should happen instead. Markdown."
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "description": "At least one observable result that shows the work is done.",
+          "items": { "type": "string" }
+        },
+        "likely_files": {
+          "type": "array",
+          "description": "Paths from the root of the codebase. Only files that exist.",
+          "items": { "type": "string" }
+        },
+        "out_of_scope": {
+          "type": "array",
+          "description": "Related work that this issue does not cover.",
+          "items": { "type": "string" }
+        },
+        "human_reason": {
+          "type": ["string", "null"],
+          "description": "Why the work can't be delegated to an agent. Null unless the disposition is ready_for_human."
+        }
+      }
+    },
+    "separate_issues": {
+      "type": "array",
+      "description": "Other problems or requests in the same report, to be filed and triaged on their own.",
+      "items": { "$ref": "#/definitions/separate_issue" }
+    }
+  },
+  "definitions": {
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "line", "quote"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "The path from the root of the codebase."
+        },
+        "line": { "type": "integer" },
+        "quote": {
+          "type": "string",
+          "description": "The exact text of the line."
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question", "reason"],
+      "properties": {
+        "question": {
+          "type": "string",
+          "description": "One specific question."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why the answer matters to the triage."
+        }
+      }
+    },
+    "separate_issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "type", "description"],
+      "properties": {
+        "title": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["bug", "incident", "enhancement", "question"]
+        },
+        "description": {
+          "type": "string",
+          "description": "What the report says about it. Markdown."
+        }
+      }
+    }
+  }
+}

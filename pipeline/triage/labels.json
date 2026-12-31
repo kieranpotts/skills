@@ -1,0 +1,21 @@
+{
+  "type": {
+    "bug": "BUG",
+    "incident": "INCIDENT",
+    "enhancement": "BEHAVIOR",
+    "question": "SUPPORT"
+  },
+  "severity": {
+    "critical": "severity: critical",
+    "high": "severity: high",
+    "medium": "severity: medium",
+    "low": "severity: low"
+  },
+  "disposition": {
+    "ready_for_agent": null,
+    "ready_for_human": null,
+    "needs_info": null,
+    "duplicate": "# duplicate",
+    "decline": "# won't fix"
+  }
+}

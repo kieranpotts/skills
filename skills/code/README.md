@@ -37,7 +37,7 @@ flowchart LR
   %% Node labels and classes.
   design["🤖<br/>design"]:::agentic
   plan["🤖<br/>plan"]:::agentic
-  triage["🤖🧑<br/>triage"]:::interactive
+  triage["🤖<br/>triage"]:::agentic
   code["🤖<br/>code"]:::agentic
 
   %% Main workflow sequence.
@@ -58,8 +58,8 @@ flowchart LR
   pipeline of small changes. Each of those steps in the delivery plan is
   intended to become input to a single invocation of the **`code`** skill.
 
-- [**`triage`**](../triage/) — Use an agent-ready issue brief as input when it
-  describes one well-defined change.
+- [**`triage`**](../triage/) — Use the brief from an issue marked as
+  `ready_for_agent` as input when it describes one well-defined change.
 
 ## References
 

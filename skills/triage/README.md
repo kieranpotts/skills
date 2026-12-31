@@ -1,56 +1,97 @@
 # Triage
 
-Use the **`triage`** skill to assess a bug report or feature request before
-assigning it for work.
+Use the **`triage`** skill to assess a bug report, incident, or feature request
+before anyone works on it.
 
-For a bug report, the agent tries to reproduce the problem. For a feature
-request, it checks whether the proposed behavior is clear. It then recommends
-how to classify the issue.
+The agent reads the issue you give it, compares it with the code, and returns
+instructions for handling it as a single JSON object. It doesn't fetch the
+issue, apply labels, post comments, or change any files. Scripts can do those
+things more reliably, and the skill works with any issue tracker as a result.
 
-Depending on the decision, the agent may label the issue, post a brief,
-request more information, or close the issue with an explanation.
+The [instructions schema](./assets/triage-instructions.schema.json) defines the
+output. The main field is `disposition`, which says what should happen next.
+
+| Disposition       | Meaning                                       | Comes with                |
+| ----------------- | --------------------------------------------- | ------------------------- |
+| `ready_for_agent` | The work is clear, and an agent can do it.    | A brief                   |
+| `ready_for_human` | The work is clear, but needs a person.        | A brief, and the reason   |
+| `needs_info`      | The reporter needs to answer some questions.  | The questions             |
+| `duplicate`       | A known issue already covers it.              | The original issue        |
+| `decline`         | No work should follow.                        | The reason                |
+
+The output also gives the type of issue, its severity, and the code that
+supports or contradicts the report.
 
 ## Interactivity
 
-**🤖🧑 Interactive** — If you don't name an issue, the agent summarizes the
-queue and lets you choose one. It recommends a category and state, then waits
-for the maintainer's approval before changing labels, posting comments, or
-closing the issue.
+**🤖 Non-interactive** — The agent never asks you questions. If the report lacks
+detail, the output lists questions for the reporter. If there is no report to
+triage, the agent returns a JSON object with the status `aborted` and the
+reason.
 
 ## How to invoke
 
-> Triage this issue.
+> Triage the issue in /tmp/triage/issue.md.
 
-> Work the incoming issue queue.
+> Triage the issue in /tmp/triage/issue.md. Known issues are in
+> /tmp/triage/open-issues.md. Our scope decisions are in docs/out-of-scope/.
 
-> Prep this issue for an agent.
+> Triage this incident. [paste the report]
 
-Name the issue in the prompt — a URL, or an ID like `#42` — to skip the
-queue-selection step. Name the target state ("this one's a wontfix") to
-steer the recommendation, though the agent will still say so if it disagrees.
+Give the agent the full text of one issue, including its comments. It can't look
+up an ID or a URL. It checks for duplicates only among the known issues you
+supply.
+
+Run it from a copy of the codebase. Without one, the agent triages from the
+report alone, and says so in the output.
+
+The agent only reads the code. It doesn't run anything, so it never confirms
+that a bug can be reproduced.
 
 ## Recommended models
 
-A mid-tier model is sufficient for this task. A frontier model will help with
-the more ambiguous bug reports, where reproducing the fault means reasoning
-about unfamiliar code from a thin description.
+A mid-tier model is sufficient for most issues. A stronger reasoning model will
+help with vague bug reports, where the agent has to trace unfamiliar code from a
+thin description.
 
 ## Suggested workflows
 
-Work through the queue one issue at a time. Pass a well-defined, agent-ready
-change to **`code`** or investigate a reproducible bug with **`diagnose`** if
-the cause is unclear.
+The
+[triage pipeline](https://github.com/kieranpotts/skills/tree/latest/dev/pipeline/triage)
+has scripts that collect a GitHub issue, check the instructions, and update the
+issue. They aren't installed with the skill.
+
+Read the instructions before you act on them, especially before you close an
+issue or pass a brief to another agent. Anyone who can file an issue can
+influence the output.
+
+Don't publish the brief for a security vulnerability. The `human_reason` field
+says if an issue needs private handling.
+
+If the issue is ready for an agent, pass the brief to **`code`**. If it's a bug
+and the brief's `cause` is `null`, use **`diagnose`** first. If the reporter
+answers the questions, triage the issue again with the new comments.
 
 ```mermaid
 flowchart LR
   %% Node labels and classes.
-  triage["🤖🧑<br/>triage"]:::interactive
-  code["🤖<br/>code"]:::agentic
+  fetch["⚙️<br/>Fetch issue"]:::scripted
+  triage["🤖<br/>triage"]:::agentic
+  check["⚙️<br/>Check instructions"]:::scripted
+  approve["🧑<br/>Approve"]:::anthropic
+  apply["⚙️<br/>Update issue"]:::scripted
   diagnose["🤖<br/>diagnose"]:::agentic
+  code["🤖<br/>code"]:::agentic
 
   %% Main workflow sequence.
-  triage == agent-ready step ==> code
-  triage -- unexplained bug --> diagnose
+  fetch ==> triage
+  triage ==> check
+  check == valid ==> approve
+  check -- invalid --> triage
+  approve ==> apply
+  apply -- reporter replies --> fetch
+  apply == agent-ready brief ==> code
+  apply -- unexplained bug --> diagnose
 
   %% Class definitions.
   classDef agentic fill:#cce5ff,stroke:#004085,color:#004085,stroke-width:2px
@@ -61,8 +102,10 @@ flowchart LR
 
 ## Related skills
 
-- [**`code`**](../code/) — Implement one well-defined change from an agent-ready
-  brief.
+- [**`diagnose`**](../diagnose/) — Reproduce a bug and find its cause, when
+  triage couldn't establish it from the code.
+
+- [**`code`**](../code/) — Implement one well-defined change from a brief.
 
 ## References
 

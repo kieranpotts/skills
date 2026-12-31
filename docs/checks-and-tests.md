@@ -52,8 +52,9 @@ The suite covers the following scripts so far:
   [`logchanges-range.sh`](../skills/logchanges/scripts/logchanges-range.sh);
 - the `teach` skill's
   [`teach-validate.sh`](../skills/teach/scripts/teach-validate.sh); and
-- the [review pipeline](../pipeline/review/README.md), using a stand-in for the
-  `gh` CLI.
+- the [review pipeline](../pipeline/review/README.md) and the
+  [triage pipeline](../pipeline/triage/README.md), using a stand-in for the `gh`
+  CLI.
 
 Tests reported as `xfailed` record known defects. When you fix one, its test
 fails until you remove its `xfail` marker.

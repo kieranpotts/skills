@@ -56,7 +56,7 @@ The following skills are included in this collection.
 | [**`spike`**](./skills/spike/)           | Develop throwaway code to answer design questions.                                 | 🤖   |
 | [**`teach`**](./skills/teach/)           | Create a new agent skill or improve an existing one.                               | 🤖🧑 |
 | [**`test`**](./skills/test/)             | Check the evolving software for both functional correctness and runtime qualities. | 🤖   |
-| [**`triage`**](./skills/triage/)         | Verify that a reported bug or incident is real and reproducible.                   | 🤖🧑 |
+| [**`triage`**](./skills/triage/)         | Assess a reported issue or incident, and decide what should happen to it next.     | 🤖   |
 | [**`validate`**](./skills/validate/)     | Ask, "Did we build the right thing?"                                               | 🤖   |
 
 **Legend**
@@ -120,13 +120,13 @@ there may be no network access, and not even Git. Each skill should need only
 the tools that its task depends on. Scripts can do the rest outside the agent's
 environment, such as fetching inputs and delivering outputs.
 
-The [**`review`**](./skills/review/) and [**`resolve`**](./skills/resolve/)
-skills show the intended design. The **`review`** skill needs only to read and
-search files. The **`resolve`** skill also edits them, and uses a shell to run
-tests if it has one. The other skills don't go as far yet. They all need a
-shell, and most use Git to check for uncommitted changes before they start. A
-few, such as [**`research`**](./skills/research/), depend on network access to
-do their job.
+The [**`triage`**](./skills/triage/), [**`review`**](./skills/review/), and
+[**`resolve`**](./skills/resolve/) skills show the intended design. The
+**`triage`** and **`review`** skills need only to read and search files. The
+**`resolve`** skill also edits them, and uses a shell to run tests if it has
+one. The other skills don't go as far yet. They all need a shell, and most use
+Git to check for uncommitted changes before they start. A few, such as
+[**`research`**](./skills/research/), depend on network access to do their job.
 
 The `compatibility` field at the top of each `SKILL.md` lists the tools that the
 skill requires.
@@ -286,10 +286,12 @@ flowchart LR
 
 The outcome of almost every skill invocation is written to disk, rather than
 left in the agent's conversation output. The "disk" may be the local filesystem
-or a remote service, such as an issue tracker or a code review system. The one
-exception is the [**`review`**](./skills/review/) skill, which returns its
-findings as a JSON object. A script can then save them, or post them to a code
-review system. See the [review pipeline](./pipeline/review/README.md).
+or a remote service, such as an issue tracker or a code review system. The
+exceptions are the [**`review`**](./skills/review/) and
+[**`triage`**](./skills/triage/) skills, which each return a JSON object. A
+script can then save the result, or post it to a code review system or an issue
+tracker. See the [review pipeline](./pipeline/review/README.md) and the
+[triage pipeline](./pipeline/triage/README.md).
 
 These **artifacts** are the input and output contracts between
 single-responsibility agents in a workflow. For example, the

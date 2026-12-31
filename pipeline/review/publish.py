@@ -24,12 +24,13 @@ doesn't contact GitHub. Exits 0 on success, 1 on failure, 2 on bad usage.
 """
 
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from render import by_severity, finding_text, load, review_text
+from shared import mute
 
 MARKER = "<!-- skills:review-pipeline -->"
 SIDES = {"new": "RIGHT", "old": "LEFT"}
@@ -46,17 +47,6 @@ query($owner: String!, $repo: String!, $number: Int!, $endCursor: String) {
   }
 }
 """
-
-CODE = re.compile(r"(```.*?```|`[^`\n]*`)", re.DOTALL)
-
-
-def mute(text):
-    """Stop GitHub from notifying anyone that the text mentions."""
-
-    # GitHub ignores mentions in code, so leave that as it is.
-    parts = CODE.split(text)
-    parts[::2] = [re.sub(r"@(?=\w)", "@\u200b", part) for part in parts[::2]]
-    return "".join(parts)
 
 
 def is_inline(finding):

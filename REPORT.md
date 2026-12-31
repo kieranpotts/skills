@@ -18,7 +18,7 @@ them.
 - **Input resolution** — Every skill infers its inputs from the conversation,
   the working directory, and the environment. If a required input is missing or
   ambiguous, interactive skills ask the user. Non-interactive skills abort and
-  report what they need. `review` reports it in its JSON output.
+  report what they need. `review` and `triage` report it in their JSON output.
 
 - **Target codebase** — Skills that work on a codebase use the current Git
   worktree, or else a repository named in the conversation. For a bare
@@ -28,25 +28,24 @@ them.
   as its specifications or decision records. It can be a directory in the
   codebase or a separate local repository. Skills discover stores rather than
   assume a path, and follow each store's own templates and conventions. If a
-  store is identified but isn't on disk, they abort. `review` doesn't use
-  stores. The caller supplies the specification.
+  store is identified but isn't on disk, they abort. `review` and `triage` don't
+  use stores. The caller supplies any specification or list of known issues.
 
 - **Version control** — Only `commit` commits. The other 26 skills never stage
-  changes, and leave any files they write uncommitted. The one gap is `triage`,
-  whose instructions forbid staging but don't mention committing.
+  changes, and leave any files they write uncommitted.
 
-- **Clean working tree** — The same skills, except `review` and `resolve`, abort
-  if a Git working tree they read or write has staged, unstaged, or untracked
-  changes. They skip the check outside Git. So when skills run in sequence on
-  the same repository, each one's output has to be committed before the next can
-  start. For example, `diagnose` leaves a failing test that must be committed
-  before `fix` can run. `review` and `resolve` work without Git. The script that
-  collects the diff for `review` does the check. `resolve` leaves it to the
-  caller.
+- **Clean working tree** — The same skills, except `review`, `resolve`, and
+  `triage`, abort if a Git working tree they read or write has staged, unstaged,
+  or untracked changes. They skip the check outside Git. So when skills run in
+  sequence on the same repository, each one's output has to be committed before
+  the next can start. For example, `diagnose` leaves a failing test that must be
+  committed before `fix` can run. `review`, `resolve`, and `triage` work without
+  Git. The script that collects the diff for `review` does the check. `resolve`
+  leaves it to the caller.
 
 ## Overview
 
-19 skills are non-interactive (🤖) and 8 are interactive (🤖🧑).
+20 skills are non-interactive (🤖) and 7 are interactive (🤖🧑).
 
 The "Git effect" column shows what each skill's instructions say about
 committing its output.
@@ -78,7 +77,7 @@ committing its output.
 | [`spike`](#spike)           | 🤖   | Answer to one design question             | Store that owns the question                  | Leaves edits uncommitted        |
 | [`teach`](#teach)           | 🤖🧑 | Skill directory                           | Target project or home directory              | Leaves edits uncommitted        |
 | [`test`](#test) ⭐          | 🤖   | Verification report                       | Report store                                  | Leaves edits uncommitted        |
-| [`triage`](#triage)         | 🤖🧑 | Labels, comments, and issue closure       | Issue tracker and rejected-ideas record       | Doesn't say                     |
+| [`triage`](#triage)         | 🤖   | Triage instructions as a JSON object      | Final response                                | None                            |
 | [`validate`](#validate) ⭐  | 🤖   | Validation report                         | Report store                                  | Leaves edits uncommitted        |
 
 ## Skill details
@@ -498,20 +497,22 @@ committing its output.
 
 ### `triage`
 
-- **Input** — An issue, the issue tracker, and the project's label vocabulary.
-  If only a queue is named, it helps the maintainer choose an issue. Optionally,
-  the project's record of rejected ideas.
+- **Input** — The full text of one issue or incident. Optionally, a target
+  codebase, a list of known issues, and the project's record of scope decisions.
 
-- **What it does** — Reads the issue and related code, tries to reproduce bugs,
-  and recommends one category and one state. It doesn't fix the issue.
+- **What it does** — Classifies the issue, compares it with the code and the
+  known issues, and decides what should happen to it next. It only reads the
+  code, so it doesn't reproduce bugs. It doesn't fetch or update the issue.
 
-- **Interactive** — Yes. It waits for the maintainer to confirm before changing
-  labels, posting comments, or closing an issue.
+- **Interactive** — No.
 
-- **Output** — Changes to the issue in the tracker, which can be labels, an
-  agent brief, triage notes, or closure with an explanation. Comments are marked
-  as AI-generated. If an enhancement is rejected, the reason also goes in the
-  project's record of rejected ideas.
+- **Output** — One JSON object that conforms to a bundled schema. It has a type,
+  a severity, the evidence from the code, and one of five dispositions. Work
+  that is ready to start comes with a brief, and an unclear report comes with
+  questions for the reporter. If it can't triage the issue, it returns the
+  status `aborted` and the reason. No files change. Separate scripts in
+  `pipeline/triage/` collect the issue, check the instructions, and update the
+  issue on GitHub.
 
 ### `validate`
 

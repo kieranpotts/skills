@@ -28,73 +28,15 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from shared import blank, schema_errors
+
 SCHEMA = (
     Path(__file__).resolve().parents[2]
     / "skills/review/assets/review-findings.schema.json"
 )
 
-TYPES = {
-    "array": list,
-    "boolean": bool,
-    "integer": int,
-    "null": type(None),
-    "object": dict,
-    "string": str,
-}
-
-# The JSON Schema keywords that this script understands.
-ANNOTATIONS = {"$schema", "title", "description", "definitions"}
-KEYWORDS = {
-    "$ref", "type", "enum", "required", "properties", "additionalProperties", "items",
-}  # fmt: skip
-
 HUNK = re.compile(r"@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
-
-
-def is_type(value, name):
-    # In Python, booleans are integers.
-    if isinstance(value, bool):
-        return name == "boolean"
-    return isinstance(value, TYPES[name])
-
-
-def schema_errors(value, schema, root, where="response"):
-    """Return the ways in which a value breaks the schema."""
-
-    unknown = set(schema) - ANNOTATIONS - KEYWORDS
-    if unknown:
-        raise NotImplementedError(f"schema keywords: {sorted(unknown)}")
-
-    if "$ref" in schema:
-        definition = root["definitions"][schema["$ref"].rpartition("/")[2]]
-        return schema_errors(value, definition, root, where)
-
-    types = schema["type"]
-    types = [types] if isinstance(types, str) else types
-    if not any(is_type(value, name) for name in types):
-        return [f"{where}: must be {' or '.join(types)}"]
-    if "enum" in schema and value not in schema["enum"]:
-        return [f"{where}: must be one of {json.dumps(schema['enum'])}"]
-
-    errors = []
-    if isinstance(value, dict):
-        properties = schema.get("properties", {})
-        for name in schema.get("required", []):
-            if name not in value:
-                errors.append(f"{where}: {name} is missing")
-        for name, item in value.items():
-            if name in properties:
-                errors += schema_errors(item, properties[name], root, f"{where}.{name}")
-            elif schema.get("additionalProperties") is False:
-                errors.append(f"{where}: {name} is not a known field")
-    elif isinstance(value, list):
-        for index, item in enumerate(value):
-            errors += schema_errors(item, schema["items"], root, f"{where}[{index}]")
-    return errors
-
-
-def blank(text):
-    return text is None or not text.strip()
 
 
 def rule_errors(review):
