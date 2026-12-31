@@ -32,7 +32,8 @@ report what you need. Use the `aborted` form described under
 
 - **Changeset (REQUIRED)** — The diff of everything that the commit will
   contain. It is either in the prompt or in a file that the prompt names. A
-  description of the changes is not enough.
+  description of the changes is not enough. You MUST NOT collect it yourself,
+  even if you can see changes in the working directory.
 
 - **Context (OPTIONAL)** — Anything in the prompt or the conversation that bears
   on the changeset, eg. the problem it solves, the issue it closes, or that it
@@ -79,23 +80,30 @@ report what you need. Use the `aborted` form described under
 
 ## Step-by-step instructions
 
-1.  Read the whole diff.
+1.  Check that you were given a diff.
+
+    Look only in the prompt and in the files that it names. If there is no diff,
+    abort now. A request that only refers to some changes doesn't include one.
+    Don't run `git diff`, even if you have a shell and the changes
+    are staged. The caller has to choose what the commit contains.
+
+2.  Read the whole diff.
 
     Note every concern that it covers, including any that the context doesn't
     mention.
 
-2.  Weigh the diff against its context.
+3.  Weigh the diff against its context.
 
     Read the surrounding code if the diff alone doesn't show whether a change is
     observable from outside the system. The recent commits show whether this
     change completes work that earlier `step` commits began.
 
-3.  Write the message, following the rules below.
+4.  Write the message, following the rules below.
 
     If you were given a rejected message, correct what the errors describe, and
     keep the rest.
 
-4.  Compare the message with the success criteria and the rules, then return it.
+5.  Compare the message with the success criteria and the rules, then return it.
 
 ## Rules
 

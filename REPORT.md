@@ -8,7 +8,7 @@ everything else.
 
 It describes the skills as they are on 2026-12-31, including changes that aren't
 committed yet. It compares genie as it is now with genie as its `PLAN.md`
-describes it. Neither the skills nor genie were run. See
+describes it. Genie wasn't run, and `commit` is the only skill that was. See
 [What wasn't checked](#what-wasnt-checked).
 
 - [Summary](#summary)
@@ -70,8 +70,8 @@ writing to `.git`, and stop it saving redacted placeholders over real values.
 
 ## What has changed in the skills
 
-These three problems are fixed in the instructions, but the new rules haven't
-been tested with an agent.
+These three problems are fixed in the instructions, but the new rules have been
+tested with an agent only in `commit`.
 
 - **Success and failure look the same in every skill.** All 20 non-interactive
   skills report `complete` or `aborted`. `run/check` enforces it. See
@@ -86,11 +86,17 @@ been tested with an agent.
 
 ## Findings
 
-### 1. The new rules are untested
+### 1. The new rules are mostly untested
 
-Only `commit` has evals, and its expected output has just changed. Until the
-others have some, there is no evidence that agents follow the new rules. The
-status line matters most, because scripts depend on it.
+Only `commit` has evals. With a diff, the agent used the right format in all 12
+sessions. Without one, it should abort, but it did so in only two of six
+sessions. In the other four, it ran `git diff` and wrote a message anyway. The
+skill now checks for a diff as an explicit first step, and has aborted in all
+three sessions since. That is a small sample.
+
+Other skills may have the same weakness. A rule not to collect an input may not
+be enough if the agent has a shell and can see how to collect it. Genie would
+prevent this case, because the agent has no Git there.
 
 ### 2. The `compatibility` field is unreliable
 
@@ -853,14 +859,15 @@ them.
 
 ## What wasn't checked
 
-- **No skill was run.** The results come from reading the instructions, not from
-  agent sessions. A weaker model may follow them less closely than I assumed.
+- **Only `commit` was run.** The other results come from reading the
+  instructions, not from agent sessions. A weaker model may follow them less
+  closely than I assumed.
 
 - **Genie's plan hasn't been built.** The results after the plan are
   predictions. Several items still have open questions that could change them.
 
-- **The evals weren't run.** The ones for `commit` were updated for its new
-  output, but they cost money to run.
+- **The latest version of `commit` was only partly evaluated.** Only the case
+  with no diff was run again after the explicit first step was added.
 
 - **The pinned file server wasn't inspected.** Its image isn't on this machine.
   The tool list comes from genie's own documentation. How the tools search and
