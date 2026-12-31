@@ -4,7 +4,7 @@ This report summarizes the inputs, behavior, interactivity, and outputs of all
 27 skills in this collection. It is based on a full read of every `SKILL.md`,
 cross-checked against the skill readmes, at revision `70f8d25` (2026-12-30). The
 skills were read, not run. The report has since been updated for later changes,
-up to revision `9441be0` and the uncommitted edits that follow it.
+up to revision `d16c46d` (2026-12-31).
 
 - [Common behavior](#common-behavior)
 - [Overview](#overview)
@@ -19,11 +19,14 @@ them.
   the working directory, and the environment. If a required input is missing or
   ambiguous, interactive skills ask the user. Non-interactive skills abort and
   report what they need. `review` and `triage` report it in their JSON output,
-  and `commit` in a line that starts with `ABORTED:`.
+  `commit` in a line that starts with `ABORTED:`, and `resolve` in a report with
+  the status `blocked`.
 
 - **Target codebase** — Skills that work on a codebase use the current Git
   worktree, or else a repository named in the conversation. For a bare
   repository, they fall back to the `default` worktree. They never clone.
+  `commit`, `resolve`, `review`, and `triage` instead use the directory named in
+  the prompt, or else the working directory.
 
 - **Stores** — A "store" is wherever a project keeps one kind of artifact, such
   as its specifications or decision records. It can be a directory in the
@@ -57,7 +60,7 @@ committing its output.
 | [`commit`](#commit)         | 🤖   | One commit message                        | Final response                                | None                            |
 | [`decide`](#decide)         | 🤖🧑 | RFC or ADR                                | Decision store                                | Leaves edits uncommitted        |
 | [`design`](#design)         | 🤖   | Decision record                           | Decision store                                | Leaves edits uncommitted        |
-| [`diagnose`](#diagnose) ⭐  | 🤖   | Diagnosis and a failing test              | Handover store and target codebase            | Leaves edits uncommitted        |
+| [`diagnose`](#diagnose)     | 🤖   | Diagnosis and a failing test              | Handover store and target codebase            | Leaves edits uncommitted        |
 | [`discover`](#discover)     | 🤖🧑 | Product requirements document (PRD)       | Product requirements store                    | Leaves edits uncommitted        |
 | [`elaborate`](#elaborate)   | 🤖🧑 | Sharpened design, glossary, and decisions | The draft, the glossary, and decision store   | Leaves edits uncommitted        |
 | [`fix`](#fix)               | 🤖   | Minimal verified repair                   | Target codebase                               | Leaves edits uncommitted        |
@@ -69,16 +72,16 @@ committing its output.
 | [`refactor`](#refactor)     | 🤖   | One small refactor                        | Target codebase                               | Leaves edits uncommitted        |
 | [`refine`](#refine)         | 🤖🧑 | Revised requirements and rationale        | Specification store                           | Leaves edits uncommitted        |
 | [`reflect`](#reflect)       | 🤖🧑 | Approved lessons                          | Agent memory or the project's convention file | Leaves edits uncommitted        |
-| [`research`](#research) ⭐  | 🤖   | Cited research report                     | Report store                                  | Leaves edits uncommitted        |
+| [`research`](#research)     | 🤖   | Cited research report                     | Report store                                  | Leaves edits uncommitted        |
 | [`resolve`](#resolve)       | 🤖   | Code change for one review comment        | Target codebase                               | Leaves edits uncommitted        |
 | [`reverse`](#reverse)       | 🤖   | As-built architecture docs                | Design documentation store                    | Leaves edits uncommitted        |
 | [`review`](#review)         | 🤖   | Findings as a JSON object                 | Final response                                | None                            |
 | [`specify`](#specify)       | 🤖   | Software requirements specification (SRS) | Specification store                           | Leaves edits uncommitted        |
 | [`spike`](#spike)           | 🤖   | Answer to one design question             | Store that owns the question                  | Leaves edits uncommitted        |
 | [`teach`](#teach)           | 🤖🧑 | Skill directory                           | Target project or home directory              | Leaves edits uncommitted        |
-| [`test`](#test) ⭐          | 🤖   | Verification report                       | Report store                                  | Leaves edits uncommitted        |
+| [`test`](#test)             | 🤖   | Verification report                       | Report store                                  | Leaves edits uncommitted        |
 | [`triage`](#triage)         | 🤖   | Triage instructions as a JSON object      | Final response                                | None                            |
-| [`validate`](#validate) ⭐  | 🤖   | Validation report                         | Report store                                  | Leaves edits uncommitted        |
+| [`validate`](#validate)     | 🤖   | Validation report                         | Report store                                  | Leaves edits uncommitted        |
 
 ## Skill details
 
