@@ -10,6 +10,8 @@ description: >-
   or decisions, which belong in the project's own artifacts.
 compatibility: requires Read, Write, Glob, Grep
 license: CC0-1.0
+metadata:
+  role: general-assistant
 ---
 
 # Handoff

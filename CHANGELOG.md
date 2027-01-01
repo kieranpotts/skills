@@ -4,7 +4,7 @@
 
 ### Added
 
-- Most skills now suggest a role for the agent, such as `code-reviewer`, in an
+- Every skill now suggests a role for the agent, such as `code-reviewer`, in an
   optional `role` key under `metadata` in their front-matter. Coding harnesses
   such as Pi can be configured to automatically switch models and thinking
   models based on this setting.

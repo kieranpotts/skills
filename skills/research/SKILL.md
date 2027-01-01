@@ -8,6 +8,8 @@ description: >-
   research informs, or to file the findings into their destination.
 compatibility: requires Read, Write, Glob, Grep, WebSearch, WebFetch
 license: CC0-1.0
+metadata:
+  role: general-assistant
 ---
 
 # Research

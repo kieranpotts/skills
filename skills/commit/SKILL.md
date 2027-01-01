@@ -9,6 +9,8 @@ description: >-
   to describe a merge, revert, or release, or to write changelog entries.
 compatibility: requires Read, Write, Glob
 license: CC0-1.0
+metadata:
+  role: general-assistant
 ---
 
 # Commit

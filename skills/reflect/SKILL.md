@@ -8,6 +8,8 @@ description: >-
   this skill to record where a task got to so work can resume later.
 compatibility: requires Read, Write, Edit, Glob, Grep
 license: CC0-1.0
+metadata:
+  role: general-assistant
 ---
 
 # Reflect

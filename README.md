@@ -142,7 +142,7 @@ skill requires.
 
 ### Roles
 
-Most skills suggest a role for the agent, in an optional `role` key under
+Every skill suggests a role for the agent, in an optional `role` key under
 `metadata` at the top of the `SKILL.md`. For example, the
 [**`review`**](./skills/review/) skill has the following.
 
