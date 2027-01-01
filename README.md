@@ -155,7 +155,7 @@ The Agent Skills standard allows any keys under `metadata`. It could be used by
 an agent harness to automatically switch models and thinking levels to something
 appropriate for the skill. See my `role-switcher` extension for the Pi coding
 agent harness as an example:
-<https://github.com/kieranpotts/pi/tree/HEAD/src/extensions/role-switcher>.
+<https://github.com/kieranpotts/harness/tree/HEAD/src/extensions/role-switcher>.
 
 ### Clean working trees
 
