@@ -7,6 +7,8 @@ description: >-
 compatibility: >-
   requires Read, Write, Edit, Glob, Grep, WebFetch, Bash (teach-validate.sh)
 license: CC0-1.0
+metadata:
+  role: technical-writer
 ---
 
 # Teach
@@ -190,6 +192,11 @@ Ask the user if a required input is missing or ambiguous.
   the instructions use. Choose from `Agent`, `Bash`, `Edit`, `Glob`, `Grep`,
   `Read`, `WebFetch`, `WebSearch`, and `Write`. Put shell commands in
   parentheses after `Bash`, as in `requires Read, Bash (npm test)`.
+
+- The front matter MAY suggest an agent role for the task, by giving the name of
+  a role as `role` under `metadata`. Only add it if the user asks for it, or if
+  the project's other skills have it. You MUST NOT depend on it in the
+  instructions, because most agents ignore it.
 
 - Declare `Agent` only when the workflow depends on subagents. In that case,
   a step MUST say when to launch subagents, a rule MUST govern their use, and

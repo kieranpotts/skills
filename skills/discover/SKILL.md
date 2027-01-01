@@ -10,6 +10,8 @@ description: >-
   technical design, or code.
 compatibility: requires Read, Write, Edit, Glob, Grep, WebFetch
 license: CC0-1.0
+metadata:
+  role: product-manager
 ---
 
 # Discover

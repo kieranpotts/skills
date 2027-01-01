@@ -10,6 +10,8 @@ description: >-
   rejected, not filled in.
 compatibility: requires Read, Write, Edit, Glob, Grep
 license: CC0-1.0
+metadata:
+  role: product-manager
 ---
 
 # Specify

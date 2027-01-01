@@ -9,6 +9,8 @@ description: >-
   rewrite, restructure, or fact-check a document.
 compatibility: requires Read, Edit, Glob
 license: CC0-1.0
+metadata:
+  role: technical-writer
 ---
 
 <!--

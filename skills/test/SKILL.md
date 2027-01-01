@@ -12,6 +12,8 @@ compatibility: >-
   requires Read, Write, Glob, Grep, WebFetch, Bash (test runners, scanners,
   benchmarks)
 license: CC0-1.0
+metadata:
+  role: software-tester
 ---
 
 # Test

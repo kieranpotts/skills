@@ -9,6 +9,8 @@ description: >-
   review comments, or to commit the change.
 compatibility: requires Read, Write, Edit, Glob
 license: CC0-1.0
+metadata:
+  role: computer-programmer
 ---
 
 # Resolve

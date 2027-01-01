@@ -140,6 +140,23 @@ depend on network access.
 The `compatibility` field at the top of each `SKILL.md` lists the tools that the
 skill requires.
 
+### Roles
+
+Most skills suggest a role for the agent, in an optional `role` key under
+`metadata` at the top of the `SKILL.md`. For example, the
+[**`review`**](./skills/review/) skill has the following.
+
+```yaml
+metadata:
+  role: code-reviewer
+```
+
+The Agent Skills standard allows any keys under `metadata`. It could be used by
+an agent harness to automatically switch models and thinking levels to something
+appropriate for the skill. See my `role-switcher` extension for the Pi coding
+agent harness as an example:
+<https://github.com/kieranpotts/pi/tree/HEAD/src/extensions/role-switcher>.
+
 ### Clean working trees
 
 No skill commits its work, and no skill checks for uncommitted changes. Start

@@ -11,6 +11,8 @@ description: >-
   lifecycle, nor to implement a decision already taken.
 compatibility: requires Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
 license: CC0-1.0
+metadata:
+  role: software-architect
 ---
 
 # Decide

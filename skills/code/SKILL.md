@@ -9,6 +9,8 @@ description: >-
   decompose, or estimate work that has not yet been broken down.
 compatibility: requires Read, Write, Edit, Glob, Grep, Bash (test runner)
 license: CC0-1.0
+metadata:
+  role: computer-programmer
 ---
 
 # Code

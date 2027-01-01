@@ -9,6 +9,8 @@ description: >-
   fetch a pull request, post review comments, or fix the problems it finds.
 compatibility: requires Read, Write, Glob
 license: CC0-1.0
+metadata:
+  role: code-reviewer
 ---
 
 # Review

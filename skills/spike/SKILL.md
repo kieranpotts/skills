@@ -11,6 +11,8 @@ description: >-
 compatibility: >-
   requires Read, Write, Edit, Glob, Grep, Bash (running the spike code)
 license: CC0-1.0
+metadata:
+  role: computer-programmer
 ---
 
 # Spike

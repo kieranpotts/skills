@@ -11,6 +11,8 @@ description: >-
   commit the changelog.
 compatibility: requires Read, Edit
 license: CC0-1.0
+metadata:
+  role: technical-writer
 ---
 
 # Log Changes

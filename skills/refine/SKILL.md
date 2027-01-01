@@ -13,6 +13,8 @@ description: >-
   right, nor to specify a new feature.
 compatibility: requires Read, Write, Edit, Glob, Grep
 license: CC0-1.0
+metadata:
+  role: product-manager
 ---
 
 # Refine

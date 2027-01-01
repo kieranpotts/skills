@@ -12,6 +12,8 @@ description: >-
   decompose one into increments, or to implement one.
 compatibility: requires Read, Write, Edit, Glob, Grep
 license: CC0-1.0
+metadata:
+  role: software-architect
 ---
 
 # Elaborate

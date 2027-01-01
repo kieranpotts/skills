@@ -10,6 +10,8 @@ compatibility: >-
   requires Read, Glob, Grep, Write, Edit, Bash (project tests and documentation
   checks)
 license: CC0-1.0
+metadata:
+  role: software-architect
 ---
 
 # Reverse

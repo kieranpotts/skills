@@ -13,6 +13,8 @@ description: >-
 compatibility: >-
   requires Read, Edit, Grep, Bash (build, lint, type-check, and test commands)
 license: CC0-1.0
+metadata:
+  role: computer-programmer
 ---
 
 # Fix

@@ -11,6 +11,8 @@ description: >-
   steps.
 compatibility: requires Read, Write, Edit, Glob, Grep
 license: CC0-1.0
+metadata:
+  role: technical-lead
 ---
 
 # Plan

@@ -10,6 +10,8 @@ description: >-
   cause of a bug, or to fix it.
 compatibility: requires Read, Write, Glob
 license: CC0-1.0
+metadata:
+  role: technical-lead
 ---
 
 # Triage

@@ -10,6 +10,8 @@ description: >-
   not validation.
 compatibility: requires Read, Write, Glob, Grep, Bash (running the software)
 license: CC0-1.0
+metadata:
+  role: product-manager
 ---
 
 # Validate

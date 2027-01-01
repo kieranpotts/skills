@@ -8,6 +8,8 @@ description: >-
   review security, privacy, or runtime performance.
 compatibility: requires Read, Glob, Grep, Write, Edit
 license: CC0-1.0
+metadata:
+  role: code-reviewer
 ---
 
 # Audit

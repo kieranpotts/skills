@@ -11,6 +11,8 @@ description: >-
 compatibility: >-
   requires Read, Write, Edit, Glob, Grep, Bash (test runners, profilers)
 license: CC0-1.0
+metadata:
+  role: computer-programmer
 ---
 
 # Diagnose
